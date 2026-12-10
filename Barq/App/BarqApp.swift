@@ -84,7 +84,7 @@ struct RootView: View {
             .onChange(of: center.incoming) { _, incoming in
                 if incoming != nil {
                     router.sheet = .incoming
-                } else if case .incoming = router.sheet {
+                } else if case .incoming? = router.sheet {
                     router.sheet = nil
                 }
             }

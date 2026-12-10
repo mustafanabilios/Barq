@@ -23,7 +23,7 @@ struct PrimaryButtonStyle: ButtonStyle {
     }
 
     private struct PrimaryButtonBody: View {
-        let configuration: ButtonStyle.Configuration
+        let configuration: ButtonStyleConfiguration
         let height: CGFloat
         @Environment(\.isEnabled) private var isEnabled
 

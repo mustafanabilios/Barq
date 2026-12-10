@@ -131,7 +131,7 @@ final class HTTPConnection {
         try await connection.sendData(data)
     }
 
-    func respondJSON(_ object: Any, status: Int = 200) async throws {
+    func respondJSON(_ object: [String: Any], status: Int = 200) async throws {
         let body = (try? JSONSerialization.data(withJSONObject: object)) ?? Data("{}".utf8)
         try await respond(status: status, headers: [("Content-Type", "application/json; charset=utf-8")], body: body)
     }

@@ -40,6 +40,7 @@ final class AppSettings: ObservableObject {
     let deviceID: String
 
     private init() {
+        let defaults = UserDefaults.standard
         defaults.register(defaults: [Key.saveMedia: true, Key.turbo: true])
         deviceName = defaults.string(forKey: Key.deviceName) ?? ""
         saveMediaToPhotos = defaults.bool(forKey: Key.saveMedia)

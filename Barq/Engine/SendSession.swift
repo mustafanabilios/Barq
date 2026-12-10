@@ -125,7 +125,7 @@ final class SendSession {
         let streams = max(1, min(NetConfig.dataStreams, segments.count))
 
         do {
-            return try await withThrowingTaskGroup(of: CompleteMessage?.self) { group in
+            return try await withThrowingTaskGroup(of: CompleteMessage?.self, returning: CompleteMessage.self) { group in
                 group.addTask {
                     do {
                         return try await self.awaitCompletion(control)

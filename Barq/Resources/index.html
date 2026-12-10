@@ -46,6 +46,7 @@
   section h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:22px 4px 8px;font-weight:650}
   [dir=rtl] section h2{letter-spacing:0}
   .check{width:22px;height:22px}
+  .num{direction:ltr;unicode-bidi:isolate;display:inline-block}
 </style>
 </head>
 <body>
@@ -84,7 +85,7 @@
         <div class="row"><div class="grow"><div class="big" id="pct">0%</div><div class="muted" id="sendLabel"></div></div>
           <button class="btn ghost small" id="cancel" data-t="cancel"></button></div>
         <div class="bar"><i id="barFill"></i></div>
-        <div class="stats"><span id="sizes"></span><span id="speed"></span><span id="eta"></span></div>
+        <div class="stats"><span id="sizes" class="num"></span><span id="speed" class="num"></span><span id="eta"></span></div>
       </div>
       <div id="sendDone" class="hidden center">
         <svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.2 14.2-4.3-4.3 1.4-1.4 2.9 2.9 6.1-6.1 1.4 1.4z"/></svg>
@@ -141,7 +142,7 @@
     }
   };
   var L = AR ? T.ar : T.en;
-  if (AR) { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; }
+  if (AR) { document.documentElement.lang = "ar"; document.documentElement.dir = "rtl"; document.querySelector("h1").textContent = "برق"; }
   function t(key) { return L[key] || T.en[key] || key; }
   document.querySelectorAll("[data-t]").forEach(function (el) { el.textContent = t(el.getAttribute("data-t")); });
 
@@ -222,7 +223,7 @@
       var ico = document.createElement("div"); ico.className = "ico"; ico.textContent = ext(f.name);
       var mid = document.createElement("div"); mid.className = "grow";
       var nm = document.createElement("div"); nm.className = "name"; nm.textContent = f.name;
-      var sz = document.createElement("div"); sz.className = "muted"; sz.textContent = fmtBytes(f.size);
+      var sz = document.createElement("div"); sz.className = "muted"; var szn = document.createElement("span"); szn.className = "num"; szn.textContent = fmtBytes(f.size); sz.appendChild(szn);
       mid.appendChild(nm); mid.appendChild(sz);
       var a = document.createElement("a"); a.className = "btn small"; a.textContent = t("save");
       a.href = fileURL(f); a.setAttribute("download", f.name); a.style.textDecoration = "none";

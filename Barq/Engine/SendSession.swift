@@ -77,7 +77,7 @@ final class SendSession {
 
         let control = NWConnection(to: peer.endpoint.endpoint, using: NetConfig.tcpParameters(peerToPeer: true))
         track(control)
-        lock.lock(); self.control = control; lock.unlock()
+        lock.withLock { self.control = control }
         try await control.startAndWait(queue: DispatchQueue(label: "barq.send.control"), timeout: 20)
 
         let offer = OfferMessage(

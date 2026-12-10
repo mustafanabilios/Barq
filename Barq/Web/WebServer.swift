@@ -128,10 +128,10 @@ final class WebServer {
             }
             listener.start(queue: DispatchQueue(label: "barq.web.listener"))
         }
-        lock.lock()
-        self.listener = listener
-        self.port = ready
-        lock.unlock()
+        lock.withLock {
+            self.listener = listener
+            self.port = ready
+        }
         return ready
     }
 
@@ -202,7 +202,7 @@ final class WebServer {
                 // Client went away or sent garbage: just drop the connection.
             }
             connection.cancel()
-            self.lock.lock(); self.connections[ObjectIdentifier(connection)] = nil; self.lock.unlock()
+            self.lock.withLock { self.connections[ObjectIdentifier(connection)] = nil }
         }
     }
 
@@ -255,9 +255,9 @@ final class WebServer {
             case .pending:
                 try await http.respondJSON(["status": "pending", "name": deviceName])
             case .ok:
-                lock.lock()
-                let files = offered.map { ["id": $0.id.uuidString, "name": $0.name, "size": $0.size] as [String: Any] }
-                lock.unlock()
+                let files = lock.withLock {
+                    offered.map { ["id": $0.id.uuidString, "name": $0.name, "size": $0.size] as [String: Any] }
+                }
                 try await http.respondJSON(["status": "approved", "name": deviceName, "files": files])
             }
             return true
@@ -314,10 +314,10 @@ final class WebServer {
             let url = FileStore.uniqueURL(in: folder, name: name)
             try FileStore.preallocate(url, size: size)
             let upload = Upload(id: id, name: name, size: size, url: url)
-            lock.lock()
-            uploads[id] = upload
-            uploadOrder.append(id)
-            lock.unlock()
+            lock.withLock {
+                uploads[id] = upload
+                uploadOrder.append(id)
+            }
             ids.append(id)
         }
         try await http.respondJSON(["ids": ids])
@@ -351,22 +351,23 @@ final class WebServer {
     }
 
     private func finishUpload(id: String, http: HTTPConnection) async throws -> Bool {
-        lock.lock()
-        let upload = uploads[id]
-        let shouldFinalize = upload != nil && !(upload!.done || upload!.finalizing)
-        if shouldFinalize { upload!.finalizing = true }
-        lock.unlock()
+        let (upload, shouldFinalize) = lock.withLock { () -> (Upload?, Bool) in
+            let upload = uploads[id]
+            let should = upload != nil && !(upload!.done || upload!.finalizing)
+            if should { upload!.finalizing = true }
+            return (upload, should)
+        }
         guard let upload else {
             try await http.respondJSON(["error": "unknown"], status: 404)
             return true
         }
         if shouldFinalize {
             let result = await FileStore.finalize([(url: upload.url, name: upload.name)])
-            lock.lock()
-            upload.done = true
-            upload.savedToPhotos = result.photos > 0
-            upload.received.set(upload.size)
-            lock.unlock()
+            lock.withLock {
+                upload.done = true
+                upload.savedToPhotos = result.photos > 0
+                upload.received.set(upload.size)
+            }
         }
         try await http.respondJSON(["ok": true, "photos": upload.savedToPhotos])
         return true
@@ -375,9 +376,7 @@ final class WebServer {
     // MARK: Downloads (iPhone → browser)
 
     private func serveFile(id: String, request: HTTPRequest, http: HTTPConnection) async throws -> Bool {
-        lock.lock()
-        let file = offered.first { $0.id.uuidString == id }
-        lock.unlock()
+        let file = lock.withLock { offered.first { $0.id.uuidString == id } }
         guard let file, FileManager.default.fileExists(atPath: file.url.path) else {
             try await http.respond(status: 404)
             return true
@@ -418,7 +417,7 @@ final class WebServer {
             downloadCounter.add(chunk.count)
         }
         if end == size - 1 {
-            lock.lock(); completedDownloads += 1; lock.unlock()
+            lock.withLock { completedDownloads += 1 }
         }
         return true
     }

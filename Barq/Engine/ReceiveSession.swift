@@ -85,7 +85,7 @@ final class ReceiveSession {
             urls.append(url)
         }
         fileURLs = urls
-        lock.lock(); accepted = true; lock.unlock()
+        lock.withLock { accepted = true }
         SessionRegistry.shared.register(self)
         try await control.sendData(Wire.frame(.accept, EmptyMessage()))
         // A batch of empty files is complete as soon as it's accepted.

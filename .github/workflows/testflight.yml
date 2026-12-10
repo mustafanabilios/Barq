@@ -1,0 +1,168 @@
+name: testflight
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_number:
+        description: "Build number (leave empty to use the next one automatically)"
+        required: false
+        default: ""
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  testflight:
+    runs-on: macos-15
+    timeout-minutes: 50
+    env:
+      TEAM_ID: 6725Y7P8X6
+      BUNDLE_ID: com.mustafanabil.barq
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets
+        env:
+          DIST_P12_B64: ${{ secrets.DIST_P12_B64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          missing=""
+          for name in DIST_P12_B64 P12_PASSWORD ASC_KEY_ID ASC_ISSUER_ID ASC_PRIVATE_KEY; do
+            [ -z "${!name}" ] && missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing (Settings > Secrets and variables > Actions)"
+            echo "Missing repository secrets:$missing" > "$RUNNER_TEMP/step.log"
+            exit 1
+          fi
+
+      - name: Select newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Import distribution certificate
+        env:
+          DIST_P12_B64: ${{ secrets.DIST_P12_B64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+        run: |
+          KC="$RUNNER_TEMP/barq.keychain-db"; KCP=$(uuidgen)
+          echo "$DIST_P12_B64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security create-keychain -p "$KCP" "$KC"
+          security set-keychain-settings -lut 3600 "$KC"
+          security unlock-keychain -p "$KCP" "$KC"
+          security import "$RUNNER_TEMP/dist.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KC"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KCP" "$KC"
+          security list-keychains -d user -s "$KC" login.keychain-db
+          security find-identity -v -p codesigning "$KC"
+          SERIAL=$(security find-certificate -a -c "Distribution" -p "$KC" | openssl x509 -noout -serial | cut -d= -f2)
+          echo "Certificate serial: $SERIAL"
+          echo "CERT_SERIAL=$SERIAL" >> "$GITHUB_ENV"
+          rm -f "$RUNNER_TEMP/dist.p12"
+
+      - name: Bundle ID, provisioning profile and build number (App Store Connect API)
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          PROFILE_OUT: ${{ runner.temp }}/barq.mobileprovision
+          REQUESTED_BUILD: ${{ inputs.build_number }}
+        run: |
+          set -o pipefail
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install -q pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" scripts/asc_signing.py 2>&1 | tee "$RUNNER_TEMP/step.log"
+          P="$RUNNER_TEMP/barq.mobileprovision"
+          UUID=$(security cms -D -i "$P" | plutil -extract UUID raw -o - -)
+          for D in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$D"; cp "$P" "$D/$UUID.mobileprovision"
+          done
+          echo "Installed profile $UUID"
+
+      - name: Archive
+        run: |
+          set -o pipefail
+          xcodebuild archive -project Barq.xcodeproj -scheme Barq -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/Barq.xcarchive" \
+            CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="$TEAM_ID" \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="$PROFILE_NAME" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" 2>&1 | tee "$RUNNER_TEMP/archive.log" | tail -60
+          test -d "$RUNNER_TEMP/Barq.xcarchive"
+
+      - name: Export IPA
+        run: |
+          cat > "$RUNNER_TEMP/export.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key><dict>
+              <key>$BUNDLE_ID</key><string>$PROFILE_NAME</string>
+            </dict>
+            <key>uploadSymbols</key><true/>
+          </dict></plist>
+          PLIST
+          set -o pipefail
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Barq.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" -exportOptionsPlist "$RUNNER_TEMP/export.plist" 2>&1 | tee "$RUNNER_TEMP/export.log" | tail -30
+          ls "$RUNNER_TEMP/export"
+
+      - name: Upload to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+        run: |
+          set -o pipefail
+          mkdir -p ~/.private_keys
+          python3 - <<'PY'
+          import os, re, pathlib
+          s = os.environ["ASC_PRIVATE_KEY"].replace("\r\n", "\n").replace("\r", "\n").replace("\\n", "\n").strip()
+          m = re.search(r"-----BEGIN ([A-Z ]*PRIVATE KEY)-----(.*)-----END \1-----", s, re.S)
+          if not m:
+              raise SystemExit("ASC_PRIVATE_KEY is not a PEM private key")
+          body = re.sub(r"\s+", "", m.group(2))
+          lines = [body[i:i + 64] for i in range(0, len(body), 64)]
+          path = pathlib.Path.home() / ".private_keys" / ("AuthKey_%s.p8" % os.environ["ASC_KEY_ID"])
+          path.write_text("-----BEGIN %s-----\n" % m.group(1) + "\n".join(lines) + "\n-----END %s-----\n" % m.group(1))
+          PY
+          xcrun altool --upload-app -f "$RUNNER_TEMP"/export/*.ipa -t ios \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP/upload.log"
+          rm -f ~/.private_keys/AuthKey_${ASC_KEY_ID}.p8
+          echo "Uploaded build $BUILD_NUMBER. It shows up in TestFlight after Apple finishes processing (usually 5–20 minutes)."
+
+      - name: Publish report to the ci-logs branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATUS: ${{ job.status }}
+        run: |
+          REPORT="$RUNNER_TEMP/testflight-report.txt"
+          {
+            echo "commit: $GITHUB_SHA"
+            echo "status: $STATUS"
+            echo "build number: ${BUILD_NUMBER:-?}"
+            for f in step archive export upload; do
+              L="$RUNNER_TEMP/$f.log"
+              [ -f "$L" ] || continue
+              echo; echo "---- $f ----"
+              grep -E "error:|Error|ERROR|warning: .*provision" "$L" | sort -u | head -80 || true
+              tail -40 "$L"
+            done
+          } > "$REPORT"
+          scripts/publish_log.sh "$REPORT" testflight.txt "testflight ${GITHUB_SHA::7}: $STATUS"

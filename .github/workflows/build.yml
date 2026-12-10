@@ -1,0 +1,63 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"
+          xcodebuild -version
+
+      - name: Generate Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Build for simulator (no signing)
+        run: |
+          set -o pipefail
+          xcodebuild build -project Barq.xcodeproj -scheme Barq -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO \
+            2>&1 | tee "$RUNNER_TEMP/build.log" | tail -60
+
+      - name: Publish build report to the ci-logs branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATUS: ${{ job.status }}
+        run: |
+          LOG="$RUNNER_TEMP/build.log"; touch "$LOG"
+          REPORT="$RUNNER_TEMP/build-report.txt"
+          {
+            echo "commit: $GITHUB_SHA"
+            echo "status: $STATUS"
+            echo "xcode: $(xcodebuild -version | head -1)"
+            echo
+            echo "---- errors ----"
+            grep -E "error:" "$LOG" | sort -u | head -300 || true
+            echo
+            echo "---- warnings (Barq sources) ----"
+            grep -E "/Barq/.*warning:" "$LOG" | sort -u | head -150 || true
+            echo
+            echo "---- tail ----"
+            tail -80 "$LOG" || true
+          } > "$REPORT"
+          scripts/publish_log.sh "$REPORT" build.txt "build ${GITHUB_SHA::7}: $STATUS"

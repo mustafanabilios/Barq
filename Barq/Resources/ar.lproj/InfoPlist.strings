@@ -1,0 +1,3 @@
+"CFBundleDisplayName" = "برق";
+"NSLocalNetworkUsageDescription" = "يستخدم برق الشبكة المحلية ليجد الهواتف القريبة ويرسل إليها الملفات مباشرة.";
+"NSPhotoLibraryAddUsageDescription" = "يحفظ برق الصور والفيديو التي تستلمها في مكتبتك.";

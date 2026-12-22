@@ -1,4 +1,4 @@
-commit: c3f83265fab7e1af825b03fe614377faf2edd80d
+commit: c6b95c3293d76a95a509ec591b8d9370812017ac
 status: success
 xcode: Xcode 26.3
 ---- errors ----
@@ -12,66 +12,66 @@ xcode: Xcode 26.3
 == iPhone -> Android, then Android -> iPhone (big files)
   [java] listening on 47811
   [swift] paired with Java Phone
-  [java] linked to هاتف Swift at /127.0.0.1:56290
-  [swift] sent 4 files, 296 MB/s
-  [java] received 4 files, 947175401 bytes, 297 MB/s
+  [java] linked to هاتف Swift at /127.0.0.1:56512
+  [swift] sent 4 files, 271 MB/s
+  [java] received 4 files, 947175401 bytes, 272 MB/s
   [java] accepted
-  [swift] received 4 files, 492 MB/s
-  [java] sent back 4 files, 489 MB/s
+  [swift] received 4 files, 706 MB/s
+  [java] sent back 4 files, 704 MB/s
   [java] unlinked
   OK identical: 4 files
   OK identical: 4 files
 == iPhone -> Android, then Android -> iPhone (400 photos)
   [java] listening on 47812
   [swift] paired with Java Phone
-  [java] linked to هاتف Swift at /127.0.0.1:56291
-  [swift] sent 400 files, 409 MB/s
-  [java] received 400 files, 262758400 bytes, 421 MB/s
+  [java] linked to هاتف Swift at /127.0.0.1:56513
+  [swift] sent 400 files, 767 MB/s
+  [java] received 400 files, 262758400 bytes, 791 MB/s
   [java] accepted
-  [swift] received 400 files, 513 MB/s
-  [java] sent back 400 files, 505 MB/s
+  [swift] received 400 files, 985 MB/s
+  [java] sent back 400 files, 967 MB/s
   [java] unlinked
   OK identical: 400 files
   OK identical: 400 files
 == iPhone -> Android while the link is cut twice
   [java] listening on 47813
-  [swift] sender reconnecting=true
-  [java] receiver reconnecting=true
-  [java] receiver reconnecting=false
-  [swift] sender reconnecting=false
   [java] receiver reconnecting=true
   [swift] sender reconnecting=true
   [java] receiver reconnecting=false
   [swift] sender reconnecting=false
-  [swift] sent 4 files, 188 MB/s
+  [swift] sender reconnecting=true
+  [java] receiver reconnecting=true
+  [java] receiver reconnecting=false
+  [swift] sender reconnecting=false
+  [swift] sent 4 files, 176 MB/s
   [proxy] cutting 5 connections for 900 ms
   [proxy] cutting 5 connections for 900 ms
-  [java] received 4 files, 947175401 bytes, 190 MB/s
+  [java] received 4 files, 947175401 bytes, 177 MB/s
   OK identical: 4 files
 == Android -> iPhone while the link is cut twice
   [java] accepted
   [java] reconnecting
   [java] reconnecting
-  [java] sent 4 files, 241 MB/s
+  [java] sent 4 files, 251 MB/s
   [proxy] cutting 5 connections for 900 ms
   [proxy] cutting 5 connections for 900 ms
   [swift] receiver reconnecting=true
   [swift] receiver reconnecting=false
   [swift] receiver reconnecting=true
   [swift] receiver reconnecting=false
-  [swift] received 4 files, 243 MB/s
+  [swift] received 4 files, 253 MB/s
   OK identical: 4 files
 == iPhone -> iPhone
-  [swift] received 4 files, 577 MB/s
-  [swift] sent 4 files, 576 MB/s
+  [swift] received 4 files, 654 MB/s
+  [swift] sent 4 files, 653 MB/s
   OK identical: 4 files
 == browser server
-  download 758397214 B/s
+  download 962916057 B/s
   OK identical
-  upload 821126653 B/s
+  upload 928190697 B/s
   OK identical
 INTEROP PASSED
-interop/run.sh: line 61:  5550 Terminated: 15          "$W/harness" web "$W/big" "$W/s6" > "$W/web.log"
+interop/run.sh: line 61:  4381 Terminated: 15          "$W/harness" web "$W/big" "$W/s6" > "$W/web.log"
 ---- screenshots ----
       32 screenshots
 An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405):

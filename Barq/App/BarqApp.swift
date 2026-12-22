@@ -134,7 +134,7 @@ struct RootView: View {
             flow.go(.linked)
             let files = flow.selection.take()
             if !files.isEmpty { center.sendToAndroid(files) }
-        case .failed where flow.screen == .linked:
+        case .failed where flow.screen == .linked, .blocked where flow.screen == .linked:
             flow.go(.android)
         case .idle where flow.screen == .linked && center.active == nil:
             flow.go(.home)

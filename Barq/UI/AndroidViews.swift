@@ -14,6 +14,7 @@ struct AndroidView: View {
             case .idle: scanner
             case .joining, .linked, .lost: joining
             case .failed(let message): failed(message)
+            case .blocked: blocked
             }
         }
         .padding(20)
@@ -66,6 +67,15 @@ struct AndroidView: View {
         Text(link.name).font(.system(size: 26, weight: .heavy)).lineLimit(1)
         Spacer()
         Hint(symbol: "hand.tap", text: Text("If the iPhone asks, tap Join."))
+    }
+
+    @ViewBuilder
+    private var blocked: some View {
+        ScreenHeader(title: Text("Didn’t connect")) { flow.goHome() }
+        Spacer()
+        LocalNetworkWarning()
+        Spacer()
+        BigButton(title: "Try again", symbol: "arrow.clockwise", filled: false) { link.disconnect() }
     }
 
     @ViewBuilder

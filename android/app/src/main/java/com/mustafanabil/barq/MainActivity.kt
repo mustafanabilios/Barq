@@ -121,6 +121,7 @@ private object Demo {
             "slow" -> model.demo(code.copy(fast = false), null)
             "linked" -> model.demo(linked, null)
             "progress" -> model.demo(linked, moving)
+            "tip" -> model.demo(linked, moving.copy(speed = 4_200_000.0, tip = true))
             "done" -> model.demo(linked, moving.copy(done = true, average = 39_000_000.0, photos = 12))
             "failed" -> model.demo(linked, moving.copy(sending = true, error = R.string.err_lost))
             "permission" -> model.demo(Screen.NeedPermission, null)

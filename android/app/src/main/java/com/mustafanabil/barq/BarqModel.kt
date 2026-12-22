@@ -2,6 +2,8 @@ package com.mustafanabil.barq
 
 import android.app.Application
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.net.wifi.WifiManager
 import android.os.Build
@@ -47,6 +49,8 @@ data class Transfer(
     val photos: Int = 0,
     val files: Int = 0,
     val lastPhoto: Uri? = null,
+    /** Slow because this phone is also on a Wi-Fi network, so its radio is shared: say how to fix it. */
+    val tip: Boolean = false,
 ) {
     val fraction: Float get() = if (done) 1f else if (total <= 0) 0f else (moved.toDouble() / total).toFloat().coerceIn(0f, 1f)
     val saving: Boolean get() = !done && total > 0 && moved >= total
@@ -270,6 +274,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                         if (receiving !== session) return@main
                         finish(session.total(), began, photos, files, sink.saved.firstOrNull { it.toString().contains("/images/") || it.toString().contains("/video/") })
                         if (testMode) {
+                            android.util.Log.i("BarqTest", "%.1f s, ".format((System.nanoTime() - began) / 1e9) + sink.timings())
                             transfer = null
                             send(sink.saved.toList())
                         }
@@ -295,6 +300,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
             var last = 0L
             var at = System.nanoTime()
             var speed = 0.0
+            var slowTicks = 0
             while (true) {
                 delay(250)
                 val now = System.nanoTime()
@@ -304,7 +310,24 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                 last = bytes
                 at = now
                 transfer = transfer?.let { if (it.finished) it else it.copy(moved = maxOf(it.moved, bytes), speed = maxOf(0.0, speed)) }
+                val t = transfer ?: continue
+                slowTicks = if (!t.waiting && !t.reconnecting && !t.finished && t.moved > 0 && speed < 12e6) slowTicks + 1 else 0
+                if (slowTicks >= 20) {
+                    val left = (t.total - t.moved) / maxOf(speed, 1e5)
+                    val shared = onWifiNetwork()
+                    if (shared != t.tip && (left > 20 || !shared)) transfer = t.copy(tip = shared)
+                }
             }
+        }
+    }
+
+    /** Joined to a router, as opposed to only our own direct network. */
+    @Suppress("DEPRECATION")
+    private fun onWifiNetwork(): Boolean {
+        val manager = getApplication<Application>().getSystemService(ConnectivityManager::class.java)
+        return manager.allNetworks.any {
+            val caps = manager.getNetworkCapabilities(it)
+            caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
         }
     }
 

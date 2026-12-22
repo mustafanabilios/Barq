@@ -41,6 +41,7 @@ round() { # folder
   adb shell am start -W -n $APP/.MainActivity --ez test true > /dev/null
   sleep 4
   timeout 200 $JAVA Peer phone 47811 "$W/$1" "$W/back-$1" 47900
+  adb logcat -d -s BarqTest:I | tail -1
   diff -r "$W/$1" "$W/back-$1" && echo "OK identical: $(ls "$W/$1" | wc -l) files"
 }
 echo "-- 80 photos and two files"; round send
@@ -56,7 +57,7 @@ sleep 25; shoot real-start
 echo "== screenshots"
 for lang in ar en; do
   adb shell cmd locale set-app-locales $APP --user 0 --locales $lang
-  for s in permission code slow linked progress done failed; do
+  for s in permission code slow linked progress tip done failed; do
     [ $lang = en ] && [ $s != code ] && [ $s != linked ] && continue
     adb shell am force-stop $APP
     adb shell am start -W -n $APP/.MainActivity --es demo $s > /dev/null

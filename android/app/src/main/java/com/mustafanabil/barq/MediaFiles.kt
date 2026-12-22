@@ -19,11 +19,21 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.nio.channels.FileChannel
 import java.util.Collections
+import java.util.concurrent.atomic.AtomicLong
 
 /** Saves incoming files where people look for them: photos in the gallery, the rest in Downloads. */
 class MediaSink(context: Context) : ReceiveSession.Sink {
     private val resolver: ContentResolver = context.contentResolver
     val saved: MutableList<Uri> = Collections.synchronizedList(mutableListOf())
+    /** Time spent in Android's media database, for the speed test. */
+    private val createTime = AtomicLong()
+    private val commitTime = AtomicLong()
+    fun timings() = "create ${createTime.get() / 1_000_000} ms, publish ${commitTime.get() / 1_000_000} ms, ${saved.size} files"
+
+    private inline fun <T> timed(total: AtomicLong, block: () -> T): T {
+        val start = System.nanoTime()
+        try { return block() } finally { total.addAndGet(System.nanoTime() - start) }
+    }
 
     override fun create(index: Int, name: String, size: Long): ReceiveSession.Target {
         val ext = name.substringAfterLast('.', "").lowercase()
@@ -36,7 +46,7 @@ class MediaSink(context: Context) : ReceiveSession.Sink {
         }
         val isMedia = collection != downloads
         return try {
-            open(collection, folder, name, mime, isMedia)
+            timed(createTime) { open(collection, folder, name, mime, isMedia) }
         } catch (e: Exception) {
             // The gallery doesn't take every format. Downloads does.
             if (!isMedia) throw IOException("$name: ${e.message}", e)
@@ -64,7 +74,7 @@ class MediaSink(context: Context) : ReceiveSession.Sink {
             override fun commit(): Boolean {
                 channel.close()
                 pfd.close()
-                resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null)
+                timed(commitTime) { resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null) }
                 saved.add(uri)
                 return isMedia
             }

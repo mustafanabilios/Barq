@@ -310,6 +310,7 @@ private fun TransferPage(t: Transfer, model: BarqModel, actions: Actions) = Page
             }, 26.sp, FontWeight.Black)
         }
     }
+    if (t.tip && !t.finished) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
     Spacer(Modifier.weight(1f))
     when {
         t.done -> {

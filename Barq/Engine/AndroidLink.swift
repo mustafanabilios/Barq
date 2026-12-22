@@ -1,6 +1,7 @@
 import Foundation
 import Network
 import NetworkExtension
+import UIKit
 
 /// What the code on the Android's screen says: which network to join and where to connect.
 /// barq://l?s=<network>&p=<password>&a=<address>&o=<port>&k=<key>&n=<name>
@@ -40,6 +41,7 @@ final class AndroidLink: ObservableObject {
         case linked
         case lost            // trying to get it back
         case failed(String)
+        case blocked         // Local Network is switched off for Barq in Settings
     }
 
     @Published private(set) var state = State.idle
@@ -124,7 +126,7 @@ final class AndroidLink: ObservableObject {
             }
         } catch {
             guard !Task.isCancelled else { return }
-            let message: String
+            var message = ""
             if error is JoinDenied {
                 message = String(localized: "Tap Join when the iPhone asks, so the phones can connect.")
             } else {
@@ -134,7 +136,7 @@ final class AndroidLink: ObservableObject {
             listener = nil
             address = nil
             leaveNetwork()
-            state = .failed(message)
+            state = error is LocalNetworkDenied ? .blocked : .failed(message)
         }
     }
 
@@ -148,6 +150,7 @@ final class AndroidLink: ObservableObject {
         for joinOnce in [true, false] {
             try await join(code, once: joinOnce)
             if let link = try await reach([code.hosts[0]], code, port: port, seconds: joinOnce ? 9 : 16) { return link }
+            if localNetworkDenied { throw LocalNetworkDenied() }
             NEHotspotConfigurationManager.shared.removeConfiguration(forSSID: code.ssid)
             try? await Task.sleep(nanoseconds: 700_000_000)
         }
@@ -177,15 +180,22 @@ final class AndroidLink: ObservableObject {
     }
 
     private struct JoinDenied: Error {}
+    private struct LocalNetworkDenied: Error {}
+    private var localNetworkDenied = false
 
-    /// Keeps trying every address until one answers our hello.
+    /// Keeps trying every address until one answers our hello. Time spent behind one of iOS's own
+    /// questions ("Allow Barq to find devices…") doesn't count, so nobody has to hurry.
     private func reach(_ hosts: [String], _ code: AndroidCode, port: Int, seconds: TimeInterval) async throws -> ControlLink? {
-        let deadline = Date().addingTimeInterval(seconds)
-        while Date() < deadline {
+        var left = seconds
+        var last = Date()
+        while left > 0 {
             for host in hosts {
                 try Task.checkCancellation()
                 let params = NetConfig.tcpParameters(peerToPeer: false)
                 let connection = NWConnection(host: NWEndpoint.Host(host), port: NWEndpoint.Port(rawValue: code.port)!, using: params)
+                let denied = Flag()
+                connection.pathUpdateHandler = { if $0.unsatisfiedReason == .localNetworkDenied { denied.set() } }
+                defer { localNetworkDenied = denied.isSet }
                 do {
                     try await connection.startAndWait(queue: DispatchQueue(label: "barq.link"), timeout: 2)
                     let link = ControlLink(connection)
@@ -210,6 +220,8 @@ final class AndroidLink: ObservableObject {
                 }
             }
             try await Task.sleep(nanoseconds: 350_000_000)
+            if UIApplication.shared.applicationState == .active { left -= min(4, Date().timeIntervalSince(last)) }
+            last = Date()
         }
         return nil
     }

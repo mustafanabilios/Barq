@@ -26,7 +26,8 @@ public final class Node {
 
     public interface Handler {
         void onLinked(Peer peer);
-        void onUnlinked(Peer peer);
+        /** `goodbye` is true when the other phone left on purpose, false when the link dropped. */
+        void onUnlinked(Peer peer, boolean goodbye);
         /** Must answer with accept() or decline(), from any thread. */
         void onOffer(ReceiveSession session);
     }
@@ -161,14 +162,16 @@ public final class Node {
         conn.send(Wire.HELLO_OK, Json.map("id", id, "name", name, "version", Wire.VERSION));
         conn.startHeartbeat();
         handler.onLinked(peer);
+        boolean goodbye = false;
         try {
             while (conn.read().type != Wire.CANCEL) { /* pings keep the pairing alive */ }
+            goodbye = true;
         } catch (IOException ignored) {
         } finally {
             conn.close();
             if (link == conn) {
                 link = null;
-                handler.onUnlinked(peer);
+                handler.onUnlinked(peer, goodbye);
             }
         }
     }

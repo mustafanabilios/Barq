@@ -1,0 +1,60 @@
+#!/bin/bash
+# Runs the real Android app on an emulator. A test client plays the iPhone: it pairs, sends files,
+# and the app (in test mode) sends the saved files back. Everything must survive the round trip.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+export LC_ALL=C.UTF-8
+OUT="$1"; mkdir -p "$OUT"
+W="$(mktemp -d)"
+APP=com.mustafanabil.barq
+JAVA="java -Dsun.jnu.encoding=UTF-8 -Dfile.encoding=UTF-8 -cp $W/classes"
+trap 'adb logcat -d -t 400 AndroidRuntime:E "*:S" | tail -60' EXIT
+
+mkdir -p "$W/classes" "$W/send"
+javac -d "$W/classes" android/app/src/main/java/com/mustafanabil/barq/engine/*.java $(find interop/java -name '*.java')
+python3 - "$W/send" <<'PY'
+import os, sys, zlib, struct
+d = sys.argv[1]
+def png(path, w, h):
+    raw = b"".join(b"\0" + os.urandom(w * 3) for _ in range(h))
+    chunk = lambda t, b: struct.pack(">I", len(b)) + t + b + struct.pack(">I", zlib.crc32(t + b))
+    open(path, "wb").write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 1)) + chunk(b"IEND", b""))
+for i in range(30): png(f"{d}/photo_{i}.png", 700, 500 + i)
+open(d + "/ملف كبير.bin", "wb").write(os.urandom(150_000_000))
+open(d + "/notes.txt", "wb").write(b"hello")
+PY
+
+pip install -q pillow 2>/dev/null || pip install -q --break-system-packages pillow
+adb install -r android/app/build/outputs/apk/debug/app-debug.apk
+adb shell pm grant $APP android.permission.NEARBY_WIFI_DEVICES
+adb shell pm grant $APP android.permission.POST_NOTIFICATIONS 2>/dev/null || true
+
+shoot() { adb exec-out screencap -p > "$W/s.png"; python3 -c "
+from PIL import Image; im = Image.open('$W/s.png').convert('RGB'); im.thumbnail((1000, 1000)); im.save('$OUT/$1.jpg', quality=72)"; }
+
+echo "== round trip through the real app"
+adb forward tcp:47811 tcp:47800
+adb reverse tcp:47900 tcp:47900
+adb shell am start -W -n $APP/.MainActivity --ez test true > /dev/null
+sleep 4
+timeout 200 $JAVA Peer phone 47811 "$W/send" "$W/back" 47900
+diff -r "$W/send" "$W/back" && echo "OK identical: $(ls "$W/send" | wc -l) files"
+sleep 1; shoot after-test
+
+echo "== real start (the emulator has no Wi-Fi Direct at 5 GHz, so any clean screen is fine)"
+adb shell am force-stop $APP
+adb shell am start -W -n $APP/.MainActivity > /dev/null
+sleep 25; shoot real-start
+
+echo "== screenshots"
+for lang in ar en; do
+  adb shell cmd locale set-app-locales $APP --user 0 --locales $lang
+  for s in permission code slow linked progress done failed; do
+    [ $lang = en ] && [ $s != code ] && [ $s != linked ] && continue
+    adb shell am force-stop $APP
+    adb shell am start -W -n $APP/.MainActivity --es demo $s > /dev/null
+    sleep 2; shoot "$lang-$s"
+  done
+done
+adb shell am force-stop $APP
+echo "ANDROID PASSED"

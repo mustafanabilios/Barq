@@ -10,6 +10,7 @@ import java.util.concurrent.*;
  * Command-line stand-in for the Android app, built on the exact same engine.
  *   Peer serve <port> <outDir> [sendBackDir]   accept a pairing, take files, then send a folder back
  *   Peer push <port> <dir>                     send a folder
+ *   Peer phone <port> <sendDir> <recvDir> <myPort>  play the iPhone against the Android app
  *   Peer selftest                              Java to Java, clean and with cut connections
  */
 public final class Peer {
@@ -58,7 +59,7 @@ public final class Peer {
     static Node node(Path out, BlockingQueue<Object> events) {
         return new Node(TOKEN, "java-peer", "Java Phone", new Node.Handler() {
             public void onLinked(Node.Peer p) { System.out.println("  [java] linked to " + p.name + " at " + p.address); events.add(p); }
-            public void onUnlinked(Node.Peer p) { System.out.println("  [java] unlinked"); }
+            public void onUnlinked(Node.Peer p, boolean goodbye) { System.out.println("  [java] unlinked"); }
             public void onOffer(ReceiveSession s) {
                 long t0 = System.nanoTime();
                 try {
@@ -98,6 +99,20 @@ public final class Peer {
                 System.out.println("  [java] sent back " + (r.photos + r.files) + " files, " + mbps(s.total(), System.nanoTime() - t0));
             }
             Thread.sleep(1500);
+            System.exit(0);
+        } else if (a[0].equals("phone")) {
+            // Plays the iPhone against the Android app: pair, send a folder, take the same files back.
+            BlockingQueue<Object> events = new LinkedBlockingQueue<>();
+            int mine = node(Paths.get(a[3]), events).start(Integer.parseInt(a[4]));
+            InetSocketAddress android = new InetSocketAddress("127.0.0.1", Integer.parseInt(a[1]));
+            System.out.println("  [phone] paired with " + PhoneClient.pair(android, TOKEN, "Test iPhone", mine));
+            SendSession s = new SendSession(android, sources(Paths.get(a[2])), "test-phone", "Test iPhone", TOKEN);
+            long t0 = System.nanoTime();
+            SendSession.Result r = s.run(quiet());
+            System.out.println("  [phone] sent; Android saved " + r.photos + " to the gallery, " + r.files + " to Downloads, " + mbps(s.total(), System.nanoTime() - t0));
+            Object e = events.poll(90, TimeUnit.SECONDS);
+            if (!"received".equals(e)) throw new IllegalStateException("nothing came back: " + e);
+            Thread.sleep(1000);
             System.exit(0);
         } else if (a[0].equals("push")) {
             SendSession s = new SendSession(new InetSocketAddress("127.0.0.1", Integer.parseInt(a[1])), sources(Paths.get(a[2])), "java-peer", "Java Phone", TOKEN);

@@ -25,7 +25,7 @@ shoot() { # device, language, locale, screen, name, width
   sips --resampleWidth "$6" -s format jpeg -s formatOptions 88 "$RAW/$5.png" --out "$OUT/$5.jpg" > /dev/null
   # A slow launch gives an empty screen: look again.
   for _ in 1 2 3; do
-    [ "$(stat -f %z "$OUT/$5.jpg")" -gt $(( $6 * 30 )) ] && break
+    [ "$(stat -f %z "$OUT/$5.jpg")" -gt $(( $6 * 60 )) ] && break
     echo "$5 was empty, trying again"
     sleep 4
     xcrun simctl io "$1" screenshot --type=png "$RAW/$5.png" > /dev/null 2>&1

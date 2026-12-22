@@ -1,0 +1,70 @@
+name: android
+
+on:
+  push:
+    branches: [main, dev]
+    paths:
+      - 'android/**'
+      - 'interop/java/**'
+      - 'scripts/android_test.sh'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+
+      - name: Build
+        run: |
+          set -o pipefail
+          cd android
+          gradle --no-daemon assembleDebug assembleRelease 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -40
+          ls -l app/build/outputs/apk/*/*.apk | tee "$RUNNER_TEMP/apk.log"
+
+      - uses: actions/upload-artifact@v4
+        with: { name: barq-android, path: android/app/build/outputs/apk/release/*.apk }
+
+      - name: Let the emulator use hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Real app on an emulator, with a test client playing the iPhone
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: bash scripts/android_test.sh "$RUNNER_TEMP/shots" > "$RUNNER_TEMP/emulator.log" 2>&1
+
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATUS: ${{ job.status }}
+        run: |
+          R="$RUNNER_TEMP/report"; mkdir -p "$R"
+          touch "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/emulator.log" "$RUNNER_TEMP/apk.log"
+          {
+            echo "commit: $GITHUB_SHA"; echo "status: $STATUS"
+            echo "---- errors ----"; grep -E "^e: |error:|FAILURE|What went wrong" -A4 "$RUNNER_TEMP/build.log" | head -120 || true
+            echo "---- apk ----"; cat "$RUNNER_TEMP/apk.log"
+            echo "---- emulator ----"; tail -150 "$RUNNER_TEMP/emulator.log"
+          } > "$R/android.txt"
+          if [ -d "$RUNNER_TEMP/shots" ]; then cp -R "$RUNNER_TEMP/shots" "$R/android"; fi
+          scripts/publish_log.sh "$R" "android ${GITHUB_SHA::7}: $STATUS"

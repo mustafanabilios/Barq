@@ -143,8 +143,8 @@ class DirectNetwork(private val context: Context) {
 
     private suspend fun startHotspot(): Info? {
         val before = addresses()
-        val reservation = withTimeoutOrNull(12_000) {
-            suspendCancellableCoroutine { cont ->
+        val reservation: WifiManager.LocalOnlyHotspotReservation = withTimeoutOrNull(12_000) {
+            suspendCancellableCoroutine<WifiManager.LocalOnlyHotspotReservation?> { cont ->
                 try {
                     wifi.startLocalOnlyHotspot(object : WifiManager.LocalOnlyHotspotCallback() {
                         override fun onStarted(r: WifiManager.LocalOnlyHotspotReservation) { if (cont.isActive) cont.resume(r) else r.close() }
@@ -155,11 +155,20 @@ class DirectNetwork(private val context: Context) {
                 }
             }
         } ?: return null
-        @Suppress("DEPRECATION")
-        val (ssid, password) = if (Build.VERSION.SDK_INT >= 30) {
-            reservation.softApConfiguration.let { it.ssid to it.passphrase }
+        val ssid: String?
+        val password: String?
+        if (Build.VERSION.SDK_INT >= 30) {
+            val config = reservation.softApConfiguration
+            @Suppress("DEPRECATION")
+            ssid = config.ssid
+            password = config.passphrase
         } else {
-            reservation.wifiConfiguration.let { it?.SSID to it?.preSharedKey }
+            @Suppress("DEPRECATION")
+            val config = reservation.wifiConfiguration
+            @Suppress("DEPRECATION")
+            ssid = config?.SSID
+            @Suppress("DEPRECATION")
+            password = config?.preSharedKey
         }
         repeat(20) {
             val address = (addresses() - before).firstOrNull()

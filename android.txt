@@ -1,9 +1,9 @@
-commit: 048de8ffa637c648f314cb357997a7e8792bea0b
+commit: 6e9773081a730324b6cd12fd2eafd9734ab7f851
 status: success
 ---- errors ----
 ---- apk ----
--rw-r--r-- 1 runner runner 25045212 Dec 22 08:48 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner  1542736 Dec 22 08:49 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 25061596 Dec 22 08:57 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner  1542736 Dec 22 08:59 app/build/outputs/apk/release/app-release.apk
 ---- emulator ----
 Performing Streamed Install
 Success
@@ -13,17 +13,19 @@ Success
 -- 80 photos and two files
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 18 MB/s
-  [java] received 82 files, 186459560 bytes, 87 MB/s
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 14 MB/s
+  [java] received 82 files, 186459560 bytes, 77 MB/s
+12-22 09:01:15.760  3512  3512 I BarqTest: 12.5 s, create 22709 ms, publish 34726 ms, 82 files
 OK identical: 82 files
 -- one 400 MB file
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 95 MB/s
-  [java] received 1 files, 400000000 bytes, 102 MB/s
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 87 MB/s
+  [java] received 1 files, 400000000 bytes, 117 MB/s
+12-22 09:01:33.396  4776  4776 I BarqTest: 4.4 s, create 14 ms, publish 77 ms, 1 files
 OK identical: 1 files
 -- plain adb, for comparison
-/tmp/tmp.U5kH39Yelx/video/big.bin: 1 file pushed, 0 skipped. 183.1 MB/s (400000000 bytes in 2.083s)
+/tmp/tmp.YMjBg8XEah/video/big.bin: 1 file pushed, 0 skipped. 206.3 MB/s (400000000 bytes in 1.849s)
 == real start (the emulator has no Wi-Fi Direct at 5 GHz, so any clean screen is fine)
 == screenshots
 ANDROID PASSED

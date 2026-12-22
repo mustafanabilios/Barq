@@ -1,27 +1,43 @@
 commit: 8368df648e008a47ac8bd23510f9e74a74eb01be
-status: cancelled
+status: success
 Listing is valid: 12 languages, version 1.1
-App: Barq- fast file transfer
+App: Barq: Fast File Transfer
 en-US
-  APP_IPHONE_67: 7 screenshots
-  APP_IPHONE_61: 7 screenshots
+  APP_IPHONE_67: already up to date
+  APP_IPHONE_61: already up to date
 ar-SA
-  APP_IPHONE_67: 7 screenshots
-  APP_IPHONE_61: 7 screenshots
+  APP_IPHONE_67: already up to date
+  APP_IPHONE_61: already up to date
 es-ES
-  APP_IPHONE_67: 7 screenshots
-  APP_IPHONE_61: 7 screenshots
+  APP_IPHONE_67: already up to date
+  APP_IPHONE_61: already up to date
 fr-FR
-  APP_IPHONE_67: 7 screenshots
-  APP_IPHONE_61: 7 screenshots
+  APP_IPHONE_67: already up to date
+  APP_IPHONE_61: already up to date
 de-DE
-  APP_IPHONE_67: 7 screenshots
-  APP_IPHONE_61: 7 screenshots
+  APP_IPHONE_67: already up to date
+  APP_IPHONE_61: already up to date
 pt-BR
-  APP_IPHONE_67: 7 screenshots
-  APP_IPHONE_61: 7 screenshots
+  APP_IPHONE_67: already up to date
+  APP_IPHONE_61: already up to date
 tr
+  APP_IPHONE_67: already up to date
+  APP_IPHONE_61: already up to date
+ru
+  APP_IPHONE_67: already up to date
+  APP_IPHONE_61: 7 screenshots
+ja
   APP_IPHONE_67: 7 screenshots
   APP_IPHONE_61: 7 screenshots
-ru
+ko
   APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
+zh-Hans
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
+hi
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
+Build: 3
+
+First version 1.1 is filled in. It has not been submitted.

@@ -1,9 +1,9 @@
-commit: 6e9773081a730324b6cd12fd2eafd9734ab7f851
+commit: c3f83265fab7e1af825b03fe614377faf2edd80d
 status: success
 ---- errors ----
 ---- apk ----
--rw-r--r-- 1 runner runner 25061596 Dec 22 09:45 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner  1542736 Dec 22 09:46 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 25088364 Dec 22 16:58 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner  1569624 Dec 22 16:59 app/build/outputs/apk/release/app-release.apk
 ---- emulator ----
 Performing Streamed Install
 Success
@@ -13,19 +13,19 @@ Success
 -- 80 photos and two files
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 46 MB/s
-  [java] received 82 files, 186459555 bytes, 135 MB/s
-12-22 09:48:08.093  4262  4262 I BarqTest: 3.9 s, create 8001 ms, publish 9929 ms, 82 files
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 38 MB/s
+  [java] received 82 files, 186459563 bytes, 122 MB/s
+12-22 17:01:55.924  3808  3808 I BarqTest: 4.7 s, create 11871 ms, publish 12657 ms, 82 files
 OK identical: 82 files
 -- one 400 MB file
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 117 MB/s
-  [java] received 1 files, 400000000 bytes, 125 MB/s
-12-22 09:48:21.053  4681  4681 I BarqTest: 3.0 s, create 101 ms, publish 42 ms, 1 files
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 142 MB/s
+  [java] received 1 files, 400000000 bytes, 146 MB/s
+12-22 17:02:09.439  4336  4336 I BarqTest: 2.8 s, create 35 ms, publish 94 ms, 1 files
 OK identical: 1 files
 -- plain adb, for comparison
-/tmp/tmp.xT4J3tmQUE/video/big.bin: 1 file pushed, 0 skipped. 197.0 MB/s (400000000 bytes in 1.936s)
+/tmp/tmp.JWlWQ4VAO1/video/big.bin: 1 file pushed, 0 skipped. 214.6 MB/s (400000000 bytes in 1.778s)
 == real start (the emulator has no Wi-Fi Direct at 5 GHz, so any clean screen is fine)
 == screenshots
 ANDROID PASSED

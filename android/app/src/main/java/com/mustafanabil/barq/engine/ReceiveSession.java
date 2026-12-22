@@ -10,6 +10,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 
 /** Receives one batch of files. Files are saved one by one as they finish. */
@@ -61,6 +64,11 @@ public final class ReceiveSession {
     private final Slot[] slots;
     private final List<SocketChannel> data = Collections.synchronizedList(new ArrayList<>());
     private final Runnable onClosed;
+    private final ThreadPoolExecutor committers = new ThreadPoolExecutor(3, 3, 5, TimeUnit.SECONDS, new LinkedBlockingQueue<>(), r -> {
+        Thread t = new Thread(r, "barq-save");
+        t.setDaemon(true);
+        return t;
+    });
 
     private Wire.Link control;
     private State state = State.PENDING;
@@ -74,6 +82,7 @@ public final class ReceiveSession {
     ReceiveSession(Map<String, Object> offer, Wire.Link control, Runnable onClosed) throws BarqException {
         this.control = control;
         this.onClosed = onClosed;
+        committers.allowCoreThreadTimeOut(true);
         sessionId = Json.string(offer, "sessionID", "");
         senderId = Json.string(offer, "senderID", "");
         senderName = Json.string(offer, "senderName", "iPhone");
@@ -299,16 +308,19 @@ public final class ReceiveSession {
             complete = slot.left <= 0 && !slot.committed;
             if (complete) slot.committed = true;
         }
-        if (complete) {
-            boolean photo;
-            try {
-                photo = slot.target.commit();
-            } catch (IOException | RuntimeException e) {
-                throw new BarqException(BarqException.Kind.FILE, String.valueOf(e.getMessage()));
-            }
-            fileSaved(photo);
-        }
+        if (complete) commitLater(slot);
         return true;
+    }
+
+    /** Publishing a file (gallery scan and so on) is slow, so it must not hold up the network. */
+    private void commitLater(Slot slot) {
+        committers.execute(() -> {
+            try {
+                fileSaved(slot.target.commit());
+            } catch (IOException | RuntimeException e) {
+                cancelFromHere(new BarqException(BarqException.Kind.FILE, String.valueOf(e.getMessage())));
+            }
+        });
     }
 
     /** Empty files never get a segment, so they are created on accept. */

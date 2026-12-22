@@ -7,358 +7,435 @@ struct Segment: Hashable {
     let length: Int
 }
 
-/// Work queue shared by all data connections of one transfer.
-/// A segment stays "in flight" on a worker until the receiver acknowledges it is on disk;
-/// if that worker's connection drops, its in-flight segments go back to the queue.
-actor SegmentQueue {
-    private var pending: [Segment]
-    private var inFlight: [Int: [Segment]] = [:]
+/// Work shared by all data connections of one transfer. A segment is "in flight" until the
+/// receiver confirms it is on disk; if a connection drops, its unconfirmed segments go back.
+final class SegmentQueue {
+    private let lock = NSLock()
+    private var pending: [Segment]          // reversed: next segment is last
+    private var inFlight: [[Segment]]
+    private var outstanding: Int
 
-    init(_ segments: [Segment]) {
-        pending = Array(segments.reversed())
+    init(_ segments: [Segment], workers: Int) {
+        pending = segments.reversed()
+        inFlight = Array(repeating: [], count: workers)
+        outstanding = segments.count
     }
+
+    var isDone: Bool { lock.withLock { outstanding == 0 } }
 
     func next(worker: Int) -> Segment? {
-        guard let segment = pending.popLast() else { return nil }
-        inFlight[worker, default: []].append(segment)
-        return segment
+        lock.withLock {
+            let flying = inFlight[worker].reduce(0) { $0 + $1.length }
+            guard flying < NetConfig.maxInFlight, let segment = pending.popLast() else { return nil }
+            inFlight[worker].append(segment)
+            return segment
+        }
     }
 
-    func inFlightCount(worker: Int) -> Int { inFlight[worker]?.count ?? 0 }
+    func isIdle(worker: Int) -> Bool { lock.withLock { inFlight[worker].isEmpty } }
 
-    func ack(worker: Int, file: Int, offset: Int64) {
-        guard var list = inFlight[worker],
-              let index = list.firstIndex(where: { $0.file == file && $0.offset == offset }) else { return }
-        list.remove(at: index)
-        inFlight[worker] = list
+    /// Returns how many bytes were confirmed.
+    func ack(worker: Int, file: Int, offset: Int64) -> Int {
+        lock.withLock {
+            guard let index = inFlight[worker].firstIndex(where: { $0.file == file && $0.offset == offset }) else { return 0 }
+            outstanding -= 1
+            return inFlight[worker].remove(at: index).length
+        }
     }
 
-    /// Puts a failed worker's unacknowledged segments back. Returns their total size.
-    func requeue(worker: Int) -> Int64 {
-        let list = inFlight[worker] ?? []
-        inFlight[worker] = nil
-        pending.append(contentsOf: list.reversed())
-        return list.reduce(0) { $0 + Int64($1.length) }
-    }
-
-    var outstanding: Int {
-        pending.count + inFlight.values.reduce(0) { $0 + $1.count }
+    func requeue(worker: Int) {
+        lock.withLock {
+            pending.append(contentsOf: inFlight[worker].reversed())
+            inFlight[worker] = []
+        }
     }
 }
 
-/// Sends a batch of files to another iPhone running Barq.
+/// Sends a batch of files to another phone over several parallel connections.
+/// Survives dropped links: it reconnects and carries on from the last confirmed piece.
 final class SendSession {
-    let sessionID = UUID().uuidString
-    let files: [OutgoingFile]
-    let peer: PeerDevice
-    let progress = ByteCounter()
-
-    var totalBytes: Int64 { files.reduce(0) { $0 + $1.size } }
-
-    private let lock = NSLock()
-    private var connections: [NWConnection] = []
-    private var control: NWConnection?
-    private var stopping = false
-    private var userCancelled = false
-
-    private static let sendChunk = 2 * 1024 * 1024
-    private static let maxInFlightPerWorker = 4
-
-    init(files: [OutgoingFile], peer: PeerDevice) {
-        self.files = files
-        self.peer = peer
+    enum Target {
+        case iphone(PeerDevice)
+        case android(host: String, port: UInt16, token: String)
     }
 
-    // MARK: Public
+    enum Status {
+        case accepted
+        case reconnecting(Bool)
+        /// Whether data runs over the direct link (true) or through a router (false).
+        case route(direct: Bool)
+    }
 
-    /// Runs the whole transfer. `onAccepted` fires once the receiver accepts.
-    func run(onAccepted: @escaping () -> Void) async throws -> CompleteMessage {
-        defer { closeAll() }
+    let sessionID = UUID().uuidString
+    let files: [OutgoingFile]
+    let progress = ByteCounter()
+    var onStatus: ((Status) -> Void)?
+    var totalBytes: Int64 { files.reduce(0) { $0 + $1.size } }
 
-        let control = NWConnection(to: peer.endpoint.endpoint, using: NetConfig.tcpParameters(peerToPeer: true))
-        track(control)
-        lock.withLock { self.control = control }
-        try await control.startAndWait(queue: DispatchQueue(label: "barq.send.control"), timeout: 20)
+    private let target: Target
+    private let senderID: String
+    private let senderName: String
+    private let queue: SegmentQueue
 
-        let offer = OfferMessage(
-            version: NetConfig.protocolVersion,
-            sessionID: sessionID,
-            senderID: AppSettings.shared.deviceID,
-            senderName: AppSettings.shared.displayName,
-            files: files.map { OfferFile(name: $0.name, size: $0.size) },
-            streams: NetConfig.dataStreams
-        )
-        try await control.sendData(Wire.frame(.offer, offer))
+    private let lock = NSLock()
+    private var control: ControlLink?
+    private var dataConnections: [ObjectIdentifier: NWConnection] = [:]
+    private var linkUp = false
+    private var stopping = false
+    private var userCancelled = false
+    private var fileProblem: String?
+    private var pinned: NWInterface?        // force data over this interface (the direct link)
+    private var routeGeneration = 0
+    private var workers: [Task<Void, Never>] = []
 
-        // Wait for the other person to answer (they may take a while to look at the prompt).
-        let answerTimeout = DispatchWorkItem { [weak self] in self?.markStopping(); control.cancel() }
-        DispatchQueue.global().asyncAfter(deadline: .now() + 180, execute: answerTimeout)
-        let reply: (FrameType, Data)
-        do {
-            reply = try await Wire.readFrame(control)
-            answerTimeout.cancel()
-        } catch {
-            answerTimeout.cancel()
-            throw mapError(error, waitingForAnswer: true)
-        }
-
-        switch reply.0 {
-        case .accept:
-            break
-        case .decline:
-            let decline = try Wire.decode(DeclineMessage.self, reply.1)
-            switch decline.reason {
-            case .busy: throw BarqError.busy
-            case .space: throw BarqError.notEnoughSpace
-            case .declined: throw BarqError.declined
+    init(files: [OutgoingFile], to target: Target, senderID: String, senderName: String) {
+        self.files = files
+        self.target = target
+        self.senderID = senderID
+        self.senderName = senderName
+        var segments: [Segment] = []
+        for (index, file) in files.enumerated() {
+            var offset: Int64 = 0
+            while offset < file.size {
+                let length = Int(min(Int64(NetConfig.segmentSize), file.size - offset))
+                segments.append(Segment(file: index, offset: offset, length: length))
+                offset += Int64(length)
             }
-        case .cancel:
-            throw BarqError.cancelled
-        default:
-            throw BarqError.protocolError("expected accept")
         }
+        queue = SegmentQueue(segments, workers: NetConfig.dataStreams)
+    }
 
-        onAccepted()
+    // MARK: Control
 
-        let segments = makeSegments()
-        let queue = SegmentQueue(segments)
-        let streams = max(1, min(NetConfig.dataStreams, segments.count))
+    /// Runs the whole transfer and returns once the other phone has saved everything.
+    func run() async throws -> CompleteMessage {
+        defer { shutdown() }
+        guard var link = await open(for: 20) else { throw isCancelled ? BarqError.cancelled : BarqError.noRoute }
+        var offered = false
+        var started = false
+        var lostAt: Date?
 
-        do {
-            return try await withThrowingTaskGroup(of: CompleteMessage?.self, returning: CompleteMessage.self) { group in
-                group.addTask {
-                    do {
-                        return try await self.awaitCompletion(control)
-                    } catch {
-                        self.markStopping()
-                        self.closeData()
-                        throw error
+        while true {
+            do {
+                if offered {
+                    try await link.send(.resume, SessionMessage(sessionID: sessionID))
+                } else {
+                    try await link.send(.offer, makeOffer())
+                    offered = true
+                }
+                link.startHeartbeat()
+                probeDirectLink(from: link)
+
+                while true {
+                    let (type, body) = try await link.read()
+                    switch type {
+                    case .accept:
+                        lock.withLock { linkUp = true }
+                        if lostAt != nil { onStatus?(.reconnecting(false)) }
+                        lostAt = nil
+                        if !started {
+                            started = true
+                            onStatus?(.accepted)
+                            startWorkers()
+                        }
+                    case .complete:
+                        progress.set(totalBytes)
+                        return try Wire.decode(CompleteMessage.self, body)
+                    case .cancel:
+                        throw BarqError.remoteCancelled
+                    case .decline:
+                        throw Self.error(for: try Wire.decode(DeclineMessage.self, body).reason)
+                    default:
+                        break
                     }
                 }
-                group.addTask {
-                    try await self.runWorkers(queue: queue, streams: streams)
-                    return nil
+            } catch let error as BarqError where error.isFinal {
+                throw error
+            } catch {
+                lock.withLock { linkUp = false }
+                link.close()
+                closeData()
+                if let name = lock.withLock({ fileProblem }) { throw BarqError.fileProblem(name) }
+                if isCancelled { throw BarqError.cancelled }
+                if lostAt == nil {
+                    lostAt = Date()
+                    if started { onStatus?(.reconnecting(true)) }
                 }
-                while let result = try await group.next() {
-                    if let message = result {
-                        self.markStopping()
-                        self.closeData()
-                        group.cancelAll()
-                        return message
-                    }
-                }
-                throw BarqError.connectionClosed
+                // The pinned interface may be the one that died.
+                lock.withLock { pinned = nil; routeGeneration += 1 }
+                try? await Task.sleep(nanoseconds: 250_000_000)
+                let left = NetConfig.reconnectLimit - Date().timeIntervalSince(lostAt!)
+                guard let next = await open(for: left) else { throw isCancelled ? BarqError.cancelled : BarqError.connectionClosed }
+                link = next
             }
-        } catch {
-            throw mapError(error, waitingForAnswer: false)
         }
     }
 
     func cancel() {
-        lock.lock()
-        userCancelled = true
-        stopping = true
-        let control = self.control
-        lock.unlock()
-        if let control, let frame = try? Wire.frame(.cancel, EmptyMessage()) {
-            control.send(content: frame, completion: .contentProcessed { _ in control.cancel() })
+        let link: ControlLink? = lock.withLock {
+            userCancelled = true
+            return control
         }
-        closeData()
+        guard let link else { return }
+        link.post(.cancel, EmptyMessage())
+        DispatchQueue.global().asyncAfter(deadline: .now() + 0.25) { link.close() }
     }
 
-    // MARK: Internals
-
-    private func makeSegments() -> [Segment] {
-        var result: [Segment] = []
-        for (index, file) in files.enumerated() where file.size > 0 {
-            var offset: Int64 = 0
-            while offset < file.size {
-                let length = Int(min(Int64(NetConfig.segmentSize), file.size - offset))
-                result.append(Segment(file: index, offset: offset, length: length))
-                offset += Int64(length)
-            }
-        }
-        return result
+    private func makeOffer() -> OfferMessage {
+        var token: String?
+        if case .android(_, _, let t) = target { token = t }
+        return OfferMessage(version: NetConfig.protocolVersion, sessionID: sessionID, senderID: senderID, senderName: senderName,
+                            files: files.map { OfferFile(name: $0.name, size: $0.size) }, streams: NetConfig.dataStreams, token: token)
     }
 
-    private func awaitCompletion(_ control: NWConnection) async throws -> CompleteMessage? {
-        while true {
-            let (type, body) = try await Wire.readFrame(control)
-            switch type {
-            case .complete:
-                return (try? Wire.decode(CompleteMessage.self, body)) ?? CompleteMessage(savedToPhotos: 0, savedToFiles: files.count)
-            case .cancel:
-                markStopping()
-                closeData()
-                throw BarqError.cancelled
-            default:
-                continue
-            }
+    private static func error(for reason: DeclineMessage.Reason) -> BarqError {
+        switch reason {
+        case .busy: return .busy
+        case .space: return .notEnoughSpace
+        case .update: return .needsUpdate
+        case .unknown: return .sessionGone
+        case .declined: return .declined
         }
     }
 
-    private func runWorkers(queue: SegmentQueue, streams: Int) async throws {
-        if await queue.outstanding == 0 { return }
-        await withTaskGroup(of: Void.self) { group in
-            for index in 0..<streams {
-                group.addTask { await self.worker(index, queue: queue) }
-            }
-        }
-        if await queue.outstanding > 0 && !isStopping {
-            // Every data connection gave up: the link is gone.
-            control?.cancel()
-            throw BarqError.connectionClosed
-        }
-    }
-
-    private func worker(_ index: Int, queue: SegmentQueue) async {
-        var failures = 0
-        while !isStopping {
-            if await queue.outstanding == 0 { return }
-            let connection: NWConnection
+    private func open(for seconds: TimeInterval) async -> ControlLink? {
+        let deadline = Date().addingTimeInterval(seconds)
+        while !isCancelled, Date() < deadline {
+            let connection = makeConnection(interface: nil)
             do {
-                connection = try await openDataConnection(index)
+                try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.control"), timeout: 5)
+                let link = ControlLink(connection)
+                lock.withLock { control = link }
+                return link
             } catch {
-                failures += 1
-                if failures >= 4 { return }
+                connection.cancel()
                 try? await Task.sleep(nanoseconds: 400_000_000)
-                continue
             }
-            let finished = await pump(connection, worker: index, queue: queue)
-            connection.cancel()
-            if finished { return }
-            let lost = await queue.requeue(worker: index)
-            progress.add(-Int(min(lost, Int64(Int.max))))
-            failures += 1
-            if failures >= 4 { return }
-            try? await Task.sleep(nanoseconds: 300_000_000)
+        }
+        return nil
+    }
+
+    // MARK: Connections
+
+    private var endpoint: NWEndpoint {
+        switch target {
+        case .iphone(let peer): return peer.endpoint.endpoint
+        case .android(let host, let port, _): return .hostPort(host: NWEndpoint.Host(host), port: NWEndpoint.Port(rawValue: port) ?? 1)
         }
     }
 
-    private func openDataConnection(_ index: Int) async throws -> NWConnection {
-        // Pin data connections to the same address and interface the control connection uses,
-        // so all streams share the fastest path Network framework picked.
-        var endpoint = peer.endpoint.endpoint
-        let params = NetConfig.tcpParameters(peerToPeer: true)
-        if let path = control?.currentPath, let remote = path.remoteEndpoint {
-            endpoint = remote
-            if let interface = path.availableInterfaces.first {
-                params.requiredInterface = interface
+    private var isPeer: Bool { if case .iphone = target { return true } else { return false } }
+
+    private func makeConnection(interface: NWInterface?, to endpoint: NWEndpoint? = nil) -> NWConnection {
+        let params = NetConfig.tcpParameters(peerToPeer: isPeer)
+        if let interface { params.requiredInterface = interface }
+        return NWConnection(to: endpoint ?? self.endpoint, using: params)
+    }
+
+    /// When both iPhones are on the same router, the system always sends traffic through it, even
+    /// if it is slow. Check whether the direct link works too, and if so use it for the files.
+    private func probeDirectLink(from link: ControlLink) {
+        guard case .iphone(let peer) = target, let interface = peer.direct, !link.connection.isDirect else { return }
+        Task {
+            let test = self.makeConnection(interface: interface)
+            defer { test.cancel() }
+            guard (try? await test.startAndWait(queue: DispatchQueue(label: "barq.probe"), timeout: 6)) != nil, test.isDirect else { return }
+            self.lock.withLock {
+                self.pinned = interface
+                self.routeGeneration += 1
             }
         }
-        let connection = NWConnection(to: endpoint, using: params)
+    }
+
+    private func openData(_ index: Int) async throws -> NWConnection {
+        let (interface, link) = lock.withLock { (pinned, control) }
+        var connection: NWConnection
+        if interface == nil, let path = link?.connection.currentPath, let remote = path.remoteEndpoint {
+            // Same address the control connection found: no second lookup.
+            connection = makeConnection(interface: isPeer ? path.availableInterfaces.first : nil, to: remote)
+        } else {
+            connection = makeConnection(interface: interface)
+        }
         track(connection)
         do {
-            try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.data.\(index)"), timeout: 10)
+            try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.\(index)"), timeout: 5)
         } catch {
-            // Fall back to resolving the service again.
-            let fallback = NWConnection(to: peer.endpoint.endpoint, using: NetConfig.tcpParameters(peerToPeer: true))
-            track(fallback)
-            try await fallback.startAndWait(queue: DispatchQueue(label: "barq.send.data.\(index).b"), timeout: 10)
-            try await fallback.sendData(Wire.frame(.dataHello, DataHelloMessage(sessionID: sessionID, stream: index)))
-            return fallback
+            untrack(connection)
+            connection = makeConnection(interface: nil)
+            track(connection)
+            try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.\(index).b"), timeout: 5)
         }
         try await connection.sendData(Wire.frame(.dataHello, DataHelloMessage(sessionID: sessionID, stream: index)))
+        if index == 0 { onStatus?(.route(direct: !isPeer || connection.isDirect)) }
         return connection
     }
 
-    /// Sends segments until the queue is drained and everything is acknowledged.
-    /// Returns true on a clean finish, false if the connection failed.
-    private func pump(_ connection: NWConnection, worker: Int, queue: SegmentQueue) async -> Bool {
-        let ackReader = Task {
-            while !Task.isCancelled {
-                guard let record = try? await connection.receiveExactly(1 + DataRecord.ackSize) else { return }
-                guard record[record.startIndex] == DataRecord.ack else { return }
-                let file = Int(record.readBE(UInt32.self, at: 1))
-                let offset = Int64(record.readBE(UInt64.self, at: 5))
-                await queue.ack(worker: worker, file: file, offset: offset)
-            }
-        }
-        defer { ackReader.cancel() }
+    // MARK: Data
 
-        var handles: [Int: FileHandle] = [:]
-        defer { handles.values.forEach { try? $0.close() } }
+    private func startWorkers() {
+        let tasks = (0..<NetConfig.dataStreams).map { index in
+            Task.detached(priority: .userInitiated) { await self.worker(index) }
+        } + [Task.detached { await self.supervise() }]
+        lock.withLock { workers = tasks }
+    }
+
+    private func worker(_ index: Int) async {
+        while !isStopping, !queue.isDone {
+            guard lock.withLock({ linkUp }) else {
+                try? await Task.sleep(nanoseconds: 50_000_000)
+                continue
+            }
+            let unacked = ByteCounter()
+            var clean = false
+            if let connection = try? await openData(index) {
+                clean = await pump(connection, worker: index, unacked: unacked)
+                if !clean { connection.cancel() }
+                untrack(connection, cancel: false)
+            }
+            queue.requeue(worker: index)
+            progress.add(-Int(unacked.value))
+            if clean { return }
+            try? await Task.sleep(nanoseconds: 150_000_000)
+        }
+    }
+
+    /// Returns true once there is nothing left to send, false if this connection should be replaced.
+    private func pump(_ connection: NWConnection, worker: Int, unacked: ByteCounter) async -> Bool {
+        let broken = Flag()
+        let acks = Task.detached {
+            while let record = try? await connection.receiveExactly(1 + DataRecord.ackSize), record[record.startIndex] == DataRecord.ack {
+                let bytes = self.queue.ack(worker: worker, file: Int(record.readBE(UInt32.self, at: 1)), offset: Int64(record.readBE(UInt64.self, at: 5)))
+                unacked.add(-bytes)
+            }
+            broken.set()
+            connection.cancel()
+        }
+        let generation = lock.withLock { routeGeneration }
+        var draining: Date?
+        var openIndex = -1
+        var handle: FileHandle?
+        defer { try? handle?.close() }
 
         do {
-            while !isStopping {
-                if await queue.inFlightCount(worker: worker) >= Self.maxInFlightPerWorker {
-                    try await Task.sleep(nanoseconds: 2_000_000)
+            while !isStopping, !broken.isSet {
+                // A better route appeared: finish what is in flight, then reconnect over it.
+                if lock.withLock({ routeGeneration }) != generation {
+                    draining = draining ?? Date()
+                    if queue.isIdle(worker: worker) || Date().timeIntervalSince(draining!) > 2 { return false }
+                    try await Task.sleep(nanoseconds: 5_000_000)
                     continue
                 }
-                if let segment = await queue.next(worker: worker) {
-                    let handle: FileHandle
-                    if let existing = handles[segment.file] {
-                        handle = existing
-                    } else {
-                        handle = try FileHandle(forReadingFrom: files[segment.file].url)
-                        handles[segment.file] = handle
+                guard let segment = queue.next(worker: worker) else {
+                    if queue.isDone {
+                        try await connection.sendData(Data([DataRecord.end]))
+                        acks.cancel()
+                        DispatchQueue.global().asyncAfter(deadline: .now() + 1) { connection.cancel() }
+                        return true
                     }
-                    try handle.seek(toOffset: UInt64(segment.offset))
-                    try await connection.sendData(Wire.segmentHeader(fileIndex: segment.file, offset: segment.offset, length: segment.length))
-                    var remaining = segment.length
-                    while remaining > 0 {
-                        let want = min(remaining, Self.sendChunk)
-                        guard let chunk = try handle.read(upToCount: want), !chunk.isEmpty else {
-                            throw BarqError.protocolError("file changed while sending")
-                        }
-                        try await connection.sendData(chunk)
-                        remaining -= chunk.count
-                        progress.add(chunk.count)
+                    try await Task.sleep(nanoseconds: 3_000_000)
+                    continue
+                }
+                if openIndex != segment.file {
+                    try? handle?.close()
+                    handle = try? FileHandle(forReadingFrom: files[segment.file].url)
+                    openIndex = segment.file
+                }
+                guard let handle, (try? handle.seek(toOffset: UInt64(segment.offset))) != nil else {
+                    failFile(segment.file)
+                    return false
+                }
+                try await connection.sendData(Wire.segmentHeader(segment))
+                var remaining = segment.length
+                while remaining > 0 {
+                    guard let chunk = try? handle.read(upToCount: min(remaining, NetConfig.ioChunk)), !chunk.isEmpty else {
+                        failFile(segment.file)
+                        return false
                     }
-                } else if await queue.outstanding == 0 {
-                    try await connection.sendData(Data([DataRecord.end]))
-                    return true
-                } else if await queue.inFlightCount(worker: worker) > 0 {
-                    try await Task.sleep(nanoseconds: 5_000_000)
-                } else {
-                    // Nothing for this worker right now, but other workers may still fail and requeue.
-                    try await Task.sleep(nanoseconds: 50_000_000)
+                    try await connection.sendData(chunk)
+                    remaining -= chunk.count
+                    progress.add(chunk.count)
+                    unacked.add(chunk.count)
                 }
             }
-            return false
         } catch {
-            return false
+            // The link hiccuped. The worker puts unconfirmed pieces back and reconnects.
         }
+        return false
+    }
+
+    /// Restarts stalled data connections, and leaves the direct link if it turns out slow.
+    private func supervise() async {
+        var last: Int64 = -1
+        var movedAt = Date()
+        var windowStart = Date()
+        var windowBytes = progress.value
+        var directSpeed: Double?
+        while !isStopping, !queue.isDone {
+            try? await Task.sleep(nanoseconds: 500_000_000)
+            let now = progress.value
+            let (up, onDirect) = lock.withLock { (linkUp, pinned) }
+            if now != last || !up {
+                last = now
+                movedAt = Date()
+            } else if Date().timeIntervalSince(movedAt) > 10 {
+                closeData()
+                movedAt = Date()
+            }
+
+            let elapsed = Date().timeIntervalSince(windowStart)
+            guard up, elapsed >= 4 else { continue }
+            let speed = Double(now - windowBytes) / elapsed
+            windowStart = Date()
+            windowBytes = now
+            guard totalBytes - now > 40_000_000, case .iphone(let peer) = target, let interface = peer.direct else { continue }
+            if onDirect != nil, directSpeed == nil {
+                directSpeed = speed
+                // Unusually slow for a direct link: see if the router does better.
+                if speed < 3_000_000 { lock.withLock { pinned = nil; routeGeneration += 1 } }
+            } else if onDirect == nil, let direct = directSpeed, direct > speed * 1.2 {
+                lock.withLock { pinned = interface; routeGeneration += 1 }
+                directSpeed = .infinity     // settled: don't switch again
+            }
+        }
+    }
+
+    private func failFile(_ index: Int) {
+        let link: ControlLink? = lock.withLock {
+            fileProblem = files[index].name
+            stopping = true
+            return control
+        }
+        link?.post(.cancel, EmptyMessage())
+        DispatchQueue.global().asyncAfter(deadline: .now() + 0.25) { link?.close() }
     }
 
     // MARK: Bookkeeping
 
-    private var isStopping: Bool {
-        lock.lock(); defer { lock.unlock() }
-        return stopping
-    }
-
-    private func markStopping() {
-        lock.lock(); stopping = true; lock.unlock()
-    }
+    private var isStopping: Bool { lock.withLock { stopping } }
+    private var isCancelled: Bool { lock.withLock { userCancelled } }
 
     private func track(_ connection: NWConnection) {
-        lock.lock(); connections.append(connection); lock.unlock()
+        lock.withLock { dataConnections[ObjectIdentifier(connection)] = connection }
+    }
+
+    private func untrack(_ connection: NWConnection, cancel: Bool = true) {
+        lock.withLock { dataConnections[ObjectIdentifier(connection)] = nil }
+        if cancel { connection.cancel() }
     }
 
     private func closeData() {
-        lock.lock()
-        let all = connections.filter { $0 !== control }
-        lock.unlock()
+        let all = lock.withLock { Array(dataConnections.values) }
         all.forEach { $0.cancel() }
     }
 
-    private func closeAll() {
-        lock.lock()
-        stopping = true
-        let all = connections
-        lock.unlock()
-        all.forEach { $0.cancel() }
-    }
-
-    private func mapError(_ error: Error, waitingForAnswer: Bool) -> Error {
-        lock.lock(); let cancelledByUser = userCancelled; lock.unlock()
-        if cancelledByUser { return BarqError.cancelled }
-        if let barq = error as? BarqError {
-            if case .connectionClosed = barq, waitingForAnswer { return BarqError.timeout }
-            return barq
+    private func shutdown() {
+        let (link, tasks) = lock.withLock { () -> (ControlLink?, [Task<Void, Never>]) in
+            stopping = true
+            linkUp = false
+            return (control, workers)
         }
-        if waitingForAnswer { return BarqError.timeout }
-        return BarqError.connectionClosed
+        link?.closeSoon()
+        closeData()
+        tasks.forEach { $0.cancel() }
     }
 }

@@ -17,3 +17,10 @@ xcuserdata/
 .env
 .DS_Store
 .venv/
+# Android
+.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.jks
+*.keystore

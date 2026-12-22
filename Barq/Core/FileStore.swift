@@ -9,8 +9,11 @@ import UniformTypeIdentifiers
 enum FileStore {
     static let fm = FileManager.default
 
+    /// Tests point this at a temporary folder.
+    static var testRoot: URL?
+
     static var documents: URL {
-        fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        testRoot ?? fm.urls(for: .documentDirectory, in: .userDomainMask)[0]
     }
 
     static var receivedFolder: URL {
@@ -18,7 +21,7 @@ enum FileStore {
     }
 
     static var cachesFolder: URL {
-        fm.urls(for: .cachesDirectory, in: .userDomainMask)[0]
+        testRoot?.appendingPathComponent("Caches", isDirectory: true) ?? fm.urls(for: .cachesDirectory, in: .userDomainMask)[0]
     }
 
     static var incomingRoot: URL {
@@ -103,19 +106,19 @@ enum FileStore {
         return OutgoingFile(url: dest, name: dest.lastPathComponent)
     }
 
-    /// Creates a sparse file of the final size so parallel writers can fill any range.
+    struct FinalizeResult {
+        var photos = 0
+        var files = 0
+    }
+
+    /// Creates the file at its final size, so parallel writers can fill any range.
     static func preallocate(_ url: URL, size: Int64) throws {
-        fm.createFile(atPath: url.path, contents: nil)
+        guard fm.createFile(atPath: url.path, contents: nil) else { throw BarqError.fileProblem(url.lastPathComponent) }
         if size > 0 {
             let handle = try FileHandle(forWritingTo: url)
             try handle.truncate(atOffset: UInt64(size))
             try handle.close()
         }
-    }
-
-    struct FinalizeResult {
-        var photos = 0
-        var files = 0
     }
 
     /// Moves finished files to their destination: photos and videos to the Photos library
@@ -129,20 +132,27 @@ enum FileStore {
             photosAllowed = await MediaSaver.ensureAuthorization()
         }
 
-        for item in items {
-            let kind = FileKind.of(name: item.name)
-            if photosAllowed, kind.isMedia, await MediaSaver.save(item.url, name: item.name, kind: kind) {
-                result.photos += 1
-                continue
+        var rest: [(url: URL, name: String)] = items.filter { !FileKind.of(name: $0.name).isMedia }
+        if photosAllowed {
+            // Photos is much faster with one change for many items than with one change each.
+            if await MediaSaver.save(media) {
+                result.photos += media.count
+            } else {
+                for item in media {
+                    if await MediaSaver.save([item]) { result.photos += 1 } else { rest.append(item) }
+                }
             }
+        } else {
+            rest += media
+        }
+        for item in rest {
             let dest = uniqueURL(in: receivedFolder, name: item.name)
             do {
                 try fm.moveItem(at: item.url, to: dest)
-                result.files += 1
             } catch {
                 try? fm.copyItem(at: item.url, to: dest)
-                result.files += 1
             }
+            result.files += 1
         }
         return result
     }
@@ -162,20 +172,49 @@ enum MediaSaver {
         }
     }
 
-    /// Moves the file into the Photos library. Returns false if Photos can't take it
-    /// (unsupported format), in which case the file is left where it was.
-    static func save(_ url: URL, name: String, kind: FileKind) async -> Bool {
+    /// Moves files into the Photos library, all or nothing. Returns false if Photos can't take
+    /// them (unsupported format), in which case they are left where they were.
+    static func save(_ items: [(url: URL, name: String)]) async -> Bool {
+        guard !items.isEmpty else { return true }
         do {
             try await PHPhotoLibrary.shared().performChanges {
-                let request = PHAssetCreationRequest.forAsset()
-                let options = PHAssetResourceCreationOptions()
-                options.originalFilename = name
-                options.shouldMoveFile = true
-                request.addResource(with: kind == .video ? .video : .photo, fileURL: url, options: options)
+                for item in items {
+                    let request = PHAssetCreationRequest.forAsset()
+                    let options = PHAssetResourceCreationOptions()
+                    options.originalFilename = item.name
+                    options.shouldMoveFile = items.count == 1
+                    let kind: PHAssetResourceType = FileKind.of(name: item.name) == .video ? .video : .photo
+                    request.addResource(with: kind, fileURL: item.url, options: options)
+                }
             }
+            if items.count > 1 { items.forEach { try? FileManager.default.removeItem(at: $0.url) } }
             return true
         } catch {
             return false
         }
+    }
+}
+
+/// Saves finished files while the rest of the transfer is still running, a few at a time,
+/// so there is no long wait at 100%.
+actor Saver {
+    private var waiting: [(url: URL, name: String)] = []
+    private var running = false
+    private let onSaved: (FileStore.FinalizeResult) async -> Void
+
+    init(onSaved: @escaping (FileStore.FinalizeResult) async -> Void) {
+        self.onSaved = onSaved
+    }
+
+    func add(_ url: URL, name: String) async {
+        waiting.append((url, name))
+        guard !running else { return }
+        running = true
+        while !waiting.isEmpty {
+            let batch = Array(waiting.prefix(25))
+            waiting.removeFirst(batch.count)
+            await onSaved(await FileStore.finalize(batch))
+        }
+        running = false
     }
 }

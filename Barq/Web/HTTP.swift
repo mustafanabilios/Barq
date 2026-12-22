@@ -100,7 +100,7 @@ final class HTTPConnection {
             remaining -= take
         }
         while remaining > 0 {
-            guard let chunk = try await connection.receiveChunk(max: min(remaining, NetConfig.ioChunk)) else {
+            guard let chunk = try await connection.receiveChunk(min: min(remaining, 131_072), max: min(remaining, NetConfig.ioChunk)) else {
                 throw BarqError.connectionClosed
             }
             if chunk.isEmpty { continue }

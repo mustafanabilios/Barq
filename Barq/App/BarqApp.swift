@@ -7,8 +7,7 @@ struct BarqApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
-                .tint(Theme.ink)
+            RootView().tint(Theme.ink)
         }
     }
 }
@@ -18,142 +17,143 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         FileStore.cleanCaches()
         BackgroundActivity.registerHandlers()
+        AndroidLink.forgetOldNetworks()
         return true
     }
 }
 
-/// Which sheet the root screen is showing. One at a time, so presentations never collide.
+enum AppLinks {
+    /// Always the newest Android version.
+    static let androidApp = "https://github.com/mustafanabilios/Barq/releases/latest/download/barq.apk"
+}
+
+/// Which screen is showing. One screen at a time, always one tap from home.
 @MainActor
-final class Router: ObservableObject {
-    enum Sheet: Identifiable {
-        case send([OutgoingFile])
-        case web([OutgoingFile])
-        case settings
-        case incoming
+final class Flow: ObservableObject {
+    enum Screen: Equatable { case home, sendWhat, sendWho, receive, android, getAndroidApp, linked, web }
 
-        var id: String {
-            switch self {
-            case .send: return "send"
-            case .web: return "web"
-            case .settings: return "settings"
-            case .incoming: return "incoming"
-            }
-        }
+    @Published private(set) var screen = Screen.home
+    let selection = SendSelection()
+
+    func go(_ next: Screen) {
+        withAnimation(.snappy(duration: 0.28)) { screen = next }
     }
 
-    @Published var sheet: Sheet? {
-        didSet {
-            if oldValue != nil && sheet == nil { lastDismissal = Date() }
-        }
+    func goHome() {
+        AndroidLink.shared.disconnect()
+        WebShareCenter.shared.stop()
+        selection.clear()
+        go(.home)
     }
-    @Published var showTransfer = false
-    private(set) var lastDismissal = Date.distantPast
 }
 
 struct RootView: View {
-    @StateObject private var router = Router()
+    @StateObject private var flow = Flow()
     @ObservedObject private var settings = AppSettings.shared
     @ObservedObject private var center = TransferCenter.shared
-    @ObservedObject private var peers = PeerService.shared
-    @ObservedObject private var web = WebShareCenter.shared
+    @ObservedObject private var android = AndroidLink.shared
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        HomeView()
-            .environmentObject(router)
-            .sheet(item: $router.sheet) { sheet in
-                switch sheet {
-                case .send(let files):
-                    SendSheet(initialFiles: files)
-                        .environmentObject(router)
-                case .web(let files):
-                    WebShareSheet(initialFiles: files)
-                case .settings:
-                    SettingsView()
-                case .incoming:
-                    IncomingSheet()
-                        .interactiveDismissDisabled()
+        ZStack {
+            Theme.page.ignoresSafeArea()
+            if !settings.onboarded {
+                WelcomeView().transition(.opacity)
+            } else {
+                screen.transition(.opacity)
+                if center.active != nil {
+                    TransferView().transition(.move(edge: .bottom).combined(with: .opacity)).zIndex(1)
+                }
+                if let request = center.incoming {
+                    IncomingView(request: request).transition(.opacity).zIndex(2)
                 }
             }
-            .fullScreenCover(isPresented: $router.showTransfer) {
-                TransferView()
-            }
-            .fullScreenCover(isPresented: Binding(get: { !settings.onboarded }, set: { _ in })) {
-                OnboardingView()
-            }
-            .onChange(of: center.incoming) { _, incoming in
-                if incoming != nil {
-                    router.sheet = .incoming
-                } else if case .incoming? = router.sheet {
-                    router.sheet = nil
-                }
-            }
-            .onChange(of: center.active != nil) { _, hasActive in
-                presentTransfer(hasActive)
-            }
-            .onChange(of: scenePhase) { _, phase in
-                updateAdvertising(phase)
-            }
-            .onChange(of: settings.onboarded) { _, _ in
-                updateAdvertising(scenePhase)
-            }
-            .onChange(of: settings.deviceName) { _, _ in
-                if settings.onboarded, scenePhase == .active { peers.startAdvertising() }
-            }
-            .onAppear { updateAdvertising(scenePhase) }
-            .onOpenURL { url in openIncomingDocument(url) }
-            .alert(String(localized: "Couldn’t receive"),
-                   isPresented: Binding(get: { center.notice != nil }, set: { if !$0 { center.notice = nil } })) {
-                Button("OK", role: .cancel) { center.notice = nil }
-            } message: {
-                Text(center.notice ?? "")
-            }
-    }
-
-    private func presentTransfer(_ hasActive: Bool) {
-        guard hasActive else {
-            router.showTransfer = false
-            return
         }
-        // A sheet that is still animating away would block the full-screen cover, so wait for it.
-        var delay: Double = 0
-        if router.sheet != nil {
-            router.sheet = nil
-            delay = 0.6
-        } else {
-            let since = Date().timeIntervalSince(router.lastDismissal)
-            if since < 0.6 { delay = 0.6 - since }
+        .environmentObject(flow)
+        .animation(.snappy(duration: 0.3), value: center.active == nil)
+        .animation(.snappy(duration: 0.3), value: center.incoming)
+        .animation(.snappy(duration: 0.3), value: settings.onboarded)
+        .onChange(of: flow.screen) { _, _ in updateRadio() }
+        .onChange(of: center.active == nil) { _, _ in updateRadio() }
+        .onChange(of: scenePhase) { _, _ in updateRadio() }
+        .onChange(of: android.state) { _, state in androidChanged(state) }
+        .onAppear {
+            updateRadio()
+            #if DEBUG
+            Demo.apply(to: flow)
+            #endif
         }
-        if delay == 0 {
-            router.showTransfer = true
-        } else {
-            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
-                if center.active != nil { router.showTransfer = true }
-            }
+        .onOpenURL(perform: open)
+        .alert(Text("This iPhone is full"),
+               isPresented: Binding(get: { center.notice != nil }, set: { if !$0 { center.notice = nil } })) {
+            Button("OK", role: .cancel) { center.notice = nil }
+        } message: {
+            Text(center.notice ?? "")
         }
     }
 
-    private func updateAdvertising(_ phase: ScenePhase) {
-        guard settings.onboarded else { return }
-        switch phase {
-        case .active:
-            peers.startAdvertising()
-            if web.status == .running { web.refreshAddress() }
-        case .background:
-            // Stay reachable while a transfer is running; otherwise go quiet to save power.
-            if !center.isBusy { peers.stopAdvertising() }
+    @ViewBuilder
+    private var screen: some View {
+        switch flow.screen {
+        case .home: HomeView()
+        case .sendWhat: SendWhatView(selection: flow.selection)
+        case .sendWho: SendWhoView(selection: flow.selection)
+        case .receive: ReceiveView()
+        case .android: AndroidView()
+        case .getAndroidApp: GetAndroidAppView()
+        case .linked: LinkedView(selection: flow.selection)
+        case .web: WebShareView(selection: flow.selection)
+        }
+    }
+
+    /// Turns Apple's direct link on only where two iPhones need it. It slows every other kind of Wi-Fi.
+    private func updateRadio() {
+        UIApplication.shared.isIdleTimerDisabled = flow.screen != .home || center.active != nil
+        #if DEBUG
+        if Demo.isOn { return }
+        #endif
+        let peers = PeerService.shared
+        if let active = center.active, !active.isAndroid {
+            // A receiver must stay reachable so the sender can come back after a drop.
+            peers.set(active.direction == .received ? .receive : .off)
+        } else if scenePhase == .background || android.isActive {
+            peers.set(.off)
+        } else {
+            switch flow.screen {
+            case .receive: peers.set(.receive)
+            case .sendWho: peers.set(.send)
+            default: peers.set(.off)
+            }
+        }
+    }
+
+    private func androidChanged(_ state: AndroidLink.State) {
+        updateRadio()
+        switch state {
+        case .linked where flow.screen == .android:
+            flow.go(.linked)
+            let files = flow.selection.take()
+            if !files.isEmpty { center.sendToAndroid(files) }
+        case .failed where flow.screen == .linked:
+            flow.go(.android)
+        case .idle where flow.screen == .linked && center.active == nil:
+            flow.go(.home)
         default:
             break
         }
     }
 
-    /// Files shared into Barq from other apps ("Open in Barq").
-    private func openIncomingDocument(_ url: URL) {
-        guard url.isFileURL else { return }
-        let folder = FileStore.newFolder(in: FileStore.outgoingRoot)
+    private func open(_ url: URL) {
+        if let code = AndroidCode(url.absoluteString) {
+            flow.go(.android)
+            android.connect(code)
+            return
+        }
+        // A file shared into Barq from another app.
+        guard url.isFileURL, !center.isBusy else { return }
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-        guard let file = try? FileStore.importForSending(url, move: false, into: folder) else { return }
-        router.sheet = .send([file])
+        flow.selection.clear()
+        if flow.selection.addShared(url) { flow.go(.sendWho) }
     }
 }

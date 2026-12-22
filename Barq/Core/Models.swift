@@ -1,4 +1,5 @@
 import Foundation
+import Network
 import UniformTypeIdentifiers
 
 /// A file prepared for sending. The URL always points to a local file the app owns
@@ -18,6 +19,15 @@ struct OutgoingFile: Identifiable, Hashable {
     }
 
     var isMedia: Bool { FileKind.of(name: name).isMedia }
+
+    #if DEBUG
+    init(demo name: String, size: Int64) {
+        id = UUID()
+        url = URL(fileURLWithPath: "/dev/null")
+        self.name = name
+        self.size = size
+    }
+    #endif
 }
 
 /// A nearby iPhone running Barq, found over Bonjour (Wi-Fi or the direct peer-to-peer link).
@@ -25,6 +35,8 @@ struct PeerDevice: Identifiable, Hashable {
     let id: String          // the remote device's stable id (from TXT record)
     let name: String        // display name chosen by the remote user
     let endpoint: NWEndpointBox
+    /// The direct (router-free) interface this phone was seen on, if any.
+    var direct: NWInterface?
 
     static func == (lhs: PeerDevice, rhs: PeerDevice) -> Bool { lhs.id == rhs.id && lhs.name == rhs.name }
     func hash(into hasher: inout Hasher) { hasher.combine(id); hasher.combine(name) }
@@ -37,6 +49,7 @@ enum TransferDirection: String, Codable {
 
 enum TransferChannel: String, Codable {
     case iphone
+    case android
     case browser
 }
 
@@ -101,35 +114,59 @@ enum Format {
         return String(format: "%.0f KB/s", bytesPerSecond / 1_000)
     }
 
-    static func duration(_ seconds: Double) -> String {
-        guard seconds.isFinite, seconds >= 0 else { return "—" }
-        let s = Int(seconds.rounded())
-        if s < 60 { return "\(s)s" }
-        if s < 3600 { return String(format: "%dm %02ds", s / 60, s % 60) }
-        return String(format: "%dh %02dm", s / 3600, (s % 3600) / 60)
+    /// "12 photos · 340 MB", or "3 files · 20 MB" when it isn't all photos and videos.
+    static func summary(count: Int, bytes: Int64, allMedia: Bool) -> String {
+        let what: String
+        if allMedia {
+            what = count == 1 ? String(localized: "1 photo or video") : String(format: String(localized: "%d photos and videos"), count)
+        } else {
+            what = count == 1 ? String(localized: "1 file") : String(format: String(localized: "%d files"), count)
+        }
+        return what + " · " + self.bytes(bytes)
+    }
+
+    /// Time left in words a child can follow.
+    static func timeLeft(_ seconds: Double) -> String {
+        if seconds < 5 { return String(localized: "Almost done") }
+        if seconds < 60 { return String(format: String(localized: "%d seconds left"), Int((seconds / 5).rounded(.up)) * 5) }
+        let minutes = Int((seconds / 60).rounded(.up))
+        if minutes == 1 { return String(localized: "1 minute left") }
+        return String(format: String(localized: "%d minutes left"), minutes)
     }
 }
 
 enum BarqError: LocalizedError {
     case connectionClosed
-    case timeout
-    case cancelled
+    case noRoute
+    case cancelled          // by the person holding this phone
+    case remoteCancelled
     case declined
     case busy
     case notEnoughSpace
+    case needsUpdate
+    case sessionGone
+    case fileProblem(String)
     case protocolError(String)
-    case noRoute
+
+    /// Worth reconnecting for? Everything except a plain lost connection is final.
+    var isFinal: Bool {
+        switch self {
+        case .connectionClosed, .noRoute: return false
+        default: return true
+        }
+    }
 
     var errorDescription: String? {
         switch self {
-        case .connectionClosed: return String(localized: "The connection was closed.")
-        case .timeout: return String(localized: "The other device didn’t respond in time.")
-        case .cancelled: return String(localized: "The transfer was cancelled.")
-        case .declined: return String(localized: "The other device declined.")
-        case .busy: return String(localized: "The other device is busy with another transfer.")
-        case .notEnoughSpace: return String(localized: "The other device doesn’t have enough free space.")
-        case .protocolError(let detail): return String(localized: "Unexpected data from the other device.") + " (\(detail))"
-        case .noRoute: return String(localized: "Couldn’t reach the other device. Keep both phones close with Wi‑Fi on.")
+        case .connectionClosed, .sessionGone: return String(localized: "The phones lost each other. Keep them close and try again.")
+        case .noRoute: return String(localized: "Couldn’t reach the other phone. Keep them close, with Wi‑Fi on.")
+        case .cancelled, .remoteCancelled: return String(localized: "The other phone stopped the transfer.")
+        case .declined: return String(localized: "The other phone said no.")
+        case .busy: return String(localized: "The other phone is busy. Try again in a moment.")
+        case .notEnoughSpace: return String(localized: "The other phone is full.")
+        case .needsUpdate: return String(localized: "Update Barq on both phones, then try again.")
+        case .fileProblem(let name): return String(localized: "Couldn’t read or save a file.") + " " + name
+        case .protocolError(let detail): return String(localized: "Something went wrong. Try again.") + " (\(detail))"
         }
     }
 }

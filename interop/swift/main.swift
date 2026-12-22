@@ -1,0 +1,127 @@
+// Runs the iPhone's real transfer engine on a Mac against the Android's real engine.
+//   harness full <javaPort> <sendDir> <root>   pair, send a folder, then receive one back
+//   harness send <port> <sendDir> <root>       send only (through a proxy that cuts the link)
+//   harness self <sendDir> <root>              iPhone engine to iPhone engine
+//   harness web <root>                         the browser server; prints its URL
+import Foundation
+import Network
+
+let token = "interop-token"
+setvbuf(stdout, nil, _IONBF, 0)
+UserDefaults.standard.set(false, forKey: "saveMediaToPhotos")
+let args = CommandLine.arguments
+
+func say(_ text: String) { print("  [swift] " + text) }
+
+func files(in dir: String) throws -> [OutgoingFile] {
+    try FileManager.default.contentsOfDirectory(at: URL(fileURLWithPath: dir), includingPropertiesForKeys: nil)
+        .filter { !$0.lastPathComponent.hasPrefix(".") }
+        .sorted { $0.path < $1.path }
+        .map { OutgoingFile(url: $0) }
+}
+
+func rate(_ bytes: Int64, since start: Date) -> String { String(format: "%.0f MB/s", Double(bytes) / 1e6 / Date().timeIntervalSince(start)) }
+
+func send(_ dir: String, port: UInt16) async throws {
+    let list = try files(in: dir)
+    let session = SendSession(files: list, to: .android(host: "127.0.0.1", port: port, token: token), senderID: "swift", senderName: "Swift Phone")
+    session.onStatus = { status in
+        if case .reconnecting(let on) = status { say("sender reconnecting=\(on)") }
+    }
+    let start = Date()
+    let result = try await session.run()
+    say("sent \(result.savedToFiles + result.savedToPhotos) files, \(rate(session.totalBytes, since: start))")
+}
+
+actor Waiter {
+    private var result: Result<Int, Error>?
+    func set(_ r: Result<Int, Error>) { result = result ?? r }
+    func wait(seconds: Int) async throws -> Int {
+        for _ in 0..<(seconds * 20) {
+            if let result { return try result.get() }
+            try await Task.sleep(nanoseconds: 50_000_000)
+        }
+        throw BarqError.noRoute
+    }
+}
+
+func startReceiver(_ waiter: Waiter) async throws -> UInt16 {
+    let listener = try NWListener(using: NetConfig.tcpParameters(peerToPeer: false))
+    listener.newConnectionHandler = { connection in
+        IncomingRouter.handle(connection) { session in
+            let start = Date()
+            session.onEvent = { event in
+                switch event {
+                case .reconnecting(let on): say("receiver reconnecting=\(on)")
+                case .finished(_, let count):
+                    say("received \(count) files, \(rate(session.totalBytes, since: start))")
+                    Task { await waiter.set(.success(count)) }
+                case .failed(let error): Task { await waiter.set(.failure(error)) }
+                }
+            }
+            await session.accept()
+        }
+    }
+    return try await withCheckedThrowingContinuation { cont in
+        let once = OnceFlag()
+        listener.stateUpdateHandler = { state in
+            if case .ready = state, once.fire() { cont.resume(returning: listener.port!.rawValue) }
+            if case .failed(let error) = state, once.fire() { cont.resume(throwing: error) }
+        }
+        listener.start(queue: DispatchQueue(label: "test.listener"))
+    }
+}
+
+func run() async throws {
+    FileStore.testRoot = URL(fileURLWithPath: args[args.count - 1])
+    FileStore.prepare()
+    switch args[1] {
+    case "full":
+        let javaPort = UInt16(args[2])!
+        let waiter = Waiter()
+        let port = try await startReceiver(waiter)
+        let connection = NWConnection(host: "127.0.0.1", port: NWEndpoint.Port(rawValue: javaPort)!, using: NetConfig.tcpParameters(peerToPeer: false))
+        try await connection.startAndWait(queue: DispatchQueue(label: "test.link"))
+        let link = ControlLink(connection)
+        try await link.send(.hello, HelloMessage(version: NetConfig.protocolVersion, token: token, id: "swift", name: "هاتف Swift", port: Int(port)))
+        let (type, body) = try await link.read()
+        guard type == .helloOK else { throw BarqError.protocolError("\(type)") }
+        say("paired with \(try Wire.decode(HelloReply.self, body).name)")
+        link.startHeartbeat()
+        Task { while (try? await link.read()) != nil {} }
+        try await send(args[3], port: javaPort)
+        _ = try await waiter.wait(seconds: 90)
+        try await Task.sleep(nanoseconds: 500_000_000)
+    case "send":
+        try await send(args[3], port: UInt16(args[2])!)
+    case "self":
+        let waiter = Waiter()
+        let port = try await startReceiver(waiter)
+        try await send(args[2], port: port)
+        _ = try await waiter.wait(seconds: 5)
+    case "receive":
+        let waiter = Waiter()
+        print("PORT \(try await startReceiver(waiter))")
+        _ = try await waiter.wait(seconds: 90)
+        try await Task.sleep(nanoseconds: 1_500_000_000)
+    case "web":
+        let server = WebServer(deviceName: "Test")
+        let port = try await server.start()
+        print("URL http://127.0.0.1:\(port)/ \(server.token)")
+        if let file = try files(in: args[2]).max(by: { $0.size < $1.size }) {
+            server.setOffered([file])
+            print("FILE \(file.id.uuidString)")
+        }
+        for _ in 0..<600 {
+            if server.snapshot().pending != nil { server.resolvePending(allow: true) }
+            try await Task.sleep(nanoseconds: 100_000_000)
+        }
+    default:
+        throw BarqError.protocolError("mode")
+    }
+}
+
+Task {
+    do { try await run(); exit(0) } catch { say("FAILED \(error)"); exit(1) }
+}
+dispatchMain()

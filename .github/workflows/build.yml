@@ -2,8 +2,7 @@ name: build
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [main, dev]
   workflow_dispatch:
 
 permissions:
@@ -14,9 +13,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  iphone:
     runs-on: macos-15
-    timeout-minutes: 40
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -26,38 +25,45 @@ jobs:
           [ -n "$X" ] && sudo xcode-select -s "$X"
           xcodebuild -version
 
-      - name: Generate Xcode project
+      - name: Arabic translations are complete
+        run: python3 scripts/strings.py
+
+      - name: Build for simulator
         run: |
           brew install xcodegen
           xcodegen generate
+          xcodebuild build -project Barq.xcodeproj -scheme Barq -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO \
+            > "$RUNNER_TEMP/build.log" 2>&1 || true
+          grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -50 || true
+          grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"
 
-      - name: Build for simulator (no signing)
+      - name: iPhone engine against Android engine
         run: |
           set -o pipefail
-          xcodebuild build -project Barq.xcodeproj -scheme Barq -configuration Debug \
-            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO \
-            2>&1 | tee "$RUNNER_TEMP/build.log" | tail -60
+          interop/run.sh 2>&1 | tee "$RUNNER_TEMP/interop.log"
 
-      - name: Publish build report to the ci-logs branch
+      - name: Screenshots
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          scripts/screenshots.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/shots" 2>&1 | tee "$RUNNER_TEMP/shots.log" | tail -20
+
+      - name: Report
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STATUS: ${{ job.status }}
         run: |
-          LOG="$RUNNER_TEMP/build.log"; touch "$LOG"
-          REPORT="$RUNNER_TEMP/build-report.txt"
+          R="$RUNNER_TEMP/report"; mkdir -p "$R"
+          touch "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/interop.log" "$RUNNER_TEMP/shots.log"
           {
-            echo "commit: $GITHUB_SHA"
-            echo "status: $STATUS"
-            echo "xcode: $(xcodebuild -version | head -1)"
-            echo
-            echo "---- errors ----"
-            grep -E "error:" "$LOG" | sort -u | head -300 || true
-            echo
-            echo "---- warnings (Barq sources) ----"
-            grep -E "/Barq/.*warning:" "$LOG" | sort -u | head -150 || true
-            echo
-            echo "---- tail ----"
-            tail -80 "$LOG" || true
-          } > "$REPORT"
-          scripts/publish_log.sh "$REPORT" build.txt "build ${GITHUB_SHA::7}: $STATUS"
+            echo "commit: $GITHUB_SHA"; echo "status: $STATUS"; echo "xcode: $(xcodebuild -version | head -1)"
+            echo "---- errors ----"; grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -100 || true
+            echo "---- warnings ----"; grep -E "/Barq/.*warning:" "$RUNNER_TEMP/build.log" | sort -u | head -60 || true
+            echo "---- interop ----"; tail -120 "$RUNNER_TEMP/interop.log"
+            echo "---- screenshots ----"; tail -20 "$RUNNER_TEMP/shots.log"
+          } > "$R/iphone.txt"
+          if [ -d "$RUNNER_TEMP/shots" ]; then cp -R "$RUNNER_TEMP/shots" "$R/iphone"; fi
+          scripts/publish_log.sh "$R" "iphone ${GITHUB_SHA::7}: $STATUS"

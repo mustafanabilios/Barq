@@ -1,118 +1,128 @@
 import Foundation
 import Network
 
-/// Makes this iPhone visible to other Barq users and finds theirs.
-/// Uses Bonjour over both regular Wi-Fi and Apple's peer-to-peer Wi-Fi link,
-/// so two iPhones find each other even with no router at all.
+/// Finds other iPhones and lets them find this one, over Wi-Fi and over Apple's direct link,
+/// so no router is needed.
+///
+/// The direct link makes the radio hop between channels, which cripples ordinary Wi-Fi. So it is
+/// only on while someone is on the Send or Receive screen, and always off for Android transfers.
 @MainActor
 final class PeerService: ObservableObject {
     static let shared = PeerService()
 
+    enum Mode { case off, receive, send }
+
     @Published private(set) var peers: [PeerDevice] = []
-    @Published private(set) var isAdvertising = false
-    @Published private(set) var isBrowsing = false
+    @Published private(set) var isVisible = false
     @Published private(set) var localNetworkDenied = false
 
+    private(set) var mode = Mode.off
     private var listener: NWListener?
     private var browser: NWBrowser?
-    private var advertisedName = ""
     private let queue = DispatchQueue(label: "barq.peers")
-    private var restartWork: DispatchWorkItem?
+    private var restart: DispatchWorkItem?
 
     private init() {}
 
-    // MARK: Advertising (receiving)
-
-    func startAdvertising() {
-        let name = AppSettings.shared.displayName
-        if listener != nil, advertisedName == name { return }
-        stopAdvertising()
-        advertisedName = name
-
-        do {
-            let listener = try NWListener(using: NetConfig.tcpParameters(peerToPeer: true))
-            var txt = NWTXTRecord()
-            txt["n"] = String(name.prefix(60))
-            txt["i"] = AppSettings.shared.deviceID
-            txt["v"] = String(NetConfig.protocolVersion)
-            let serviceName = "Barq-" + String(AppSettings.shared.deviceID.prefix(8))
-            listener.service = NWListener.Service(name: serviceName, type: NetConfig.serviceType, domain: nil, txtRecord: txt.data)
-            listener.newConnectionHandler = { connection in
-                IncomingRouter.handle(connection)
-            }
-            listener.stateUpdateHandler = { [weak self] state in
-                Task { @MainActor in self?.listenerStateChanged(state) }
-            }
-            listener.start(queue: queue)
-            self.listener = listener
-            isAdvertising = true
-        } catch {
-            scheduleRestart()
+    func set(_ mode: Mode) {
+        guard mode != self.mode else { return }
+        self.mode = mode
+        restart?.cancel()
+        if mode != .receive { stopListener() }
+        if mode != .send { stopBrowser() }
+        switch mode {
+        case .off: break
+        case .receive: startListener()
+        case .send: startBrowser()
         }
     }
 
-    func stopAdvertising() {
-        restartWork?.cancel()
-        listener?.stateUpdateHandler = nil
-        listener?.cancel()
-        listener = nil
-        isAdvertising = false
+    // MARK: Being found
+
+    private func startListener() {
+        guard listener == nil else { return }
+        do {
+            let listener = try NWListener(using: NetConfig.tcpParameters(peerToPeer: true))
+            var txt = NWTXTRecord()
+            txt["n"] = String(AppSettings.shared.displayName.prefix(60))
+            txt["i"] = AppSettings.shared.deviceID
+            txt["v"] = String(NetConfig.protocolVersion)
+            let name = "Barq-" + String(AppSettings.shared.deviceID.prefix(8))
+            listener.service = NWListener.Service(name: name, type: NetConfig.serviceType, domain: nil, txtRecord: txt.data)
+            listener.newConnectionHandler = { connection in
+                IncomingRouter.handle(connection) { await TransferCenter.shared.handleOffer($0) }
+            }
+            listener.stateUpdateHandler = { [weak self, weak listener] state in
+                Task { @MainActor in
+                    guard let self, let listener, self.listener === listener else { return }
+                    self.listenerChanged(state)
+                }
+            }
+            listener.start(queue: queue)
+            self.listener = listener
+        } catch {
+            retry()
+        }
     }
 
-    private func listenerStateChanged(_ state: NWListener.State) {
+    private func stopListener() {
+        listener?.cancel()
+        listener = nil
+        isVisible = false
+    }
+
+    private func listenerChanged(_ state: NWListener.State) {
         switch state {
-        case .failed(let error):
-            if Self.isPolicyDenied(error) { localNetworkDenied = true }
-            listener?.cancel()
-            listener = nil
-            isAdvertising = false
-            scheduleRestart()
-        case .waiting(let error):
-            if Self.isPolicyDenied(error) { localNetworkDenied = true }
         case .ready:
             localNetworkDenied = false
+            isVisible = true
+        case .waiting(let error):
+            if Self.isDenied(error) { localNetworkDenied = true }
+        case .failed(let error):
+            if Self.isDenied(error) { localNetworkDenied = true }
+            stopListener()
+            retry()
         default:
             break
         }
     }
 
-    private func scheduleRestart() {
-        restartWork?.cancel()
-        let work = DispatchWorkItem { [weak self] in
-            Task { @MainActor in self?.startAdvertising() }
-        }
-        restartWork = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2, execute: work)
-    }
+    // MARK: Finding others
 
-    // MARK: Browsing (sending)
-
-    func startBrowsing() {
+    private func startBrowser() {
         guard browser == nil else { return }
         let params = NWParameters()
         params.includePeerToPeer = true
         let browser = NWBrowser(for: .bonjourWithTXTRecord(type: NetConfig.serviceType, domain: nil), using: params)
         let myID = AppSettings.shared.deviceID
         browser.browseResultsChangedHandler = { [weak self] results, _ in
-            var seen = Set<String>()
-            var found: [PeerDevice] = []
+            var found: [String: PeerDevice] = [:]
             for result in results {
-                guard case .bonjour(let txt) = result.metadata,
-                      let id = txt["i"], id != myID, !seen.contains(id) else { continue }
-                seen.insert(id)
+                guard case .bonjour(let txt) = result.metadata, let id = txt["i"], id != myID else { continue }
                 let name = txt["n"].flatMap { $0.isEmpty ? nil : $0 } ?? "iPhone"
-                found.append(PeerDevice(id: id, name: name, endpoint: NWEndpointBox(endpoint: result.endpoint)))
+                let direct = result.interfaces.first { NetConfig.isDirect($0) }
+                if found[id] == nil || direct != nil {
+                    found[id] = PeerDevice(id: id, name: name, endpoint: NWEndpointBox(endpoint: result.endpoint), direct: direct)
+                }
             }
-            found.sort { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
-            Task { @MainActor in self?.peers = found }
-        }
-        browser.stateUpdateHandler = { [weak self] state in
+            let sorted = found.values.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
             Task { @MainActor in
+                guard let self, self.browser != nil else { return }
+                self.peers = sorted
+            }
+        }
+        browser.stateUpdateHandler = { [weak self, weak browser] state in
+            Task { @MainActor in
+                guard let self, let browser, self.browser === browser else { return }
                 switch state {
-                case .failed(let error), .waiting(let error):
-                    if Self.isPolicyDenied(error) { self?.localNetworkDenied = true }
                 case .ready:
-                    break
+                    self.localNetworkDenied = false
+                case .waiting(let error):
+                    if Self.isDenied(error) { self.localNetworkDenied = true }
+                case .failed(let error):
+                    if Self.isDenied(error) { self.localNetworkDenied = true }
+                    self.stopBrowser()
+                    self.retry()
                 default:
                     break
                 }
@@ -120,55 +130,37 @@ final class PeerService: ObservableObject {
         }
         browser.start(queue: queue)
         self.browser = browser
-        isBrowsing = true
     }
 
-    func stopBrowsing() {
-        browser?.browseResultsChangedHandler = nil
+    private func stopBrowser() {
         browser?.cancel()
         browser = nil
-        isBrowsing = false
         peers = []
     }
 
-    nonisolated static func isPolicyDenied(_ error: NWError) -> Bool {
+    private func retry() {
+        restart?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            Task { @MainActor in
+                guard let self else { return }
+                switch self.mode {
+                case .receive: self.startListener()
+                case .send: self.startBrowser()
+                case .off: break
+                }
+            }
+        }
+        restart = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: work)
+    }
+
+    /// The person said no to "find devices on your local network".
+    private static func isDenied(_ error: NWError) -> Bool {
         if case .dns(let code) = error, code == -65570 { return true }
         return false
     }
-}
 
-/// First stop for every incoming connection: reads the opening frame and routes it.
-enum IncomingRouter {
-    static func handle(_ connection: NWConnection) {
-        let queue = DispatchQueue(label: "barq.in")
-        Task {
-            do {
-                try await connection.startAndWait(queue: queue, timeout: 10)
-                let guardTimer = DispatchWorkItem { connection.cancel() }
-                queue.asyncAfter(deadline: .now() + 10, execute: guardTimer)
-                let (type, body) = try await Wire.readFrame(connection)
-                guardTimer.cancel()
-                switch type {
-                case .offer:
-                    let offer = try Wire.decode(OfferMessage.self, body)
-                    guard offer.version == NetConfig.protocolVersion else {
-                        connection.cancel()
-                        return
-                    }
-                    await TransferCenter.shared.handleOffer(offer, connection: connection)
-                case .dataHello:
-                    let hello = try Wire.decode(DataHelloMessage.self, body)
-                    if let session = SessionRegistry.shared.session(hello.sessionID) {
-                        session.attachData(connection)
-                    } else {
-                        connection.cancel()
-                    }
-                default:
-                    connection.cancel()
-                }
-            } catch {
-                connection.cancel()
-            }
-        }
-    }
+    #if DEBUG
+    func showDemo(_ demo: [PeerDevice]) { peers = demo; isVisible = true }
+    #endif
 }

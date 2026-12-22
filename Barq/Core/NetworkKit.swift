@@ -63,24 +63,39 @@ struct SpeedMeter {
 
 enum NetConfig {
     static let serviceType = "_barq._tcp"
-    static let protocolVersion = 1
+    static let protocolVersion = 2
     /// Bytes per work unit. A segment is also the unit of retry.
-    static let segmentSize = 8 * 1024 * 1024
+    static let segmentSize = 4 * 1024 * 1024
+    /// Unconfirmed bytes one data connection may have on the way.
+    static let maxInFlight = 24 * 1024 * 1024
+    static let pingInterval: TimeInterval = 1.5
+    /// No word from the other phone for this long means the link is gone.
+    static let silenceLimit: TimeInterval = 9
+    /// How long a transfer waits for the link to come back before giving up.
+    static let reconnectLimit: TimeInterval = 60
     /// Bytes per socket read/write.
     static let ioChunk = 1024 * 1024
     /// Parallel data connections per transfer.
     static let dataStreams = 4
 
-    /// TCP parameters with the peer-to-peer (AWDL) link enabled, so two iPhones can talk
-    /// directly even when they are not on the same Wi-Fi network.
+    /// `peerToPeer` turns on Apple's direct iPhone-to-iPhone link. While it is on, the radio hops
+    /// between channels and ordinary Wi-Fi slows to a crawl, so it must be off for Android transfers.
     static func tcpParameters(peerToPeer: Bool) -> NWParameters {
         let tcp = NWProtocolTCP.Options()
+        tcp.noDelay = true
         tcp.enableKeepalive = true
         tcp.keepaliveIdle = 10
         tcp.connectionTimeout = 15
         let params = NWParameters(tls: nil, tcp: tcp)
         params.includePeerToPeer = peerToPeer
+        params.prohibitedInterfaceTypes = [.cellular]
         return params
+    }
+
+    /// Apple's direct link shows up as awdl0 (or llw0).
+    static func isDirect(_ interface: NWInterface?) -> Bool {
+        guard let name = interface?.name else { return false }
+        return name.hasPrefix("awdl") || name.hasPrefix("llw")
     }
 }
 
@@ -119,10 +134,13 @@ extension NWConnection {
         }
     }
 
-    /// Returns nil when the remote side closed the stream.
-    func receiveChunk(max: Int) async throws -> Data? {
+    /// True when this connection runs over Apple's direct iPhone-to-iPhone link.
+    var isDirect: Bool { NetConfig.isDirect(currentPath?.availableInterfaces.first) }
+
+    /// Returns nil when the remote side closed the stream. `min` batches small arrivals together.
+    func receiveChunk(min: Int = 1, max: Int) async throws -> Data? {
         try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Data?, Error>) in
-            self.receive(minimumIncompleteLength: 1, maximumLength: max) { data, _, isComplete, error in
+            self.receive(minimumIncompleteLength: min, maximumLength: max) { data, _, isComplete, error in
                 if let error {
                     cont.resume(throwing: error)
                 } else if let data, !data.isEmpty {
@@ -140,7 +158,7 @@ extension NWConnection {
         var out = Data()
         out.reserveCapacity(count)
         while out.count < count {
-            guard let chunk = try await receiveChunk(max: count - out.count) else {
+            guard let chunk = try await receiveChunk(min: Swift.min(count - out.count, 65_536), max: count - out.count) else {
                 throw BarqError.connectionClosed
             }
             out.append(chunk)
@@ -207,4 +225,12 @@ enum LocalAddress {
         if let wifi = entries.first(where: { $0.interface == "en0" }) { return wifi }
         return entries.first(where: { $0.interface.hasPrefix("en") })
     }
+}
+
+/// A thread-safe one-way switch.
+final class Flag {
+    private let lock = NSLock()
+    private var on = false
+    var isSet: Bool { lock.withLock { on } }
+    func set() { lock.withLock { on = true } }
 }

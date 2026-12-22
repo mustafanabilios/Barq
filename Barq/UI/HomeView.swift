@@ -1,182 +1,179 @@
 import SwiftUI
 
+/// Two buttons. That's the whole app.
 struct HomeView: View {
-    @EnvironmentObject private var router: Router
+    @EnvironmentObject private var flow: Flow
+    @State private var sheet: Sheet?
+
+    private enum Sheet: Identifiable {
+        case settings, history
+        var id: Self { self }
+    }
+
+    var body: some View {
+        VStack(spacing: 16) {
+            HStack {
+                RoundButton(symbol: "clock", label: "History") { sheet = .history }
+                Spacer()
+                HStack(spacing: 6) {
+                    Image(systemName: "bolt.fill")
+                    Text("Barq")
+                }
+                .font(.system(size: 24, weight: .heavy))
+                Spacer()
+                RoundButton(symbol: "gearshape", label: "Settings") { sheet = .settings }
+            }
+            BigTile(title: "Send", symbol: "arrow.up", filled: true) { flow.go(.sendWhat) }
+            BigTile(title: "Receive", symbol: "arrow.down") { flow.go(.receive) }
+        }
+        .padding(20)
+        .sheet(item: $sheet) { sheet in
+            switch sheet {
+            case .settings: SettingsView()
+            case .history: HistoryView()
+            }
+        }
+    }
+}
+
+/// First launch: one question.
+struct WelcomeView: View {
     @ObservedObject private var settings = AppSettings.shared
+    @State private var name = ""
+    @FocusState private var focused: Bool
+
+    private var trimmed: String { String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(30)) }
+
+    var body: some View {
+        VStack(spacing: 28) {
+            Spacer()
+            Group {
+                if trimmed.isEmpty {
+                    Circle().fill(Theme.ink).frame(width: 130, height: 130)
+                        .overlay(Image(systemName: "bolt.fill").font(.system(size: 60, weight: .bold)).foregroundStyle(Theme.inverse))
+                } else {
+                    Avatar(name: trimmed, size: 130)
+                }
+            }
+            Text("What’s your name?")
+                .font(.system(size: 34, weight: .heavy))
+                .multilineTextAlignment(.center)
+            TextField("Your name", text: $name)
+                .font(.system(size: 28, weight: .bold))
+                .multilineTextAlignment(.center)
+                .textInputAutocapitalization(.words)
+                .autocorrectionDisabled()
+                .submitLabel(.done)
+                .focused($focused)
+                .onSubmit(start)
+                .padding(18)
+                .background(Theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            Spacer()
+            BigButton(title: "Start", action: start)
+                .disabled(trimmed.isEmpty)
+                .opacity(trimmed.isEmpty ? 0.3 : 1)
+        }
+        .padding(24)
+        .onAppear { focused = true }
+    }
+
+    private func start() {
+        guard !trimmed.isEmpty else { return }
+        focused = false
+        settings.deviceName = trimmed
+        settings.onboarded = true
+    }
+}
+
+struct HistoryView: View {
+    @Environment(\.dismiss) private var dismiss
     @ObservedObject private var center = TransferCenter.shared
-    @ObservedObject private var peers = PeerService.shared
-    @ObservedObject private var wifi = WiFiMonitor.shared
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 16) {
-                    readyCard
-                    if peers.localNetworkDenied { LocalNetworkWarning() }
-                    actions
-                    recent
+            Group {
+                if center.history.isEmpty {
+                    ContentUnavailableView("Nothing here yet", systemImage: "clock")
+                } else {
+                    List(center.history) { record in
+                        HStack(spacing: 14) {
+                            Image(systemName: record.direction == .sent ? "arrow.up" : "arrow.down")
+                                .font(.system(size: 17, weight: .bold))
+                                .foregroundStyle(record.direction == .sent ? Theme.inverse : Theme.ink)
+                                .frame(width: 42, height: 42)
+                                .background {
+                                    if record.direction == .sent { Circle().fill(Theme.ink) } else { Circle().strokeBorder(Theme.ink, lineWidth: 2) }
+                                }
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(record.peerName).font(.headline).lineLimit(1)
+                                Text(detail(record)).font(.subheadline).foregroundStyle(Theme.muted).lineLimit(1)
+                            }
+                            Spacer(minLength: 8)
+                            Text(record.date, format: .relative(presentation: .named)).font(.caption).foregroundStyle(Theme.muted)
+                        }
+                        .padding(.vertical, 4)
+                    }
+                    .listStyle(.plain)
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 32)
             }
-            .background(Theme.page)
-            .navigationTitle("Barq")
+            .navigationTitle("History")
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        router.sheet = .settings
-                    } label: {
-                        Image(systemName: "gearshape")
-                            .font(.system(size: 17, weight: .semibold))
-                    }
-                    .accessibilityLabel(Text("Settings"))
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() }.fontWeight(.semibold) }
+                ToolbarItem(placement: .cancellationAction) {
+                    if !center.history.isEmpty { Button("Clear") { center.clearHistory() } }
                 }
             }
         }
     }
 
-    private var readyCard: some View {
-        HStack(spacing: 16) {
-            RadarView(size: 84, active: peers.isAdvertising)
-            VStack(alignment: .leading, spacing: 6) {
-                (peers.isAdvertising ? Text("Ready to receive") : Text("Starting…"))
-                    .font(.headline)
-                Text("Visible as \(settings.displayName)")
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.muted)
-                    .lineLimit(1)
-                Label {
-                    wifi.isOnWiFi ? Text("Connected to Wi‑Fi") : Text("Direct link ready")
-                } icon: {
-                    Image(systemName: wifi.isOnWiFi ? "wifi" : "bolt.horizontal.fill")
-                }
-                .font(.caption.weight(.semibold))
-                .padding(.horizontal, 10)
-                .padding(.vertical, 5)
-                .background(Theme.raised, in: Capsule())
-            }
-            Spacer(minLength: 0)
-        }
-        .card()
-    }
-
-    private var actions: some View {
-        VStack(spacing: 12) {
-            Button {
-                Haptics.tap()
-                router.sheet = .send([])
-            } label: {
-                Label("Send", systemImage: "arrow.up")
-            }
-            .buttonStyle(PrimaryButtonStyle(height: 60))
-
-            Button {
-                Haptics.tap()
-                router.sheet = .web([])
-            } label: {
-                Label("Android & Web", systemImage: "globe")
-            }
-            .buttonStyle(SecondaryButtonStyle(height: 56))
-        }
-    }
-
-    @ViewBuilder
-    private var recent: some View {
-        if center.history.isEmpty {
-            VStack(spacing: 8) {
-                Image(systemName: "arrow.left.arrow.right")
-                    .font(.system(size: 22, weight: .semibold))
-                    .foregroundStyle(Theme.muted)
-                Text("Keep Barq open to receive. Tap Send to share photos, videos and files with a nearby iPhone, or use Android & Web for any other phone.")
-                    .font(.footnote)
-                    .foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center)
-            }
-            .padding(.top, 24)
-            .padding(.horizontal, 12)
-        } else {
-            VStack(spacing: 8) {
-                SectionHeader(title: "Recent")
-                    .padding(.top, 8)
-                VStack(spacing: 0) {
-                    ForEach(Array(center.history.prefix(30).enumerated()), id: \.element.id) { index, record in
-                        if index > 0 { Divider().padding(.leading, 56) }
-                        HistoryRow(record: record)
-                    }
-                }
-                .card(padding: 14)
-            }
-        }
+    private func detail(_ record: TransferRecord) -> String {
+        let summary = Format.summary(count: record.fileCount, bytes: record.totalBytes, allMedia: false)
+        return record.succeeded ? summary + " · " + Format.speed(record.averageSpeed) : summary + " · " + String(localized: "Stopped")
     }
 }
 
-struct HistoryRow: View {
-    let record: TransferRecord
+struct SettingsView: View {
+    @Environment(\.dismiss) private var dismiss
+    @ObservedObject private var settings = AppSettings.shared
+    @State private var name = ""
 
     var body: some View {
-        HStack(spacing: 12) {
-            Circle()
-                .fill(Theme.raised)
-                .frame(width: 40, height: 40)
-                .overlay(
-                    Image(systemName: record.direction == .sent ? "arrow.up" : "arrow.down")
-                        .font(.system(size: 15, weight: .bold))
-                )
-            VStack(alignment: .leading, spacing: 2) {
-                HStack(spacing: 6) {
-                    Text(record.peerName)
-                        .font(.subheadline.weight(.semibold))
-                        .lineLimit(1)
-                    if record.channel == .browser {
-                        Image(systemName: "globe")
-                            .font(.caption2)
-                            .foregroundStyle(Theme.muted)
-                    }
+        NavigationStack {
+            Form {
+                Section("Your name") {
+                    TextField("Your name", text: $name).submitLabel(.done).onSubmit(save)
                 }
-                Text(detail)
-                    .font(.caption)
-                    .foregroundStyle(Theme.muted)
-                    .lineLimit(1)
+                Section {
+                    Toggle("Save photos to Photos", isOn: $settings.saveMediaToPhotos)
+                    Button("Open received files") { openReceivedFolder() }
+                }
+                Section {
+                    if let link = URL(string: AppLinks.androidApp) { ShareLink("Share the Android app", item: link) }
+                    LabeledContent("Version", value: Self.version)
+                } footer: {
+                    Text("No account, no servers. Files go straight from one phone to the other.")
+                }
             }
-            Spacer(minLength: 8)
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(record.date, style: .relative)
-                    .font(.caption2)
-                    .foregroundStyle(Theme.muted)
-                if !record.succeeded {
-                    Text("Incomplete")
-                        .font(.caption2.weight(.semibold))
+            .navigationTitle("Settings")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done") { save(); dismiss() }.fontWeight(.semibold)
                 }
             }
         }
-        .padding(.vertical, 8)
+        .onAppear { name = settings.deviceName }
+        .onDisappear(perform: save)
     }
 
-    private var detail: String {
-        let files = record.fileCount == 1
-            ? String(localized: "1 file")
-            : String(format: String(localized: "%d files"), record.fileCount)
-        var parts = [files, Format.bytes(record.totalBytes)]
-        if record.succeeded, record.averageSpeed > 0 { parts.append(Format.speed(record.averageSpeed)) }
-        return parts.joined(separator: " · ")
+    private func save() {
+        let trimmed = String(name.trimmingCharacters(in: .whitespacesAndNewlines).prefix(30))
+        if !trimmed.isEmpty, trimmed != settings.deviceName { settings.deviceName = trimmed }
     }
-}
 
-struct LocalNetworkWarning: View {
-    var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Label("Local Network is off", systemImage: "exclamationmark.triangle.fill")
-                .font(.headline)
-            Text("Barq needs Local Network access to find nearby phones. Turn it on in Settings › Privacy & Security › Local Network.")
-                .font(.subheadline)
-                .foregroundStyle(Theme.muted)
-            Button("Open Settings") {
-                if let url = URL(string: UIApplication.openSettingsURLString) {
-                    UIApplication.shared.open(url)
-                }
-            }
-            .buttonStyle(SecondaryButtonStyle(height: 44))
-        }
-        .card()
+    static var version: String {
+        let info = Bundle.main.infoDictionary
+        return "\(info?["CFBundleShortVersionString"] as? String ?? "") (\(info?["CFBundleVersion"] as? String ?? ""))"
     }
 }

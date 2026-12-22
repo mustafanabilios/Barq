@@ -4,7 +4,7 @@ import UIKit
 
 struct ActiveTransfer: Equatable {
     enum Phase: Equatable {
-        case waiting        // sender: waiting for the other person to accept
+        case waiting        // sender: the other person hasn't answered yet
         case transferring
         case done
         case failed(String)
@@ -12,6 +12,7 @@ struct ActiveTransfer: Equatable {
 
     var direction: TransferDirection
     var peerName: String
+    var isAndroid: Bool
     var fileCount: Int
     var totalBytes: Int64
     var transferred: Int64 = 0
@@ -21,7 +22,12 @@ struct ActiveTransfer: Equatable {
     var finishedAt: Date?
     var savedToPhotos = 0
     var savedToFiles = 0
-    var wasOnWiFi = false
+    /// The link dropped and is being brought back.
+    var reconnecting = false
+    /// Data goes through a router instead of straight across.
+    var viaRouter = false
+    /// Slow because this iPhone sits on a Wi-Fi network: worth telling the person.
+    var suggestLeavingWiFi = false
 
     var fraction: Double {
         if phase == .done { return 1 }
@@ -29,8 +35,11 @@ struct ActiveTransfer: Equatable {
         return min(1, max(0, Double(transferred) / Double(totalBytes)))
     }
 
+    /// Everything has arrived; the last photos are being saved.
+    var isSaving: Bool { phase == .transferring && totalBytes > 0 && transferred >= totalBytes }
+
     var eta: Double? {
-        guard speed > 0, phase == .transferring else { return nil }
+        guard speed > 50_000, phase == .transferring, !reconnecting else { return nil }
         return Double(max(0, totalBytes - transferred)) / speed
     }
 
@@ -43,21 +52,19 @@ struct ActiveTransfer: Equatable {
 
     var averageSpeed: Double {
         guard let start = startedAt else { return 0 }
-        let end = finishedAt ?? Date()
-        let seconds = end.timeIntervalSince(start)
+        let seconds = (finishedAt ?? Date()).timeIntervalSince(start)
         return seconds > 0 ? Double(totalBytes) / seconds : 0
     }
 }
 
 struct IncomingRequest: Identifiable, Equatable {
     let id: String
-    let senderID: String
     let senderName: String
     let files: [OfferFile]
     let totalBytes: Int64
 }
 
-/// Owns the current iPhone-to-iPhone transfer and the incoming-request prompt.
+/// Owns the current transfer and the "someone wants to send you files" question.
 @MainActor
 final class TransferCenter: ObservableObject {
     static let shared = TransferCenter()
@@ -73,7 +80,7 @@ final class TransferCenter: ObservableObject {
     private var decisionTimeout: DispatchWorkItem?
     private var ticker: Timer?
     private var meter = SpeedMeter()
-    private var userCancelled = false
+    private var slowSince: Date?
 
     private static let maxHistory = 100
 
@@ -90,153 +97,165 @@ final class TransferCenter: ObservableObject {
     // MARK: Sending
 
     func send(_ files: [OutgoingFile], to peer: PeerDevice) {
+        send(files, target: .iphone(peer), name: peer.name, isAndroid: false)
+    }
+
+    func sendToAndroid(_ files: [OutgoingFile]) {
+        guard let address = AndroidLink.shared.address else { return }
+        send(files, target: .android(host: address.host, port: address.port, token: address.token),
+             name: AndroidLink.shared.name, isAndroid: true)
+    }
+
+    private func send(_ files: [OutgoingFile], target: SendSession.Target, name: String, isAndroid: Bool) {
         guard !isBusy, !files.isEmpty else { return }
-        PeerService.shared.stopBrowsing()
-        userCancelled = false
-        let session = SendSession(files: files, peer: peer)
+        let session = SendSession(files: files, to: target, senderID: AppSettings.shared.deviceID, senderName: AppSettings.shared.displayName)
         sendSession = session
-        active = ActiveTransfer(direction: .sent, peerName: peer.name, fileCount: files.count,
-                                totalBytes: session.totalBytes, phase: .waiting,
-                                wasOnWiFi: WiFiMonitor.shared.isOnWiFi)
+        receiveSession = nil
+        active = ActiveTransfer(direction: .sent, peerName: name, isAndroid: isAndroid, fileCount: files.count,
+                                totalBytes: session.totalBytes, phase: .waiting)
+        session.onStatus = { [weak self, weak session] status in
+            Task { @MainActor in
+                guard let self, let session, self.sendSession === session else { return }
+                switch status {
+                case .accepted: self.started()
+                case .reconnecting(let on): self.active?.reconnecting = on
+                case .route(let direct): self.active?.viaRouter = !direct
+                }
+            }
+        }
         Task {
             do {
-                let result = try await session.run(onAccepted: {
-                    Task { @MainActor in self.transferStarted() }
-                })
-                self.finishSuccess(photos: result.savedToPhotos, files: result.savedToFiles)
+                let result = try await session.run()
+                guard self.sendSession === session else { return }
+                self.succeed(photos: result.savedToPhotos, files: result.savedToFiles)
             } catch {
-                self.finishFailure(error)
+                guard self.sendSession === session else { return }
+                self.fail(error)
             }
         }
     }
 
     // MARK: Receiving
 
-    func handleOffer(_ offer: OfferMessage, connection: NWConnection) {
-        let session = ReceiveSession(offer: offer, control: connection)
+    func handleOffer(_ session: ReceiveSession) {
+        let offer = session.offer
         if isBusy {
             session.decline(.busy)
             return
         }
-        let needed = offer.totalBytes + 100 * 1024 * 1024
-        if needed > FileStore.availableSpace() {
+        if offer.totalBytes + 100 * 1024 * 1024 > FileStore.availableSpace() {
             session.decline(.space)
-            notice = String(format: String(localized: "%@ tried to send %@, but this iPhone doesn’t have enough free space."),
+            notice = String(format: String(localized: "%@ wanted to send %@, but this iPhone is full."),
                             offer.senderName, Format.bytes(offer.totalBytes))
             return
         }
         session.onEvent = { [weak self, weak session] event in
             Task { @MainActor in
                 guard let self, let session else { return }
-                self.receiveEvent(event, from: session)
+                self.handle(event, from: session)
             }
         }
-        session.startControlWatch()
-
-        if AppSettings.shared.isTrusted(offer.senderID) {
-            startReceiving(session)
+        // This person scanned the Android's code, so its files are welcome.
+        if AndroidLink.shared.trusts(offer.token) {
+            receive(session, isAndroid: true)
             return
         }
-
         pendingSession = session
-        incoming = IncomingRequest(id: offer.sessionID, senderID: offer.senderID, senderName: offer.senderName,
-                                   files: offer.files, totalBytes: offer.totalBytes)
+        incoming = IncomingRequest(id: offer.sessionID, senderName: offer.senderName, files: offer.files, totalBytes: offer.totalBytes)
         UINotificationFeedbackGenerator().notificationOccurred(.warning)
-
         let timeout = DispatchWorkItem { [weak self] in
-            Task { @MainActor in self?.declineIncoming() }
+            Task { @MainActor in self?.answer(accept: false) }
         }
         decisionTimeout = timeout
-        DispatchQueue.main.asyncAfter(deadline: .now() + 150, execute: timeout)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 180, execute: timeout)
     }
 
-    func acceptIncoming(alwaysAccept: Bool) {
+    func answer(accept: Bool) {
+        decisionTimeout?.cancel()
         guard let session = pendingSession else { return }
-        decisionTimeout?.cancel()
         pendingSession = nil
         incoming = nil
-        if alwaysAccept {
-            AppSettings.shared.trust(id: session.offer.senderID, name: session.offer.senderName)
+        if accept {
+            receive(session, isAndroid: false)
+        } else {
+            session.decline(.declined)
         }
-        startReceiving(session)
     }
 
-    func declineIncoming() {
-        decisionTimeout?.cancel()
-        pendingSession?.decline(.declined)
-        pendingSession = nil
-        incoming = nil
-    }
-
-    private func startReceiving(_ session: ReceiveSession) {
-        userCancelled = false
+    private func receive(_ session: ReceiveSession, isAndroid: Bool) {
         receiveSession = session
-        active = ActiveTransfer(direction: .received, peerName: session.offer.senderName,
-                                fileCount: session.offer.files.count, totalBytes: session.totalBytes,
-                                phase: .transferring, wasOnWiFi: WiFiMonitor.shared.isOnWiFi)
-        transferStarted()
-        Task {
-            do {
-                try await session.accept()
-            } catch {
-                session.cancel()
-                self.finishFailure(error)
-            }
-        }
+        sendSession = nil
+        active = ActiveTransfer(direction: .received, peerName: session.offer.senderName, isAndroid: isAndroid,
+                                fileCount: session.offer.files.count, totalBytes: session.totalBytes, phase: .transferring)
+        started()
+        Task { await session.accept() }
     }
 
-    private func receiveEvent(_ event: ReceiveSession.Event, from session: ReceiveSession) {
+    private func handle(_ event: ReceiveSession.Event, from session: ReceiveSession) {
         if session === pendingSession {
             // The sender gave up before we answered.
-            decisionTimeout?.cancel()
-            pendingSession = nil
-            incoming = nil
+            if case .failed = event {
+                decisionTimeout?.cancel()
+                pendingSession = nil
+                incoming = nil
+            }
             return
         }
         guard session === receiveSession else { return }
         switch event {
-        case .finished(let result):
-            finishSuccess(photos: result.photos, files: result.files)
-        case .remoteCancelled:
-            finishFailure(BarqError.cancelled)
-        case .failed(let error):
-            finishFailure(error)
+        case .reconnecting(let on): active?.reconnecting = on
+        case .finished(let photos, let files): succeed(photos: photos, files: files)
+        case .failed(let error): fail(error)
         }
     }
 
     // MARK: Lifecycle
 
+    /// Stops the transfer and goes straight back: the person asked for it, so no error screen.
     func cancelActive() {
-        userCancelled = true
-        if let sendSession {
-            sendSession.cancel()
-        } else if let receiveSession {
-            receiveSession.cancel()
-            finishFailure(BarqError.cancelled)
-        }
+        let (sending, receiving) = (sendSession, receiveSession)
+        sendSession = nil
+        receiveSession = nil
+        stopTicker()
+        BackgroundActivity.shared.end(success: false)
+        active = nil
+        sending?.cancel()
+        receiving?.cancel()
+        clean(sending)
     }
 
     func dismissActive() {
         guard active?.isFinal ?? true else { return }
+        clean(sendSession)
         active = nil
         sendSession = nil
         receiveSession = nil
     }
 
-    private func transferStarted() {
+    /// Takes back the files of a send that failed, so they can be sent again without picking them again.
+    func reclaimFiles() -> [OutgoingFile] {
+        guard active?.isFinal ?? true else { return [] }
+        let files = sendSession?.files ?? []
+        active = nil
+        sendSession = nil
+        receiveSession = nil
+        return files
+    }
+
+    private func started() {
         guard var current = active else { return }
         current.phase = .transferring
         current.startedAt = Date()
         active = current
         meter.reset()
+        slowSince = nil
         ticker?.invalidate()
         ticker = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
         }
-        let title = current.direction == .sent
+        BackgroundActivity.shared.begin(title: current.direction == .sent
             ? String(format: String(localized: "Sending to %@"), current.peerName)
-            : String(format: String(localized: "Receiving from %@"), current.peerName)
-        BackgroundActivity.shared.begin(title: title)
+            : String(format: String(localized: "Receiving from %@"), current.peerName))
     }
 
     private func tick() {
@@ -245,17 +264,35 @@ final class TransferCenter: ObservableObject {
         let bytes = min(max(0, raw), current.totalBytes)
         meter.sample(bytes: bytes)
         current.transferred = max(current.transferred, bytes)
-        current.speed = meter.bytesPerSecond
+        current.speed = max(0, meter.bytesPerSecond)
+
+        // Between iPhones, a joined Wi-Fi network steals radio time. If it is actually slow and
+        // there is a lot left, show how to leave it. The transfer carries on either way.
+        let slow = !current.isAndroid && !current.reconnecting && WiFiMonitor.shared.isOnWiFi && current.speed < 12_000_000
+        if slow {
+            slowSince = slowSince ?? Date()
+            let left = Double(current.totalBytes - current.transferred) / max(current.speed, 100_000)
+            if Date().timeIntervalSince(slowSince!) > 5, left > 20 { current.suggestLeavingWiFi = true }
+        } else {
+            slowSince = nil
+            if !WiFiMonitor.shared.isOnWiFi { current.suggestLeavingWiFi = false }
+        }
         active = current
-        let subtitle = "\(Format.bytes(current.transferred)) / \(Format.bytes(current.totalBytes)) · \(Format.speed(current.speed))"
-        BackgroundActivity.shared.update(fraction: current.fraction, subtitle: subtitle)
+        BackgroundActivity.shared.update(fraction: current.fraction,
+                                         subtitle: "\(Format.bytes(current.transferred)) / \(Format.bytes(current.totalBytes)) · \(Format.speed(current.speed))")
     }
 
-    private func finishSuccess(photos: Int, files: Int) {
+    private func stopTicker() {
         ticker?.invalidate()
         ticker = nil
+    }
+
+    private func succeed(photos: Int, files: Int) {
+        stopTicker()
         guard var current = active else { return }
         current.phase = .done
+        current.reconnecting = false
+        current.suggestLeavingWiFi = false
         current.transferred = current.totalBytes
         current.finishedAt = Date()
         if current.startedAt == nil { current.startedAt = current.finishedAt }
@@ -265,51 +302,36 @@ final class TransferCenter: ObservableObject {
         BackgroundActivity.shared.end(success: true)
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         record(current, succeeded: true)
-        cleanupOutgoing()
     }
 
-    private func finishFailure(_ error: Error) {
-        ticker?.invalidate()
-        ticker = nil
+    private func fail(_ error: Error) {
+        stopTicker()
         BackgroundActivity.shared.end(success: false)
         guard var current = active, !current.isFinal else { return }
-        if userCancelled {
-            active = nil
-            sendSession = nil
-            receiveSession = nil
-            return
-        }
-        let message: String
-        if let barq = error as? BarqError, case .cancelled = barq {
-            message = String(format: String(localized: "%@ cancelled the transfer."), current.peerName)
-        } else {
-            message = (error as? LocalizedError)?.errorDescription ?? error.localizedDescription
-        }
-        current.phase = .failed(message)
+        current.phase = .failed((error as? LocalizedError)?.errorDescription ?? error.localizedDescription)
+        current.reconnecting = false
         current.finishedAt = Date()
         active = current
         UINotificationFeedbackGenerator().notificationOccurred(.error)
         if current.transferred > 0 { record(current, succeeded: false) }
     }
 
-    private func cleanupOutgoing() {
-        guard let files = sendSession?.files else { return }
-        let folders = Set(files.map { $0.url.deletingLastPathComponent() })
-        for folder in folders where folder.path.hasPrefix(FileStore.outgoingRoot.path) {
+    /// Deletes the copies made for sending.
+    private func clean(_ session: SendSession?) {
+        guard let files = session?.files else { return }
+        for folder in Set(files.map { $0.url.deletingLastPathComponent() }) where folder.path.hasPrefix(FileStore.outgoingRoot.path) {
             try? FileManager.default.removeItem(at: folder)
         }
     }
 
     // MARK: History
 
-    func record(_ transfer: ActiveTransfer, succeeded: Bool, channel: TransferChannel = .iphone) {
+    private func record(_ transfer: ActiveTransfer, succeeded: Bool) {
         let seconds = (transfer.finishedAt ?? Date()).timeIntervalSince(transfer.startedAt ?? Date())
-        let entry = TransferRecord(direction: transfer.direction, channel: channel, peerName: transfer.peerName,
-                                   fileCount: transfer.fileCount,
-                                   totalBytes: succeeded ? transfer.totalBytes : transfer.transferred,
-                                   seconds: max(seconds, 0.001), savedToPhotos: transfer.savedToPhotos,
-                                   savedToFiles: transfer.savedToFiles, succeeded: succeeded)
-        addHistory(entry)
+        addHistory(TransferRecord(direction: transfer.direction, channel: transfer.isAndroid ? .android : .iphone, peerName: transfer.peerName,
+                                  fileCount: transfer.fileCount, totalBytes: succeeded ? transfer.totalBytes : transfer.transferred,
+                                  seconds: max(seconds, 0.001), savedToPhotos: transfer.savedToPhotos,
+                                  savedToFiles: transfer.savedToFiles, succeeded: succeeded))
     }
 
     func addHistory(_ entry: TransferRecord) {

@@ -52,6 +52,19 @@
 	<array>
 		<string>_barq._tcp</string>
 	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Barq uses the camera to read the code on the Android's screen.</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.mustafanabil.barq.link</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>barq</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Barq saves the photos and videos you receive to your library.</string>
 	<key>UIFileSharingEnabled</key>

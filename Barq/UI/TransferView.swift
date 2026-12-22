@@ -1,285 +1,176 @@
 import SwiftUI
 
-/// Full-screen progress for the current iPhone-to-iPhone transfer.
+/// Progress of the current transfer, then the result.
 struct TransferView: View {
+    @EnvironmentObject private var flow: Flow
     @ObservedObject private var center = TransferCenter.shared
-    @ObservedObject private var wifi = WiFiMonitor.shared
-    @State private var confirmCancel = false
+    @ObservedObject private var android = AndroidLink.shared
+    @ObservedObject private var settings = AppSettings.shared
 
     var body: some View {
-        VStack(spacing: 0) {
+        VStack(spacing: 20) {
             if let transfer = center.active {
-                header(transfer)
-                Spacer(minLength: 20)
-                content(transfer)
-                Spacer(minLength: 20)
-                footer(transfer)
-            } else {
-                Spacer()
+                PhonePair(from: transfer.direction == .sent ? settings.displayName : transfer.peerName,
+                          to: transfer.direction == .sent ? transfer.peerName : settings.displayName,
+                          moving: transfer.phase == .transferring && !transfer.reconnecting)
+                    .padding(.top, 8)
+                Spacer(minLength: 0)
+                middle(transfer)
+                Spacer(minLength: 0)
+                bottom(transfer)
             }
         }
-        .padding(.horizontal, 24)
-        .padding(.top, 24)
-        .padding(.bottom, 16)
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Theme.page.ignoresSafeArea())
-        .confirmationDialog("Stop this transfer?", isPresented: $confirmCancel, titleVisibility: .visible) {
-            Button("Stop transfer", role: .destructive) { center.cancelActive() }
-            Button("Keep going", role: .cancel) {}
-        }
     }
-
-    // MARK: Header
-
-    private func header(_ transfer: ActiveTransfer) -> some View {
-        HStack(spacing: 12) {
-            DeviceAvatar(name: transfer.peerName, size: 44, filled: true)
-            VStack(alignment: .leading, spacing: 2) {
-                (transfer.direction == .sent ? Text("Sending to") : Text("Receiving from"))
-                    .font(.caption.weight(.semibold))
-                    .foregroundStyle(Theme.muted)
-                    .textCase(.uppercase)
-                Text(transfer.peerName)
-                    .font(.title3.weight(.bold))
-                    .lineLimit(1)
-            }
-            Spacer()
-        }
-    }
-
-    // MARK: Body
 
     @ViewBuilder
-    private func content(_ transfer: ActiveTransfer) -> some View {
+    private func middle(_ transfer: ActiveTransfer) -> some View {
         switch transfer.phase {
         case .waiting:
-            VStack(spacing: 22) {
-                RadarView(size: 180)
-                Text("Waiting for \(transfer.peerName) to accept…")
-                    .font(.headline)
-                    .multilineTextAlignment(.center)
-                Text(summary(transfer))
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.muted)
-            }
+            Pulse(size: 260) { Avatar(name: transfer.peerName, size: 120) }
+            Text("Waiting for \(transfer.peerName) to say yes")
+                .font(.system(size: 26, weight: .heavy))
+                .multilineTextAlignment(.center)
         case .transferring:
-            VStack(spacing: 28) {
-                ZStack {
-                    ProgressRing(fraction: transfer.fraction, lineWidth: 12)
-                    VStack(spacing: 4) {
-                        Text("\(Int(transfer.fraction * 100))%")
-                            .font(.system(size: 56, weight: .bold, design: .rounded))
-                            .monospacedDigit()
-                            .contentTransition(.numericText())
-                        Text(Format.speed(transfer.speed))
-                            .font(.headline)
-                            .monospacedDigit()
-                            .foregroundStyle(Theme.muted)
-                    }
-                }
-                .frame(width: 250, height: 250)
-
-                HStack(spacing: 0) {
-                    stat(Format.bytes(transfer.transferred), caption: "of \(Format.bytes(transfer.totalBytes))")
-                    Divider().frame(height: 36)
-                    stat(transfer.eta.map(Format.duration) ?? "—", caption: "left")
-                    Divider().frame(height: 36)
-                    stat("\(transfer.fileCount)", caption: transfer.fileCount == 1 ? "file" : "files")
-                }
-                .card(padding: 14)
-
-                if transfer.wasOnWiFi, wifi.isOnWiFi, transfer.direction == .sent || transfer.totalBytes > 500_000_000 {
-                    Label("Tip: disconnect Wi‑Fi in Control Center for more speed.", systemImage: "bolt")
-                        .font(.footnote)
+            ZStack {
+                ProgressRing(fraction: transfer.fraction, lineWidth: 24)
+                VStack(spacing: 2) {
+                    Text("\(Int(transfer.fraction * 100))%")
+                        .font(.system(size: 70, weight: .heavy, design: .rounded))
+                        .monospacedDigit()
+                    Text(Format.speed(transfer.speed))
+                        .font(.system(size: 20, weight: .bold))
+                        .monospacedDigit()
                         .foregroundStyle(Theme.muted)
+                        .opacity(transfer.reconnecting || transfer.isSaving ? 0 : 1)
                 }
+            }
+            .frame(maxWidth: 290, maxHeight: 290)
+            .opacity(transfer.reconnecting ? 0.35 : 1)
+            Group {
+                if transfer.reconnecting {
+                    Text("Hold on, reconnecting…")
+                } else if transfer.isSaving {
+                    Text("Saving…")
+                } else if let eta = transfer.eta {
+                    Text(Format.timeLeft(eta))
+                } else {
+                    Text("Starting…")
+                }
+            }
+            .font(.system(size: 26, weight: .heavy))
+            if transfer.suggestLeavingWiFi {
+                Hint(symbol: "wifi", text: Text("Want it faster? Swipe down from the top corner and tap the blue Wi‑Fi button."))
+                    .transition(.opacity)
             }
         case .done:
-            VStack(spacing: 18) {
-                Image(systemName: "checkmark.circle.fill")
-                    .font(.system(size: 88))
-                    .symbolEffect(.bounce, value: transfer.phase == .done)
-                Text("Done")
-                    .font(.largeTitle.weight(.bold))
-                Text(doneSummary(transfer))
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center)
-                if transfer.direction == .received {
-                    VStack(spacing: 6) {
-                        if transfer.savedToPhotos > 0 {
-                            Label(transfer.savedToPhotos == 1 ? String(localized: "1 saved to Photos") : String(format: String(localized: "%d saved to Photos"), transfer.savedToPhotos), systemImage: "photo")
-                        }
-                        if transfer.savedToFiles > 0 {
-                            Label(transfer.savedToFiles == 1 ? String(localized: "1 saved to Files") : String(format: String(localized: "%d saved to Files"), transfer.savedToFiles), systemImage: "folder")
-                        }
-                    }
-                    .font(.subheadline.weight(.medium))
-                }
-                if transfer.wasOnWiFi, !wifi.isOnWiFi {
-                    Label("Reconnect Wi‑Fi from Control Center when you’re ready.", systemImage: "wifi")
-                        .font(.footnote)
-                        .foregroundStyle(Theme.muted)
-                        .multilineTextAlignment(.center)
-                        .padding(.top, 6)
-                }
-            }
+            Image(systemName: "checkmark")
+                .font(.system(size: 92, weight: .heavy))
+                .foregroundStyle(Theme.inverse)
+                .frame(width: 190, height: 190)
+                .background(Theme.ink, in: Circle())
+            Text("Done!").font(.system(size: 44, weight: .heavy))
+            Pill(text: Format.summary(count: transfer.fileCount, bytes: transfer.totalBytes, allMedia: false)
+                 + " · " + Format.speed(transfer.averageSpeed))
         case .failed(let message):
-            VStack(spacing: 18) {
-                Image(systemName: "xmark.circle.fill")
-                    .font(.system(size: 80))
-                Text("Transfer stopped")
-                    .font(.title2.weight(.bold))
-                Text(message)
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.muted)
-                    .multilineTextAlignment(.center)
-            }
+            Image(systemName: "exclamationmark")
+                .font(.system(size: 80, weight: .heavy))
+                .frame(width: 170, height: 170)
+                .background(Circle().strokeBorder(Theme.ink, lineWidth: 6))
+            Text(message)
+                .font(.system(size: 24, weight: .bold))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
-    // MARK: Footer
-
     @ViewBuilder
-    private func footer(_ transfer: ActiveTransfer) -> some View {
+    private func bottom(_ transfer: ActiveTransfer) -> some View {
         switch transfer.phase {
-        case .waiting:
-            Button("Cancel") { center.cancelActive() }
-                .buttonStyle(SecondaryButtonStyle())
-        case .transferring:
-            Button("Cancel") { confirmCancel = true }
-                .buttonStyle(SecondaryButtonStyle())
+        case .waiting, .transferring:
+            BigButton(title: "Stop", symbol: "xmark", filled: false) {
+                center.cancelActive()
+                leave(transfer)
+            }
         case .done:
-            VStack(spacing: 10) {
-                if transfer.direction == .received, transfer.savedToFiles > 0 {
-                    Button {
-                        openReceivedFolder()
-                    } label: {
-                        Label("Show in Files", systemImage: "folder")
-                    }
-                    .buttonStyle(SecondaryButtonStyle(height: 50))
+            if transfer.direction == .received {
+                if transfer.savedToPhotos > 0 {
+                    BigButton(title: "See the photos", symbol: "photo", filled: false) { openPhotos() }
                 }
-                if transfer.direction == .received, transfer.savedToPhotos > 0 {
-                    Button {
-                        if let url = URL(string: "photos-redirect://") { UIApplication.shared.open(url) }
-                    } label: {
-                        Label("Open Photos", systemImage: "photo")
-                    }
-                    .buttonStyle(SecondaryButtonStyle(height: 50))
+                if transfer.savedToFiles > 0 {
+                    BigButton(title: "See the files", symbol: "folder", filled: false) { openReceivedFolder() }
                 }
-                Button("Done") { center.dismissActive() }
-                    .buttonStyle(PrimaryButtonStyle())
+            }
+            BigButton(title: "OK") {
+                center.dismissActive()
+                leave(transfer)
             }
         case .failed:
-            Button("Close") { center.dismissActive() }
-                .buttonStyle(PrimaryButtonStyle())
+            if transfer.direction == .sent {
+                BigButton(title: "Try again", symbol: "arrow.clockwise") { tryAgain(transfer) }
+                BigButton(title: "Close", filled: false) {
+                    center.dismissActive()
+                    leave(transfer)
+                }
+            } else {
+                BigButton(title: "OK") {
+                    center.dismissActive()
+                    leave(transfer)
+                }
+            }
         }
     }
 
-    // MARK: Helpers
-
-    private func stat(_ value: String, caption: LocalizedStringKey) -> some View {
-        VStack(spacing: 2) {
-            Text(value)
-                .font(.headline)
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-            Text(caption)
-                .font(.caption)
-                .foregroundStyle(Theme.muted)
-                .lineLimit(1)
+    /// Back to the Android if it is still connected, otherwise home.
+    private func leave(_ transfer: ActiveTransfer) {
+        if transfer.isAndroid, android.state == .linked || android.state == .lost {
+            flow.go(.linked)
+        } else if transfer.isAndroid || flow.screen != .receive {
+            flow.goHome()
         }
-        .frame(maxWidth: .infinity)
     }
 
-    private func summary(_ transfer: ActiveTransfer) -> String {
-        let files = transfer.fileCount == 1 ? String(localized: "1 file") : String(format: String(localized: "%d files"), transfer.fileCount)
-        return "\(files) · \(Format.bytes(transfer.totalBytes))"
-    }
-
-    private func doneSummary(_ transfer: ActiveTransfer) -> String {
-        var text = summary(transfer)
-        if transfer.averageSpeed > 0 {
-            text += " · " + String(format: String(localized: "avg %@"), Format.speed(transfer.averageSpeed))
-        }
-        return text
-    }
-
-    private func openReceivedFolder() {
-        let path = FileStore.receivedFolder.path
-        if let url = URL(string: "shareddocuments://" + (path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? path)) {
-            UIApplication.shared.open(url)
+    private func tryAgain(_ transfer: ActiveTransfer) {
+        let files = center.reclaimFiles()
+        if transfer.isAndroid, android.state == .linked {
+            center.sendToAndroid(files)
+        } else {
+            flow.selection.restore(files)
+            flow.go(transfer.isAndroid ? .android : .sendWho)
         }
     }
 }
 
-/// Shown when another iPhone wants to send something.
-struct IncomingSheet: View {
-    @ObservedObject private var center = TransferCenter.shared
-    @ObservedObject private var wifi = WiFiMonitor.shared
-    @State private var alwaysAccept = false
+/// Two phones with dots running from one to the other.
+private struct PhonePair: View {
+    let from: String
+    let to: String
+    let moving: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        if let request = center.incoming {
-            VStack(spacing: 20) {
-                DeviceAvatar(name: request.senderName, size: 72, filled: true)
-                    .padding(.top, 32)
-                VStack(spacing: 6) {
-                    Text(request.senderName)
-                        .font(.title2.weight(.bold))
-                        .lineLimit(1)
-                    Text(subtitle(request))
-                        .font(.subheadline)
-                        .foregroundStyle(Theme.muted)
-                }
-
-                VStack(spacing: 10) {
-                    ForEach(Array(request.files.prefix(5).enumerated()), id: \.offset) { _, file in
-                        FileRow(name: file.name, size: file.size)
-                    }
-                    if request.files.count > 5 {
-                        Text("+ \(request.files.count - 5) more")
-                            .font(.footnote)
-                            .foregroundStyle(Theme.muted)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+        HStack(spacing: 14) {
+            person(from)
+            TimelineView(.animation(paused: !moving || reduceMotion)) { context in
+                let step = Int(context.date.timeIntervalSinceReferenceDate * 6) % 5
+                HStack(spacing: 9) {
+                    ForEach(0..<5, id: \.self) { index in
+                        Circle().fill(Theme.ink).frame(width: 9, height: 9)
+                            .opacity(moving && index == step ? 1 : 0.22)
                     }
                 }
-                .card(padding: 14)
-
-                Toggle(isOn: $alwaysAccept) {
-                    Text("Always accept from \(request.senderName)")
-                        .font(.subheadline.weight(.medium))
-                }
-                .tint(Theme.ink)
-                .padding(.horizontal, 4)
-
-                if wifi.isOnWiFi, request.totalBytes > 500_000_000 {
-                    Label("Tip: disconnect Wi‑Fi in Control Center for more speed.", systemImage: "bolt")
-                        .font(.footnote)
-                        .foregroundStyle(Theme.muted)
-                }
-
-                Spacer(minLength: 0)
-
-                VStack(spacing: 10) {
-                    Button("Accept") { center.acceptIncoming(alwaysAccept: alwaysAccept) }
-                        .buttonStyle(PrimaryButtonStyle())
-                    Button("Decline") { center.declineIncoming() }
-                        .buttonStyle(SecondaryButtonStyle())
-                }
-                .padding(.bottom, 8)
             }
-            .padding(.horizontal, 24)
-            .presentationDetents([.large])
-        } else {
-            Color.clear
+            person(to)
         }
+        .accessibilityHidden(true)
     }
 
-    private func subtitle(_ request: IncomingRequest) -> String {
-        let action = request.files.count == 1
-            ? String(localized: "wants to send you 1 file")
-            : String(format: String(localized: "wants to send you %d files"), request.files.count)
-        return "\(action) · \(Format.bytes(request.totalBytes))"
+    private func person(_ name: String) -> some View {
+        VStack(spacing: 6) {
+            Avatar(name: name, size: 58)
+            Text(name).font(.system(size: 15, weight: .semibold)).lineLimit(1).frame(maxWidth: 100)
+        }
     }
 }

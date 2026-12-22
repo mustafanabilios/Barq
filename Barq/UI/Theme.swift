@@ -1,206 +1,248 @@
 import SwiftUI
 import UIKit
 
-/// Black & white design system. Light mode: white page, black ink. Dark mode: the inverse.
+/// Black and white. Light mode is black ink on a white page; dark mode is the inverse.
 enum Theme {
     static let page = Color(uiColor: .systemBackground)
     static let card = Color(uiColor: .secondarySystemBackground)
-    static let raised = Color(uiColor: .tertiarySystemBackground)
     static let line = Color(uiColor: .separator)
     static let ink = Color.primary
     static let muted = Color.secondary
-    /// The page color, used for text on top of an ink-filled button.
+    /// Text on top of ink.
     static let inverse = Color(uiColor: .systemBackground)
-
-    static let corner: CGFloat = 18
 }
 
-struct PrimaryButtonStyle: ButtonStyle {
-    var height: CGFloat = 56
-
-    func makeBody(configuration: Configuration) -> some View {
-        PrimaryButtonBody(configuration: configuration, height: height)
-    }
-
-    private struct PrimaryButtonBody: View {
-        let configuration: ButtonStyleConfiguration
-        let height: CGFloat
-        @Environment(\.isEnabled) private var isEnabled
-
-        var body: some View {
-            configuration.label
-                .font(.system(size: 17, weight: .semibold))
-                .foregroundStyle(Theme.inverse)
-                .frame(maxWidth: .infinity, minHeight: height)
-                .background(Theme.ink, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
-                .opacity(isEnabled ? (configuration.isPressed ? 0.75 : 1) : 0.3)
-                .scaleEffect(configuration.isPressed ? 0.98 : 1)
-                .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
-        }
-    }
-}
-
-struct SecondaryButtonStyle: ButtonStyle {
-    var height: CGFloat = 56
-
+struct PressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 17, weight: .semibold))
-            .foregroundStyle(Theme.ink)
-            .frame(maxWidth: .infinity, minHeight: height)
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(Theme.ink, lineWidth: 1.5)
-            )
-            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-            .opacity(configuration.isPressed ? 0.6 : 1)
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+            .opacity(configuration.isPressed ? 0.8 : 1)
+            .animation(.snappy(duration: 0.15), value: configuration.isPressed)
     }
 }
 
-struct CardModifier: ViewModifier {
-    var padding: CGFloat = 18
-
-    func body(content: Content) -> some View {
-        content
-            .padding(padding)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Theme.card, in: RoundedRectangle(cornerRadius: Theme.corner, style: .continuous))
-    }
-}
-
-extension View {
-    func card(padding: CGFloat = 18) -> some View { modifier(CardModifier(padding: padding)) }
-}
-
-struct SectionHeader: View {
+/// The main button of a screen. There is never more than one filled button on a screen.
+struct BigButton: View {
     let title: LocalizedStringKey
+    var symbol: String?
+    var filled = true
+    let action: () -> Void
 
     var body: some View {
-        Text(title)
-            .font(.footnote.weight(.semibold))
-            .foregroundStyle(Theme.muted)
-            .textCase(.uppercase)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 4)
+        Button {
+            Haptics.tap()
+            action()
+        } label: {
+            HStack(spacing: 12) {
+                if let symbol { Image(systemName: symbol).font(.system(size: 22, weight: .bold)) }
+                Text(title)
+                    .font(.system(size: 22, weight: .bold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+            }
+            .foregroundStyle(filled ? Theme.inverse : Theme.ink)
+            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, minHeight: 68)
+            .background {
+                let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+                if filled { shape.fill(Theme.ink) } else { shape.strokeBorder(Theme.ink, lineWidth: 2.5) }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
     }
 }
 
-/// The app mark: a bolt on an ink square.
-struct BarqMark: View {
-    var size: CGFloat = 44
-
-    var body: some View {
-        RoundedRectangle(cornerRadius: size * 0.27, style: .continuous)
-            .fill(Theme.ink)
-            .frame(width: size, height: size)
-            .overlay(
-                Image(systemName: "bolt.fill")
-                    .font(.system(size: size * 0.48, weight: .bold))
-                    .foregroundStyle(Theme.inverse)
-            )
-    }
-}
-
-/// Initial-letter avatar for a device.
-struct DeviceAvatar: View {
-    let name: String
-    var size: CGFloat = 44
+/// A giant picture button that fills the space it is given.
+struct BigTile: View {
+    let title: LocalizedStringKey
+    let symbol: String
     var filled = false
+    let action: () -> Void
+
+    var body: some View {
+        Button {
+            Haptics.tap()
+            action()
+        } label: {
+            VStack(spacing: 14) {
+                Image(systemName: symbol)
+                    .font(.system(size: 76, weight: .bold))
+                    .minimumScaleFactor(0.4)
+                    .frame(maxHeight: 100)
+                Text(title)
+                    .font(.system(size: 36, weight: .heavy))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.5)
+            }
+            .foregroundStyle(filled ? Theme.inverse : Theme.ink)
+            .padding(16)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background {
+                let shape = RoundedRectangle(cornerRadius: 36, style: .continuous)
+                if filled { shape.fill(Theme.ink) } else { shape.strokeBorder(Theme.ink, lineWidth: 3) }
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(PressStyle())
+    }
+}
+
+/// Back button and title at the top of every screen except home.
+struct ScreenHeader: View {
+    let title: Text
+    var backSymbol = "chevron.backward"
+    let back: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            RoundButton(symbol: backSymbol, label: "Back", action: back)
+            title
+                .font(.system(size: 34, weight: .heavy))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+struct RoundButton: View {
+    let symbol: String
+    let label: LocalizedStringKey
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: symbol)
+                .font(.system(size: 19, weight: .bold))
+                .foregroundStyle(Theme.ink)
+                .frame(width: 50, height: 50)
+                .background(Theme.card, in: Circle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel(Text(label))
+    }
+}
+
+/// A phone, drawn as its owner's first letter.
+struct Avatar: View {
+    let name: String
+    var size: CGFloat = 96
 
     var body: some View {
         Circle()
-            .fill(filled ? Theme.ink : Theme.raised)
-            .overlay(Circle().strokeBorder(Theme.line, lineWidth: filled ? 0 : 1))
+            .fill(Theme.ink)
             .frame(width: size, height: size)
-            .overlay(
+            .overlay {
                 Text(String(name.trimmingCharacters(in: .whitespaces).prefix(1)).uppercased())
-                    .font(.system(size: size * 0.42, weight: .semibold))
-                    .foregroundStyle(filled ? Theme.inverse : Theme.ink)
-            )
+                    .font(.system(size: size * 0.46, weight: .heavy, design: .rounded))
+                    .foregroundStyle(Theme.inverse)
+            }
     }
 }
 
-/// Concentric rings that slowly pulse: "this phone is visible".
-struct RadarView: View {
-    var size: CGFloat = 96
-    var active = true
-    @State private var animate = false
+/// Rings that spread out: "looking" or "waiting".
+struct Pulse<Center: View>: View {
+    var size: CGFloat = 260
+    @ViewBuilder var center: Center
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        ZStack {
-            ForEach(0..<3, id: \.self) { index in
-                Circle()
-                    .strokeBorder(Theme.ink.opacity(0.25), lineWidth: 1)
-                    .scaleEffect(animate && active ? 1 : 0.35)
-                    .opacity(animate && active ? 0 : 0.9)
-                    .animation(
-                        active ? .easeOut(duration: 2.4).repeatForever(autoreverses: false).delay(Double(index) * 0.8) : .default,
-                        value: animate
-                    )
+        TimelineView(.animation(paused: reduceMotion)) { context in
+            let time = context.date.timeIntervalSinceReferenceDate / 2.8
+            ZStack {
+                ForEach(0..<3, id: \.self) { index in
+                    let phase = (time + Double(index) / 3).truncatingRemainder(dividingBy: 1)
+                    Circle()
+                        .strokeBorder(Theme.ink.opacity(0.35 * (1 - phase)), lineWidth: 2.5)
+                        .frame(width: size * (0.38 + 0.62 * phase))
+                }
+                center
             }
-            Circle()
-                .fill(Theme.ink)
-                .frame(width: size * 0.42, height: size * 0.42)
-                .overlay(
-                    Image(systemName: "iphone.gen3.radiowaves.left.and.right")
-                        .font(.system(size: size * 0.17, weight: .semibold))
-                        .foregroundStyle(Theme.inverse)
-                )
         }
         .frame(width: size, height: size)
-        .onAppear { animate = true }
+        .accessibilityElement(children: .combine)
     }
 }
 
-/// Monochrome progress ring.
 struct ProgressRing: View {
     let fraction: Double
-    var lineWidth: CGFloat = 10
+    var lineWidth: CGFloat = 20
 
     var body: some View {
         ZStack {
-            Circle().stroke(Theme.line, lineWidth: lineWidth)
+            Circle().stroke(Theme.card, lineWidth: lineWidth)
             Circle()
-                .trim(from: 0, to: max(0.001, fraction))
+                .trim(from: 0, to: max(0.004, fraction))
                 .stroke(Theme.ink, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .animation(.linear(duration: 0.25), value: fraction)
         }
+        .padding(lineWidth / 2)
     }
 }
 
-struct FileRow: View {
-    let name: String
-    let size: Int64
-    var trailing: AnyView? = nil
+struct Pill: View {
+    let text: String
+    var symbol: String?
 
     var body: some View {
-        HStack(spacing: 12) {
-            RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(Theme.raised)
-                .frame(width: 40, height: 40)
-                .overlay(
-                    Image(systemName: FileKind.of(name: name).symbol)
-                        .font(.system(size: 16, weight: .medium))
-                        .foregroundStyle(Theme.ink)
-                )
-            VStack(alignment: .leading, spacing: 2) {
-                Text(name)
-                    .font(.subheadline.weight(.medium))
-                    .lineLimit(1)
-                    .truncationMode(.middle)
-                Text(Format.bytes(size))
-                    .font(.caption)
-                    .foregroundStyle(Theme.muted)
-            }
-            Spacer(minLength: 8)
-            if let trailing { trailing }
+        HStack(spacing: 8) {
+            if let symbol { Image(systemName: symbol) }
+            Text(text).lineLimit(1).minimumScaleFactor(0.7)
+        }
+        .font(.system(size: 17, weight: .semibold))
+        .padding(.horizontal, 16)
+        .padding(.vertical, 10)
+        .background(Theme.card, in: Capsule())
+    }
+}
+
+/// One line of help, big enough to read, with a picture.
+struct Hint: View {
+    let symbol: String
+    let text: Text
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Image(systemName: symbol)
+                .font(.system(size: 22, weight: .bold))
+                .foregroundStyle(Theme.inverse)
+                .frame(width: 48, height: 48)
+                .background(Theme.ink, in: Circle())
+            text
+                .font(.system(size: 17, weight: .semibold))
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+        }
+        .padding(14)
+        .background(Theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+}
+
+struct LocalNetworkWarning: View {
+    var body: some View {
+        VStack(spacing: 14) {
+            Hint(symbol: "exclamationmark", text: Text("Barq can’t see other phones. Open Settings and turn on Local Network."))
+            BigButton(title: "Open Settings", symbol: "gear") { openAppSettings() }
         }
     }
 }
 
+@MainActor func openAppSettings() {
+    if let url = URL(string: UIApplication.openSettingsURLString) { UIApplication.shared.open(url) }
+}
+
+@MainActor func openReceivedFolder() {
+    let path = FileStore.receivedFolder.path
+    if let url = URL(string: "shareddocuments://" + (path.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? path)) {
+        UIApplication.shared.open(url)
+    }
+}
+
+@MainActor func openPhotos() {
+    if let url = URL(string: "photos-redirect://") { UIApplication.shared.open(url) }
+}
+
 enum Haptics {
-    static func tap() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
+    static func tap() { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
 }

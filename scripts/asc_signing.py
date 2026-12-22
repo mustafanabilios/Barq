@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepares App Store signing through the App Store Connect API.
 
-1. Registers the bundle ID if it doesn't exist yet.
+1. Registers the bundle ID if it doesn't exist yet, and turns on the Hotspot capability.
 2. Finds the distribution certificate that matches the imported .p12 (by serial number).
 3. Creates a fresh App Store provisioning profile for that bundle ID + certificate.
 4. Checks that the app record exists in App Store Connect.
@@ -84,6 +84,16 @@ if bundle is None:
         "identifier": BUNDLE_ID, "name": "Barq", "platform": "IOS"}}})["data"]
 bundle_id = bundle["id"]
 print(f"Bundle ID ready: {BUNDLE_ID} ({bundle_id})")
+
+# Joining the Android's network needs the Hotspot Configuration capability on the bundle ID.
+enabled = {c["attributes"]["capabilityType"] for c in api("GET", f"/v1/bundleIds/{bundle_id}/bundleIdCapabilities").get("data", [])}
+if "HOT_SPOT" not in enabled:
+    api("POST", "/v1/bundleIdCapabilities", body={"data": {
+        "type": "bundleIdCapabilities",
+        "attributes": {"capabilityType": "HOT_SPOT", "settings": []},
+        "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle_id}}},
+    }})
+    print("Turned on the Hotspot capability")
 
 # 2. Certificate
 certs = api("GET", "/v1/certificates", params={"limit": 200})

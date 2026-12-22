@@ -10,7 +10,7 @@ SMALL=$(xcrun simctl list devices available | grep -E "iPhone SE" | head -1 | gr
 shoot() { # device, language, screen, name
   xcrun simctl terminate "$1" $ID 2>/dev/null || true
   xcrun simctl launch "$1" $ID -demo "$3" -AppleLanguages "($2)" -AppleLocale "$2" > /dev/null
-  sleep 2.5
+  sleep "${WAIT:-2.5}"
   xcrun simctl io "$1" screenshot --type=png "$RAW/$4.png" > /dev/null 2>&1
   sips -Z 1000 -s format jpeg -s formatOptions 70 "$RAW/$4.png" --out "$OUT/$4.jpg" > /dev/null
 }
@@ -31,6 +31,7 @@ xcrun simctl ui "$DEV" appearance dark
 for s in home progress; do shoot "$DEV" ar $s "dark-$s"; done
 if [ -n "$SMALL" ]; then
   boot "$SMALL"
-  for s in home who getapp linked hint done scan; do shoot "$SMALL" ar $s "small-$s"; done
+  WAIT=5
+  for s in home linked who getapp hint done failed scan; do shoot "$SMALL" ar $s "small-$s"; done
 fi
 echo "$(ls "$OUT" | wc -l) screenshots"

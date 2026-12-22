@@ -4,12 +4,17 @@ import UIKit
 /// Black and white. Light mode is black ink on a white page; dark mode is the inverse.
 enum Theme {
     static let page = Color(uiColor: .systemBackground)
-    static let card = Color(uiColor: .secondarySystemBackground)
+    /// A plain gray. The system one has a blue tint.
+    static let card = Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(white: 0.12, alpha: 1) : UIColor(white: 0.95, alpha: 1) })
     static let line = Color(uiColor: .separator)
     static let ink = Color.primary
     static let muted = Color.secondary
     /// Text on top of ink.
     static let inverse = Color(uiColor: .systemBackground)
+
+    /// iPhone SE and mini sizes: everything gets a bit smaller so each screen fits without scrolling.
+    @MainActor static let isSmall = UIScreen.main.bounds.height < 700
+    @MainActor static func size(_ normal: CGFloat) -> CGFloat { isSmall ? (normal * 0.76).rounded() : normal }
 }
 
 struct PressStyle: ButtonStyle {
@@ -42,7 +47,7 @@ struct BigButton: View {
             }
             .foregroundStyle(filled ? Theme.inverse : Theme.ink)
             .padding(.horizontal, 16)
-            .frame(maxWidth: .infinity, minHeight: 68)
+            .frame(maxWidth: .infinity, minHeight: Theme.isSmall ? 56 : 68)
             .background {
                 let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
                 if filled { shape.fill(Theme.ink) } else { shape.strokeBorder(Theme.ink, lineWidth: 2.5) }
@@ -95,10 +100,10 @@ struct ScreenHeader: View {
     let back: () -> Void
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
+        VStack(alignment: .leading, spacing: Theme.isSmall ? 8 : 16) {
             RoundButton(symbol: backSymbol, label: "Back", action: back)
             title
-                .font(.system(size: 34, weight: .heavy))
+                .font(.system(size: Theme.size(34), weight: .heavy))
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -178,6 +183,8 @@ struct ProgressRing: View {
                 .animation(.linear(duration: 0.25), value: fraction)
         }
         .padding(lineWidth / 2)
+        // Always fills clockwise from the top, in Arabic too.
+        .environment(\.layoutDirection, .leftToRight)
     }
 }
 

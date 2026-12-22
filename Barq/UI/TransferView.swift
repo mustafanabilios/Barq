@@ -8,7 +8,7 @@ struct TransferView: View {
     @ObservedObject private var settings = AppSettings.shared
 
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: Theme.isSmall ? 12 : 20) {
             if let transfer = center.active {
                 PhonePair(from: transfer.direction == .sent ? settings.displayName : transfer.peerName,
                           to: transfer.direction == .sent ? transfer.peerName : settings.displayName,
@@ -29,7 +29,7 @@ struct TransferView: View {
     private func middle(_ transfer: ActiveTransfer) -> some View {
         switch transfer.phase {
         case .waiting:
-            Pulse(size: 260) { Avatar(name: transfer.peerName, size: 120) }
+            Pulse(size: Theme.size(260)) { Avatar(name: transfer.peerName, size: Theme.size(120)) }
             Text("Waiting for \(transfer.peerName) to say yes")
                 .font(.system(size: 26, weight: .heavy))
                 .multilineTextAlignment(.center)
@@ -40,12 +40,15 @@ struct TransferView: View {
                     Text("\(Int(transfer.fraction * 100))%")
                         .font(.system(size: 70, weight: .heavy, design: .rounded))
                         .monospacedDigit()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.4)
                     Text(Format.speed(transfer.speed))
                         .font(.system(size: 20, weight: .bold))
                         .monospacedDigit()
                         .foregroundStyle(Theme.muted)
                         .opacity(transfer.reconnecting || transfer.isSaving ? 0 : 1)
                 }
+                .padding(.horizontal, 44)
             }
             .frame(maxWidth: 290, maxHeight: 290)
             .opacity(transfer.reconnecting ? 0.35 : 1)
@@ -67,17 +70,17 @@ struct TransferView: View {
             }
         case .done:
             Image(systemName: "checkmark")
-                .font(.system(size: 92, weight: .heavy))
+                .font(.system(size: Theme.size(92), weight: .heavy))
                 .foregroundStyle(Theme.inverse)
-                .frame(width: 190, height: 190)
+                .frame(width: Theme.size(190), height: Theme.size(190))
                 .background(Theme.ink, in: Circle())
-            Text("Done!").font(.system(size: 44, weight: .heavy))
+            Text("Done!").font(.system(size: Theme.size(44), weight: .heavy))
             Pill(text: Format.summary(count: transfer.fileCount, bytes: transfer.totalBytes, allMedia: false)
                  + " · " + Format.speed(transfer.averageSpeed))
         case .failed(let message):
             Image(systemName: "exclamationmark")
                 .font(.system(size: 80, weight: .heavy))
-                .frame(width: 170, height: 170)
+                .frame(width: Theme.size(170), height: Theme.size(170))
                 .background(Circle().strokeBorder(Theme.ink, lineWidth: 6))
             Text(message)
                 .font(.system(size: 24, weight: .bold))
@@ -169,7 +172,7 @@ private struct PhonePair: View {
 
     private func person(_ name: String) -> some View {
         VStack(spacing: 6) {
-            Avatar(name: name, size: 58)
+            Avatar(name: name, size: Theme.size(58))
             Text(name).font(.system(size: 15, weight: .semibold)).lineLimit(1).frame(maxWidth: 100)
         }
     }

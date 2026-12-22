@@ -7,8 +7,6 @@ on:
         description: "Build number (leave empty to use the next one automatically)"
         required: false
         default: ""
-  push:
-    tags: ["v*"]
 
 permissions:
   contents: write
@@ -152,7 +150,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           STATUS: ${{ job.status }}
         run: |
-          REPORT="$RUNNER_TEMP/testflight-report.txt"
+          R="$RUNNER_TEMP/report"; mkdir -p "$R"
           {
             echo "commit: $GITHUB_SHA"
             echo "status: $STATUS"
@@ -164,5 +162,52 @@ jobs:
               grep -E "error:|Error|ERROR|warning: .*provision" "$L" | sort -u | head -80 || true
               tail -40 "$L"
             done
-          } > "$REPORT"
-          scripts/publish_log.sh "$REPORT" testflight.txt "testflight ${GITHUB_SHA::7}: $STATUS"
+          } > "$R/testflight.txt"
+          scripts/publish_log.sh "$R" "testflight ${GITHUB_SHA::7}: $STATUS"
+
+  # The Android app, published where the iPhone app's "Get Barq on the Android" code points.
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+
+      - name: Build
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          set -o pipefail
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/barq.p12"
+            export ANDROID_KEYSTORE_FILE="$RUNNER_TEMP/barq.p12"
+            echo "SIGNED=yes" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No ANDROID_KEYSTORE_B64 secret: using a throwaway key. It installs, but the next version won't install over it."
+          fi
+          export BUILD_NUMBER=$((GITHUB_RUN_NUMBER + 100))
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> "$GITHUB_ENV"
+          cd android
+          gradle --no-daemon assembleRelease 2>&1 | tee "$RUNNER_TEMP/android.log" | tail -30
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/barq.apk"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "android-$BUILD_NUMBER" "$RUNNER_TEMP/barq.apk" --target "$GITHUB_SHA" --latest \
+            --title "Barq for Android 1.1 ($BUILD_NUMBER)" --notes "Open barq.apk on the Android phone and tap Install."
+
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATUS: ${{ job.status }}
+        run: |
+          R="$RUNNER_TEMP/report"; mkdir -p "$R"; touch "$RUNNER_TEMP/android.log"
+          { echo "commit: $GITHUB_SHA"; echo "status: $STATUS"; echo "build number: ${BUILD_NUMBER:-?}"; echo "own key: ${SIGNED:-no}"; tail -60 "$RUNNER_TEMP/android.log"; } > "$R/android-release.txt"
+          scripts/publish_log.sh "$R" "android release ${GITHUB_SHA::7}: $STATUS"

@@ -81,8 +81,8 @@ struct SendWhoView: View {
                 LocalNetworkWarning()
             } else if peers.peers.isEmpty {
                 Spacer(minLength: 0)
-                Pulse(size: 250) {
-                    Image(systemName: "iphone.gen3").font(.system(size: 64, weight: .semibold))
+                Pulse(size: Theme.size(250)) {
+                    Image(systemName: "iphone.gen3").font(.system(size: Theme.size(64), weight: .semibold))
                 }
                 Text("On the other iPhone, open Barq and tap Receive")
                     .font(.system(size: 22, weight: .bold))
@@ -131,7 +131,7 @@ struct ReceiveView: View {
             if peers.localNetworkDenied {
                 LocalNetworkWarning()
             } else {
-                Pulse(size: 290) { Avatar(name: settings.displayName, size: 116) }
+                Pulse(size: Theme.size(290)) { Avatar(name: settings.displayName, size: Theme.size(116)) }
                 Text(settings.displayName).font(.system(size: 26, weight: .heavy)).lineLimit(1)
                 Text("On the other iPhone, tap Send")
                     .font(.system(size: 22, weight: .bold))
@@ -153,7 +153,7 @@ struct IncomingView: View {
     var body: some View {
         VStack(spacing: 22) {
             Spacer()
-            Avatar(name: request.senderName, size: 150)
+            Avatar(name: request.senderName, size: Theme.size(150))
             Text(request.senderName).font(.system(size: 34, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
             Text("wants to send you").font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.muted)
             Pill(text: Format.summary(count: request.files.count, bytes: request.totalBytes,

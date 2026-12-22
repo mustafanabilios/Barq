@@ -62,7 +62,7 @@ struct AndroidView: View {
     private var joining: some View {
         ScreenHeader(title: Text("Connecting…"), backSymbol: "xmark") { flow.goHome() }
         Spacer()
-        Pulse(size: 280) { Avatar(name: link.name, size: 120) }
+        Pulse(size: Theme.size(280)) { Avatar(name: link.name, size: Theme.size(120)) }
         Text(link.name).font(.system(size: 26, weight: .heavy)).lineLimit(1)
         Spacer()
         Hint(symbol: "hand.tap", text: Text("If the iPhone asks, tap Join."))
@@ -84,10 +84,10 @@ struct GetAndroidAppView: View {
     @EnvironmentObject private var flow: Flow
 
     var body: some View {
-        VStack(spacing: 18) {
+        VStack(spacing: Theme.isSmall ? 10 : 18) {
             ScreenHeader(title: Text("Get Barq on the Android")) { flow.go(.android) }
             Spacer(minLength: 0)
-            QRCard(text: AppLinks.androidApp)
+            QRCard(text: AppLinks.androidApp, size: Theme.size(230))
             VStack(alignment: .leading, spacing: 14) {
                 step(1, Text("Point the Android’s camera here"))
                 step(2, Text("Open the file and tap Install"))
@@ -108,7 +108,7 @@ struct GetAndroidAppView: View {
             Text("\(number)")
                 .font(.system(size: 20, weight: .heavy, design: .rounded))
                 .foregroundStyle(Theme.inverse)
-                .frame(width: 40, height: 40)
+                .frame(width: Theme.size(40), height: Theme.size(40))
                 .background(Theme.ink, in: Circle())
             text.font(.system(size: 20, weight: .bold)).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)

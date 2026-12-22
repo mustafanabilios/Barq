@@ -107,11 +107,11 @@ enum Format {
     }
 
     static func speed(_ bytesPerSecond: Double) -> String {
-        guard bytesPerSecond.isFinite, bytesPerSecond > 0 else { return "0 MB/s" }
-        let mb = bytesPerSecond / 1_000_000
-        if mb >= 100 { return String(format: "%.0f MB/s", mb) }
-        if mb >= 1 { return String(format: "%.1f MB/s", mb) }
-        return String(format: "%.0f KB/s", bytesPerSecond / 1_000)
+        let value = bytesPerSecond.isFinite ? max(0, bytesPerSecond) : 0
+        let mb = value / 1_000_000
+        let text = mb >= 100 ? String(format: "%.0f MB/s", mb) : mb >= 1 ? String(format: "%.1f MB/s", mb) : String(format: "%.0f KB/s", value / 1_000)
+        // Keep number and unit in this order inside Arabic text.
+        return "\u{2066}" + text + "\u{2069}"
     }
 
     /// "12 photos · 340 MB", or "3 files · 20 MB" when it isn't all photos and videos.

@@ -1,0 +1,26 @@
+Barq moves files between two phones that are next to each other. No account or sign-in is needed.
+
+TEST WITH ONE IPHONE AND ANY COMPUTER (about 1 minute)
+1. Connect the iPhone and the computer to the same Wi-Fi network.
+2. Open Barq, type any name and tap Start.
+3. Tap Send, tap Photos and choose one or more photos.
+4. Tap "It's an Android phone", then "No app? Use the browser". Allow Local Network if iOS asks.
+5. In the computer's browser, type the address shown under the code (for example 192.168.1.5:8080/4821).
+6. On the iPhone, tap Yes. The photos appear in the browser. "Choose files" in the browser sends files back to the iPhone.
+This needs a Wi-Fi network that lets its devices reach each other. Some guest and office networks block that.
+
+TEST WITH TWO IPHONES
+1. Open Barq on both, with Wi-Fi turned on. On iPhone A tap Receive.
+2. On iPhone B tap Send, choose photos, then tap iPhone A's name.
+3. On iPhone A tap "Yes, get it".
+
+WHY THE APP MENTIONS ANDROID (guideline 2.3.10)
+Sending files between an iPhone and an Android phone is a working, interactive feature of the app. The iPhone scans a code on the Android's screen, both phones connect directly, and files can be sent both ways. The word is only used to explain this feature. The app does not offer or link to Android software inside its own screens, and it works without any other app: two iPhones need only Barq, and any other device can use its browser. When an Android phone opens the browser page, that page shows it a link to our website, where Barq for Android is available.
+
+PERMISSIONS
+- Local Network: finds nearby phones and sends files to them.
+- Camera: only reads the code on the other phone's screen.
+- Add to Photos: saves received photos and videos.
+- Hotspot Configuration: joins the temporary Wi-Fi network created by the Android phone for the transfer. iOS asks the user first.
+
+The app collects no data and uses no server.

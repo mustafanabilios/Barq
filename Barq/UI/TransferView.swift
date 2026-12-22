@@ -64,6 +64,7 @@ struct TransferView: View {
                 }
             }
             .font(.system(size: 26, weight: .heavy))
+            .multilineTextAlignment(.center)
             if transfer.suggestLeavingWiFi {
                 Hint(symbol: "wifi", text: Text("Want it faster? Swipe down from the top corner and tap the blue Wi‑Fi button."))
                     .transition(.opacity)

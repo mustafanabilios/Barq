@@ -31,7 +31,7 @@ The same protocol runs in Swift (`Barq/Core/WireProtocol.swift`) and in Java (`a
 | `Barq/Engine` | nearby iPhones (`PeerService`), the Android link, send/receive sessions, `TransferCenter`, background work |
 | `Barq/Web` | HTTP server for the browser fallback |
 | `Barq/UI` | SwiftUI screens and the theme |
-| `Barq/Resources` | browser page, assets, privacy manifest, `en`/`ar` strings |
+| `Barq/Resources` | browser page, assets, privacy manifest, strings in 12 languages |
 | `android/` | the Android app. `engine/` is plain Java with no Android code in it, so it also runs in tests |
 | `interop/` | transfers between the real Swift engine and the real Java engine, including cut connections |
 | `project.yml` | XcodeGen spec. The Xcode project is generated in CI |
@@ -42,7 +42,7 @@ Reports and screenshots go to the `ci-logs` branch.
 
 - `iphone` builds the app, runs the engine tests and takes screenshots of every screen.
 - `android` builds the app and sends files through it on an emulator.
-- `testflight` runs only from **Actions › testflight › Run workflow**. It uploads the iPhone app to TestFlight and publishes `barq.apk` as the latest GitHub release, which is where the "Get Barq on the Android" code in the iPhone app points.
+- `testflight` runs only from **Actions › testflight › Run workflow**. It uploads the iPhone app to TestFlight and publishes `barq.apk` as the latest GitHub release, which is where https://mustafanabilios.github.io/Barq/android.html points.
 
 These tests can't measure radio speed. That needs two real phones.
 
@@ -51,8 +51,11 @@ Repository secrets:
 - iPhone: `DIST_P12_B64`, `P12_PASSWORD`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_PRIVATE_KEY`
 - Android: `ANDROID_KEYSTORE_B64`, `ANDROID_KEYSTORE_PASSWORD`. Without them the APK still installs, but each new version needs the old one removed first.
 
-## Before the App Store
+## App Store
 
-- Publish the Android app on Google Play and change `AppLinks.androidApp` to that page.
-- Don't use the word "AirDrop" in the name, subtitle, keywords or screenshots.
-- Export compliance: `ITSAppUsesNonExemptEncryption = NO`.
+- `store/listing.json` has the texts in 12 languages, `store/screenshots` the pictures and `store/review_notes.txt` the notes for the reviewer.
+- `docs/` is the website (privacy policy, help, Android app). It needs GitHub Pages: Settings › Pages › Deploy from a branch › `main`, `/docs`.
+- **Actions › appstore › Run workflow** fills in the App Store page from those files. It replaces the texts and screenshots of these 12 languages and never submits the app.
+- `python3 scripts/appstore.py --check` checks Apple's length and size limits.
+- The iPhone app doesn't link to the Android app. Only the browser page does, and only on an Android phone.
+- Don't use the word "AirDrop" in the texts or pictures.

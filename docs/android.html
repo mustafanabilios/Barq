@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Barq for Android</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6z"/></svg><span>Barq</span></a><button id="lang" type="button">العربية</button></nav>
+<main lang="en" dir="ltr">
+<h1>Barq for Android</h1>
+<p>For Android 10 and newer.</p>
+<a class="btn" href="https://github.com/mustafanabilios/Barq/releases/latest/download/barq.apk">Get barq.apk</a>
+<ol><li>Open barq.apk and tap Install. If Android asks, allow your browser to install apps.</li><li>Open Barq. It shows a code.</li><li>On the iPhone, open Barq, tap Send or Receive, then the Android button, and scan the code.</li></ol>
+</main>
+<main lang="ar" dir="rtl">
+<h1>برق للأندرويد</h1>
+<p>لأندرويد 10 وما بعده.</p>
+<a class="btn" href="https://github.com/mustafanabilios/Barq/releases/latest/download/barq.apk">احصل على barq.apk</a>
+<ol><li>افتح barq.apk واضغط «تثبيت». إذا سألك أندرويد، فاسمح للمتصفح بتثبيت التطبيقات.</li><li>افتح برق، وسيظهر لك رمز.</li><li>على الآيفون: افتح برق، اضغط «إرسال» أو «استقبال»، ثم زر الأندرويد، وامسح الرمز.</li></ol>
+</main>
+<footer><a href="support.html">Help · المساعدة</a><a href="privacy.html">Privacy · الخصوصية</a></footer>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,b=document.getElementById("lang");
+  function set(ar){root.classList.toggle("ar",ar);b.textContent=ar?"English":"العربية";}
+  set(location.hash==="#ar"||(location.hash!=="#en"&&/^ar/i.test(navigator.language||"")));
+  b.onclick=function(){set(!root.classList.contains("ar"));};
+})();
+</script>
+</body>
+</html>

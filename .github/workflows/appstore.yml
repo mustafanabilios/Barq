@@ -1,0 +1,49 @@
+name: appstore
+
+# Fills in the App Store page. Run it by hand, after `testflight`. It never submits the app.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: appstore
+
+jobs:
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Privacy and help pages are online
+        run: |
+          for page in privacy support android; do
+            code=$(curl -sL -o /dev/null -w '%{http_code}' "https://mustafanabilios.github.io/Barq/$page.html")
+            if [ "$code" != 200 ]; then
+              echo "::error::$page.html is not online ($code). Turn on GitHub Pages: Settings > Pages > Deploy from a branch > main, /docs"
+              exit 1
+            fi
+          done
+
+      - name: Fill in the page
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          BUNDLE_ID: com.mustafanabil.barq
+        run: |
+          set -o pipefail
+          pip install --quiet "pyjwt[crypto]"
+          python3 -u scripts/appstore.py 2>&1 | tee "$RUNNER_TEMP/page.log"
+
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATUS: ${{ job.status }}
+        run: |
+          R="$RUNNER_TEMP/report"; mkdir -p "$R"; touch "$RUNNER_TEMP/page.log"
+          { echo "commit: $GITHUB_SHA"; echo "status: $STATUS"; tail -150 "$RUNNER_TEMP/page.log"; } > "$R/appstore.txt"
+          scripts/publish_log.sh "$R" "appstore ${GITHUB_SHA::7}: $STATUS"

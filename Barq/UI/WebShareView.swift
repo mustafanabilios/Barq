@@ -46,6 +46,7 @@ struct WebShareView: View {
                         QRCard(text: web.url?.absoluteString)
                         (web.clients.isEmpty ? Text("Scan with the other phone") : Text("Connected"))
                             .font(.system(size: 22, weight: .bold))
+                            .multilineTextAlignment(.center)
                         if web.clients.isEmpty, let typed = web.typedAddress {
                             VStack(spacing: 6) {
                                 Text("Or type this in the browser")

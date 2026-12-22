@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Barq Help</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 13.5h6.5L9.5 22 20 9.5h-6.6z"/></svg><span>Barq</span></a><button id="lang" type="button">العربية</button></nav>
+<main lang="en" dir="ltr">
+<h1>Help</h1>
+<h2>The phones don't find each other</h2>
+<ul><li>Keep them close, with Wi‑Fi turned on. You don't need to join a network.</li><li>On the other iPhone, open Barq and tap Receive.</li><li>On both iPhones, open Settings, then Barq, and turn on Local Network.</li></ul>
+<h2>The transfer is slow</h2>
+<ul><li>Between two iPhones: swipe down from the top corner and tap the blue Wi‑Fi button. The iPhone leaves the network, but Wi‑Fi stays on.</li><li>With an Android: disconnect the Android from its Wi‑Fi network and leave Wi‑Fi on.</li></ul>
+<h2>Where are my files?</h2>
+<p>Photos and videos go to your Photos app. Everything else is in the Files app, in the Barq folder. In Barq, open Settings and tap Open received files.</p>
+<h2>The Android doesn't have Barq</h2>
+<p>Put both phones on the same Wi‑Fi. In Barq, tap the Android button, then tap Use the browser. Or <a href="android.html">install Barq on the Android</a>.</p>
+<h2>Contact</h2>
+<p>Tell us what happened and which phones you used: <a href="https://github.com/mustafanabilios/Barq/issues/new">send a message</a>. Messages there are public, so leave out private details.</p>
+</main>
+<main lang="ar" dir="rtl">
+<h1>المساعدة</h1>
+<h2>الهاتفان لا يجدان بعضهما</h2>
+<ul><li>قرّبهما وأبقِ الواي فاي مفعّلًا. لا حاجة للاتصال بأي شبكة.</li><li>في الآيفون الآخر، افتح برق واضغط «استقبال».</li><li>في كل آيفون، افتح الإعدادات ثم برق، وفعّل «الشبكة المحلية».</li></ul>
+<h2>النقل بطيء</h2>
+<ul><li>بين جهازي آيفون: اسحب من زاوية الشاشة العلوية إلى الأسفل واضغط زر الواي فاي الأزرق. يخرج الآيفون من الشبكة ويبقى الواي فاي مفعّلًا.</li><li>مع أندرويد: اقطع اتصال الأندرويد بشبكة الواي فاي، وأبقِ الواي فاي نفسه مفعّلًا.</li></ul>
+<h2>أين ملفاتي؟</h2>
+<p>الصور والفيديو في تطبيق الصور. وباقي الملفات في تطبيق «الملفات» داخل مجلد برق. ومن برق نفسه: افتح الإعدادات واضغط «افتح الملفات المستلمة».</p>
+<h2>الأندرويد ليس عليه برق</h2>
+<p>ضع الهاتفين على نفس شبكة الواي فاي. في برق اضغط زر الأندرويد، ثم «استخدم المتصفح». أو <a href="android.html">ثبّت برق على الأندرويد</a>.</p>
+<h2>تواصل معنا</h2>
+<p>احكِ لنا ما حدث وما نوع الهاتفين: <a href="https://github.com/mustafanabilios/Barq/issues/new">أرسل رسالة</a>. الرسائل هناك علنية، فلا تكتب فيها معلومات خاصة.</p>
+</main>
+<footer><a href="support.html">Help · المساعدة</a><a href="privacy.html">Privacy · الخصوصية</a></footer>
+</div>
+<script>
+(function(){
+  var root=document.documentElement,b=document.getElementById("lang");
+  function set(ar){root.classList.toggle("ar",ar);b.textContent=ar?"English":"العربية";}
+  set(location.hash==="#ar"||(location.hash!=="#en"&&/^ar/i.test(navigator.language||"")));
+  b.onclick=function(){set(!root.classList.contains("ar"));};
+})();
+</script>
+</body>
+</html>

@@ -1,20 +1,19 @@
-commit: 6e9773081a730324b6cd12fd2eafd9734ab7f851
+commit: 8368df648e008a47ac8bd23510f9e74a74eb01be
 status: success
-build number: 2
+build number: 3
 
 ---- step ----
 Bundle ID ready: com.mustafanabil.barq (6TM6UGXU6A)
-Turned on the Hotspot capability
 Certificate: Apple Distribution: Mustafa Nabil (DISTRIBUTION)
 Profile created: Barq App Store CI
 App record: Barq- fast file transfer (6846672956)
-Highest uploaded build: 1; this build: 2
+Highest uploaded build: 2; this build: 3
 
 ---- archive ----
     cd /Users/runner/work/Barq/Barq
     /Applications/Xcode_26.3.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/appintentsnltrainingprocessor --infoplist-path /Users/runner/Library/Developer/Xcode/DerivedData/Barq-fqevnwshbjprwaglmktpyjajured/Build/Intermediates.noindex/ArchiveIntermediates/Barq/InstallationBuildProductsLocation/Applications/Barq.app/Info.plist --temp-dir-path /Users/runner/Library/Developer/Xcode/DerivedData/Barq-fqevnwshbjprwaglmktpyjajured/Build/Intermediates.noindex/ArchiveIntermediates/Barq/IntermediateBuildFilesPath/Barq.build/Release-iphoneos/Barq.build/ssu --bundle-id com.mustafanabil.barq --product-path /Users/runner/Library/Developer/Xcode/DerivedData/Barq-fqevnwshbjprwaglmktpyjajured/Build/Intermediates.noindex/ArchiveIntermediates/Barq/InstallationBuildProductsLocation/Applications/Barq.app --extracted-metadata-path /Users/runner/Library/Developer/Xcode/DerivedData/Barq-fqevnwshbjprwaglmktpyjajured/Build/Intermediates.noindex/ArchiveIntermediates/Barq/InstallationBuildProductsLocation/Applications/Barq.app/Metadata.appintents --deployment-postprocessing --metadata-file-list /Users/runner/Library/Developer/Xcode/DerivedData/Barq-fqevnwshbjprwaglmktpyjajured/Build/Intermediates.noindex/ArchiveIntermediates/Barq/IntermediateBuildFilesPath/Barq.build/Release-iphoneos/Barq.build/Barq.DependencyMetadataFileList --archive-ssu-assets
-2026-12-22 12:01:58.189 appintentsnltrainingprocessor[2821:11856] Parsing options for appintentsnltrainingprocessor
-2026-12-22 12:01:58.191 appintentsnltrainingprocessor[2821:11856] No AppShortcuts found - Skipping.
+2026-12-22 18:53:34.317 appintentsnltrainingprocessor[3030:12153] Parsing options for appintentsnltrainingprocessor
+2026-12-22 18:53:34.320 appintentsnltrainingprocessor[3030:12153] No AppShortcuts found - Skipping.
 
 Strip /Users/runner/Library/Developer/Xcode/DerivedData/Barq-fqevnwshbjprwaglmktpyjajured/Build/Intermediates.noindex/ArchiveIntermediates/Barq/InstallationBuildProductsLocation/Applications/Barq.app/Barq (in target 'Barq' from project 'Barq')
     cd /Users/runner/work/Barq/Barq
@@ -33,7 +32,7 @@ CodeSign /Users/runner/Library/Developer/Xcode/DerivedData/Barq-fqevnwshbjprwagl
     
     Signing Identity:     "Apple Distribution: Mustafa Nabil (6725Y7P8X6)"
     Provisioning Profile: "Barq App Store CI"
-                          (873b0a1a-001e-46d4-b6e4-a8b0a8dba70b)
+                          (6904eaa4-caa4-4225-bf86-ae56bfa5e1b4)
     
     /usr/bin/codesign --force --sign BA5F66944970CA31B345FFEA2801E42F99B4D205 --entitlements /Users/runner/Library/Developer/Xcode/DerivedData/Barq-fqevnwshbjprwaglmktpyjajured/Build/Intermediates.noindex/ArchiveIntermediates/Barq/IntermediateBuildFilesPath/Barq.build/Release-iphoneos/Barq.build/Barq.app.xcent --generate-entitlement-der /Users/runner/Library/Developer/Xcode/DerivedData/Barq-fqevnwshbjprwaglmktpyjajured/Build/Intermediates.noindex/ArchiveIntermediates/Barq/InstallationBuildProductsLocation/Applications/Barq.app
 
@@ -53,7 +52,7 @@ Touch /Users/runner/Library/Developer/Xcode/DerivedData/Barq-fqevnwshbjprwaglmkt
 
 
 ---- export ----
-2026-12-22 12:02:02.411 xcodebuild[2909:12103] [MT] IDEDistribution: -[IDEDistributionLogging _createLoggingBundleAtPath:]: Created bundle at path "/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/Barq_2026-12-22_12-02-02.408.xcdistributionlogs".
+2026-12-22 18:53:36.892 xcodebuild[3040:12192] [MT] IDEDistribution: -[IDEDistributionLogging _createLoggingBundleAtPath:]: Created bundle at path "/var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/Barq_2026-12-22_18-53-36.889.xcdistributionlogs".
 Exported Barq to: /Users/runner/work/_temp/export
 ** EXPORT SUCCEEDED **
 
@@ -61,13 +60,13 @@ Exported Barq to: /Users/runner/work/_temp/export
 ---- upload ----
 Running altool at path '/Applications/Xcode_26.3.app/Contents/SharedFrameworks/ContentDelivery.framework/Resources/altool'...
 
-2026-12-22 12:02:37.504  INFO: [ContentDelivery.Uploader.60000040C040] 
+2026-12-22 18:54:10.403  INFO: [ContentDelivery.Uploader.600003B244C0] 
 ==========================================
 UPLOAD SUCCEEDED with no errors, 1 warning
-Delivery UUID: bfa5e2bd-c52c-452f-ad9c-f167c6042e0c
-Transferred 902390 bytes in 0.015 seconds (58.5MB/s, 468.227Mbps)
+Delivery UUID: a73a4bae-d5be-4cff-b1a8-6fe75056daa6
+Transferred 951503 bytes in 0.021 seconds (44.3MB/s, 354.154Mbps)
 ==========================================
-2026-12-22 12:02:37.506  WARN: [altool.60000040C040] SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution. (90725)
+2026-12-22 18:54:10.408  WARN: [altool.600003B244C0] SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution. (90725)
    server_warning : 
       code : 90725
       description : SDK version issue. This app was built with the iOS 26.2 SDK. Starting April 2027, iOS and iPadOS apps must be built with the iOS 27 SDK or later, included in Xcode 27 or later, in order to be uploaded to App Store Connect or submitted for distribution.

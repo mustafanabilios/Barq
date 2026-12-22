@@ -1,0 +1,35 @@
+name: check
+
+# Reads the state of the App Store page and reports what is missing. Changes nothing there.
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ['scripts/review.py', '.github/workflows/check.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the App Store page
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          BUNDLE_ID: com.mustafanabil.barq
+        run: |
+          set -o pipefail
+          pip install --quiet "pyjwt[crypto]"
+          python3 -u scripts/review.py status 2>&1 | tee "$RUNNER_TEMP/check.log"
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R="$RUNNER_TEMP/report"; mkdir -p "$R"; cp "$RUNNER_TEMP/check.log" "$R/check.txt"
+          scripts/publish_log.sh "$R" "check ${GITHUB_SHA::7}"

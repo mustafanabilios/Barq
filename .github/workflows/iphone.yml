@@ -11,6 +11,7 @@ on:
       - 'android/app/src/main/java/com/mustafanabil/barq/engine/**'
       - 'scripts/strings.py'
       - 'scripts/screenshots.sh'
+      - 'scripts/store_shots.sh'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +24,7 @@ concurrency:
 jobs:
   iphone:
     runs-on: macos-15
-    timeout-minutes: 45
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +34,7 @@ jobs:
           [ -n "$X" ] && sudo xcode-select -s "$X"
           xcodebuild -version
 
-      - name: Arabic translations are complete
+      - name: Translations are complete
         run: python3 scripts/strings.py
 
       - name: Build for simulator
@@ -58,6 +59,13 @@ jobs:
           set -o pipefail
           scripts/screenshots.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/shots" 2>&1 | tee "$RUNNER_TEMP/shots.log" | tail -20
 
+      - name: App Store screens
+        if: ${{ !cancelled() && github.ref == 'refs/heads/dev' }}
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          scripts/store_shots.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/store" 2>&1 | tee -a "$RUNNER_TEMP/shots.log" | tail -5
+
       - name: Report
         if: always()
         env:
@@ -74,5 +82,6 @@ jobs:
             echo "---- screenshots ----"; tail -20 "$RUNNER_TEMP/shots.log"
           } > "$R/iphone.txt"
           if [ -d "$RUNNER_TEMP/shots" ]; then cp -R "$RUNNER_TEMP/shots" "$R/iphone"; fi
+          if [ -d "$RUNNER_TEMP/store" ]; then cp -R "$RUNNER_TEMP/store" "$R/store"; fi
           scripts/publish_log.sh "$R" "iphone ${GITHUB_SHA::7}: $STATUS"
 

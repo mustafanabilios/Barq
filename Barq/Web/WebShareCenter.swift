@@ -16,6 +16,8 @@ final class WebShareCenter: ObservableObject {
     @Published private(set) var status: Status = .stopped
     @Published private(set) var address: String?
     @Published private(set) var url: URL?
+    /// Short enough to type on a computer that can't scan.
+    @Published private(set) var typedAddress: String?
     @Published private(set) var offered: [OutgoingFile] = []
     @Published private(set) var uploads: [WebUpload] = []
     @Published private(set) var pending: WebClient?
@@ -69,6 +71,7 @@ final class WebShareCenter: ObservableObject {
         server = nil
         status = .stopped
         url = nil
+        typedAddress = nil
         address = nil
         pending = nil
         clients = []
@@ -89,11 +92,22 @@ final class WebShareCenter: ObservableObject {
             address = best.address
             let portPart = server.port == 80 ? "" : ":\(server.port)"
             url = URL(string: "http://\(best.address)\(portPart)/?k=\(server.token)")
+            typedAddress = "\(best.address)\(portPart)/\(server.code)"
         } else {
             address = nil
             url = nil
+            typedAddress = nil
         }
     }
+
+    #if DEBUG
+    func showDemo() {
+        status = .running
+        address = "192.168.1.5"
+        url = URL(string: "http://192.168.1.5:8080/?k=demo")
+        typedAddress = "192.168.1.5:8080/4821"
+    }
+    #endif
 
     func offer(_ files: [OutgoingFile]) {
         offered.append(contentsOf: files)

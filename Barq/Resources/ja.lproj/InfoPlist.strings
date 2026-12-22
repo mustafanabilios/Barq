@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Barq";
+"NSLocalNetworkUsageDescription" = "近くのスマホを見つけてファイルを直接送るために、ローカルネットワークを使用します。";
+"NSPhotoLibraryAddUsageDescription" = "受け取った写真やビデオを写真ライブラリに保存します。";
+"NSCameraUsageDescription" = "Androidの画面に表示されたコードを読み取るためにカメラを使用します。";

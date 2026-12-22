@@ -46,6 +46,20 @@ struct WebShareView: View {
                         QRCard(text: web.url?.absoluteString)
                         (web.clients.isEmpty ? Text("Scan with the other phone") : Text("Connected"))
                             .font(.system(size: 22, weight: .bold))
+                        if web.clients.isEmpty, let typed = web.typedAddress {
+                            VStack(spacing: 6) {
+                                Text("Or type this in the browser")
+                                    .font(.system(size: 17, weight: .semibold))
+                                    .foregroundStyle(Theme.muted)
+                                Text(verbatim: typed)
+                                    .font(.system(size: 24, weight: .heavy, design: .rounded))
+                                    .monospacedDigit()
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.6)
+                                    .textSelection(.enabled)
+                                    .environment(\.layoutDirection, .leftToRight)
+                            }
+                        }
                     }
                     if web.receiveSpeed > 1000 || web.sendSpeed > 1000 {
                         Pill(text: Format.speed(max(web.receiveSpeed, web.sendSpeed)), symbol: "bolt.fill")
@@ -63,6 +77,9 @@ struct WebShareView: View {
             Button("No", role: .cancel) { web.resolvePending(allow: false) }
         }
         .onAppear {
+            #if DEBUG
+            if Demo.isOn { return }
+            #endif
             web.start()
             let files = selection.take()
             if !files.isEmpty { web.offer(files) }

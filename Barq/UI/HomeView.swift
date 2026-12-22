@@ -149,7 +149,8 @@ struct SettingsView: View {
                     Button("Open received files") { openReceivedFolder() }
                 }
                 Section {
-                    if let link = URL(string: AppLinks.androidApp) { ShareLink("Share the Android app", item: link) }
+                    Link("Help", destination: AppLinks.help)
+                    Link("Privacy Policy", destination: AppLinks.privacy)
                     LabeledContent("Version", value: Self.version)
                 } footer: {
                     Text("No account, no servers. Files go straight from one phone to the other.")

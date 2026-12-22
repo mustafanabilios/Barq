@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Barq";
+"NSLocalNetworkUsageDescription" = "Barq nutzt das lokale Netzwerk, um Handys in der Nähe zu finden und ihnen Dateien direkt zu senden.";
+"NSPhotoLibraryAddUsageDescription" = "Barq sichert empfangene Fotos und Videos in deiner Mediathek.";
+"NSCameraUsageDescription" = "Barq nutzt die Kamera, um den Code auf dem Android-Bildschirm zu lesen.";

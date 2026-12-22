@@ -56,7 +56,7 @@ struct AndroidView: View {
             Hint(symbol: "qrcode", text: wrongCode ? Text("That’s a different code. Open Barq on the Android to see the right one.")
                                                    : Text("Open Barq on the Android. It shows a code."))
         }
-        BigButton(title: "Get Barq on the Android", symbol: "arrow.down.to.line", filled: false) { flow.go(.getAndroidApp) }
+        BigButton(title: "No app? Use the browser", symbol: "globe", filled: false) { flow.go(.web) }
     }
 
     @ViewBuilder
@@ -86,43 +86,6 @@ struct AndroidView: View {
         Hint(symbol: "iphone.gen3.radiowaves.left.and.right", text: Text("Put the phones next to each other, with Wi‑Fi on."))
         Spacer()
         BigButton(title: "Try again", symbol: "arrow.clockwise") { link.disconnect() }
-    }
-}
-
-/// How to put Barq on the Android, once.
-struct GetAndroidAppView: View {
-    @EnvironmentObject private var flow: Flow
-
-    var body: some View {
-        VStack(spacing: Theme.isSmall ? 10 : 18) {
-            ScreenHeader(title: Text("Get Barq on the Android")) { flow.go(.android) }
-            Spacer(minLength: 0)
-            QRCard(text: AppLinks.androidApp, size: Theme.size(230))
-            VStack(alignment: .leading, spacing: 14) {
-                step(1, Text("Point the Android’s camera here"))
-                step(2, Text("Open the file and tap Install"))
-                step(3, Text("Open Barq on the Android"))
-            }
-            Spacer(minLength: 0)
-            BigButton(title: "Ready", symbol: "checkmark") { flow.go(.android) }
-            Button("No app? Use the browser (slower)") { flow.go(.web) }
-                .font(.system(size: 16, weight: .semibold))
-                .foregroundStyle(Theme.muted)
-                .padding(.vertical, 4)
-        }
-        .padding(20)
-    }
-
-    private func step(_ number: Int, _ text: Text) -> some View {
-        HStack(spacing: 14) {
-            Text("\(number)")
-                .font(.system(size: 20, weight: .heavy, design: .rounded))
-                .foregroundStyle(Theme.inverse)
-                .frame(width: Theme.size(40), height: Theme.size(40))
-                .background(Theme.ink, in: Circle())
-            text.font(.system(size: 20, weight: .bold)).fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 0)
-        }
     }
 }
 

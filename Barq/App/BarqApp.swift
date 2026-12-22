@@ -23,14 +23,14 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 }
 
 enum AppLinks {
-    /// Always the newest Android version.
-    static let androidApp = "https://github.com/mustafanabilios/Barq/releases/latest/download/barq.apk"
+    static let help = URL(string: "https://mustafanabilios.github.io/Barq/support.html")!
+    static let privacy = URL(string: "https://mustafanabilios.github.io/Barq/privacy.html")!
 }
 
 /// Which screen is showing. One screen at a time, always one tap from home.
 @MainActor
 final class Flow: ObservableObject {
-    enum Screen: Equatable { case home, sendWhat, sendWho, receive, android, getAndroidApp, linked, web }
+    enum Screen: Equatable { case home, sendWhat, sendWho, receive, android, linked, web }
 
     @Published private(set) var screen = Screen.home
     let selection = SendSelection()
@@ -100,7 +100,6 @@ struct RootView: View {
         case .sendWho: SendWhoView(selection: flow.selection)
         case .receive: ReceiveView()
         case .android: AndroidView()
-        case .getAndroidApp: GetAndroidAppView()
         case .linked: LinkedView(selection: flow.selection)
         case .web: WebShareView(selection: flow.selection)
         }

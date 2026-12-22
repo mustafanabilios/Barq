@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Barq";
+"NSLocalNetworkUsageDescription" = "O Barq usa a rede local para encontrar celulares próximos e enviar arquivos direto para eles.";
+"NSPhotoLibraryAddUsageDescription" = "O Barq salva na sua fototeca as fotos e os vídeos que você recebe.";
+"NSCameraUsageDescription" = "O Barq usa a câmera para ler o código na tela do Android.";

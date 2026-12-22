@@ -32,7 +32,6 @@
 "Done!" = "تم!";
 "Files" = "الملفات";
 "From an Android phone" = "من هاتف أندرويد";
-"Get Barq on the Android" = "ثبّت برق على الأندرويد";
 "Getting them ready…" = "لحظة، نجهّزها…";
 "History" = "السجل";
 "Hold on, reconnecting…" = "لحظة، نعيد الاتصال…";
@@ -40,22 +39,17 @@
 "It’s an Android phone" = "هاتفه أندرويد";
 "No" = "لا";
 "No account, no servers. Files go straight from one phone to the other." = "بلا حساب ولا خوادم. تنتقل الملفات مباشرة من هاتف إلى آخر.";
-"No app? Use the browser (slower)" = "بدون تطبيق؟ استخدم المتصفح (أبطأ)";
 "Nothing here yet" = "لا شيء هنا بعد";
 "OK" = "حسنًا";
 "On the other iPhone, open Barq and tap Receive" = "في الآيفون الآخر، افتح برق واضغط «استقبال»";
 "On the other iPhone, tap Send" = "في الآيفون الآخر، اضغط «إرسال»";
-"Open Barq on the Android" = "افتح برق على الأندرويد";
 "Open Barq on the Android. It shows a code." = "افتح برق على الأندرويد، وسيظهر لك رمز.";
 "Open Settings" = "افتح الإعدادات";
 "Open received files" = "افتح الملفات المستلمة";
-"Open the file and tap Install" = "افتح الملف واضغط «تثبيت»";
 "Photos" = "الصور";
 "Point at the Android’s screen" = "وجّه الكاميرا إلى شاشة الأندرويد";
-"Point the Android’s camera here" = "وجّه كاميرا الأندرويد هنا";
 "Put both phones on the same Wi‑Fi first." = "ضع الهاتفين على نفس الواي فاي أولًا.";
 "Put the phones next to each other, with Wi‑Fi on." = "ضع الهاتفين بجانب بعضهما والواي فاي مفعّل.";
-"Ready" = "جاهز";
 "Ready!" = "جاهز!";
 "Receive" = "استقبال";
 "Receiving from %@" = "استقبال من %@";
@@ -68,7 +62,6 @@
 "Send" = "إرسال";
 "Sending to %@" = "إرسال إلى %@";
 "Settings" = "الإعدادات";
-"Share the Android app" = "شارك تطبيق الأندرويد";
 "Something went wrong. Try again." = "حدث خطأ. حاول مرة أخرى.";
 "Start" = "ابدأ";
 "Starting…" = "نبدأ…";
@@ -100,3 +93,7 @@
 "iPhone" = "آيفون";
 "iPhone browser" = "متصفح آيفون";
 "wants to send you" = "يريد أن يرسل لك";
+"Help" = "المساعدة";
+"No app? Use the browser" = "بدون تطبيق؟ استخدم المتصفح";
+"Or type this in the browser" = "أو اكتب هذا في المتصفح";
+"Privacy Policy" = "سياسة الخصوصية";

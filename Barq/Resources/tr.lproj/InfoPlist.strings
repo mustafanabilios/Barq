@@ -1,0 +1,4 @@
+"CFBundleDisplayName" = "Barq";
+"NSLocalNetworkUsageDescription" = "Barq, yakındaki telefonları bulmak ve onlara doğrudan dosya göndermek için yerel ağı kullanır.";
+"NSPhotoLibraryAddUsageDescription" = "Barq, aldığın fotoğraf ve videoları arşivine kaydeder.";
+"NSCameraUsageDescription" = "Barq, Android ekranındaki kodu okumak için kamerayı kullanır.";

@@ -50,6 +50,9 @@ final class WebServer {
     }
 
     let token: String
+    /// Typed by hand instead of the token. It only leads to the page: the iPhone still has to say yes.
+    let code = String(Int.random(in: 1000...9999))
+    private var wrongCodes = 0
     private(set) var port: UInt16 = 0
 
     private let lock = NSLock()
@@ -231,6 +234,22 @@ final class WebServer {
                 return true
             }
             try await http.respond(status: 200, headers: [("Content-Type", "text/html; charset=utf-8")], body: page)
+            return true
+        }
+
+        if path.count == 5, Int(path.dropFirst()) != nil {
+            let right = lock.withLock { () -> Bool in
+                guard wrongCodes < 30 else { return false }
+                if path.dropFirst() == code { return true }
+                wrongCodes += 1
+                return false
+            }
+            if right {
+                try await http.respond(status: 302, headers: [("Location", "/?k=\(token)")])
+            } else {
+                try await http.respond(status: 403, headers: [("Content-Type", "text/html; charset=utf-8")],
+                                       body: Data(Self.expiredPage.utf8))
+            }
             return true
         }
 

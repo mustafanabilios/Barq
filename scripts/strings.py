@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Checks that every user-facing string in the Swift code has an Arabic translation."""
+"""Checks that every user-facing string in the Swift code is translated into every language."""
 import pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 LIT = r'"((?:[^"\\]|\\.)*)"'
-calls = re.compile(r'(?:\bText|\bButton|\bToggle|\bTextField|\bSection|\bShareLink|LabeledContent|ContentUnavailableView|navigationTitle|String\(localized:|\btitle:|\blabel:)\s*\(?\s*' + LIT)
+calls = re.compile(r'(?:\bText|\bButton|\bToggle|\bTextField|\bSection|\bShareLink|\bLink|LabeledContent|ContentUnavailableView|navigationTitle|String\(localized:|\btitle:|\blabel:)\s*\(?\s*' + LIT)
 keys = {}
 for path in sorted((root / "Barq").rglob("*.swift")):
     if path.name == "Demo.swift":
@@ -16,9 +16,16 @@ for path in sorted((root / "Barq").rglob("*.swift")):
         # Interpolations become format specifiers in the lookup key.
         key = re.sub(r"\\\((?:[^()]|\([^()]*\))*\)", "%@", key)
         keys.setdefault(key, path.name)
-have = set(re.findall(r'^' + LIT + r' = ', (root / "Barq/Resources/ar.lproj/Localizable.strings").read_text(), re.M))
-missing = {k: v for k, v in keys.items() if k not in have}
-for k, v in missing.items():
-    print(f"missing in Arabic: {k!r} ({v})")
-print(f"{len(keys)} strings, {len(missing)} missing, unused: {sorted(have - set(keys))}")
-sys.exit(1 if missing else 0)
+spec = lambda s: sorted(re.sub(r"\d\$", "", x) for x in re.findall(r"%(?:\d\$)?[@d]", s))
+bad = 0
+for folder in sorted((root / "Barq/Resources").glob("*.lproj")):
+    if folder.name == "en.lproj":
+        continue
+    have = dict(re.findall(r'^' + LIT + r' = ' + LIT + ';', (folder / "Localizable.strings").read_text(), re.M))
+    missing = {k: v for k, v in keys.items() if k not in have}
+    for k, v in missing.items():
+        print(f"{folder.name}: missing {k!r} ({v})")
+    wrong = [k for k, v in have.items() if spec(k) != spec(v)]
+    print(f"{folder.name}: {len(have)} strings, {len(missing)} missing, wrong placeholders: {wrong}, unused: {sorted(set(have) - set(keys))}")
+    bad += len(missing) + len(wrong)
+sys.exit(1 if bad else 0)

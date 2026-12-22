@@ -23,7 +23,7 @@ boot() {
 }
 
 boot "$DEV"
-for s in welcome home what looking who receive incoming scan joining getapp linked waiting progress hint reconnecting done failed; do
+for s in welcome home what looking who receive incoming scan joining web linked waiting progress hint reconnecting done failed; do
   shoot "$DEV" ar $s "ar-$s"
 done
 for s in home who receive progress done; do shoot "$DEV" en $s "en-$s"; done
@@ -32,6 +32,6 @@ for s in home progress; do shoot "$DEV" ar $s "dark-$s"; done
 if [ -n "$SMALL" ]; then
   boot "$SMALL"
   WAIT=5
-  for s in home linked who getapp hint done failed scan; do shoot "$SMALL" ar $s "small-$s"; done
+  for s in home linked who web hint done failed scan; do shoot "$SMALL" ar $s "small-$s"; done
 fi
 echo "$(ls "$OUT" | wc -l) screenshots"

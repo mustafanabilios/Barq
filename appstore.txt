@@ -1,0 +1,27 @@
+commit: 8368df648e008a47ac8bd23510f9e74a74eb01be
+status: cancelled
+Listing is valid: 12 languages, version 1.1
+App: Barq- fast file transfer
+en-US
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
+ar-SA
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
+es-ES
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
+fr-FR
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
+de-DE
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
+pt-BR
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
+tr
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
+ru
+  APP_IPHONE_67: 7 screenshots

@@ -1,0 +1,86 @@
+commit: 0eae51477a50d01e9a09b11ebea3910255c46e53
+status: failure
+---- errors ----
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:150:125 Argument type mismatch: actual type is 'WifiManager.LocalOnlyHotspotReservation', but 'Nothing?' was expected.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:158:9 This annotation is not applicable to target 'destructuring declaration'. Applicable targets: class, annotation class, type parameter, property, field, local variable, value parameter, constructor, function, getter, setter, type usage, expression, file, typealias
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:159:32 Function 'component1()' is ambiguous for this expression: 
+fun <T> Array<out T>.component1(): T
+fun ByteArray.component1(): Byte
+fun ShortArray.component1(): Short
+fun IntArray.component1(): Int
+--
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:159:32 Function 'component2()' is ambiguous for this expression: 
+fun <T> Array<out T>.component2(): T
+fun ByteArray.component2(): Byte
+fun ShortArray.component2(): Short
+fun IntArray.component2(): Int
+--
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:13 Argument type mismatch: actual type is 'R (of fun <T, R> T.let)', but 'K (of fun <K> WHEN_CALL)' was expected.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:25 Unresolved reference 'softApConfiguration'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:45 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:49 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:54 Unresolved reference 'ssid'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:59 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:65 Unresolved reference 'passphrase'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:13 Argument type mismatch: actual type is 'R (of fun <T, R> T.let)', but 'K (of fun <K> WHEN_CALL)' was expected.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:25 Unresolved reference 'wifiConfiguration'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:43 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:47 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:53 Unresolved reference 'SSID'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:58 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:65 Unresolved reference 'preSharedKey'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:168:34 Unresolved reference 'trim'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:168:54 Unresolved reference 'trim'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:172:21 Unresolved reference 'close'.
+
+> Task :app:compileDebugKotlin FAILED
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:150:125 Argument type mismatch: actual type is 'WifiManager.LocalOnlyHotspotReservation', but 'Nothing?' was expected.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:158:9 This annotation is not applicable to target 'destructuring declaration'. Applicable targets: class, annotation class, type parameter, property, field, local variable, value parameter, constructor, function, getter, setter, type usage, expression, file, typealias
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:159:32 Function 'component1()' is ambiguous for this expression: 
+fun <T> Array<out T>.component1(): T
+fun ByteArray.component1(): Byte
+fun ShortArray.component1(): Short
+fun IntArray.component1(): Int
+--
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:159:32 Function 'component2()' is ambiguous for this expression: 
+fun <T> Array<out T>.component2(): T
+fun ByteArray.component2(): Byte
+fun ShortArray.component2(): Short
+fun IntArray.component2(): Int
+--
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:13 Argument type mismatch: actual type is 'R (of fun <T, R> T.let)', but 'K (of fun <K> WHEN_CALL)' was expected.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:25 Unresolved reference 'softApConfiguration'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:45 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:49 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:54 Unresolved reference 'ssid'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:59 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:160:65 Unresolved reference 'passphrase'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:13 Argument type mismatch: actual type is 'R (of fun <T, R> T.let)', but 'K (of fun <K> WHEN_CALL)' was expected.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:25 Unresolved reference 'wifiConfiguration'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:43 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:47 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:53 Unresolved reference 'SSID'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:58 Cannot infer type for this parameter. Specify it explicitly.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:162:65 Unresolved reference 'preSharedKey'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:168:34 Unresolved reference 'trim'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:168:54 Unresolved reference 'trim'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/DirectNetwork.kt:172:21 Unresolved reference 'close'.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797927676215.json
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+--
+* What went wrong:
+Execution failed for task ':app:compileReleaseKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+---- apk ----
+---- emulator ----

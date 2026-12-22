@@ -1,0 +1,32 @@
+name: review
+
+# SENDS THE APP TO APP REVIEW. Only ever run by hand. Stops without sending if anything is missing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check everything and send to App Review
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          BUNDLE_ID: com.mustafanabil.barq
+        run: |
+          set -o pipefail
+          pip install --quiet "pyjwt[crypto]"
+          python3 -u scripts/review.py submit 2>&1 | tee "$RUNNER_TEMP/review.log"
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R="$RUNNER_TEMP/report"; mkdir -p "$R"; cp "$RUNNER_TEMP/review.log" "$R/review.txt"
+          scripts/publish_log.sh "$R" "review ${GITHUB_SHA::7}"

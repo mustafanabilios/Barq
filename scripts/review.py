@@ -5,7 +5,7 @@ review.py status   reads what App Store Connect has and lists what is missing. C
 review.py images   uploads the product page header and search images from store/creative.
 review.py submit   checks everything, and sends the version to App Review only if nothing is missing.
 """
-import json
+import hashlib
 import os
 import sys
 import time
@@ -15,7 +15,8 @@ import appstore as store
 from appstore import ApiError, api, everything, state
 
 LOCALES = list(store.LISTING)
-KINDS = {"PRODUCT_PAGE_HEADER": "header.jpg", "SEARCH": "search.jpg"}
+ART = store.STORE / "creative"
+KINDS = {"PRODUCT_PAGE_HEADER_ASSET": lambda l: ART / "header.png", "APP_STORE_SEARCH_RESULTS_ASSET": lambda l: ART / f"search-{l}.png"}
 
 
 def find():
@@ -74,7 +75,7 @@ def status(app, version):
             print("         other languages on the page:", sorted(extra))
         rating = related(f"/v1/appInfos/{info['id']}/ageRatingDeclaration")
         empty = [k for k, v in (rating or {"attributes": {}})["attributes"].items() if v is None]
-        optional = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl", "gamblingAndContests"}
+        optional = {"kidsAgeBand", "ageRatingOverride", "ageRatingOverrideV2", "koreaAgeRatingOverride", "developerAgeRatingInfoUrl", "gamblingAndContests", "gracRatingClassificationNumber"}
         need(bool(rating) and not set(empty) - optional, f"age rating answered (App Information > Age Ratings), empty: {sorted(set(empty) - optional)}")
 
     for t in everything(f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations"):
@@ -105,39 +106,108 @@ def status(app, version):
     return missing
 
 
-def catalog():
-    data = api("GET", "/v1/appAssetLibraryRefData")["data"][0]["attributes"]
-    platforms = {}
-    for g in data["placementProfileGroups"]:
-        name = g.get("id") or g.get("groupId") or g.get("placementGroup") or g.get("placementProfileGroup") or g.get("name")
-        platforms[name] = g.get("platform")
-    return data, platforms
+def upload_image(library, path):
+    """Uploads a picture once. The name in the library carries its checksum, so running again reuses it."""
+    data = path.read_bytes()
+    name = f"barq-{path.stem}-{hashlib.md5(data).hexdigest()[:10]}"
+    image = next((i for i in everything(f"/v1/appAssetLibraries/{library}/images", filter__referenceName=name)
+                  if i["attributes"]["state"] not in ("AWAITING_UPLOAD", "FAILED", "ARCHIVED")), None)
+    if image is None:
+        image = api("POST", "/v1/appAssetLibraryImages", {"data": {"type": "appAssetLibraryImages",
+                    "attributes": {"fileName": path.name, "fileSize": len(data), "category": "CREATIVE_ASSETS", "referenceName": name},
+                    "relationships": {"assetLibrary": {"data": {"type": "appAssetLibraries", "id": library}}}}})["data"]
+        for op in image["attributes"]["uploadOperations"]:
+            req = urllib.request.Request(op["url"], method=op["method"], data=data[op["offset"]:op["offset"] + op["length"]])
+            for h in op["requestHeaders"]:
+                req.add_header(h["name"], h["value"])
+            urllib.request.urlopen(req, timeout=180).read()
+        api("PATCH", f"/v1/appAssetLibraryImages/{image['id']}", {"data": {"type": "appAssetLibraryImages", "id": image["id"], "attributes": {"uploaded": True}}})
+    for _ in range(60):
+        a = api("GET", f"/v1/appAssetLibraryImages/{image['id']}")["data"]["attributes"]
+        if a["state"] == "FAILED":
+            raise ApiError(f"{path.name}: {a.get('stateDetails')}")
+        if a["state"] not in ("AWAITING_UPLOAD", "UPLOAD_COMPLETE"):
+            return image["id"]
+        time.sleep(5)
+    raise ApiError(f"{path.name}: still processing after 5 minutes")
 
 
-def show_catalog():
-    data, platforms = catalog()
-    print("\nHeader and search images")
-    print("  groups look like:", json.dumps(data["placementProfileGroups"][0])[:300])
-    for t in data["placementTypes"]:
-        text = json.dumps(t)
-        if "HEADER" in text or "SEARCH" in text:
-            print("  type:", text[:1800])
-    for f in data["features"]:
-        for p in f.get("placementPolicies", []):
-            text = json.dumps(p)
-            if f.get("feature", f.get("id", f.get("name"))) and ("HEADER" in text or "SEARCH" in text):
-                print("  policy:", {k: v for k, v in f.items() if isinstance(v, str)}, text[:900])
-    for s in data["imageSpecs"]:
-        if any("HEADER" in x or "SEARCH" in x for x in s.get("compatiblePlacementTypes", [])):
-            print("  spec:", json.dumps(s)[:700])
+def placements(localization, kind):
+    return api("GET", f"/v1/appStoreVersionLocalizations/{localization}/placements", filter__placementType=kind, include="image", limit=10)
+
+
+def images(app, version):
+    """Puts the header and search picture on every language."""
+    library = api("GET", f"/v1/apps/{app['id']}/assetLibrary")["data"]["id"]
+    uploaded = {}
+    for t in everything(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations"):
+        locale = t["attributes"]["locale"]
+        if locale not in LOCALES:
+            continue
+        for kind, file_for in KINDS.items():
+            path = file_for(locale)
+            if path not in uploaded:
+                uploaded[path] = upload_image(library, path)
+            now = placements(t["id"], kind)
+            names = {i["id"]: i["attributes"].get("referenceName") or "" for i in now.get("included", [])}
+            current = [(p["id"], ((p.get("relationships", {}).get("image") or {}).get("data") or {}).get("id")) for p in now["data"]]
+            if any(image == uploaded[path] for _, image in current):
+                print(f"{locale} {kind}: already there")
+                continue
+            if any(not names.get(image, "").startswith("barq-") for _, image in current):
+                raise ApiError(f"{locale} {kind}: there is already a picture that this script didn't add. Remove it by hand to use ours")
+            for placement, _ in current:
+                api("DELETE", f"/v1/appAssetLibraryPlacements/{placement}")
+            api("POST", "/v1/appAssetLibraryPlacements", {"data": {"type": "appAssetLibraryPlacements",
+                "attributes": {"placementType": kind, "placementGroup": "DEFAULT_PROFILE"},
+                "relationships": {"image": {"data": {"type": "appAssetLibraryImages", "id": uploaded[path]}},
+                                  "appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": t["id"]}}}}})
+            print(f"{locale} {kind}: added")
+
+
+def art_status(version):
+    missing = []
+    for t in everything(f"/v1/appStoreVersions/{version['id']}/appStoreVersionLocalizations"):
+        for kind in KINDS:
+            found = [p["attributes"]["state"] for p in placements(t["id"], kind)["data"]]
+            good = bool(found) and not any("FAILED" in s or "PROCESSING" in s for s in found)
+            print(("ok       " if good else "MISSING  ") + f"{t['attributes']['locale']}: {kind} {found}")
+            if not good:
+                missing.append(f"{t['attributes']['locale']}: {kind}")
+    return missing
+
+
+def submit(app, version):
+    if state(version) in ("WAITING_FOR_REVIEW", "IN_REVIEW"):
+        print("Already with App Review:", state(version))
+        return
+    if status(app, version) + art_status(version):
+        sys.exit("::error::Not submitted. The lines marked MISSING say what to fix")
+    draft = next((s for s in api("GET", "/v1/reviewSubmissions", filter__app=app["id"], filter__platform="IOS")["data"]
+                  if s["attributes"]["state"] == "READY_FOR_REVIEW"), None)
+    if draft is None:
+        draft = api("POST", "/v1/reviewSubmissions", {"data": {"type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+                    "relationships": {"app": {"data": {"type": "apps", "id": app["id"]}}}}})["data"]
+    if not everything(f"/v1/reviewSubmissions/{draft['id']}/items"):
+        api("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+            "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": draft["id"]}},
+            "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}})
+    api("PATCH", f"/v1/reviewSubmissions/{draft['id']}", {"data": {"type": "reviewSubmissions", "id": draft["id"], "attributes": {"submitted": True}}})
+    print("\nSent to App Review. State:", state(find()[1]))
 
 
 if __name__ == "__main__":
     mode = sys.argv[1]
     app, version = find()
-    if mode == "status":
-        status(app, version)
-        try:
-            show_catalog()
-        except (ApiError, KeyError, IndexError) as e:
-            print("Catalog:", repr(e))
+    try:
+        if mode == "status":
+            status(app, version)
+            art_status(version)
+        elif mode == "images":
+            images(app, version)
+            if art_status(version):
+                sys.exit(1)
+        elif mode == "submit":
+            submit(app, version)
+    except ApiError as e:
+        sys.exit(f"::error::{e}")

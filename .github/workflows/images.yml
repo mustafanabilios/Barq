@@ -1,0 +1,35 @@
+name: images
+
+# Puts the header and search pictures from store/creative on the App Store page. Never submits the app.
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ['store/creative/**', '.github/workflows/images.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the pictures
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          BUNDLE_ID: com.mustafanabil.barq
+        run: |
+          set -o pipefail
+          pip install --quiet "pyjwt[crypto]"
+          python3 -u scripts/review.py images 2>&1 | tee "$RUNNER_TEMP/images.log"
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R="$RUNNER_TEMP/report"; mkdir -p "$R"; cp "$RUNNER_TEMP/images.log" "$R/images.txt"
+          scripts/publish_log.sh "$R" "images ${GITHUB_SHA::7}"

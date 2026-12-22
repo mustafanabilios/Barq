@@ -1,0 +1,78 @@
+Barq: Fast File Transfer 1.1: PREPARE_FOR_SUBMISSION, release: AFTER_APPROVAL
+ok       version can be submitted
+ok       copyright
+ok       content rights (App Information > Content Rights)
+ok       build chosen
+         build 3, VALID, uses non-exempt encryption: False
+ok       build is processed
+ok       export compliance answered
+ok       app information
+ok       category
+ok       en-US: name, subtitle, privacy link
+ok       ar-SA: name, subtitle, privacy link
+ok       es-ES: name, subtitle, privacy link
+ok       fr-FR: name, subtitle, privacy link
+ok       de-DE: name, subtitle, privacy link
+ok       pt-BR: name, subtitle, privacy link
+ok       tr: name, subtitle, privacy link
+ok       ru: name, subtitle, privacy link
+ok       ja: name, subtitle, privacy link
+ok       ko: name, subtitle, privacy link
+ok       zh-Hans: name, subtitle, privacy link
+ok       hi: name, subtitle, privacy link
+MISSING  age rating answered (App Information > Age Ratings), empty: ['gracRatingClassificationNumber']
+ok       de-DE: description, keywords, support link
+ok       de-DE: APP_IPHONE_61, 7 screenshots 
+ok       de-DE: APP_IPHONE_67, 7 screenshots 
+ok       hi: description, keywords, support link
+ok       hi: APP_IPHONE_67, 7 screenshots 
+ok       hi: APP_IPHONE_61, 7 screenshots 
+ok       ko: description, keywords, support link
+ok       ko: APP_IPHONE_67, 7 screenshots 
+ok       ko: APP_IPHONE_61, 7 screenshots 
+ok       tr: description, keywords, support link
+ok       tr: APP_IPHONE_67, 7 screenshots 
+ok       tr: APP_IPHONE_61, 7 screenshots 
+ok       pt-BR: description, keywords, support link
+ok       pt-BR: APP_IPHONE_67, 7 screenshots 
+ok       pt-BR: APP_IPHONE_61, 7 screenshots 
+ok       ru: description, keywords, support link
+ok       ru: APP_IPHONE_67, 7 screenshots 
+ok       ru: APP_IPHONE_61, 7 screenshots 
+ok       fr-FR: description, keywords, support link
+ok       fr-FR: APP_IPHONE_67, 7 screenshots 
+ok       fr-FR: APP_IPHONE_61, 7 screenshots 
+ok       es-ES: description, keywords, support link
+ok       es-ES: APP_IPHONE_61, 7 screenshots 
+ok       es-ES: APP_IPHONE_67, 7 screenshots 
+ok       zh-Hans: description, keywords, support link
+ok       zh-Hans: APP_IPHONE_67, 7 screenshots 
+ok       zh-Hans: APP_IPHONE_61, 7 screenshots 
+ok       ar-SA: description, keywords, support link
+ok       ar-SA: APP_IPHONE_61, 7 screenshots 
+ok       ar-SA: APP_IPHONE_67, 7 screenshots 
+ok       ja: description, keywords, support link
+ok       ja: APP_IPHONE_67, 7 screenshots 
+ok       ja: APP_IPHONE_61, 7 screenshots 
+ok       en-US: description, keywords, support link
+ok       en-US: APP_IPHONE_61, 7 screenshots 
+ok       en-US: APP_IPHONE_67, 7 screenshots 
+ok       review contact: first name
+ok       review contact: last name
+ok       review contact: phone
+ok       review contact: email
+ok       review notes
+ok       price: 0.0
+ok       availability (countries)
+         open submissions: []
+
+Still missing:
+- age rating answered (App Information > Age Ratings), empty: ['gracRatingClassificationNumber']
+
+Header and search images
+  groups look like: {"placementProfileGroupId": "MAC_PROFILE", "platform": "MAC_APP_STORE", "displayClassId": "DEFAULT"}
+  type: {"placementTypeId": "PRODUCT_PAGE_HEADER_ASSET", "acceptsAssetCategories": ["CREATIVE_ASSETS"], "specMappings": [{"placementGroupId": "DEFAULT_PROFILE", "specs": ["c8f4e2b1-7a3d-5c9e-8b6f-2d1a0e9c8b7a", "1eb43b80-e0b7-4d96-bd32-47a42a8c5fed", "8aeaae00-2a17-4781-bfc0-44ca02e26ccb"]}]}
+  type: {"placementTypeId": "APP_STORE_SEARCH_RESULTS_ASSET", "acceptsAssetCategories": ["CREATIVE_ASSETS"], "specMappings": [{"placementGroupId": "DEFAULT_PROFILE", "specs": ["c8f4e2b1-7a3d-5c9e-8b6f-2d1a0e9c8b7a", "d2ffa3b7-6c55-5cdf-8512-229d92791333", "a28b6440-2fe2-58f0-9da3-354cb54cab57"]}]}
+  spec: {"specId": "d2ffa3b7-6c55-5cdf-8512-229d92791333", "shortName": "i3x2w1920~3840a0", "dimensions": {"minWidth": 1920, "maxWidth": 3840, "minHeight": 1280, "maxHeight": 2560}, "aspectRatio": "3:2", "compatiblePlacementTypes": ["APP_STORE_SEARCH_RESULTS_ASSET"], "alphaAllowed": false, "fileExtensions": [".jpg", ".jpeg", ".png"], "maxFileSize": 524288000, "mimeTypes": ["image/jpeg", "image/png"], "universalAsset": false}
+  spec: {"specId": "c8f4e2b1-7a3d-5c9e-8b6f-2d1a0e9c8b7a", "shortName": "i5244x2950a0", "dimensions": {"minWidth": 5244, "maxWidth": 5244, "minHeight": 2950, "maxHeight": 2950}, "aspectRatio": "16:9", "compatiblePlacementTypes": ["APP_STORE_SEARCH_RESULTS_ASSET", "PRODUCT_PAGE_HEADER_ASSET", "RETENTION_MESSAGE_ASSET"], "alphaAllowed": false, "fileExtensions": [".png"], "maxFileSize": 524288000, "mimeTypes": ["image/png"], "universalAsset": true}
+  spec: {"specId": "1eb43b80-e0b7-4d96-bd32-47a42a8c5fed", "shortName": "i3840x1646a0", "dimensions": {"minWidth": 3840, "maxWidth": 3840, "minHeight": 1646, "maxHeight": 1646}, "aspectRatio": "21:9", "compatiblePlacementTypes": ["PRODUCT_PAGE_HEADER_ASSET"], "alphaAllowed": false, "fileExtensions": [".png"], "maxFileSize": 524288000, "mimeTypes": ["image/png"], "universalAsset": false}

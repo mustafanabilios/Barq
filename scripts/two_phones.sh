@@ -15,11 +15,18 @@ for d in "$R" "$S"; do
   xcrun simctl bootstatus "$d" -b > /dev/null
   xcrun simctl install "$d" "$APP"
 done
-xcrun simctl launch "$R" $ID -auto receive > /dev/null
-xcrun simctl launch "$S" $ID -auto send > /dev/null
 RD="$(xcrun simctl get_app_container "$R" $ID data)/Documents"
 SD="$(xcrun simctl get_app_container "$S" $ID data)/Documents"
-for _ in $(seq 60); do grep -q ready "$RD/auto.log" 2>/dev/null && grep -q ready "$SD/auto.log" 2>/dev/null && break; sleep 1; done
+start() { # device, role, documents folder. A busy test machine sometimes needs a second try.
+  for try in 1 2 3 4; do
+    xcrun simctl terminate "$1" $ID > /dev/null 2>&1
+    xcrun simctl launch "$1" $ID -auto "$2" 2>&1 | sed "s/^/$2, try $try: /" | tee -a "$NOTES"
+    for _ in $(seq 45); do grep -q ready "$3/auto.log" 2>/dev/null && return; sleep 1; done
+  done
+  echo "$2 never started" | tee -a "$NOTES"
+}
+start "$R" receive "$RD"
+start "$S" send "$SD"
 
 for round in $(seq "$ROUNDS"); do
   RP=$(xcrun simctl spawn "$R" launchctl list 2>/dev/null | awk '/UIKitApplication:com.mustafanabil.barq/{print $1; exit}')

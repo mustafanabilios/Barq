@@ -1,0 +1,42 @@
+name: two-phones
+
+# Sends files again and again between two simulated iPhones running the real app.
+on:
+  workflow_dispatch:
+  push:
+    branches: [dev]
+    paths: ['Barq/**', 'scripts/two_phones.sh', '.github/workflows/two-phones.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  phones:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select newest Xcode
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"
+      - name: Build
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          xcodebuild build -project Barq.xcodeproj -scheme Barq -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO \
+            > "$RUNNER_TEMP/build.log" 2>&1 || true
+          grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -50 || true
+          grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"
+      - name: Two iPhones
+        run: scripts/two_phones.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/report"
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATUS: ${{ job.status }}
+        run: |
+          R="$RUNNER_TEMP/report"; mkdir -p "$R"; touch "$R/two-phones.txt"
+          { echo "commit: $GITHUB_SHA"; echo "status: $STATUS"; grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -30; cat "$R/two-phones.txt"; } > "$R/x"; mv "$R/x" "$R/two-phones.txt"
+          scripts/publish_log.sh "$R" "two-phones ${GITHUB_SHA::7}: $STATUS"

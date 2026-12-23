@@ -81,6 +81,7 @@ struct RootView: View {
             updateRadio()
             #if DEBUG
             Demo.apply(to: flow)
+            AutoTest.run(flow)
             #endif
         }
         .onOpenURL(perform: open)

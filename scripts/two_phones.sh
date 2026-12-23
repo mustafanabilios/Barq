@@ -1,0 +1,34 @@
+#!/bin/bash
+# The real app on two simulated iPhones: one sends files again and again, and between sends the
+# other one is left for another app and opened again, like someone looking at what arrived.
+# Usage: two_phones.sh <Barq.app> <report folder> [rounds]
+set -uo pipefail
+APP="$1"; OUT="$2"; ROUNDS="${3:-8}"; ID=com.mustafanabil.barq
+mkdir -p "$OUT"
+IDS=($(xcrun simctl list devices available | grep -E "iPhone" | grep -oE "[0-9A-F-]{36}" | head -2))
+R="${IDS[0]}"; S="${IDS[1]}"
+for d in "$R" "$S"; do
+  xcrun simctl boot "$d" 2>/dev/null
+  xcrun simctl bootstatus "$d" -b > /dev/null
+  xcrun simctl install "$d" "$APP"
+done
+xcrun simctl launch "$R" $ID -auto receive > /dev/null
+xcrun simctl launch "$S" $ID -auto send > /dev/null
+RD="$(xcrun simctl get_app_container "$R" $ID data)/Documents"
+SD="$(xcrun simctl get_app_container "$S" $ID data)/Documents"
+for _ in $(seq 60); do grep -q ready "$RD/auto.log" 2>/dev/null && grep -q ready "$SD/auto.log" 2>/dev/null && break; sleep 1; done
+
+for round in $(seq "$ROUNDS"); do
+  touch "$SD/go$round"
+  for _ in $(seq 110); do grep -q "round $round " "$SD/auto.log" && break; sleep 1; done
+  # Leave Barq for another app, for longer each time, then come back.
+  if [ $((round % 4)) -ne 0 ]; then
+    xcrun simctl launch "$R" com.apple.Preferences > /dev/null
+    sleep $((round * 3 % 11 + 2))
+    xcrun simctl launch "$R" $ID > /dev/null
+    sleep 1.5
+  fi
+done
+{ echo "== sender"; cat "$SD/auto.log"; echo "== receiver"; cat "$RD/auto.log"; } | tee "$OUT/two-phones.txt"
+OK=$(grep -c "OK" "$SD/auto.log"); echo "$OK of $ROUNDS sends arrived" | tee -a "$OUT/two-phones.txt"
+[ "$OK" = "$ROUNDS" ]

@@ -1,21 +1,45 @@
-commit: 7650ec78f405752bc6428b0a21ca79a965867ed9
-status: failure
+commit: 7ee47a5cbdabe9fad5dada1ae019ab00a4a2daba
+status: success
 == sender
   -0.00 ready
-  93.11 round 1 FAILED nobody found
- 142.39 round 2 FAILED nobody found
- 194.17 round 3 FAILED nobody found
- 267.98 round 4 FAILED nobody found
- 289.29 round 5 FAILED nobody found
- 322.05 round 6 FAILED nobody found
- 364.07 round 7 FAILED nobody found
-1795.09 round 8 FAILED nobody found
+  34.74 not discovered (denied: false), using the address
+  37.04 round 1 OK 2.3 s
+ 761.77 not discovered (denied: false), using the address
+ 763.49 round 2 OK 1.7 s
+ 799.04 not discovered (denied: false), using the address
+ 800.65 round 3 OK 1.6 s
+ 835.32 not discovered (denied: false), using the address
+ 836.09 round 4 OK 0.8 s
+1195.74 not discovered (denied: false), using the address
+1196.73 round 5 OK 1.0 s
+1272.61 not discovered (denied: false), using the address
+1273.39 round 6 OK 0.8 s
+1323.24 not discovered (denied: false), using the address
+1324.29 round 7 OK 1.0 s
+1496.84 not discovered (denied: false), using the address
+1497.79 round 8 OK 0.9 s
 == receiver
-   0.00 ready
-   1.13 opened again
- 130.59 opened again
- 178.38 opened again
- 257.62 opened again
- 311.95 opened again
- 351.76 opened again
-0 of 8 sends arrived
+  -0.00 ready, visible: true, denied: false
+  34.64 asked 4 files
+  36.08 done 4
+ 733.50 opened again
+ 761.11 asked 4 files
+ 762.77 done 4
+ 783.01 opened again
+ 798.45 asked 4 files
+ 799.93 done 4
+ 819.66 opened again
+ 834.65 asked 4 files
+ 835.34 done 4
+1195.07 asked 4 files
+1196.02 done 4
+1208.22 opened again
+1271.95 asked 4 files
+1272.61 done 4
+1288.63 opened again
+1322.64 asked 4 files
+1323.56 done 4
+1340.21 opened again
+1496.21 asked 4 files
+1497.06 done 4
+8 of 8 sends arrived

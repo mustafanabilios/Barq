@@ -1,4 +1,4 @@
-commit: dbf301d638aeff6ca3e8d22f57333c7cfd6b9438
+commit: fac9e48454728c0f0609fa8c60b7365e7d8ae178
 status: success
 xcode: Xcode 26.3
 ---- errors ----
@@ -12,23 +12,23 @@ xcode: Xcode 26.3
 == iPhone -> Android, then Android -> iPhone (big files)
   [java] listening on 47811
   [swift] paired with Java Phone
-  [java] linked to هاتف Swift at /127.0.0.1:60102
-  [swift] sent 4 files, 108 MB/s
-  [java] received 4 files, 947175401 bytes, 108 MB/s
+  [java] linked to هاتف Swift at /127.0.0.1:50761
+  [swift] sent 4 files, 72 MB/s
+  [java] received 4 files, 947175401 bytes, 72 MB/s
   [java] accepted
-  [swift] received 4 files, 102 MB/s
-  [java] sent back 4 files, 102 MB/s
+  [swift] received 4 files, 191 MB/s
+  [java] sent back 4 files, 190 MB/s
   OK identical: 4 files
   OK identical: 4 files
 == iPhone -> Android, then Android -> iPhone (400 photos)
   [java] listening on 47812
   [swift] paired with Java Phone
-  [java] linked to هاتف Swift at /127.0.0.1:60103
-  [swift] sent 400 files, 53 MB/s
-  [java] received 400 files, 262758400 bytes, 54 MB/s
+  [java] linked to هاتف Swift at /127.0.0.1:50762
+  [swift] sent 400 files, 227 MB/s
+  [java] received 400 files, 262758400 bytes, 232 MB/s
   [java] accepted
-  [swift] received 400 files, 49 MB/s
-  [java] sent back 400 files, 49 MB/s
+  [swift] received 400 files, 243 MB/s
+  [java] sent back 400 files, 238 MB/s
   [java] unlinked
   OK identical: 400 files
   OK identical: 400 files
@@ -42,36 +42,39 @@ xcode: Xcode 26.3
   [swift] sender reconnecting=true
   [java] receiver reconnecting=false
   [swift] sender reconnecting=false
-  [swift] sent 4 files, 99 MB/s
+  [swift] sent 4 files, 42 MB/s
   [proxy] cutting 5 connections for 900 ms
   [proxy] cutting 5 connections for 900 ms
-  [java] received 4 files, 947175401 bytes, 99 MB/s
+  [java] received 4 files, 947175401 bytes, 42 MB/s
   OK identical: 4 files
 == Android -> iPhone while the link is cut twice
   [java] accepted
   [java] reconnecting
-  [java] sent 4 files, 48 MB/s
-  [proxy] cutting 0 connections for 900 ms
+  [java] reconnecting
+  [java] sent 4 files, 256 MB/s
+  [proxy] cutting 5 connections for 900 ms
   [proxy] cutting 5 connections for 900 ms
   [swift] receiver reconnecting=true
   [swift] receiver reconnecting=false
-  [swift] received 4 files, 50 MB/s
+  [swift] receiver reconnecting=true
+  [swift] receiver reconnecting=false
+  [swift] received 4 files, 260 MB/s
   OK identical: 4 files
 == iPhone -> iPhone
-  [swift] received 4 files, 47 MB/s
-  [swift] sent 4 files, 47 MB/s
+  [swift] received 4 files, 92 MB/s
+  [swift] sent 4 files, 92 MB/s
   OK identical: 4 files
 == sleeping receiver, lost question, stopping early
-  [swift] receiver was asleep: 4.6 s
+  [swift] receiver was asleep: 4.5 s
   [swift] ten in a row: 0.4 s
   [swift] same port again, question got lost: 1.0 s
   [swift] stopping while connecting: nobody was asked
 == browser server
-  download 364641900 B/s
+  download 241733748 B/s
   OK identical
-  upload 319993489 B/s
+  upload 374629982 B/s
   OK identical
 INTEROP PASSED
-interop/run.sh: line 64: 25167 Terminated: 15          "$W/harness" web "$W/big" "$W/s6" > "$W/web.log"
+interop/run.sh: line 64: 20266 Terminated: 15          "$W/harness" web "$W/big" "$W/s6" > "$W/web.log"
 ---- screenshots ----
       32 screenshots

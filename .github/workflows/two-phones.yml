@@ -24,6 +24,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref || github.sha }}", fetch-depth: 0 }
+      - name: Same test on the older version
+        if: matrix.ref != ''
+        run: git checkout "$GITHUB_SHA" -- Barq/App/AutoTest.swift scripts/two_phones.sh scripts/publish_log.sh
       - name: Select newest Xcode
         run: |
           X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
@@ -48,5 +51,5 @@ jobs:
         run: |
           R="$RUNNER_TEMP/report"; mkdir -p "$R"; touch "$R/two-phones.txt" "$RUNNER_TEMP/build.log"
           { echo "commit: $GITHUB_SHA"; echo "status: $STATUS"; grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -30; cat "$R/two-phones.txt"; } > "$R/x"; rm "$R/two-phones.txt"; mv "$R/x" "$R/two-phones-${{ matrix.name }}.txt"
-          git checkout -q "$GITHUB_SHA"
+          git checkout -qf "$GITHUB_SHA"
           scripts/publish_log.sh "$R" "two-phones ${{ matrix.name }} ${GITHUB_SHA::7}: $STATUS"

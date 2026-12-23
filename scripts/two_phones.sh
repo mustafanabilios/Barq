@@ -19,7 +19,10 @@ SD="$(xcrun simctl get_app_container "$S" $ID data)/Documents"
 for _ in $(seq 60); do grep -q ready "$RD/auto.log" 2>/dev/null && grep -q ready "$SD/auto.log" 2>/dev/null && break; sleep 1; done
 
 for round in $(seq "$ROUNDS"); do
-  touch "$SD/go$round"
+  RP=$(xcrun simctl spawn "$R" launchctl list 2>/dev/null | awk '/UIKitApplication:com.mustafanabil.barq/{print $1; exit}')
+  PORT=$(lsof -nP -a -p "${RP:-0}" -iTCP -sTCP:LISTEN 2>/dev/null | awk 'NR>1{n=split($9,a,":"); print a[n]; exit}')
+  echo "round $round: receiver process ${RP:-?} listens on ${PORT:-nothing}"
+  echo "$PORT" > "$SD/go.tmp"; mv "$SD/go.tmp" "$SD/go$round"
   for _ in $(seq 110); do grep -q "round $round " "$SD/auto.log" && break; sleep 1; done
   # Leave Barq for another app, for longer each time, then come back.
   if [ $((round % 4)) -ne 0 ]; then

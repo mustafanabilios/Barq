@@ -1,4 +1,5 @@
 #if DEBUG
+import Network
 import SwiftUI
 
 /// Plays one side of real transfers between two simulated iPhones: `-auto receive` or `-auto send`.
@@ -47,7 +48,8 @@ enum AutoTest {
     private static func receive(_ flow: Flow) async {
         let center = TransferCenter.shared
         flow.go(.receive)
-        log("ready")
+        _ = await wait(10, until: { PeerService.shared.isVisible })
+        log("ready, visible: \(PeerService.shared.isVisible), denied: \(PeerService.shared.localNetworkDenied)")
         NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
             Task { @MainActor in
                 await pause(0.7)
@@ -88,10 +90,19 @@ enum AutoTest {
             await pause(0.2)
             flow.selection.restore(files)
             flow.go(.sendWho)
-            guard await wait(20, until: { !PeerService.shared.peers.isEmpty }), let peer = PeerService.shared.peers.first else {
-                log("round \(round) FAILED nobody found")
-                flow.goHome()
-                continue
+            var peer: PeerDevice
+            if await wait(8, until: { !PeerService.shared.peers.isEmpty }), let found = PeerService.shared.peers.first {
+                peer = found
+            } else {
+                // Some test machines don't let simulators discover each other. The script then says where the other one listens.
+                log("not discovered (denied: \(PeerService.shared.localNetworkDenied)), using the address")
+                let port = (try? String(contentsOf: go, encoding: .utf8)).flatMap { UInt16($0.trimmingCharacters(in: .whitespacesAndNewlines)) }
+                guard let port else {
+                    log("round \(round) FAILED nobody is listening")
+                    flow.goHome()
+                    continue
+                }
+                peer = PeerDevice(id: "R", name: "Receiver", endpoint: NWEndpointBox(endpoint: .hostPort(host: "127.0.0.1", port: NWEndpoint.Port(rawValue: port)!)))
             }
             let began = Date()
             center.send(flow.selection.take(), to: peer)

@@ -1,27 +1,42 @@
-commit: 5c749cbf1e1f8f1939ab457ab5197d104e05e79c
-status: failure
+commit: dbf301d638aeff6ca3e8d22f57333c7cfd6b9438
+status: success
 == script
-round 1: receiver process 20921 listens on 47810
-sockets of 20921 taken away: yes
-round 2: receiver process 20921 listens on 47810
-sockets of 20921 taken away: yes
-round 3: receiver process 20921 listens on 47810
-sockets of 20921 taken away: yes
-round 4: receiver process 20921 listens on 47810
-round 5: receiver process 20921 listens on 47810
-sockets of 20921 taken away: yes
-round 6: receiver process 20921 listens on 47810
-sockets of 20921 taken away: yes
-round 7: receiver process 20921 listens on 47810
-sockets of 20921 taken away: yes
-round 8: receiver process 20921 listens on 47810
+receive, try 1: com.mustafanabil.barq: 36187
+send, try 1: com.mustafanabil.barq: 36452
+round 1: receiver process 36187 listens on 47810
+sockets of 36187 taken away: yes
+round 2: receiver process 36187 listens on 47810
+sockets of 36187 taken away: yes
+round 3: receiver process 36187 listens on 47810
+sockets of 36187 taken away: yes
+round 4: receiver process 36187 listens on 47810
+round 5: receiver process 36187 listens on 47810
+sockets of 36187 taken away: yes
 == sender
+  -0.00 ready
+  21.15 not discovered (denied: false), using the address
+  26.77 round 1 OK 5.6 s
+ 335.40 not discovered (denied: false), using the address
+ 339.96 round 2 OK 4.6 s
+ 472.95 not discovered (denied: false), using the address
+ 473.88 round 3 OK 0.9 s
+ 520.88 not discovered (denied: false), using the address
+ 521.60 round 4 OK 0.7 s
+ 532.48 not discovered (denied: false), using the address
+ 533.24 round 5 OK 0.8 s
 == receiver
   -0.00 ready, visible: true, denied: false
- 246.98 opened again
- 400.83 opened again
- 551.04 opened again
- 809.11 opened again
- 948.64 opened again
-1089.53 opened again
- of 8 sends arrived
+  44.47 asked 4 files
+  49.79 done 4
+ 324.79 opened again
+ 358.53 asked 4 files
+ 363.00 done 4
+ 481.51 opened again
+ 496.03 asked 4 files
+ 496.95 done 4
+ 527.62 opened again
+ 543.96 asked 4 files
+ 544.50 done 4
+ 555.56 asked 4 files
+ 556.24 done 4
+5 of 5 sends arrived

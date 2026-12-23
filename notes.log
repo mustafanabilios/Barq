@@ -1,0 +1,11 @@
+receive, try 1: com.mustafanabil.barq: 36187
+send, try 1: com.mustafanabil.barq: 36452
+round 1: receiver process 36187 listens on 47810
+sockets of 36187 taken away: yes
+round 2: receiver process 36187 listens on 47810
+sockets of 36187 taken away: yes
+round 3: receiver process 36187 listens on 47810
+sockets of 36187 taken away: yes
+round 4: receiver process 36187 listens on 47810
+round 5: receiver process 36187 listens on 47810
+sockets of 36187 taken away: yes

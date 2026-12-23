@@ -1,45 +1,60 @@
-commit: 7ee47a5cbdabe9fad5dada1ae019ab00a4a2daba
+commit: 5c749cbf1e1f8f1939ab457ab5197d104e05e79c
 status: success
+== script
+round 1: receiver process 31521 listens on 54993
+sockets of 31521 taken away: yes
+round 2: receiver process 31521 listens on 55682
+sockets of 31521 taken away: yes
+round 3: receiver process 31521 listens on 62508
+sockets of 31521 taken away: yes
+round 4: receiver process 31521 listens on 51664
+round 5: receiver process 31521 listens on 51664
+sockets of 31521 taken away: yes
+round 6: receiver process 31521 listens on 51685
+sockets of 31521 taken away: yes
+round 7: receiver process 31521 listens on 51694
+sockets of 31521 taken away: yes
+round 8: receiver process 31521 listens on 51703
 == sender
   -0.00 ready
-  30.05 not discovered (denied: false), using the address
-  34.15 round 1 OK 4.1 s
-  94.10 not discovered (denied: false), using the address
-  95.53 round 2 OK 1.4 s
- 136.42 not discovered (denied: false), using the address
- 139.20 round 3 OK 2.8 s
- 174.61 not discovered (denied: false), using the address
- 175.36 round 4 OK 0.7 s
- 187.45 not discovered (denied: false), using the address
- 189.03 round 5 OK 1.6 s
- 218.97 not discovered (denied: false), using the address
- 219.86 round 6 OK 0.9 s
- 259.56 not discovered (denied: false), using the address
- 260.80 round 7 OK 1.2 s
- 296.00 not discovered (denied: false), using the address
- 296.97 round 8 OK 1.0 s
+  61.05 not discovered (denied: false), using the address
+  67.63 round 1 OK 6.6 s
+ 187.99 not discovered (denied: false), using the address
+ 190.55 round 2 OK 2.6 s
+1535.74 not discovered (denied: false), using the address
+1538.35 round 3 OK 2.6 s
+1579.63 not discovered (denied: false), using the address
+1582.69 round 4 OK 3.1 s
+1599.96 not discovered (denied: false), using the address
+1602.53 round 5 OK 2.6 s
+1629.66 not discovered (denied: false), using the address
+1630.61 round 6 OK 0.9 s
+1661.24 not discovered (denied: false), using the address
+1663.09 round 7 OK 1.8 s
+1694.48 not discovered (denied: false), using the address
+1695.36 round 8 OK 0.9 s
 == receiver
   -0.00 ready, visible: true, denied: false
-  44.99 asked 4 files
-  48.79 done 4
-  88.24 opened again
- 108.94 asked 4 files
- 110.28 done 4
- 135.22 opened again
- 151.23 asked 4 files
- 153.94 done 4
- 178.42 opened again
- 189.40 asked 4 files
- 189.99 done 4
- 202.26 asked 4 files
- 203.74 done 4
- 217.97 opened again
- 233.77 asked 4 files
- 234.59 done 4
- 259.45 opened again
- 274.48 asked 4 files
- 275.60 done 4
- 297.47 opened again
- 310.87 asked 4 files
- 311.48 done 4
+  87.21 asked 4 files
+  93.13 done 4
+ 187.44 opened again
+ 213.95 asked 4 files
+ 216.46 done 4
+1525.17 opened again
+1562.43 asked 4 files
+1564.20 done 4
+1592.24 opened again
+1605.75 asked 4 files
+1608.58 done 4
+1625.93 asked 4 files
+1628.39 done 4
+1644.23 opened again
+1655.61 asked 4 files
+1656.54 done 4
+1675.59 opened again
+1687.21 asked 4 files
+1688.96 done 4
+1709.97 opened again
+1720.46 asked 4 files
+1721.13 done 4
 8 of 8 sends arrived

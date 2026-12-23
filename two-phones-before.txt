@@ -1,2 +1,22 @@
-commit: 283540182292f437fbcb63e7673fb85f03be517f
+commit: 7650ec78f405752bc6428b0a21ca79a965867ed9
 status: failure
+== sender
+  -0.00 ready
+  28.76 round 1 FAILED nobody found
+ 143.74 round 2 FAILED nobody found
+ 208.79 round 3 FAILED nobody found
+ 319.93 round 4 FAILED nobody found
+ 340.42 round 5 FAILED nobody found
+ 378.92 round 6 FAILED nobody found
+ 413.99 round 7 FAILED nobody found
+ 451.68 round 8 FAILED nobody found
+== receiver
+  -0.00 ready
+   1.09 opened again
+ 126.98 opened again
+ 198.44 opened again
+ 311.11 opened again
+ 370.03 opened again
+ 405.04 opened again
+ 442.78 opened again
+0 of 8 sends arrived

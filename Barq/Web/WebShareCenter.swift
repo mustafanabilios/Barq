@@ -86,6 +86,15 @@ final class WebShareCenter: ObservableObject {
         offered = []
     }
 
+    /// Back from the background: iOS may have closed the server's door without saying so. Open it again.
+    func refresh() {
+        guard let server, status == .running else { return }
+        Task {
+            try? await server.reopen()
+            self.refreshAddress()
+        }
+    }
+
     func refreshAddress() {
         guard let server, status == .running else { return }
         if let best = LocalAddress.best() {

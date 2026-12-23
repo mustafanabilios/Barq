@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [dev]
-    paths: ['Barq/**', 'scripts/two_phones.sh', '.github/workflows/two-phones.yml']
+    paths: ['Barq/**', 'interop/c/**', 'scripts/two_phones.sh', '.github/workflows/two-phones.yml']
 
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
         with: { ref: "${{ matrix.ref || github.sha }}", fetch-depth: 0 }
       - name: Same test on the older version
         if: matrix.ref != ''
-        run: git checkout "$GITHUB_SHA" -- Barq/App/AutoTest.swift scripts/two_phones.sh scripts/publish_log.sh
+        run: git checkout "$GITHUB_SHA" -- Barq/App/AutoTest.swift scripts/two_phones.sh scripts/publish_log.sh interop/c/reclaim.c
       - name: Select newest Xcode
         run: |
           X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)

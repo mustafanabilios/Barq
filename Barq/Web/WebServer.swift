@@ -100,6 +100,18 @@ final class WebServer {
         }
     }
 
+    /// Starts listening again on the same address if possible, so pages that are already open keep working.
+    func reopen() async throws {
+        let (old, port) = lock.withLock { (listener, self.port) }
+        old?.cancel()
+        try? await Task.sleep(nanoseconds: 200_000_000)
+        do {
+            _ = try await startListener(port: port)
+        } catch {
+            _ = try await startListener(port: nil)
+        }
+    }
+
     private func startListener(port: UInt16?) async throws -> UInt16 {
         let tcp = NWProtocolTCP.Options()
         tcp.enableKeepalive = true

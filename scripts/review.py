@@ -177,10 +177,31 @@ def art_status(version):
     return missing
 
 
+def use_newest_build(app, version):
+    """Puts the last uploaded build on the page, so an older one is never sent by mistake."""
+    for _ in range(40):
+        builds = api("GET", "/v1/builds", filter__app=app["id"], sort="-uploadedDate", limit=1,
+                     **{"filter__preReleaseVersion.version": store.VERSION})["data"]
+        if not builds:
+            sys.exit(f"::error::No build of {store.VERSION} has been uploaded")
+        newest = builds[0]
+        if newest["attributes"]["processingState"] != "PROCESSING":
+            break
+        print(f"Build {newest['attributes']['version']} is still being processed by Apple, waiting")
+        time.sleep(30)
+    if newest["attributes"]["processingState"] != "VALID":
+        sys.exit(f"::error::Build {newest['attributes']['version']} is {newest['attributes']['processingState']}")
+    current = related(f"/v1/appStoreVersions/{version['id']}/build")
+    if not current or current["id"] != newest["id"]:
+        api("PATCH", f"/v1/appStoreVersions/{version['id']}/relationships/build", {"data": {"type": "builds", "id": newest["id"]}})
+        print(f"Build {newest['attributes']['version']} is now the one on the page")
+
+
 def submit(app, version):
     if state(version) in ("WAITING_FOR_REVIEW", "IN_REVIEW"):
         print("Already with App Review:", state(version))
         return
+    use_newest_build(app, version)
     if status(app, version) + art_status(version):
         sys.exit("::error::Not submitted. The lines marked MISSING say what to fix")
     draft = next((s for s in api("GET", "/v1/reviewSubmissions", filter__app=app["id"], filter__platform="IOS")["data"]

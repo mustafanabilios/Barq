@@ -89,6 +89,13 @@ final class AndroidLink: ObservableObject {
         leaveNetwork()
     }
 
+    /// Back from the background. iOS may have closed the listener without saying so, and then the Android
+    /// couldn't send anything here. Pairing again takes a moment and brings a fresh one.
+    func refresh() {
+        guard state == .linked else { return }
+        link?.close()
+    }
+
     /// Forget networks left over from a crash, so the iPhone goes back to its own Wi-Fi.
     nonisolated static func forgetOldNetworks() {
         NEHotspotConfigurationManager.shared.getConfiguredSSIDs { names in
@@ -109,7 +116,7 @@ final class AndroidLink: ObservableObject {
 
     private func run(_ code: AndroidCode) async {
         do {
-            let port = try await startListener()
+            var port = try await startListener()
             var current = try await firstConnection(code, port: port)
             while !Task.isCancelled {
                 link = current
@@ -118,6 +125,8 @@ final class AndroidLink: ObservableObject {
                 if Task.isCancelled { return }
                 // Dropped. Quietly try to get it back; running transfers resume by themselves.
                 state = .lost
+                // The listener may have died with it, for example while Barq was in the background.
+                if let fresh = try? await startListener() { port = fresh }
                 guard let again = await reconnect(code, port: port) else {
                     if Task.isCancelled { return }
                     throw BarqError.connectionClosed
@@ -241,6 +250,7 @@ final class AndroidLink: ObservableObject {
 
     /// Where the Android connects to send files here. No direct-link flag: that would slow everything down.
     private func startListener() async throws -> Int {
+        self.listener?.cancel()
         let listener = try NWListener(using: NetConfig.tcpParameters(peerToPeer: false))
         listener.newConnectionHandler = { connection in
             IncomingRouter.handle(connection) { await TransferCenter.shared.handleOffer($0) }

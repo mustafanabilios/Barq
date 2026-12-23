@@ -5,6 +5,9 @@
 set -uo pipefail
 APP="$1"; OUT="$2"; ROUNDS="${3:-8}"; ID=com.mustafanabil.barq
 mkdir -p "$OUT"
+NOTES="$OUT/notes.log"; : > "$NOTES"
+TOOL="$(mktemp -d)/reclaim"
+clang -o "$TOOL" "$(dirname "$0")/../interop/c/reclaim.c" 2>&1 | tail -3 | tee -a "$NOTES"
 IDS=($(xcrun simctl list devices available | grep -E "iPhone" | grep -oE "[0-9A-F-]{36}" | head -2))
 R="${IDS[0]}"; S="${IDS[1]}"
 for d in "$R" "$S"; do
@@ -21,17 +24,21 @@ for _ in $(seq 60); do grep -q ready "$RD/auto.log" 2>/dev/null && grep -q ready
 for round in $(seq "$ROUNDS"); do
   RP=$(xcrun simctl spawn "$R" launchctl list 2>/dev/null | awk '/UIKitApplication:com.mustafanabil.barq/{print $1; exit}')
   PORT=$(lsof -nP -a -p "${RP:-0}" -iTCP -sTCP:LISTEN 2>/dev/null | awk 'NR>1{n=split($9,a,":"); print a[n]; exit}')
-  echo "round $round: receiver process ${RP:-?} listens on ${PORT:-nothing}"
+  echo "round $round: receiver process ${RP:-?} listens on ${PORT:-nothing}" | tee -a "$NOTES"
+  # Like a phone that remembers where the other one was.
+  PORT="${PORT:-${LAST:-}}"; LAST="$PORT"
   echo "$PORT" > "$SD/go.tmp"; mv "$SD/go.tmp" "$SD/go$round"
   for _ in $(seq 110); do grep -q "round $round " "$SD/auto.log" && break; sleep 1; done
   # Leave Barq for another app, for longer each time, then come back.
   if [ $((round % 4)) -ne 0 ]; then
     xcrun simctl launch "$R" com.apple.Preferences > /dev/null
+    sleep 1
+    [ -n "$RP" ] && sudo -n "$TOOL" "$RP" 2>&1 | tee -a "$NOTES"
     sleep $((round * 3 % 11 + 2))
     xcrun simctl launch "$R" $ID > /dev/null
     sleep 1.5
   fi
 done
-{ echo "== sender"; cat "$SD/auto.log"; echo "== receiver"; cat "$RD/auto.log"; } | tee "$OUT/two-phones.txt"
+{ echo "== script"; cat "$NOTES"; echo "== sender"; cat "$SD/auto.log"; echo "== receiver"; cat "$RD/auto.log"; } | tee "$OUT/two-phones.txt"
 OK=$(grep -c "OK" "$SD/auto.log"); echo "$OK of $ROUNDS sends arrived" | tee -a "$OUT/two-phones.txt"
 [ "$OK" = "$ROUNDS" ]

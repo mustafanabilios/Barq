@@ -83,6 +83,8 @@ struct RootView: View {
             if phase == .active, wasAway {
                 wasAway = false
                 PeerService.shared.refresh()
+                if !center.isBusy { android.refresh() }
+                WebShareCenter.shared.refresh()
             }
         }
         .onChange(of: android.state) { _, state in androidChanged(state) }

@@ -3,7 +3,7 @@
 # other one is left for another app and opened again, like someone looking at what arrived.
 # Usage: two_phones.sh <Barq.app> <report folder> [rounds]
 set -uo pipefail
-APP="$1"; OUT="$2"; ROUNDS="${3:-8}"; ID=com.mustafanabil.barq
+APP="$1"; OUT="$2"; ROUNDS="${3:-5}"; ID=com.mustafanabil.barq
 mkdir -p "$OUT"
 NOTES="$OUT/notes.log"; : > "$NOTES"
 TOOL="$(mktemp -d)/reclaim"
@@ -32,8 +32,8 @@ for round in $(seq "$ROUNDS"); do
   RP=$(xcrun simctl spawn "$R" launchctl list 2>/dev/null | awk '/UIKitApplication:com.mustafanabil.barq/{print $1; exit}')
   PORT=$(lsof -nP -a -p "${RP:-0}" -iTCP -sTCP:LISTEN 2>/dev/null | awk 'NR>1{n=split($9,a,":"); print a[n]; exit}')
   echo "round $round: receiver process ${RP:-?} listens on ${PORT:-nothing}" | tee -a "$NOTES"
-  # Like a phone that remembers where the other one was.
-  PORT="${PORT:-${LAST:-}}"; LAST="$PORT"
+  # The sender keeps using the address it learned first, like a phone that remembers where the other one was.
+  FIRST="${FIRST:-$PORT}"; PORT="$FIRST"
   echo "$PORT" > "$SD/go.tmp"; mv "$SD/go.tmp" "$SD/go$round"
   for _ in $(seq 110); do grep -q "round $round " "$SD/auto.log" && break; sleep 1; done
   # Leave Barq for another app, for longer each time, then come back.

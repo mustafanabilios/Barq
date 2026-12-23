@@ -51,7 +51,7 @@ enum Demo {
         case "joining": flow.go(.android); AndroidLink.shared.showDemo(.joining, name: names[2])
         case "web": WebShareCenter.shared.showDemo(); flow.go(.web)
         case "linked": flow.go(.linked); AndroidLink.shared.showDemo(.linked, name: names[2])
-        case "waiting": TransferCenter.shared.active = transfer
+        case "waiting": transfer.delivered = true; TransferCenter.shared.active = transfer
         case "progress", "hint", "reconnecting":
             transfer.phase = .transferring
             transfer.startedAt = Date()

@@ -12,6 +12,7 @@ on:
       - 'scripts/strings.py'
       - 'scripts/screenshots.sh'
       - 'scripts/store_shots.sh'
+      - '.github/workflows/iphone.yml'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +24,7 @@ concurrency:
 
 jobs:
   iphone:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4

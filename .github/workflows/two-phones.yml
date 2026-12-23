@@ -13,14 +13,14 @@ permissions:
 jobs:
   phones:
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 45
+    timeout-minutes: 70
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { name: now, mac: macos-26, ref: "" }
+          - { name: now, mac: macos-15-intel, ref: "" }
           # The version that got stuck, to see that this test notices.
-          - { name: before, mac: macos-26, ref: efc8db2 }
+          - { name: before, mac: macos-15-intel, ref: efc8db2 }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref || github.sha }}", fetch-depth: 0 }

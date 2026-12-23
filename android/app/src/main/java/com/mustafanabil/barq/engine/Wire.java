@@ -119,6 +119,8 @@ public final class Wire {
         private final Object writeLock = new Object();
         private volatile long lastHeard = System.nanoTime();
         private volatile boolean closed;
+        /** Something has arrived on this connection, so the app at the other end is awake. */
+        volatile boolean spoken;
 
         Link(SocketChannel ch) { this.ch = ch; }
 
@@ -130,6 +132,7 @@ public final class Wire {
         Frame read() throws IOException {
             Frame f = readFrame(ch);
             lastHeard = System.nanoTime();
+            spoken = true;
             return f;
         }
 
@@ -146,6 +149,16 @@ public final class Wire {
                     }
                 }
             }, "barq-ping");
+            t.setDaemon(true);
+            t.start();
+        }
+
+        /** A sleeping app still accepts connections but never answers. Don't sit there waiting for it. */
+        void expectFirstWord(long millis) {
+            Thread t = new Thread(() -> {
+                try { Thread.sleep(millis); } catch (InterruptedException ignored) { }
+                if (!spoken) close();
+            }, "barq-first");
             t.setDaemon(true);
             t.start();
         }

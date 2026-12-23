@@ -2,6 +2,7 @@
 //   harness full <javaPort> <sendDir> <root>   pair, send a folder, then receive one back
 //   harness send <port> <sendDir> <root>       send only (through a proxy that cuts the link)
 //   harness self <sendDir> <root>              iPhone engine to iPhone engine
+//   harness awkward <root>                   a sleeping receiver, a lost question, stopping while connecting
 //   harness web <root>                         the browser server; prints its URL
 import Foundation
 import Network
@@ -72,6 +73,88 @@ func startReceiver(_ waiter: Waiter) async throws -> UInt16 {
     }
 }
 
+/// Counts what arrives and can misbehave on the first connections.
+final class Receiver {
+    enum Mood { case fine, asleep, forgetful }
+    private let lock = NSLock()
+    private var mood: Mood
+    private(set) var offers = 0
+    private var listener: NWListener?
+    init(_ mood: Mood) { self.mood = mood }
+
+    func start(port: UInt16) async throws {
+        let params = NetConfig.tcpParameters(peerToPeer: false)
+        params.allowLocalEndpointReuse = true
+        let listener = try NWListener(using: params, on: NWEndpoint.Port(rawValue: port)!)
+        listener.newConnectionHandler = { connection in
+            let asleep = self.lock.withLock { () -> Bool in
+                guard self.mood == .asleep else { return false }
+                self.mood = .fine
+                return true
+            }
+            if asleep { connection.start(queue: .global()); return }      // accepted, but nobody reads it
+            IncomingRouter.handle(connection) { session in
+                let forget = self.lock.withLock { () -> Bool in
+                    self.offers += 1
+                    defer { self.mood = .fine }
+                    return self.mood == .forgetful
+                }
+                if forget {
+                    // As if the app had been closed and opened again while the question was showing.
+                    try? await Task.sleep(nanoseconds: 300_000_000)
+                    SessionRegistry.shared.remove(session.offer.sessionID)
+                    connection.cancel()
+                } else {
+                    await session.accept()
+                }
+            }
+        }
+        listener.start(queue: DispatchQueue(label: "test.receiver"))
+        self.listener = listener
+        try await Task.sleep(nanoseconds: 300_000_000)
+    }
+
+    func stop() { listener?.cancel() }
+}
+
+func awkward() async throws {
+    let port = NetConfig.peerPort
+    let file = FileStore.testRoot!.appendingPathComponent("small.bin")
+    try Data(repeating: 7, count: 9_000_000).write(to: file)
+    func send() -> SendSession {
+        SendSession(files: [OutgoingFile(url: file)], to: .android(host: "127.0.0.1", port: port, token: token), senderID: "swift", senderName: "Swift")
+    }
+    func expect(_ name: String, within seconds: Double, _ body: () async throws -> Void) async throws {
+        let start = Date()
+        try await body()
+        let took = Date().timeIntervalSince(start)
+        say(String(format: "%@: %.1f s", name, took))
+        guard took <= seconds else { throw BarqError.protocolError("\(name) took too long") }
+    }
+    let sleepy = Receiver(.asleep)
+    try await sleepy.start(port: port)
+    try await expect("receiver was asleep", within: 8) { _ = try await send().run() }
+    try await expect("ten in a row", within: 10) { for _ in 0..<10 { _ = try await send().run() } }
+    sleepy.stop()
+    let forgetful = Receiver(.forgetful)
+    try await forgetful.start(port: port)
+    try await expect("same port again, question got lost", within: 8) { _ = try await send().run() }
+    guard forgetful.offers == 2 else { throw BarqError.protocolError("offers \(forgetful.offers)") }
+    forgetful.stop()
+    try await Task.sleep(nanoseconds: 300_000_000)
+    // Stopped before the other phone was reachable: it must never be asked.
+    let late = Receiver(.fine)
+    let stopped = send()
+    let running = Task { try await stopped.run() }
+    try await Task.sleep(nanoseconds: 500_000_000)
+    stopped.cancel()
+    try await late.start(port: port)
+    try await Task.sleep(nanoseconds: 2_500_000_000)
+    if case .success = await running.result { throw BarqError.protocolError("a stopped transfer went through") }
+    guard late.offers == 0 else { throw BarqError.protocolError("a stopped transfer still asked") }
+    say("stopping while connecting: nobody was asked")
+}
+
 func run() async throws {
     FileStore.testRoot = URL(fileURLWithPath: args[args.count - 1])
     FileStore.prepare()
@@ -99,6 +182,8 @@ func run() async throws {
         let port = try await startReceiver(waiter)
         try await send(args[2], port: port)
         _ = try await waiter.wait(seconds: 5)
+    case "awkward":
+        try await awkward()
     case "receive":
         let waiter = Waiter()
         print("PORT \(try await startReceiver(waiter))")

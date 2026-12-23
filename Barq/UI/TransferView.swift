@@ -30,7 +30,13 @@ struct TransferView: View {
         switch transfer.phase {
         case .waiting:
             Pulse(size: Theme.size(260)) { Avatar(name: transfer.peerName, size: Theme.size(120)) }
-            Text("Waiting for \(transfer.peerName) to say yes")
+            Group {
+                if transfer.delivered {
+                    Text("Waiting for \(transfer.peerName) to say yes")
+                } else {
+                    Text("Connecting…")
+                }
+            }
                 .font(.system(size: 26, weight: .heavy))
                 .multilineTextAlignment(.center)
         case .transferring:

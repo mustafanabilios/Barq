@@ -136,6 +136,12 @@ public final class Node {
             return;
         }
         String key = Json.string(body, "sessionID", "");
+        ReceiveSession known = sessions.get(key);
+        if (known != null) {
+            // Our first answer got lost, so the iPhone asked again.
+            known.serveControl(conn, true);
+            return;
+        }
         ReceiveSession session = new ReceiveSession(body, conn, () -> sessions.remove(key));
         sessions.put(key, session);
         spawn("barq-offer", () -> handler.onOffer(session));

@@ -93,6 +93,18 @@ enum FileStore {
     /// Copies (or moves) a file into a fresh outgoing folder so it stays available while sending.
     static func importForSending(_ source: URL, preferredName: String? = nil, move: Bool, into folder: URL) throws -> OutgoingFile {
         let name = sanitize(preferredName ?? source.lastPathComponent)
+        // Some "files" (a Pages document, for example) are really folders. They travel as a zip.
+        var isFolder: ObjCBool = false
+        if fm.fileExists(atPath: source.path, isDirectory: &isFolder), isFolder.boolValue {
+            let dest = uniqueURL(in: folder, name: name + ".zip")
+            var problem: NSError?
+            var copyError: Error?
+            NSFileCoordinator().coordinate(readingItemAt: source, options: .forUploading, error: &problem) { zip in
+                do { try fm.copyItem(at: zip, to: dest) } catch { copyError = error }
+            }
+            if let error = problem ?? copyError { throw error }
+            return OutgoingFile(url: dest, name: dest.lastPathComponent)
+        }
         let dest = uniqueURL(in: folder, name: name)
         if move {
             do {
@@ -109,6 +121,8 @@ enum FileStore {
     struct FinalizeResult {
         var photos = 0
         var files = 0
+        /// A file that arrived but could not be put in its place.
+        var failed: String?
     }
 
     /// Creates the file at its final size, so parallel writers can fill any range.
@@ -145,14 +159,16 @@ enum FileStore {
         } else {
             rest += media
         }
+        // The person may have deleted this folder in the Files app.
+        try? fm.createDirectory(at: receivedFolder, withIntermediateDirectories: true)
         for item in rest {
             let dest = uniqueURL(in: receivedFolder, name: item.name)
             do {
                 try fm.moveItem(at: item.url, to: dest)
+                result.files += 1
             } catch {
-                try? fm.copyItem(at: item.url, to: dest)
+                if (try? fm.copyItem(at: item.url, to: dest)) != nil { result.files += 1 } else { result.failed = item.name }
             }
-            result.files += 1
         }
         return result
     }

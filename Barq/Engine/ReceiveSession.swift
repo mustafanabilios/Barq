@@ -78,6 +78,9 @@ final class ReceiveSession {
         cleanup()
     }
 
+    /// The same phone started over with a new transfer, so this one is never coming back.
+    func supersede() { end(.remoteCancelled) }
+
     /// The person holding this phone tapped Cancel.
     func cancel() {
         lock.withLock { control }.post(.cancel, EmptyMessage())
@@ -251,6 +254,11 @@ final class ReceiveSession {
     }
 
     private func saved(_ result: FileStore.FinalizeResult) async {
+        if let name = result.failed {
+            lock.withLock { control }.post(.cancel, EmptyMessage())
+            end(.fileProblem(name))
+            return
+        }
         lock.withLock {
             photos += result.photos
             files += result.files
@@ -335,7 +343,13 @@ enum IncomingRouter {
                         link.closeSoon()
                         return
                     }
-                    let session = ReceiveSession(offer: try Wire.decode(OfferMessage.self, body), control: link)
+                    let offer = try Wire.decode(OfferMessage.self, body)
+                    if let known = SessionRegistry.shared.session(offer.sessionID) {
+                        // Our first answer got lost, so the sender asked again.
+                        await known.serve(link, resumed: true)
+                        return
+                    }
+                    let session = ReceiveSession(offer: offer, control: link)
                     Task { await onOffer(session) }
                     await session.serve(link, resumed: false)
                 case .resume:

@@ -53,6 +53,7 @@ struct RootView: View {
     @ObservedObject private var center = TransferCenter.shared
     @ObservedObject private var android = AndroidLink.shared
     @Environment(\.scenePhase) private var scenePhase
+    @State private var wasAway = false
 
     var body: some View {
         ZStack {
@@ -75,7 +76,15 @@ struct RootView: View {
         .animation(.snappy(duration: 0.3), value: settings.onboarded)
         .onChange(of: flow.screen) { _, _ in updateRadio() }
         .onChange(of: center.active == nil) { _, _ in updateRadio() }
-        .onChange(of: scenePhase) { _, _ in updateRadio() }
+        .onChange(of: center.active?.isFinal) { _, _ in updateRadio() }
+        .onChange(of: scenePhase) { _, phase in
+            updateRadio()
+            if phase == .background { wasAway = true }
+            if phase == .active, wasAway {
+                wasAway = false
+                PeerService.shared.refresh()
+            }
+        }
         .onChange(of: android.state) { _, state in androidChanged(state) }
         .onAppear {
             updateRadio()
@@ -113,7 +122,7 @@ struct RootView: View {
         if Demo.isOn { return }
         #endif
         let peers = PeerService.shared
-        if let active = center.active, !active.isAndroid {
+        if let active = center.active, !active.isAndroid, !active.isFinal || active.direction == .sent {
             // A receiver must stay reachable so the sender can come back after a drop.
             peers.set(active.direction == .received ? .receive : .off)
         } else if scenePhase == .background || android.isActive {
@@ -151,6 +160,7 @@ struct RootView: View {
         }
         // A file shared into Barq from another app.
         guard url.isFileURL, !center.isBusy else { return }
+        center.dismissActive()
         let scoped = url.startAccessingSecurityScopedResource()
         defer { if scoped { url.stopAccessingSecurityScopedResource() } }
         flow.selection.clear()

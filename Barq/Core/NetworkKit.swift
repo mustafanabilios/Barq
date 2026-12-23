@@ -64,6 +64,12 @@ struct SpeedMeter {
 enum NetConfig {
     static let serviceType = "_barq._tcp"
     static let protocolVersion = 2
+    /// Always the same port, so an address another iPhone remembers from last time is still right.
+    static let peerPort: UInt16 = 47810
+    /// The other phone answers a new connection within moments, even while its owner is still deciding.
+    static let firstWordLimit: TimeInterval = 4
+    /// How long to look for the other phone before saying it can't be reached.
+    static let connectLimit: TimeInterval = 20
     /// Bytes per work unit. A segment is also the unit of retry.
     static let segmentSize = 4 * 1024 * 1024
     /// Unconfirmed bytes one data connection may have on the way.
@@ -110,6 +116,12 @@ extension NWConnection {
                     if once.fire() { cont.resume() }
                 case .failed(let error):
                     if once.fire() { cont.resume(throwing: error) }
+                case .waiting(let error):
+                    // Nobody is listening there. Waiting won't help; asking again might.
+                    if case .posix(let code) = error, code == .ECONNREFUSED, once.fire() {
+                        self.cancel()
+                        cont.resume(throwing: error)
+                    }
                 case .cancelled:
                     if once.fire() { cont.resume(throwing: BarqError.cancelled) }
                 default:

@@ -15,6 +15,8 @@ struct ActiveTransfer: Equatable {
     var isAndroid: Bool
     var fileCount: Int
     var totalBytes: Int64
+    /// The other phone has been reached and is showing the question.
+    var delivered = false
     var transferred: Int64 = 0
     var speed: Double = 0
     var phase: Phase
@@ -117,6 +119,7 @@ final class TransferCenter: ObservableObject {
             Task { @MainActor in
                 guard let self, let session, self.sendSession === session else { return }
                 switch status {
+                case .delivered: self.active?.delivered = true
                 case .accepted: self.started()
                 case .reconnecting(let on): self.active?.reconnecting = on
                 case .route(let direct): self.active?.viaRouter = !direct
@@ -139,6 +142,7 @@ final class TransferCenter: ObservableObject {
 
     func handleOffer(_ session: ReceiveSession) {
         let offer = session.offer
+        dropOlder(from: offer.senderID)
         if isBusy {
             session.decline(.busy)
             return
@@ -168,6 +172,24 @@ final class TransferCenter: ObservableObject {
         }
         decisionTimeout = timeout
         DispatchQueue.main.asyncAfter(deadline: .now() + 180, execute: timeout)
+    }
+
+    /// A phone sends one batch at a time. A new offer from it means its previous one is over, even if
+    /// the goodbye never arrived, so the old one must not make this phone look busy.
+    private func dropOlder(from senderID: String) {
+        if let old = pendingSession, old.offer.senderID == senderID {
+            decisionTimeout?.cancel()
+            pendingSession = nil
+            incoming = nil
+            old.supersede()
+        }
+        if let old = receiveSession, old.offer.senderID == senderID, let active, !active.isFinal {
+            receiveSession = nil
+            stopTicker()
+            BackgroundActivity.shared.end(success: false)
+            self.active = nil
+            old.supersede()
+        }
     }
 
     func answer(accept: Bool) {
@@ -268,7 +290,7 @@ final class TransferCenter: ObservableObject {
 
         // Between iPhones, a joined Wi-Fi network steals radio time. If it is actually slow and
         // there is a lot left, show how to leave it. The transfer carries on either way.
-        let slow = !current.isAndroid && !current.reconnecting && WiFiMonitor.shared.isOnWiFi && current.speed < 12_000_000
+        let slow = !current.isAndroid && !current.reconnecting && WiFiMonitor.shared.isOnWiFi && current.speed < 45_000_000
         if slow {
             slowSince = slowSince ?? Date()
             let left = Double(current.totalBytes - current.transferred) / max(current.speed, 100_000)

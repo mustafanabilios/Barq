@@ -143,6 +143,9 @@ final class ControlLink {
     private var lastHeard = CFAbsoluteTimeGetCurrent()
     private var closed = false
     private var timer: DispatchSourceTimer?
+    private var spoken = false
+    /// Called once, when the first frame of any kind arrives: proof that the app at the other end is awake.
+    var onFirstWord: (() -> Void)?
 
     init(_ connection: NWConnection) {
         self.connection = connection
@@ -162,14 +165,29 @@ final class ControlLink {
     func read() async throws -> (FrameType, Data) {
         while true {
             let frame = try await Wire.readFrame(connection)
-            lock.withLock { lastHeard = CFAbsoluteTimeGetCurrent() }
+            let first = lock.withLock { () -> Bool in
+                lastHeard = CFAbsoluteTimeGetCurrent()
+                defer { spoken = true }
+                return !spoken
+            }
+            if first { onFirstWord?() }
             if frame.0 != .ping { return frame }
+        }
+    }
+
+    var hasSpoken: Bool { lock.withLock { spoken } }
+
+    /// A sleeping app still accepts connections but never answers. Don't sit there waiting for it.
+    func expectFirstWord(within seconds: TimeInterval) {
+        DispatchQueue.global().asyncAfter(deadline: .now() + seconds) { [weak self] in
+            guard let self, !self.hasSpoken else { return }
+            self.close()
         }
     }
 
     func startHeartbeat() {
         let timer = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "barq.ping"))
-        timer.schedule(deadline: .now() + NetConfig.pingInterval, repeating: NetConfig.pingInterval)
+        timer.schedule(deadline: .now(), repeating: NetConfig.pingInterval)
         timer.setEventHandler { [weak self] in
             guard let self else { return }
             let silent = self.lock.withLock { CFAbsoluteTimeGetCurrent() - self.lastHeard }

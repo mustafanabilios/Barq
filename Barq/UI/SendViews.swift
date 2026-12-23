@@ -19,6 +19,9 @@ struct PickTiles: View {
     @ObservedObject var selection: SendSelection
     let onReady: () -> Void
     @State private var picker: Picker?
+    /// What to do with the picks once the picker is completely gone. Changing screens under a closing
+    /// picker can leave the app frozen, and files are ready so fast that it used to happen.
+    @State private var picked: (() -> Void)?
 
     private enum Picker: Identifiable {
         case photos, files
@@ -44,22 +47,37 @@ struct PickTiles: View {
                 }
             }
         }
-        .sheet(item: $picker) { kind in
+        .sheet(item: $picker, onDismiss: usePicked) { kind in
             switch kind {
             case .photos:
                 MediaPicker { results in
-                    picker = nil
-                    selection.add(media: results, then: onReady)
+                    finish { selection.add(media: results, then: onReady) }
                 }
                 .ignoresSafeArea()
             case .files:
                 DocumentPicker { urls in
-                    picker = nil
-                    selection.add(documents: urls, then: onReady)
+                    finish { selection.add(documents: urls, then: onReady) }
                 }
                 .ignoresSafeArea()
             }
         }
+    }
+
+    private func finish(_ action: @escaping () -> Void) {
+        picked = action
+        // The Files picker sometimes closes itself before it reports what was chosen.
+        guard picker != nil else { return usePicked() }
+        picker = nil
+        Task {
+            try? await Task.sleep(nanoseconds: 1_200_000_000)
+            usePicked()
+        }
+    }
+
+    private func usePicked() {
+        let action = picked
+        picked = nil
+        action?()
     }
 }
 

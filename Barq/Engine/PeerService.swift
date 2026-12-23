@@ -21,6 +21,7 @@ final class PeerService: ObservableObject {
     private var browser: NWBrowser?
     private let queue = DispatchQueue(label: "barq.peers")
     private var restart: DispatchWorkItem?
+    private var portFailures = 0
 
     private init() {}
 
@@ -37,12 +38,25 @@ final class PeerService: ObservableObject {
         }
     }
 
+    /// iOS closes the listening socket of an app that was away for a while, without telling it. The
+    /// iPhone then still looks reachable to others but nothing arrives. So start fresh after every return.
+    func refresh() {
+        guard mode != .off else { return }
+        stopListener()
+        stopBrowser()
+        retry(after: 0.2)
+    }
+
     // MARK: Being found
 
     private func startListener() {
         guard listener == nil else { return }
         do {
-            let listener = try NWListener(using: NetConfig.tcpParameters(peerToPeer: true))
+            let params = NetConfig.tcpParameters(peerToPeer: true)
+            params.allowLocalEndpointReuse = true
+            // The fixed port should always be free. If it isn't, any other works too.
+            let port = portFailures < 3 ? NWEndpoint.Port(rawValue: NetConfig.peerPort)! : .any
+            let listener = try NWListener(using: params, on: port)
             var txt = NWTXTRecord()
             txt["n"] = String(AppSettings.shared.displayName.prefix(60))
             txt["i"] = AppSettings.shared.deviceID
@@ -76,12 +90,14 @@ final class PeerService: ObservableObject {
         case .ready:
             localNetworkDenied = false
             isVisible = true
+            portFailures = 0
         case .waiting(let error):
             if Self.isDenied(error) { localNetworkDenied = true }
         case .failed(let error):
             if Self.isDenied(error) { localNetworkDenied = true }
+            if case .posix(let code) = error, code == .EADDRINUSE { portFailures += 1 }
             stopListener()
-            retry()
+            retry(after: portFailures > 0 ? 0.4 : 1.5)
         default:
             break
         }
@@ -138,7 +154,7 @@ final class PeerService: ObservableObject {
         peers = []
     }
 
-    private func retry() {
+    private func retry(after delay: TimeInterval = 1.5) {
         restart?.cancel()
         let work = DispatchWorkItem { [weak self] in
             Task { @MainActor in
@@ -151,7 +167,7 @@ final class PeerService: ObservableObject {
             }
         }
         restart = work
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5, execute: work)
+        DispatchQueue.main.asyncAfter(deadline: .now() + delay, execute: work)
     }
 
     /// The person said no to "find devices on your local network".

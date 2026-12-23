@@ -60,6 +60,8 @@ final class SendSession {
     }
 
     enum Status {
+        /// The other phone has the question on its screen.
+        case delivered
         case accepted
         case reconnecting(Bool)
         /// Whether data runs over the direct link (true) or through a router (false).
@@ -110,20 +112,22 @@ final class SendSession {
     /// Runs the whole transfer and returns once the other phone has saved everything.
     func run() async throws -> CompleteMessage {
         defer { shutdown() }
-        guard var link = await open(for: 20) else { throw isCancelled ? BarqError.cancelled : BarqError.noRoute }
-        var offered = false
+        guard var link = await open(for: NetConfig.connectLimit) else { throw isCancelled ? BarqError.cancelled : BarqError.noRoute }
+        // Until the other phone has answered, it may never have seen the offer, so it is sent again.
+        var delivered = false
         var started = false
         var lostAt: Date?
 
         while true {
             do {
-                if offered {
+                if !delivered { link.onFirstWord = { [weak self] in self?.onStatus?(.delivered) } }
+                if delivered {
                     try await link.send(.resume, SessionMessage(sessionID: sessionID))
                 } else {
                     try await link.send(.offer, makeOffer())
-                    offered = true
                 }
                 link.startHeartbeat()
+                link.expectFirstWord(within: NetConfig.firstWordLimit)
                 probeDirectLink(from: link)
 
                 while true {
@@ -144,7 +148,10 @@ final class SendSession {
                     case .cancel:
                         throw BarqError.remoteCancelled
                     case .decline:
-                        throw Self.error(for: try Wire.decode(DeclineMessage.self, body).reason)
+                        let reason = try Wire.decode(DeclineMessage.self, body).reason
+                        // It doesn't know this transfer (the app was reopened): ask it again from the start.
+                        if reason == .unknown, !started { throw OfferLost() }
+                        throw Self.error(for: reason)
                     default:
                         break
                     }
@@ -152,6 +159,7 @@ final class SendSession {
             } catch let error as BarqError where error.isFinal {
                 throw error
             } catch {
+                delivered = !(error is OfferLost) && (delivered || link.hasSpoken)
                 lock.withLock { linkUp = false }
                 link.close()
                 closeData()
@@ -164,12 +172,16 @@ final class SendSession {
                 // The pinned interface may be the one that died.
                 lock.withLock { pinned = nil; routeGeneration += 1 }
                 try? await Task.sleep(nanoseconds: 250_000_000)
-                let left = NetConfig.reconnectLimit - Date().timeIntervalSince(lostAt!)
-                guard let next = await open(for: left) else { throw isCancelled ? BarqError.cancelled : BarqError.connectionClosed }
+                let left = (delivered ? NetConfig.reconnectLimit : NetConfig.connectLimit) - Date().timeIntervalSince(lostAt!)
+                guard let next = await open(for: left) else {
+                    throw isCancelled ? BarqError.cancelled : delivered ? BarqError.connectionClosed : BarqError.noRoute
+                }
                 link = next
             }
         }
     }
+
+    private struct OfferLost: Error {}
 
     func cancel() {
         let link: ControlLink? = lock.withLock {
@@ -201,18 +213,56 @@ final class SendSession {
     private func open(for seconds: TimeInterval) async -> ControlLink? {
         let deadline = Date().addingTimeInterval(seconds)
         while !isCancelled, Date() < deadline {
-            let connection = makeConnection(interface: nil)
-            do {
-                try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.control"), timeout: 5)
+            if let connection = await connectOnce() {
                 let link = ControlLink(connection)
-                lock.withLock { control = link }
-                return link
-            } catch {
+                // Stopped while connecting: the other phone must never see this offer.
+                let wanted = lock.withLock { () -> Bool in
+                    if userCancelled { return false }
+                    control = link
+                    return true
+                }
+                if wanted { return link }
                 connection.cancel()
-                try? await Task.sleep(nanoseconds: 400_000_000)
+                return nil
             }
+            try? await Task.sleep(nanoseconds: 400_000_000)
         }
         return nil
+    }
+
+    /// Tries the system's choice of route and, a moment later, the direct link as well. The first to
+    /// answer wins. Some routers don't let their guests talk to each other, and then only the direct link works.
+    private func connectOnce() async -> NWConnection? {
+        var attempts = [(connection: makeConnection(interface: nil), delay: 0.0)]
+        if case .iphone(let peer) = target, let direct = peer.direct {
+            attempts.append((makeConnection(interface: direct), 1.0))
+        }
+        return await withTaskGroup(of: NWConnection?.self) { group in
+            for (index, attempt) in attempts.enumerated() {
+                group.addTask {
+                    if attempt.delay > 0 { try? await Task.sleep(nanoseconds: UInt64(attempt.delay * 1e9)) }
+                    guard !Task.isCancelled else { return nil }
+                    do {
+                        try await attempt.connection.startAndWait(queue: DispatchQueue(label: "barq.send.control.\(index)"), timeout: 5)
+                        return attempt.connection
+                    } catch {
+                        return nil
+                    }
+                }
+            }
+            var winner: NWConnection?
+            for await connection in group {
+                guard let connection else { continue }
+                if winner == nil {
+                    winner = connection
+                    group.cancelAll()
+                    for attempt in attempts where attempt.connection !== connection { attempt.connection.cancel() }
+                } else {
+                    connection.cancel()
+                }
+            }
+            return winner
+        }
     }
 
     // MARK: Connections

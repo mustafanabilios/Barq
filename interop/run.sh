@@ -46,6 +46,9 @@ echo "== iPhone -> iPhone"
 "$W/harness" self "$W/big" "$W/s5"
 same "$W/big" "$W/s5/Received"
 
+echo "== sleeping receiver, lost question, stopping early"
+"$W/harness" awkward "$W/s7"
+
 echo "== browser server"
 "$W/harness" web "$W/big" "$W/s6" > "$W/web.log" & sleep 1
 read -r _ URL KEY < <(grep URL "$W/web.log"); ID=$(awk '/FILE/{print $2}' "$W/web.log")

@@ -311,11 +311,11 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                 at = now
                 transfer = transfer?.let { if (it.finished) it else it.copy(moved = maxOf(it.moved, bytes), speed = maxOf(0.0, speed)) }
                 val t = transfer ?: continue
-                slowTicks = if (!t.waiting && !t.reconnecting && !t.finished && t.moved > 0 && speed < 12e6) slowTicks + 1 else 0
+                slowTicks = if (!t.waiting && !t.reconnecting && !t.finished && t.moved > 0 && speed < 50e6) slowTicks + 1 else 0
                 if (slowTicks >= 20) {
                     val left = (t.total - t.moved) / maxOf(speed, 1e5)
                     val shared = onWifiNetwork()
-                    if (shared != t.tip && (left > 20 || !shared)) transfer = t.copy(tip = shared)
+                    if (shared != t.tip && (left > 15 || !shared)) transfer = t.copy(tip = shared)
                 }
             }
         }

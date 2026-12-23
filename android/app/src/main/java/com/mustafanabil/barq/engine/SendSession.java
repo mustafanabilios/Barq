@@ -145,17 +145,18 @@ public final class SendSession {
             if (link == null) throw new BarqException(BarqException.Kind.NO_ROUTE);
             List<Object> list = new ArrayList<>();
             for (Source f : files) list.add(Json.map("name", f.name(), "size", f.size()));
-            boolean offered = false;
+            // Until the other phone has answered, it may never have seen the offer, so it is sent again.
+            boolean delivered = false;
             while (true) {
                 try {
-                    if (!offered) {
+                    if (!delivered) {
                         link.send(Wire.OFFER, Json.map("version", Wire.VERSION, "sessionID", sessionId, "senderID", senderId,
                                 "senderName", senderName, "files", list, "streams", Wire.STREAMS, "token", token));
-                        offered = true;
                     } else {
                         link.send(Wire.RESUME, Json.map("sessionID", sessionId));
                     }
                     link.startHeartbeat();
+                    link.expectFirstWord(4000);
                     while (true) {
                         Wire.Frame f = link.read();
                         if (f.type == Wire.ACCEPT) {
@@ -173,12 +174,19 @@ public final class SendSession {
                         } else if (f.type == Wire.CANCEL) {
                             throw new BarqException(BarqException.Kind.REMOTE_CANCELLED);
                         } else if (f.type == Wire.DECLINE) {
-                            throw declined(Json.string(f.body, "reason", "declined"));
+                            String reason = Json.string(f.body, "reason", "declined");
+                            if (reason.equals("unknown") && !started) {
+                                link.spoken = false;
+                                delivered = false;
+                                throw new IOException("offer lost");
+                            }
+                            throw declined(reason);
                         }
                     }
                 } catch (BarqException e) {
                     throw e;
                 } catch (IOException e) {
+                    delivered = link.spoken || (delivered && started);
                     linkUp = false;
                     link.close();
                     closeData();
@@ -190,8 +198,10 @@ public final class SendSession {
                         if (started) listener.onReconnecting(true);
                     }
                     sleep(250);
-                    link = open(Wire.RECONNECT_MS - (System.nanoTime() - lostAt) / 1_000_000L);
-                    if (link == null) throw new BarqException(cancelled ? BarqException.Kind.CANCELLED : BarqException.Kind.LOST);
+                    link = open((delivered ? Wire.RECONNECT_MS : 20_000) - (System.nanoTime() - lostAt) / 1_000_000L);
+                    if (link == null) {
+                        throw new BarqException(cancelled ? BarqException.Kind.CANCELLED : delivered ? BarqException.Kind.LOST : BarqException.Kind.NO_ROUTE);
+                    }
                 }
             }
         } finally {

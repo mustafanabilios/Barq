@@ -7,14 +7,19 @@ on:
         description: "Build number (leave empty to use the next one automatically)"
         required: false
         default: ""
+      mac:
+        description: "Mac type. Try the other one if GitHub says no runner was available"
+        type: choice
+        options: [macos-15-intel, macos-15]
+        default: macos-15-intel
 
 permissions:
   contents: write
 
 jobs:
   testflight:
-    runs-on: macos-15
-    timeout-minutes: 50
+    runs-on: ${{ inputs.mac }}
+    timeout-minutes: 80
     env:
       TEAM_ID: 6725Y7P8X6
       BUNDLE_ID: com.mustafanabil.barq

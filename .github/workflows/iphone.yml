@@ -60,7 +60,8 @@ jobs:
           scripts/screenshots.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/shots" 2>&1 | tee "$RUNNER_TEMP/shots.log" | tail -20
 
       - name: App Store screens
-        if: ${{ !cancelled() && github.ref == 'refs/heads/dev' }}
+        # Slow. Only when a commit message on dev asks for it.
+        if: ${{ !cancelled() && github.ref == 'refs/heads/dev' && contains(github.event.head_commit.message, '[store]') }}
         continue-on-error: true
         run: |
           set -o pipefail

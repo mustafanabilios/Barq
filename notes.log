@@ -1,11 +1,11 @@
-receive, try 1: com.mustafanabil.barq: 27828
-send, try 1: com.mustafanabil.barq: 28302
-round 1: receiver process 27828 listens on 47810
-sockets of 27828 taken away: yes
-round 2: receiver process 27828 listens on 47810
-sockets of 27828 taken away: yes
-round 3: receiver process 27828 listens on 47810
-sockets of 27828 taken away: yes
-round 4: receiver process 27828 listens on 47810
-round 5: receiver process 27828 listens on 47810
-sockets of 27828 taken away: yes
+receive, try 1: com.mustafanabil.barq: 21484
+send, try 1: com.mustafanabil.barq: 21798
+round 1: receiver process 21484 listens on 47810
+sockets of 21484 taken away: yes
+round 2: receiver process 21484 listens on 47810
+sockets of 21484 taken away: yes
+round 3: receiver process 21484 listens on 47810
+sockets of 21484 taken away: yes
+round 4: receiver process 21484 listens on 47810
+round 5: receiver process 21484 listens on 47810
+sockets of 21484 taken away: yes

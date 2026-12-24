@@ -1,43 +1,43 @@
-commit: 4600436ee8924d0775df381c62f443699d39b918
-status: success
+commit: c29fb34ca86abd490f4377ed21017c62f6157dfd
+status: failure
 == script
-receive, try 1: com.mustafanabil.barq: 27828
-send, try 1: com.mustafanabil.barq: 28302
-round 1: receiver process 27828 listens on 47810
-sockets of 27828 taken away: yes
-round 2: receiver process 27828 listens on 47810
-sockets of 27828 taken away: yes
-round 3: receiver process 27828 listens on 47810
-sockets of 27828 taken away: yes
-round 4: receiver process 27828 listens on 47810
-round 5: receiver process 27828 listens on 47810
-sockets of 27828 taken away: yes
+receive, try 1: com.mustafanabil.barq: 21484
+send, try 1: com.mustafanabil.barq: 21798
+round 1: receiver process 21484 listens on 47810
+sockets of 21484 taken away: yes
+round 2: receiver process 21484 listens on 47810
+sockets of 21484 taken away: yes
+round 3: receiver process 21484 listens on 47810
+sockets of 21484 taken away: yes
+round 4: receiver process 21484 listens on 47810
+round 5: receiver process 21484 listens on 47810
+sockets of 21484 taken away: yes
 == sender
   -0.00 ready
-  28.36 not discovered (denied: false), using the address
-  34.20 round 1 OK 5.8 s
- 163.10 not discovered (denied: false), using the address
- 165.10 round 2 OK 2.0 s
- 201.29 not discovered (denied: false), using the address
- 202.70 round 3 OK 1.4 s
- 286.45 not discovered (denied: false), using the address
- 291.18 round 4 OK 4.7 s
- 309.11 not discovered (denied: false), using the address
- 314.58 round 5 OK 5.5 s
+  25.67 not discovered (denied: false), using the address
+ 100.72 round 1 FAILED Optional(Barq.ActiveTransfer.Phase.waiting) 75.0 s
+ 635.45 not discovered (denied: false), using the address
+ 640.20 round 2 OK 4.7 s
+ 680.03 not discovered (denied: false), using the address
+ 682.16 round 3 OK 2.1 s
+ 717.20 not discovered (denied: false), using the address
+ 719.16 round 4 OK 2.0 s
+ 759.57 not discovered (denied: false), using the address
+ 761.01 round 5 OK 1.4 s
 == receiver
   -0.00 ready, visible: true, denied: false
-  65.38 asked 4 files
-  70.79 done 4
- 177.12 opened again
- 200.00 asked 4 files
- 201.74 done 4
- 224.85 opened again
- 238.23 asked 4 files
- 239.20 done 4
- 287.23 opened again
- 323.23 asked 4 files
- 327.86 done 4
- 345.87 asked 4 files
- 351.23 done 4
- 475.41 opened again
-5 of 5 sends arrived
+  62.15 asked 4 files
+ 353.61 failed failed("The other phone stopped the transfer.")
+ 391.33 opened again
+ 666.93 asked 4 files
+ 671.50 done 4
+ 697.00 opened again
+ 711.41 asked 4 files
+ 713.43 done 4
+ 734.12 opened again
+ 748.61 asked 4 files
+ 768.03 done 4
+ 790.93 asked 4 files
+ 792.28 done 4
+ 968.01 opened again
+4 of 5 sends arrived

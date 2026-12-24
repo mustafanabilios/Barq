@@ -10,7 +10,7 @@ on:
       mac:
         description: "Mac type. Try the other one if GitHub says no runner was available"
         type: choice
-        options: [macos-15-intel, macos-15]
+        options: [macos-15-intel, macos-26, macos-15]
         default: macos-15-intel
 
 permissions:

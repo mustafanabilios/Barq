@@ -228,8 +228,9 @@ final class TransferCenter: ObservableObject {
         }
         active = ActiveTransfer(direction: .received, peerName: session.offer.senderName, isAndroid: isAndroid,
                                 fileCount: session.offer.files.count, totalBytes: session.totalBytes, phase: .transferring)
+        // Away from the screen's thread, so that "yes" leaves at once, whatever is being drawn.
+        Task.detached(priority: .userInitiated) { await session.accept() }
         started()
-        Task { await session.accept() }
     }
 
     private func handle(_ event: ReceiveSession.Event, from session: ReceiveSession) {

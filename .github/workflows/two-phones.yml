@@ -19,6 +19,7 @@ jobs:
       matrix:
         include:
           - { name: now, mac: macos-15, ref: "" }
+          - { name: now26, mac: macos-26, ref: "" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref || github.sha }}", fetch-depth: 0 }

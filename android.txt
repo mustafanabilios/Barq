@@ -1,9 +1,9 @@
-commit: a38b68dd55a6c6d58dd16122b6ffa20fc64b68d5
-status: failure
+commit: 78ecb4ead807712513bfa5677ee5cdb97e3b13d9
+status: success
 ---- errors ----
 ---- apk ----
--rw-r--r-- 1 runner runner 25172588 Dec 24 11:39 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner  1637448 Dec 24 11:40 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 25172588 Dec 24 11:49 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner  1637448 Dec 24 11:50 app/build/outputs/apk/release/app-release.apk
 ---- emulator ----
 Performing Streamed Install
 Success
@@ -13,96 +13,105 @@ Success
 -- 80 photos and two files, no dots
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 21 MB/s
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 10 MB/s
   [java] PICTURE BROKEN
-  [java] received 82 files, 186459560 bytes, 94 MB/s
-12-24 11:42:17.974  3704  3704 I BarqTest: 8.5 s, create 20444 ms, publish 23113 ms, 82 files
+  [java] received 82 files, 186459560 bytes, 32 MB/s
+12-24 11:52:46.780  3897  3897 I BarqTest: 17.5 s, create 40240 ms, publish 49284 ms, 82 files
 OK identical: 82 files
 -- 80 photos and two files
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 17 MB/s
-  [java] received 82 files, 186459560 bytes, 74 MB/s
-12-24 11:42:40.238  4830  4830 I BarqTest: 11.1 s, create 22416 ms, publish 31462 ms, 82 files
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'notes (1).txt'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_0 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_1 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_10 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_11 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_12 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_13 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_14 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_15 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_16 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_17 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_18 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_19 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_2 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_20 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_21 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_22 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_23 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_24 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_25 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_26 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_27 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_28 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_29 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_3 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_30 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_31 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_32 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_33 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_34 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_35 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_36 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_37 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_38 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_39 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_4 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_40 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_41 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_42 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_43 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_44 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_45 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_46 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_47 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_48 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_49 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_5 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_50 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_51 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_52 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_53 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_54 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_55 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_56 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_57 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_58 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_59 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_6 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_60 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_61 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_62 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_63 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_64 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_65 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_66 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_67 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_68 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_69 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_7 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_70 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_71 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_72 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_73 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_74 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_75 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_76 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_77 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_78 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_79 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_8 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_9 (1).png'
-Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'ملف كبير (1).bin'
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 13 MB/s
+  [java] received 82 files, 186459560 bytes, 53 MB/s
+12-24 11:53:22.096  5002  5002 I BarqTest: 14.1 s, create 26146 ms, publish 39564 ms, 82 files
+OK identical: 82 files
+-- one 400 MB file, no dots
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 60 MB/s
+  [java] PICTURE BROKEN
+  [java] received 1 files, 400000000 bytes, 79 MB/s
+12-24 11:53:48.816  5294  5294 I BarqTest: 6.3 s, create 95 ms, publish 82 ms, 1 files
+OK identical: 1 files
+-- one 400 MB file
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 40 MB/s
+  [java] received 1 files, 400000000 bytes, 63 MB/s
+12-24 11:54:13.329  5595  5595 I BarqTest: 9.7 s, create 103 ms, publish 792 ms, 1 files
+OK identical: 1 files
+-- 80 photos and two files, no dots
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 16 MB/s
+  [java] PICTURE BROKEN
+  [java] received 82 files, 186459560 bytes, 59 MB/s
+12-24 11:54:41.811  6099  6099 I BarqTest: 11.6 s, create 23369 ms, publish 31593 ms, 82 files
+OK identical: 82 files
+-- 80 photos and two files
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 16 MB/s
+  [java] received 82 files, 186459560 bytes, 58 MB/s
+12-24 11:55:07.230  6461  6461 I BarqTest: 11.3 s, create 17423 ms, publish 29930 ms, 82 files
+OK identical: 82 files
+-- one 400 MB file, no dots
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 61 MB/s
+  [java] PICTURE BROKEN
+  [java] received 1 files, 400000000 bytes, 75 MB/s
+12-24 11:55:31.404  6605  6605 I BarqTest: 6.1 s, create 233 ms, publish 374 ms, 1 files
+OK identical: 1 files
+-- one 400 MB file
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 48 MB/s
+  [java] received 1 files, 400000000 bytes, 57 MB/s
+12-24 11:55:55.758  6842  6842 I BarqTest: 8.2 s, create 78 ms, publish 652 ms, 1 files
+OK identical: 1 files
+-- 80 photos and two files, no dots
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 36 MB/s
+  [java] PICTURE BROKEN
+  [java] received 82 files, 186459560 bytes, 105 MB/s
+12-24 11:56:19.570  7062  7062 I BarqTest: 5.1 s, create 11339 ms, publish 14064 ms, 82 files
+OK identical: 82 files
+-- 80 photos and two files
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 20 MB/s
+  [java] PICTURE BROKEN
+  [java] received 82 files, 186459560 bytes, 60 MB/s
+12-24 11:56:40.178  7201  7201 I BarqTest: 9.2 s, create 13536 ms, publish 23821 ms, 82 files
+OK identical: 82 files
+-- one 400 MB file, no dots
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 92 MB/s
+  [java] PICTURE BROKEN
+  [java] received 1 files, 400000000 bytes, 121 MB/s
+12-24 11:57:01.741  7333  7333 I BarqTest: 4.3 s, create 13 ms, publish 196 ms, 1 files
+OK identical: 1 files
+-- one 400 MB file
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 69 MB/s
+  [java] PICTURE BROKEN
+  [java] received 1 files, 400000000 bytes, 64 MB/s
+12-24 11:57:19.679  7425  7425 I BarqTest: 5.9 s, create 237 ms, publish 224 ms, 1 files
+OK identical: 1 files
+ 7519  0.0 ADB-JDWP Connec com.mustafanabil.barq
+ 7518  0.0 perfetto_hprof_ com.mustafanabil.barq
+ 7517  0.0 Signal Catcher  com.mustafanabil.barq
+ 1660  0.0 RenderThread    com.google.android.inputmethod.latin
+ 1848  0.0 RenderThread    com.google.android.googlesdksetup
+ 2622  0.0 RenderThread    com.google.android.googlequicksearchbox:search
+ 1821  0.0 RenderThread    com.google.android.apps.nexuslauncher
+  910  0.0 RenderThread    com.android.systemui
+-- plain adb, for comparison
+/tmp/tmp.P00YFYJE59/video/big.bin: 1 file pushed, 0 skipped. 49.3 MB/s (400000000 bytes in 7.745s)
+== real start (the emulator has no Wi-Fi Direct at 5 GHz, so any clean screen is fine)
+== screenshots
+ANDROID PASSED

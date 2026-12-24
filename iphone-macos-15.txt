@@ -1,5 +1,5 @@
-commit: 9cd936181155eb1e59a081f87909211ab952a576
-status: success
+commit: 151709ff7715b022aa10fa8133245f72cdb19f36
+status: cancelled
 xcode: Xcode 26.3
 mac: macos-15
 ---- errors ----
@@ -13,28 +13,28 @@ mac: macos-15
 == iPhone -> Android, then Android -> iPhone (big files)
   [java] listening on 47811
   [swift] paired with Java Phone
-  [java] linked to هاتف Swift at /127.0.0.1:55145
+  [java] linked to هاتف Swift at /127.0.0.1:56163
   [java] picture arrived
-  [swift] sent 4 files, 335 MB/s
-  [java] received 4 files, 947175401 bytes, 338 MB/s
+  [swift] sent 4 files, 374 MB/s
+  [java] received 4 files, 947175401 bytes, 376 MB/s
   [swift] picture arrived
   [java] accepted
-  [swift] received 4 files, 557 MB/s
-  [java] sent back 4 files, 551 MB/s
+  [swift] received 4 files, 615 MB/s
+  [java] sent back 4 files, 610 MB/s
   [java] unlinked
   OK identical: 4 files
   OK identical: 4 files
 == iPhone -> Android, then Android -> iPhone (400 photos)
   [java] listening on 47812
   [swift] paired with Java Phone
-  [java] linked to هاتف Swift at /127.0.0.1:55146
+  [java] linked to هاتف Swift at /127.0.0.1:56164
   [java] picture arrived
-  [swift] sent 400 files, 357 MB/s
-  [java] received 400 files, 262758400 bytes, 371 MB/s
+  [swift] sent 400 files, 424 MB/s
+  [java] received 400 files, 262758400 bytes, 450 MB/s
   [swift] picture arrived
   [java] accepted
-  [swift] received 400 files, 654 MB/s
-  [java] sent back 400 files, 625 MB/s
+  [swift] received 400 files, 549 MB/s
+  [java] sent back 400 files, 531 MB/s
   [java] unlinked
   OK identical: 400 files
   OK identical: 400 files
@@ -49,16 +49,16 @@ mac: macos-15
   [swift] sender reconnecting=true
   [java] receiver reconnecting=false
   [swift] sender reconnecting=false
-  [swift] sent 4 files, 173 MB/s
+  [swift] sent 4 files, 169 MB/s
   [proxy] cutting 5 connections for 900 ms
   [proxy] cutting 5 connections for 900 ms
-  [java] received 4 files, 947175401 bytes, 175 MB/s
+  [java] received 4 files, 947175401 bytes, 170 MB/s
   OK identical: 4 files
 == Android -> iPhone while the link is cut twice
   [java] accepted
   [java] reconnecting
   [java] reconnecting
-  [java] sent 4 files, 246 MB/s
+  [java] sent 4 files, 231 MB/s
   [proxy] cutting 5 connections for 900 ms
   [proxy] cutting 5 connections for 900 ms
   [swift] picture arrived
@@ -66,12 +66,12 @@ mac: macos-15
   [swift] receiver reconnecting=false
   [swift] receiver reconnecting=true
   [swift] receiver reconnecting=false
-  [swift] received 4 files, 249 MB/s
+  [swift] received 4 files, 232 MB/s
   OK identical: 4 files
 == iPhone -> iPhone
   [swift] picture arrived
-  [swift] received 4 files, 546 MB/s
-  [swift] sent 4 files, 544 MB/s
+  [swift] received 4 files, 654 MB/s
+  [swift] sent 4 files, 651 MB/s
   OK identical: 4 files
 == sleeping receiver, lost question, stopping early
   [swift] receiver was asleep: 4.5 s
@@ -79,12 +79,12 @@ mac: macos-15
   [swift] same port again, question got lost: 0.9 s
   [swift] stopping while connecting: nobody was asked
 == browser server
-  download 496890297 B/s
+  download 650621308 B/s
   OK identical
-  upload 744069635 B/s
+  upload 854541832 B/s
   OK identical
 INTEROP PASSED
-interop/run.sh: line 64:  5525 Terminated: 15          "$W/harness" web "$W/big" "$W/s6" > "$W/web.log"
+interop/run.sh: line 64:  5451 Terminated: 15          "$W/harness" web "$W/big" "$W/s6" > "$W/web.log"
 ---- screenshots ----
 IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
 Recording started
@@ -92,26 +92,14 @@ Recording completed. Writing to disk.
 
 Wrote video to: /Users/runner/work/_temp/shots/live.mov
 -- slow moments of the moving picture
-next drawable took 0.13 s
+next drawable took 0.04 s
 next drawable took 0.05 s
-next drawable took 0.09 s
-next drawable took 0.03 s
-next drawable took 0.05 s
-next drawable took 0.03 s
-next drawable took 0.14 s
-next drawable took 0.05 s
-next drawable took 0.03 s
-next drawable took 0.05 s
+next drawable took 0.08 s
 next drawable took 0.07 s
-next drawable took 0.04 s
-next drawable took 0.04 s
-next drawable took 0.04 s
-next drawable took 0.09 s
-next drawable took 0.04 s
-next drawable took 0.07 s
-next drawable took 0.32 s
-0.33 s without a picture at 0%
-0.42 s without a picture at 0%
+next drawable took 0.03 s
+next drawable took 0.05 s
+next drawable took 0.03 s
 next drawable took 0.06 s
-next drawable took 0.04 s
+0.10 s without a picture at 0%
+0.52 s without a picture at 0%
       19 files

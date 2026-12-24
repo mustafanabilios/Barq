@@ -3,6 +3,12 @@ import QuartzCore
 import SwiftUI
 import UIKit
 
+/// Where the picture sits on the transfer screen. The layout writes it and the drawing reads it for every
+/// frame. (Asking SwiftUI for the frame goes wrong while the screen slides in.)
+final class PictureSpot {
+    var rect = CGRect.zero
+}
+
 /// Tells the screen around the dots how far they are.
 @MainActor
 final class StageModel: ObservableObject {
@@ -16,8 +22,8 @@ final class StageModel: ObservableObject {
 struct DotStage: UIViewRepresentable {
     struct Scene: Equatable {
         var poster: Poster?
-        /// Where the picture sits, in points from the top left of the screen.
-        var picture: CGRect
+        /// Height of the status bar: the stage starts above the layout that places the picture.
+        var top: CGFloat
         var dark: Bool
         var sending: Bool
         /// The other person has said yes, so dots may leave.
@@ -32,10 +38,11 @@ struct DotStage: UIViewRepresentable {
     }
 
     let scene: Scene
+    let spot: PictureSpot
     let model: StageModel
     let progress: @MainActor () -> Double
 
-    func makeUIView(context: Context) -> DotStageView { DotStageView(model: model, progress: progress) }
+    func makeUIView(context: Context) -> DotStageView { DotStageView(spot: spot, model: model, progress: progress) }
     func updateUIView(_ view: DotStageView, context: Context) { view.show(scene) }
     static func dismantleUIView(_ view: DotStageView, coordinator: ()) { view.stop() }
 }
@@ -180,6 +187,7 @@ final class DotStageView: UIView {
     override class var layerClass: AnyClass { CAMetalLayer.self }
     private var metal: CAMetalLayer { layer as! CAMetalLayer }
 
+    private let spot: PictureSpot
     private let model: StageModel
     private let progress: @MainActor () -> Double
     private var scene: DotStage.Scene?
@@ -203,7 +211,8 @@ final class DotStageView: UIView {
     private var frozen = false
     private var picture: SIMD4<Double>?
 
-    init(model: StageModel, progress: @escaping @MainActor () -> Double) {
+    init(spot: PictureSpot, model: StageModel, progress: @escaping @MainActor () -> Double) {
+        self.spot = spot
         self.model = model
         self.progress = progress
         super.init(frame: .zero)
@@ -327,8 +336,9 @@ final class DotStageView: UIView {
         held += ((hold ? 1 : 0) - held) * (1 - exp(-8 * dt))
         if !hold { clock += dt }
 
-        let goal = SIMD4<Double>(scene.picture.minX, scene.picture.minY, scene.picture.width, scene.picture.height)
-        if scene.picture.width > 1 {
+        let place = spot.rect.offsetBy(dx: 0, dy: scene.top)
+        let goal = SIMD4<Double>(place.minX, place.minY, place.width, place.height)
+        if place.width > 1 {
             picture = picture.map { $0 + (goal - $0) * (dt == 0 ? 0 : 1 - exp(-12 * dt)) } ?? goal
         }
 
@@ -387,10 +397,11 @@ final class DotStageView: UIView {
     #if DEBUG
     /// Plays a made-up transfer of five seconds up to a moment and stops there, for screenshots.
     private func freeze(at stop: Double) {
-        guard scene != nil, poster != nil, bounds.width > 1 else { return }
+        guard scene != nil, poster != nil, bounds.width > 1, spot.rect.width > 1 else { return }
         frozen = true
         missedSome = false
         runningSince = scene?.running == true ? 0 : nil
+        picture = nil
         clock = 0; real = 0; shown = 0; launched = 0; lastLaunch = 0; finishedAt = nil
         if let poster { load(poster) }
         let dt = 1.0 / 60

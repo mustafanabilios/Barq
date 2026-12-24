@@ -11,7 +11,7 @@ struct TransferMotion<Buttons: View>: View {
     @Environment(\.colorScheme) private var scheme
     @Environment(\.accessibilityReduceMotion) private var calm
     @Environment(\.accessibilityDimFlashingLights) private var noFlash
-    @State private var picture = CGRect.zero
+    @State private var spot = PictureSpot()
     @State private var flash = false
     @State private var struckAt: Date?
     @State private var late = false
@@ -27,21 +27,29 @@ struct TransferMotion<Buttons: View>: View {
             let gap = max(52, height * 0.178 - top)
             let largest = min(height * 0.42, 372)
             ZStack(alignment: .top) {
-                DotStage(scene: scene(topInset: top), model: stage) { TransferCenter.shared.liveFraction }
+                DotStage(scene: scene(top: top), spot: spot, model: stage) { TransferCenter.shared.liveFraction }
                     // Always the same size, also when the picture makes room for a hint.
                     .frame(height: top + gap + largest + 40)
                     .offset(y: -top)
                     .accessibilityHidden(true)
                 if let struckAt {
                     Strike(sending: sending, start: struckAt)
-                        .frame(height: picture.minY + top)
+                        .frame(height: top + gap)
                         .offset(y: -top)
                 }
-                content(gap: gap, pictureHeight: largest)
-            }
-            .coordinateSpace(.named("stage"))
-            .onPreferenceChange(PictureFrame.self) { frame in
-                Task { @MainActor in picture = frame }
+                MotionLayout(gap: gap, largest: largest, spot: spot) {
+                    result
+                    words.frame(maxWidth: .infinity, minHeight: Theme.size(118))
+                    VStack(spacing: Theme.isSmall ? 12 : 16) {
+                        if transfer.suggestLeavingWiFi, transfer.phase == .transferring {
+                            Hint(symbol: "wifi", text: Text("Want it faster? Swipe down from the top corner and tap the blue Wi‑Fi button."))
+                                .transition(.opacity)
+                        }
+                        buttons
+                    }
+                }
+                .animation(.snappy(duration: 0.3), value: transfer.suggestLeavingWiFi)
+                .animation(.snappy(duration: 0.3), value: transfer.phase)
             }
         }
         .background(Theme.page.ignoresSafeArea())
@@ -52,8 +60,8 @@ struct TransferMotion<Buttons: View>: View {
         .onChange(of: stage.revealed) { _, now in if now, !late { MotionLog.time("success tap") { Haptics.success() } } }
     }
 
-    private func scene(topInset: CGFloat) -> DotStage.Scene {
-        DotStage.Scene(poster: poster, picture: picture.offsetBy(dx: 0, dy: topInset), dark: shownScheme == .dark, sending: sending,
+    private func scene(top: CGFloat) -> DotStage.Scene {
+        DotStage.Scene(poster: poster, top: top, dark: shownScheme == .dark, sending: sending,
                        running: running, late: late, done: transfer.phase == .done, held: transfer.reconnecting, calm: calm)
     }
 
@@ -82,37 +90,6 @@ struct TransferMotion<Buttons: View>: View {
 
     // MARK: Around the dots
 
-    private func content(gap: CGFloat, pictureHeight: CGFloat) -> some View {
-        VStack(spacing: 0) {
-            Color.clear.frame(height: gap)
-            Color.clear
-                .aspectRatio(Poster.aspect, contentMode: .fit)
-                .frame(maxHeight: pictureHeight)
-                .background(GeometryReader { place in
-                    Color.clear.preference(key: PictureFrame.self, value: place.frame(in: .named("stage")))
-                })
-                .overlay { result }
-                .layoutPriority(1)
-            Spacer(minLength: 10)
-            words
-                .frame(maxWidth: .infinity, minHeight: Theme.size(118))
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 10)
-            VStack(spacing: Theme.isSmall ? 12 : 16) {
-                if transfer.suggestLeavingWiFi, transfer.phase == .transferring {
-                    Hint(symbol: "wifi", text: Text("Want it faster? Swipe down from the top corner and tap the blue Wi‑Fi button."))
-                        .transition(.opacity)
-                }
-                buttons
-            }
-            .fixedSize(horizontal: false, vertical: true)
-        }
-        .padding(.horizontal, 24)
-        .padding(.bottom, 24)
-        .animation(.snappy(duration: 0.3), value: transfer.suggestLeavingWiFi)
-        .animation(.snappy(duration: 0.3), value: transfer.phase)
-    }
-
     private var pictureShown: Bool {
         #if DEBUG
         if Demo.clock != nil { return false }
@@ -121,19 +98,21 @@ struct TransferMotion<Buttons: View>: View {
     }
 
     /// What the dots leave behind: the picture itself on the receiver, a check mark on the sender.
-    @ViewBuilder
     private var result: some View {
-        if stage.revealed {
-            Burst(quiet: calm)
-            if sending { CheckMark(quiet: calm) }
-        }
-        if !sending, let poster {
-            Image(uiImage: poster.image)
-                .resizable()
-                .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                .opacity(pictureShown ? 1 : 0)
-                .animation(.easeInOut(duration: 0.5).delay(0.5), value: stage.revealed)
-                .accessibilityHidden(true)
+        ZStack {
+            Color.clear
+            if stage.revealed {
+                Burst(quiet: calm)
+                if sending { CheckMark(quiet: calm) }
+            }
+            if !sending, let poster {
+                Image(uiImage: poster.image)
+                    .resizable()
+                    .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                    .opacity(pictureShown ? 1 : 0)
+                    .animation(.easeInOut(duration: 0.5).delay(0.5), value: stage.revealed)
+                    .accessibilityHidden(true)
+            }
         }
     }
 
@@ -197,11 +176,26 @@ struct TransferMotion<Buttons: View>: View {
     }
 }
 
-private struct PictureFrame: PreferenceKey {
-    static let defaultValue = CGRect.zero
-    static func reduce(value: inout CGRect, nextValue: () -> CGRect) {
-        let next = nextValue()
-        if next != .zero { value = next }
+/// Picture at the top, buttons at the bottom, words half way between them. The picture gives way when it gets tight.
+private struct MotionLayout: Layout {
+    let gap: CGFloat
+    let largest: CGFloat
+    let spot: PictureSpot
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        proposal.replacingUnspecifiedDimensions()
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let inside = ProposedViewSize(width: bounds.width - 48, height: nil)
+        let (words, buttons) = (subviews[1].sizeThatFits(inside), subviews[2].sizeThatFits(inside))
+        let end = bounds.height - 24 - buttons.height
+        let high = max(1, min(largest, end - gap - words.height - 20, (bounds.width - 48) / Poster.aspect))
+        let picture = CGRect(x: (bounds.width - high * Poster.aspect) / 2, y: gap, width: high * Poster.aspect, height: high)
+        spot.rect = picture
+        subviews[0].place(at: CGPoint(x: bounds.minX + picture.minX, y: bounds.minY + picture.minY), proposal: ProposedViewSize(picture.size))
+        subviews[1].place(at: CGPoint(x: bounds.midX, y: bounds.minY + (picture.maxY + end) / 2), anchor: .center, proposal: ProposedViewSize(width: bounds.width - 48, height: words.height))
+        subviews[2].place(at: CGPoint(x: bounds.midX, y: bounds.minY + end), anchor: .top, proposal: ProposedViewSize(width: bounds.width - 48, height: buttons.height))
     }
 }
 

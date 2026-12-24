@@ -54,8 +54,8 @@ final class PeerService: ObservableObject {
         do {
             let params = NetConfig.tcpParameters(peerToPeer: true)
             params.allowLocalEndpointReuse = true
-            // iOS sometimes keeps the fixed port taken for a while after a restart. Then any other works too.
-            let port = portFailures == 0 ? NWEndpoint.Port(rawValue: NetConfig.peerPort)! : .any
+            // iOS sometimes keeps the fixed port taken for a moment after a restart. If it stays taken, any other works too.
+            let port = portFailures < 3 ? NWEndpoint.Port(rawValue: NetConfig.peerPort)! : .any
             let listener = try NWListener(using: params, on: port)
             var txt = NWTXTRecord()
             txt["n"] = String(AppSettings.shared.displayName.prefix(60))
@@ -108,7 +108,7 @@ final class PeerService: ObservableObject {
     private func tryAnotherPort() {
         portFailures += 1
         stopListener()
-        retry(after: 0.1)
+        retry(after: 0.1 * Double(min(portFailures, 3)))
     }
 
     private static func isPortTaken(_ error: NWError) -> Bool {

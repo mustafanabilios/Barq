@@ -13,7 +13,8 @@
    "Lost connection?\nIt carries on",
    "Straight into your Photos",
    "No account.\nNo ads."
-  ]
+  ],
+  "whatsNew": "Watch your picture travel. It breaks into dots, crosses to the other phone in the shape of a lightning bolt, and comes back together over there in full color. The dots move exactly as fast as your files do."
  },
  "ar-SA": {
   "name": "برق: نقل ملفات سريع",
@@ -29,7 +30,8 @@
    "انقطع الاتصال؟\nيكمل وحده",
    "تصل إلى ألبوم صورك مباشرة",
    "بلا حساب.\nبلا إعلانات."
-  ]
+  ],
+  "whatsNew": "شاهد صورتك وهي تنتقل. تتحول إلى نقاط، وتعبر إلى الهاتف الآخر على شكل برق، ثم تتجمع هناك بألوانها. تتحرك النقاط بسرعة ملفاتك نفسها."
  },
  "es-ES": {
   "name": "Barq: Pasar archivos rápido",
@@ -45,7 +47,8 @@
    "¿Se corta?\nSigue donde iba",
    "Directo a tus fotos",
    "Sin cuenta.\nSin anuncios."
-  ]
+  ],
+  "whatsNew": "Mira cómo viaja tu foto. Se convierte en puntos, cruza al otro teléfono con forma de rayo y allí se recompone a todo color. Los puntos van exactamente a la velocidad de tus archivos."
  },
  "fr-FR": {
   "name": "Barq : transfert de fichiers",
@@ -61,7 +64,8 @@
    "Coupure ?\nBarq reprend seul",
    "Directement dans tes photos",
    "Sans compte.\nSans pub."
-  ]
+  ],
+  "whatsNew": "Regardez votre photo voyager. Elle se change en points, traverse vers l’autre téléphone en forme d’éclair et se recompose là-bas en couleurs. Les points avancent exactement à la vitesse de vos fichiers."
  },
  "de-DE": {
   "name": "Barq: Dateien schnell senden",
@@ -77,7 +81,8 @@
    "Verbindung weg?\nEs geht weiter",
    "Direkt in deine Fotos",
    "Kein Konto.\nKeine Werbung."
-  ]
+  ],
+  "whatsNew": "Sieh deinem Foto beim Reisen zu. Es zerfällt in Punkte, wandert als Blitz zum anderen Telefon und setzt sich dort in Farbe wieder zusammen. Die Punkte sind genau so schnell wie deine Dateien."
  },
  "pt-BR": {
   "name": "Barq: Transferir Arquivos",
@@ -93,7 +98,8 @@
    "A conexão caiu?\nEle continua",
    "Direto nas suas fotos",
    "Sem conta.\nSem anúncios."
-  ]
+  ],
+  "whatsNew": "Veja sua foto viajar. Ela vira pontos, atravessa para o outro celular em forma de raio e se recompõe lá, em cores. Os pontos andam exatamente na velocidade dos seus arquivos."
  },
  "tr": {
   "name": "Barq: Hızlı Dosya Aktarımı",
@@ -109,7 +115,8 @@
    "Bağlantı mı koptu?\nDevam eder",
    "Doğrudan fotoğraflarına",
    "Hesap yok.\nReklam yok."
-  ]
+  ],
+  "whatsNew": "Fotoğrafının yolculuğunu izle. Noktalara ayrılır, şimşek şeklinde diğer telefona geçer ve orada renkleriyle yeniden birleşir. Noktalar tam olarak dosyaların hızında ilerler."
  },
  "ru": {
   "name": "Barq: быстрая передача файлов",
@@ -125,7 +132,8 @@
    "Связь пропала?\nBarq продолжит",
    "Сразу в ваши фото",
    "Без аккаунта.\nБез рекламы."
-  ]
+  ],
+  "whatsNew": "Смотрите, как летит ваше фото. Оно рассыпается на точки, переходит на другой телефон в форме молнии и собирается там в цвете. Точки движутся ровно с той же скоростью, что и файлы."
  },
  "ja": {
   "name": "Barq: 高速ファイル転送",
@@ -141,7 +149,8 @@
    "切れても\n続きから再開",
    "そのまま\n写真アプリへ",
    "登録なし。\n広告なし。"
-  ]
+  ],
+  "whatsNew": "写真が移動する様子が見えるようになりました。写真は点に分かれ、稲妻の形で相手のスマートフォンへ渡り、そこで色つきの写真に戻ります。点の速さは、ファイルの転送速度そのものです。"
  },
  "ko": {
   "name": "Barq: 빠른 파일 전송",
@@ -157,7 +166,8 @@
    "끊겨도\n이어서 전송",
    "바로\n사진 앱으로",
    "계정 없이.\n광고 없이."
-  ]
+  ],
+  "whatsNew": "사진이 이동하는 모습을 볼 수 있어요. 사진이 점으로 흩어져 번개 모양으로 상대방 휴대폰에 건너가고, 그곳에서 다시 컬러 사진이 됩니다. 점은 파일이 전송되는 속도 그대로 움직여요."
  },
  "zh-Hans": {
   "name": "Barq：快速传文件",
@@ -173,7 +183,8 @@
    "断了也能\n接着传",
    "直接存进\n你的照片",
    "无需账号\n没有广告"
-  ]
+  ],
+  "whatsNew": "看着照片“飞”过去。照片化作圆点，沿着闪电的形状传到另一部手机，再在那里还原成彩色照片。圆点的速度就是文件传输的真实速度。"
  },
  "hi": {
   "name": "Barq: तेज़ फ़ाइल ट्रांसफ़र",
@@ -189,6 +200,7 @@
    "कनेक्शन टूटा?\nआगे जारी रहेगा",
    "सीधे आपकी फ़ोटो में",
    "न अकाउंट।\nन विज्ञापन।"
-  ]
+  ],
+  "whatsNew": "अपनी फ़ोटो को सफ़र करते देखें। वह बिंदुओं में बदलती है, बिजली के आकार में दूसरे फ़ोन तक जाती है और वहाँ पूरे रंगों में फिर से बन जाती है। बिंदु ठीक उतनी ही तेज़ी से चलते हैं जितनी तेज़ी से फ़ाइलें।"
  }
 }

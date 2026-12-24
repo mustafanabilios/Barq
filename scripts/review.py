@@ -24,6 +24,9 @@ def find():
     app = next(a for a in api("GET", "/v1/apps", filter__bundleId=bundle)["data"] if a["attributes"]["bundleId"] == bundle)
     versions = [v for v in everything(f"/v1/apps/{app['id']}/appStoreVersions") if v["attributes"]["platform"] == "IOS"]
     version = next((v for v in versions if v["attributes"]["versionString"] == store.VERSION), None)
+    if version is None and sys.argv[1] == "status" and versions:
+        print(f"There is no {store.VERSION} on the App Store yet. This is the newest version there:")
+        version = versions[0]
     if version is None:
         sys.exit(f"::error::There is no version {store.VERSION}")
     return app, version
@@ -198,6 +201,7 @@ def use_newest_build(app, version):
 
 
 def submit(app, version):
+    store.only_from_main()
     if state(version) in ("WAITING_FOR_REVIEW", "IN_REVIEW"):
         print("Already with App Review:", state(version))
         return

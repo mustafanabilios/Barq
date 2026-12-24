@@ -24,7 +24,7 @@ STORE = ROOT / "store"
 LISTING = json.loads((STORE / "listing.json").read_text())
 VERSION = re.search(r'MARKETING_VERSION: "([^"]+)"', (ROOT / "project.yml").read_text()).group(1)
 SITE = "https://mustafanabilios.github.io/Barq/"
-LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "promotionalText": 170, "description": 4000}
+LIMITS = {"name": 30, "subtitle": 30, "keywords": 100, "promotionalText": 170, "description": 4000, "whatsNew": 4000}
 SETS = {"APP_IPHONE_67": ("6.9", (1320, 2868)), "APP_IPHONE_61": ("6.3", (1206, 2622))}
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 API = "https://api.appstoreconnect.apple.com"
@@ -180,11 +180,18 @@ def upload_shots(localization, locale):
         print(f"  {display}: {len(ids)} screenshots")
 
 
+def only_from_main():
+    """Other branches hold the next version. Their number and texts must not land on the page that is with Apple now."""
+    if os.environ.get("GITHUB_REF", "refs/heads/main") != "refs/heads/main":
+        sys.exit("::error::Run this from main. This branch holds the next version.")
+
+
 def main():
     if not check():
         sys.exit("::error::Fix the listing first")
     if "--check" in sys.argv:
         return
+    only_from_main()
     bundle = os.environ["BUNDLE_ID"]
     app = next((a for a in api("GET", "/v1/apps", filter__bundleId=bundle)["data"] if a["attributes"]["bundleId"] == bundle), None)
     if app is None:
@@ -219,6 +226,8 @@ def main():
                 "name": text["name"], "subtitle": text["subtitle"], "privacyPolicyUrl": SITE + "privacy.html"}))
         fields = {"description": text["description"], "keywords": text["keywords"], "promotionalText": text["promotionalText"],
                   "supportUrl": SITE + "support.html", "marketingUrl": SITE}
+        if not first:   # Apple refuses this one on an app that has never been on the store.
+            fields["whatsNew"] = text["whatsNew"]
         # Creating a name above can create this language's version texts too, so look again before writing.
         version_texts = everything(f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations")
         done = attempt(f"{locale} description", lambda: upsert("appStoreVersionLocalizations", "appStoreVersions", vid, version_texts, locale, fields))

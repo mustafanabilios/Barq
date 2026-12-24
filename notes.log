@@ -1,11 +1,26 @@
-receive, try 1: com.mustafanabil.barq: 21484
-send, try 1: com.mustafanabil.barq: 21798
-round 1: receiver process 21484 listens on 47810
-sockets of 21484 taken away: yes
-round 2: receiver process 21484 listens on 47810
-sockets of 21484 taken away: yes
-round 3: receiver process 21484 listens on 47810
-sockets of 21484 taken away: yes
-round 4: receiver process 21484 listens on 47810
-round 5: receiver process 21484 listens on 47810
-sockets of 21484 taken away: yes
+receive, try 1: com.mustafanabil.barq: 33611
+send, try 1: com.mustafanabil.barq: 34069
+round 1: receiver process 33611 listens on 47810
+sockets of 33611 taken away: yes
+round 2: receiver process 33611 listens on 47810
+round 2: both apps closed and opened again
+receive, try 1: com.mustafanabil.barq: 35040
+send, try 1: com.mustafanabil.barq: 35305
+round 3: receiver process 35040 listens on 47810
+sockets of 35040 taken away: yes
+round 4: receiver process 35040 listens on 47810
+round 4: both apps closed and opened again
+receive, try 1: com.mustafanabil.barq: 36385
+send, try 1: com.mustafanabil.barq: 36419
+round 5: receiver process 36385 listens on 47810
+round 5: the receiver is closed
+receive, try 1: com.mustafanabil.barq: 36499
+sockets of 36385 taken away: No such process
+round 6: receiver process 36499 listens on 47810
+round 7: receiver process 36499 listens on 47810
+round 8: receiver process 36499 listens on 47810
+round 9: receiver process 36499 listens on 47810
+round 10: receiver process 36499 listens on 47810
+round 11: receiver process 36499 listens on 47810
+round 12: receiver process 36499 listens on 47810
+round 13: receiver process 36499 listens on 47810

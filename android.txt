@@ -1,32 +1,108 @@
-commit: f0099ee9e295ef664d4c68a0cdcf1667aee3caca
-status: success
+commit: a38b68dd55a6c6d58dd16122b6ffa20fc64b68d5
+status: failure
 ---- errors ----
 ---- apk ----
--rw-r--r-- 1 runner runner 25156204 Dec 24 11:29 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner  1571912 Dec 24 11:30 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 25172588 Dec 24 11:39 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner  1637448 Dec 24 11:40 app/build/outputs/apk/release/app-release.apk
 ---- emulator ----
 Performing Streamed Install
 Success
 == round trip through the real app
 47811
 47900
+-- 80 photos and two files, no dots
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 21 MB/s
+  [java] PICTURE BROKEN
+  [java] received 82 files, 186459560 bytes, 94 MB/s
+12-24 11:42:17.974  3704  3704 I BarqTest: 8.5 s, create 20444 ms, publish 23113 ms, 82 files
+OK identical: 82 files
 -- 80 photos and two files
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 8 MB/s
-  [java] received 82 files, 186459560 bytes, 58 MB/s
-12-24 11:32:21.259  3448  3448 I BarqTest: 22.0 s, create 30329 ms, publish 59835 ms, 82 files
-OK identical: 82 files
--- one 400 MB file
-  [phone] paired with sdk_gphone64_x86_64
-  [java] accepted
-  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 108 MB/s
-  [java] PICTURE BROKEN
-  [java] received 1 files, 400000000 bytes, 139 MB/s
-12-24 11:32:53.965  4900  4900 I BarqTest: 3.5 s, create 39 ms, publish 85 ms, 1 files
-OK identical: 1 files
--- plain adb, for comparison
-/tmp/tmp.h5PqCTfmNG/video/big.bin: 1 file pushed, 0 skipped. 195.3 MB/s (400000000 bytes in 1.953s)
-== real start (the emulator has no Wi-Fi Direct at 5 GHz, so any clean screen is fine)
-== screenshots
-ANDROID PASSED
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 17 MB/s
+  [java] received 82 files, 186459560 bytes, 74 MB/s
+12-24 11:42:40.238  4830  4830 I BarqTest: 11.1 s, create 22416 ms, publish 31462 ms, 82 files
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'notes (1).txt'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_0 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_1 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_10 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_11 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_12 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_13 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_14 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_15 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_16 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_17 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_18 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_19 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_2 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_20 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_21 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_22 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_23 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_24 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_25 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_26 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_27 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_28 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_29 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_3 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_30 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_31 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_32 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_33 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_34 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_35 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_36 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_37 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_38 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_39 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_4 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_40 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_41 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_42 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_43 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_44 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_45 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_46 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_47 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_48 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_49 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_5 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_50 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_51 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_52 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_53 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_54 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_55 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_56 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_57 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_58 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_59 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_6 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_60 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_61 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_62 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_63 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_64 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_65 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_66 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_67 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_68 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_69 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_7 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_70 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_71 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_72 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_73 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_74 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_75 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_76 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_77 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_78 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_79 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_8 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'photo_9 (1).png'
+Only in /tmp/tmp.3m7BFJ2nFa/back-send: 'ملف كبير (1).bin'

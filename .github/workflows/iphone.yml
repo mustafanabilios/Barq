@@ -69,6 +69,12 @@ jobs:
           set -o pipefail
           scripts/screenshots.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/shots" 2>&1 | tee "$RUNNER_TEMP/shots.log" | tail -20
 
+      - name: Speed between two iPhones, with and without the moving picture
+        if: ${{ !cancelled() && contains(github.event.head_commit.message, '[motion]') }}
+        continue-on-error: true
+        timeout-minutes: 30
+        run: scripts/two_phones.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/phones"
+
       - name: App Store screens
         # Slow. Only when a commit message on dev asks for it.
         if: ${{ !cancelled() && github.ref == 'refs/heads/dev' && contains(github.event.head_commit.message, '[store]') }}
@@ -94,6 +100,7 @@ jobs:
             echo "---- screenshots ----"; tail -40 "$RUNNER_TEMP/shots.log"
           } > "$R/iphone-${{ matrix.mac }}.txt"
           if [ -d "$RUNNER_TEMP/shots" ]; then cp -R "$RUNNER_TEMP/shots" "$R/iphone-${{ matrix.mac }}"; fi
+          if [ -f "$RUNNER_TEMP/phones/two-phones.txt" ]; then { echo "commit: $GITHUB_SHA"; cat "$RUNNER_TEMP/phones/two-phones.txt"; } > "$R/two-phones-${{ matrix.mac }}.txt"; fi
           if [ -d "$RUNNER_TEMP/store" ]; then cp -R "$RUNNER_TEMP/store" "$R/store"; fi
           scripts/publish_log.sh "$R" "iphone ${{ matrix.mac }} ${GITHUB_SHA::7}: $STATUS"
 

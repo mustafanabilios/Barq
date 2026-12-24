@@ -1,39 +1,43 @@
-commit: 9578754bdbee8a3c74cfae8e505efd3e55424ed9
-status: failure
+commit: 4600436ee8924d0775df381c62f443699d39b918
+status: success
 == script
-receive, try 1: com.mustafanabil.barq: 24453
-send, try 1: com.mustafanabil.barq: 24663
-round 1: receiver process 24453 listens on 47810
-sockets of 24453 taken away: yes
-round 2: receiver process 24453 listens on 47810
-sockets of 24453 taken away: yes
-round 3: receiver process 24453 listens on 47810
-sockets of 24453 taken away: yes
-round 4: receiver process 24453 listens on 54719
-round 5: receiver process 24453 listens on 54719
-sockets of 24453 taken away: yes
+receive, try 1: com.mustafanabil.barq: 27828
+send, try 1: com.mustafanabil.barq: 28302
+round 1: receiver process 27828 listens on 47810
+sockets of 27828 taken away: yes
+round 2: receiver process 27828 listens on 47810
+sockets of 27828 taken away: yes
+round 3: receiver process 27828 listens on 47810
+sockets of 27828 taken away: yes
+round 4: receiver process 27828 listens on 47810
+round 5: receiver process 27828 listens on 47810
+sockets of 27828 taken away: yes
 == sender
   -0.00 ready
- 207.11 not discovered (denied: false), using the address
- 218.95 round 1 OK 11.8 s
-1528.11 not discovered (denied: false), using the address
-1533.54 round 2 OK 5.4 s
-1601.71 not discovered (denied: false), using the address
-1604.32 round 3 OK 2.6 s
-1963.39 not discovered (denied: false), using the address
-1983.96 round 4 FAILED Optional(Barq.ActiveTransfer.Phase.failed("Couldn’t reach the other phone. Keep them close, with Wi‑Fi on.")) 20.6 s
-2002.70 not discovered (denied: false), using the address
-2022.99 round 5 FAILED Optional(Barq.ActiveTransfer.Phase.failed("Couldn’t reach the other phone. Keep them close, with Wi‑Fi on.")) 20.3 s
+  28.36 not discovered (denied: false), using the address
+  34.20 round 1 OK 5.8 s
+ 163.10 not discovered (denied: false), using the address
+ 165.10 round 2 OK 2.0 s
+ 201.29 not discovered (denied: false), using the address
+ 202.70 round 3 OK 1.4 s
+ 286.45 not discovered (denied: false), using the address
+ 291.18 round 4 OK 4.7 s
+ 309.11 not discovered (denied: false), using the address
+ 314.58 round 5 OK 5.5 s
 == receiver
   -0.00 ready, visible: true, denied: false
- 227.67 asked 4 files
- 237.57 done 4
- 594.86 opened again
-1548.35 asked 4 files
-1552.03 done 4
-1603.22 opened again
-1620.43 asked 4 files
-1622.93 done 4
-1967.56 opened again
-2061.49 opened again
-3 of 5 sends arrived
+  65.38 asked 4 files
+  70.79 done 4
+ 177.12 opened again
+ 200.00 asked 4 files
+ 201.74 done 4
+ 224.85 opened again
+ 238.23 asked 4 files
+ 239.20 done 4
+ 287.23 opened again
+ 323.23 asked 4 files
+ 327.86 done 4
+ 345.87 asked 4 files
+ 351.23 done 4
+ 475.41 opened again
+5 of 5 sends arrived

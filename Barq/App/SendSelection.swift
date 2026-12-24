@@ -59,8 +59,20 @@ final class SendSelection: ObservableObject {
             ConnectionLog.add("pick: \(loaded.count) of \(count) ready\(Task.isCancelled ? ", but not wanted any more" : "")")
             guard !Task.isCancelled else { return }
             files = loaded
+            if loaded.isEmpty {
+                preparing = nil
+                nothingCame = true
+                return
+            }
+            // One thing at a time. When the ring gave way to the two buttons in the very instant the screen
+            // changed, SwiftUI kept the old screen: the files were ready, but nobody saw them. So the ring
+            // stays until the next screen is there.
+            try? await Task.sleep(nanoseconds: 60_000_000)
+            guard !Task.isCancelled else { return }
+            then()
+            try? await Task.sleep(nanoseconds: 700_000_000)
+            guard !Task.isCancelled else { return }
             preparing = nil
-            if loaded.isEmpty { nothingCame = true } else { then() }
         }
     }
 
@@ -85,8 +97,8 @@ final class SendSelection: ObservableObject {
     func clear() {
         work?.cancel()
         work = nil
-        preparing = nil
-        files = []
+        if preparing != nil { preparing = nil }
+        if !files.isEmpty { files = [] }
         if let folder { try? FileManager.default.removeItem(at: folder) }
         folder = nil
     }

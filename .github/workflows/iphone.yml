@@ -24,8 +24,12 @@ concurrency:
 
 jobs:
   iphone:
-    # Apple chip: the simulator draws the moving picture with its graphics chip.
-    runs-on: macos-15
+    # Both kinds, because one of them is often fully booked. Whichever starts first gives the answer.
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
@@ -79,12 +83,13 @@ jobs:
           touch "$RUNNER_TEMP/build.log" "$RUNNER_TEMP/interop.log" "$RUNNER_TEMP/shots.log"
           {
             echo "commit: $GITHUB_SHA"; echo "status: $STATUS"; echo "xcode: $(xcodebuild -version | head -1)"
+            echo "mac: ${{ matrix.mac }}"
             echo "---- errors ----"; grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -100 || true
             echo "---- warnings ----"; grep -E "/Barq/.*warning:" "$RUNNER_TEMP/build.log" | sort -u | head -60 || true
             echo "---- interop ----"; tail -120 "$RUNNER_TEMP/interop.log"
             echo "---- screenshots ----"; tail -20 "$RUNNER_TEMP/shots.log"
-          } > "$R/iphone.txt"
-          if [ -d "$RUNNER_TEMP/shots" ]; then cp -R "$RUNNER_TEMP/shots" "$R/iphone"; fi
+          } > "$R/iphone-${{ matrix.mac }}.txt"
+          if [ -d "$RUNNER_TEMP/shots" ]; then cp -R "$RUNNER_TEMP/shots" "$R/iphone-${{ matrix.mac }}"; fi
           if [ -d "$RUNNER_TEMP/store" ]; then cp -R "$RUNNER_TEMP/store" "$R/store"; fi
-          scripts/publish_log.sh "$R" "iphone ${GITHUB_SHA::7}: $STATUS"
+          scripts/publish_log.sh "$R" "iphone ${{ matrix.mac }} ${GITHUB_SHA::7}: $STATUS"
 

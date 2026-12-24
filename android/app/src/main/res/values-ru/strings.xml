@@ -49,4 +49,13 @@
     <string name="disconnect">Отключить</string>
     <string name="notification_channel">Передачи</string>
     <string name="notification_title">Передаём файлы…</string>
+    <string name="top_speed">Для полной скорости</string>
+    <string name="tip_wifi">На обоих телефонах, даже без интернета.</string>
+    <string name="tip_leave">Отключитесь от сети Wi‑Fi</string>
+    <string name="tip_leave_text">Это даёт самую большую разницу. Сам Wi‑Fi не выключайте.</string>
+    <string name="tip_hotspot">Выключите точку доступа</string>
+    <string name="tip_hotspot_text">Barq сам соединяет телефоны.</string>
+    <string name="tip_close">Положите телефоны рядом</string>
+    <string name="tip_close_text">Держите Barq открытым на обоих до конца.</string>
+    <string name="tip_location_text">Этого требует Android. Barq никогда не смотрит, где вы.</string>
 </resources>

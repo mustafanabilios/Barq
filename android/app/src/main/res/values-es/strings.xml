@@ -49,4 +49,13 @@
     <string name="disconnect">Desconectar</string>
     <string name="notification_channel">Envíos</string>
     <string name="notification_title">Moviendo archivos…</string>
+    <string name="top_speed">A máxima velocidad</string>
+    <string name="tip_wifi">En los dos teléfonos, incluso sin internet.</string>
+    <string name="tip_leave">Sal de tu red Wi‑Fi</string>
+    <string name="tip_leave_text">Es lo que más se nota. Deja el Wi‑Fi activado.</string>
+    <string name="tip_hotspot">Apaga el punto de acceso</string>
+    <string name="tip_hotspot_text">Barq crea su propia conexión entre los teléfonos.</string>
+    <string name="tip_close">Pon los teléfonos uno al lado del otro</string>
+    <string name="tip_close_text">Deja Barq abierto en los dos hasta que termine.</string>
+    <string name="tip_location_text">Android la pide. Barq nunca mira dónde estás.</string>
 </resources>

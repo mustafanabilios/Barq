@@ -1,6 +1,12 @@
 package com.mustafanabil.barq
 
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
+import android.net.wifi.WifiManager
+import android.os.Build
 import android.text.format.Formatter
+import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -28,6 +34,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
@@ -37,7 +45,11 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -62,6 +74,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
@@ -87,6 +100,9 @@ object Icons {
     val Close = icon("M19,7.1L16.9,5 12,9.9 7.1,5 5,7.1 9.9,12 5,16.9 7.1,19 12,14.1 16.9,19 19,16.9 14.1,12z")
     val Alert = icon("M10.4,3h3.2v11h-3.2zM10.4,17h3.2v3.4h-3.2z")
     val Bolt = icon("M13.5,2L4,13.5h6.5L9.5,22 20,9.5h-6.6z")
+    val Wifi = icon("M1,9l2,2c4.97,-4.97 13.03,-4.97 18,0l2,-2C16.93,2.93 7.08,2.93 1,9zM9,17l3,3 3,-3c-1.65,-1.66 -4.34,-1.66 -6,0zM5,13l2,2c2.76,-2.76 7.24,-2.76 10,0l2,-2C15.14,9.14 8.87,9.14 5,13z")
+    val Hotspot = icon("M12,11c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM18,13c0,-3.31 -2.69,-6 -6,-6s-6,2.69 -6,6c0,2.22 1.21,4.15 3,5.19l1,-1.74c-1.19,-0.7 -2,-1.97 -2,-3.45 0,-2.21 1.79,-4 4,-4s4,1.79 4,4c0,1.48 -0.81,2.75 -2,3.45l1,1.74c1.79,-1.04 3,-2.97 3,-5.19zM12,3C6.48,3 2,7.48 2,13c0,3.7 2.01,6.92 4.99,8.65l1,-1.73C5.61,18.53 4,15.96 4,13c0,-4.42 3.58,-8 8,-8s8,3.58 8,8c0,2.96 -1.61,5.53 -4,6.92l1,1.73c2.99,-1.73 5,-4.95 5,-8.65 0,-5.52 -4.48,-10 -10,-10z")
+    val Place = icon("M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7zM12,11.5c-1.38,0 -2.5,-1.12 -2.5,-2.5s1.12,-2.5 2.5,-2.5 2.5,1.12 2.5,2.5 -1.12,2.5 -2.5,2.5z")
     val Phone = icon("M16,1H8C6.3,1 5,2.3 5,4v16c0,1.7 1.3,3 3,3h8c1.7,0 3,-1.3 3,-3V4c0,-1.7 -1.3,-3 -3,-3zM12,21.5c-0.8,0 -1.4,-0.6 -1.4,-1.4s0.6,-1.4 1.4,-1.4 1.4,0.6 1.4,1.4 -0.6,1.4 -1.4,1.4zM17,17H7V4h10v13z")
 }
 
@@ -195,10 +211,14 @@ fun Page(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-fun BarqScreens(model: BarqModel, dark: Boolean, actions: Actions) {
+fun BarqScreens(model: BarqModel, dark: Boolean, actions: Actions, startWithTips: Boolean = false) {
     CompositionLocalProvider(LocalColors provides if (dark) DarkColors else LightColors) {
         val transfer = model.transfer
-        if (transfer != null) TransferPage(transfer, model, actions) else when (val s = model.screen) {
+        var tips by rememberSaveable { mutableStateOf(startWithTips) }
+        if (transfer != null) TransferPage(transfer, model, actions) else if (tips) {
+            BackHandler { tips = false }
+            TipsPage(actions) { tips = false }
+        } else when (val s = model.screen) {
             Screen.NeedPermission -> AskPage(R.string.permission_text, R.string.allow, actions.askPermission)
             Screen.Preparing -> Page {
                 Spacer(Modifier.weight(1f))
@@ -211,7 +231,7 @@ fun BarqScreens(model: BarqModel, dark: Boolean, actions: Actions) {
                 DirectNetwork.Problem.LOCATION_OFF -> AskPage(R.string.location_off, R.string.turn_on_location, actions.openLocation)
                 DirectNetwork.Problem.FAILED -> AskPage(R.string.network_failed, R.string.try_again) { model.begin(restart = true) }
             }
-            is Screen.Code -> CodePage(s, model, actions)
+            is Screen.Code -> CodePage(s, model, actions) { tips = true }
             is Screen.Linked -> LinkedPage(s, model, actions)
         }
     }
@@ -238,14 +258,74 @@ private fun AskPage(@StringRes text: Int, @StringRes button: Int, onClick: () ->
 }
 
 @Composable
-private fun CodePage(screen: Screen.Code, model: BarqModel, actions: Actions) = Page {
+private fun CodePage(screen: Screen.Code, model: BarqModel, actions: Actions, showTips: () -> Unit) = Page {
     Words(stringResource(R.string.show_code), 32.sp, FontWeight.Black)
     Spacer(Modifier.weight(1f))
     QrCode(screen.text, Modifier.widthIn(max = 330.dp).fillMaxWidth(0.88f))
     if (model.waiting.isNotEmpty()) Words(stringResource(R.string.files_waiting, model.waiting.size), 20.sp)
     Spacer(Modifier.weight(1f))
-    if (!screen.fast) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
+    if (!screen.fast || model.tornApart) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
     Hint(Icons.Phone, stringResource(R.string.show_code_hint))
+    val c = LocalColors.current
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(CircleShape).background(c.card).clickable(role = Role.Button, onClick = showTips).padding(horizontal = 20.dp),
+        Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
+    ) {
+        Icon(Icons.Bolt, null, Modifier.size(22.dp), tint = c.ink)
+        Words(stringResource(R.string.top_speed), 18.sp, lines = 1)
+    }
+}
+
+/** What to switch on and off for the best speed. Whatever Barq can see for itself gets a check mark. */
+@Composable
+private fun TipsPage(actions: Actions, close: () -> Unit) = Page {
+    val c = LocalColors.current
+    val context = LocalContext.current
+    // Looked up again every time the person comes back from the settings.
+    var looked by remember { mutableIntStateOf(0) }
+    LifecycleResumeEffect(Unit) { looked++; onPauseOrDispose { } }
+    val on = remember(looked) { context.getSystemService(WifiManager::class.java).isWifiEnabled }
+    val joined = remember(looked) { onRouter(context) }
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        Text(stringResource(R.string.top_speed), Modifier.weight(1f), color = c.ink, fontSize = 32.sp, fontWeight = FontWeight.Black, lineHeight = 38.sp)
+        val label = stringResource(R.string.close)
+        Box(Modifier.size(50.dp).clip(CircleShape).background(c.card).clickable(role = Role.Button, onClick = close).semantics { contentDescription = label }, Alignment.Center) {
+            Icon(Icons.Close, null, Modifier.size(24.dp), tint = c.ink)
+        }
+    }
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
+        Tip(Icons.Wifi, R.string.turn_on_wifi, R.string.tip_wifi, on, actions.openWifi.takeIf { !on })
+        Tip(Icons.Bolt, R.string.tip_leave, R.string.tip_leave_text, !joined, actions.openWifi.takeIf { joined })
+        Tip(Icons.Hotspot, R.string.tip_hotspot, R.string.tip_hotspot_text)
+        Tip(Icons.Phone, R.string.tip_close, R.string.tip_close_text)
+        if (Build.VERSION.SDK_INT < 33) Tip(Icons.Place, R.string.turn_on_location, R.string.tip_location_text)
+    }
+}
+
+@Composable
+private fun Tip(icon: ImageVector, @StringRes title: Int, @StringRes detail: Int, done: Boolean = false, onClick: (() -> Unit)? = null) {
+    val c = LocalColors.current
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(24.dp)).background(c.card)
+            .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier).padding(16.dp),
+        Arrangement.spacedBy(14.dp),
+    ) {
+        Box(Modifier.size(48.dp).background(c.ink, CircleShape), Alignment.Center) { Icon(if (done) Icons.Check else icon, null, Modifier.size(26.dp), tint = c.page) }
+        Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {
+            Text(stringResource(title), color = c.ink, fontSize = 19.sp, fontWeight = FontWeight.Bold, lineHeight = 25.sp)
+            Text(stringResource(detail), color = c.muted, fontSize = 16.sp, fontWeight = FontWeight.Medium, lineHeight = 22.sp)
+        }
+    }
+}
+
+/** Joined to a router, as opposed to only our own direct network. */
+@Suppress("DEPRECATION")
+private fun onRouter(context: Context): Boolean {
+    val manager = context.getSystemService(ConnectivityManager::class.java)
+    return manager.allNetworks.any {
+        val caps = manager.getNetworkCapabilities(it)
+        caps != null && caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) && caps.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+    }
 }
 
 @Composable
@@ -264,7 +344,8 @@ private fun LinkedPage(screen: Screen.Linked, model: BarqModel, actions: Actions
     }
     BigTile(R.string.photos, Icons.Photo, true, !screen.lost, Modifier.weight(1f), actions.pickPhotos)
     BigTile(R.string.files, Icons.Folder, false, !screen.lost, Modifier.weight(1f), actions.pickFiles)
-    Hint(Icons.Down, stringResource(R.string.receive_hint))
+    if (model.tornApart) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
+    else Hint(Icons.Down, stringResource(R.string.receive_hint))
 }
 
 @Composable

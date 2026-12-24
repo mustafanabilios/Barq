@@ -49,4 +49,13 @@
     <string name="disconnect">Trennen</string>
     <string name="notification_channel">Übertragungen</string>
     <string name="notification_title">Dateien werden übertragen …</string>
+    <string name="top_speed">Für volles Tempo</string>
+    <string name="tip_wifi">Auf beiden Handys, auch ohne Internet.</string>
+    <string name="tip_leave">Verlasse dein WLAN-Netz</string>
+    <string name="tip_leave_text">Das bringt am meisten. Lass WLAN selbst an.</string>
+    <string name="tip_hotspot">Schalte den Hotspot aus</string>
+    <string name="tip_hotspot_text">Barq baut seine eigene Verbindung zwischen den Handys auf.</string>
+    <string name="tip_close">Leg die Handys nebeneinander</string>
+    <string name="tip_close_text">Lass Barq auf beiden offen, bis es fertig ist.</string>
+    <string name="tip_location_text">Android verlangt das. Barq schaut nie, wo du bist.</string>
 </resources>

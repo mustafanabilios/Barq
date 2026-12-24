@@ -49,4 +49,13 @@
     <string name="disconnect">Bağlantıyı kes</string>
     <string name="notification_channel">Aktarımlar</string>
     <string name="notification_title">Dosyalar aktarılıyor…</string>
+    <string name="top_speed">En yüksek hız için</string>
+    <string name="tip_wifi">İki telefonda da, internet olmasa bile.</string>
+    <string name="tip_leave">Wi‑Fi ağından ayrıl</string>
+    <string name="tip_leave_text">En büyük farkı bu yaratır. Wi‑Fi açık kalsın.</string>
+    <string name="tip_hotspot">Erişim noktasını kapat</string>
+    <string name="tip_hotspot_text">Barq telefonlar arasında kendi bağlantısını kurar.</string>
+    <string name="tip_close">Telefonları yan yana koy</string>
+    <string name="tip_close_text">Bitene kadar Barq ikisinde de açık kalsın.</string>
+    <string name="tip_location_text">Bunu Android ister. Barq nerede olduğuna asla bakmaz.</string>
 </resources>

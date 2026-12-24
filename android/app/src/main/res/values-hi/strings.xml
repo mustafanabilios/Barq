@@ -49,4 +49,13 @@
     <string name="disconnect">डिसकनेक्ट करें</string>
     <string name="notification_channel">ट्रांसफ़र</string>
     <string name="notification_title">फ़ाइलें जा रही हैं…</string>
+    <string name="top_speed">सबसे तेज़ रफ़्तार के लिए</string>
+    <string name="tip_wifi">दोनों फ़ोन पर, इंटरनेट न हो तब भी।</string>
+    <string name="tip_leave">अपने Wi‑Fi नेटवर्क से हटें</string>
+    <string name="tip_leave_text">सबसे ज़्यादा फ़र्क इसी से पड़ता है। Wi‑Fi चालू रहने दें।</string>
+    <string name="tip_hotspot">हॉटस्पॉट बंद करें</string>
+    <string name="tip_hotspot_text">Barq दोनों फ़ोन को ख़ुद जोड़ता है।</string>
+    <string name="tip_close">दोनों फ़ोन पास-पास रखें</string>
+    <string name="tip_close_text">काम पूरा होने तक दोनों पर Barq खुला रखें।</string>
+    <string name="tip_location_text">यह Android की शर्त है। Barq कभी नहीं देखता कि आप कहाँ हैं।</string>
 </resources>

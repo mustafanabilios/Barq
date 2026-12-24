@@ -23,6 +23,11 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 
 class MainActivity : ComponentActivity() {
     private val model: BarqModel by viewModels()
@@ -46,6 +51,10 @@ class MainActivity : ComponentActivity() {
             Motion.off = intent.getBooleanExtra("nodots", false)
             demo = Demo.show(model, intent.getStringExtra("demo"))
         }
+        val demoName = if (BuildConfig.DEBUG) intent.getStringExtra("demo") else null
+        val splashStop = if (demoName == "splash") intent.getFloatExtra("at", 0.5f).toDouble() else null
+        // Not when somebody shared a file: then straight to it.
+        val splashAtStart = savedInstanceState == null && (demoName == "splash" || demoName == "splashlive" || (!demo && !model.testMode && intent.action == Intent.ACTION_MAIN))
         if (savedInstanceState == null) takeShared(intent)
         val actions = Actions(
             askPermission = {
@@ -64,7 +73,11 @@ class MainActivity : ComponentActivity() {
                 val t = model.transfer
                 if (t != null) { if (t.finished) model.dismiss() } else model.disconnect()
             }
-            BarqScreens(model, isSystemInDarkTheme(), actions)
+            var splash by remember { mutableStateOf(splashAtStart) }
+            Box {
+                BarqScreens(model, isSystemInDarkTheme(), actions, demoName == "tips")
+                if (splash) Splash(splashStop) { splash = false }
+            }
         }
     }
 
@@ -123,7 +136,8 @@ private object Demo {
         val linked = Screen.Linked("Mustafa")
         val moving = Transfer(sending = false, peer = "Mustafa", count = 12, total = 340_800_000, moved = 218_000_000, speed = 41_300_000.0)
         when (name) {
-            "code" -> model.demo(code, null)
+            "code", "tips", "splash", "splashlive" -> model.demo(code, null)
+            "torn" -> model.demo(linked, null, tornApart = true)
             "slow" -> model.demo(code.copy(fast = false), null)
             "linked" -> model.demo(linked, null)
             "progress" -> moving(model, linked, moving, 3.62)

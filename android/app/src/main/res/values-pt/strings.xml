@@ -49,4 +49,13 @@
     <string name="disconnect">Desconectar</string>
     <string name="notification_channel">Transferências</string>
     <string name="notification_title">Transferindo arquivos…</string>
+    <string name="top_speed">Para a velocidade máxima</string>
+    <string name="tip_wifi">Nos dois celulares, mesmo sem internet.</string>
+    <string name="tip_leave">Saia da sua rede Wi‑Fi</string>
+    <string name="tip_leave_text">É o que faz mais diferença. Deixe o Wi‑Fi ligado.</string>
+    <string name="tip_hotspot">Desligue o ponto de acesso</string>
+    <string name="tip_hotspot_text">O Barq cria a própria conexão entre os celulares.</string>
+    <string name="tip_close">Coloque os celulares lado a lado</string>
+    <string name="tip_close_text">Deixe o Barq aberto nos dois até terminar.</string>
+    <string name="tip_location_text">O Android exige isso. O Barq nunca vê onde você está.</string>
 </resources>

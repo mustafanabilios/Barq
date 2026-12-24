@@ -49,4 +49,13 @@
     <string name="disconnect">接続を解除</string>
     <string name="notification_channel">転送</string>
     <string name="notification_title">ファイルを転送中…</string>
+    <string name="top_speed">最高速度で使うには</string>
+    <string name="tip_wifi">両方のスマホで。インターネットは不要です。</string>
+    <string name="tip_leave">Wi‑Fiネットワークから離れる</string>
+    <string name="tip_leave_text">いちばん効果があります。Wi‑Fi自体はオンのままで。</string>
+    <string name="tip_hotspot">テザリングをオフにする</string>
+    <string name="tip_hotspot_text">Barqがスマホ同士を直接つなぎます。</string>
+    <string name="tip_close">スマホを並べて置く</string>
+    <string name="tip_close_text">終わるまで両方でBarqを開いたままに。</string>
+    <string name="tip_location_text">Androidの決まりです。Barqが居場所を見ることはありません。</string>
 </resources>

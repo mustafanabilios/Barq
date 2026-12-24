@@ -49,4 +49,13 @@
     <string name="disconnect">قطع الاتصال</string>
     <string name="notification_channel">عمليات النقل</string>
     <string name="notification_title">جارٍ نقل الملفات…</string>
+    <string name="top_speed">لأعلى سرعة</string>
+    <string name="tip_wifi">على الهاتفين، حتى بدون إنترنت.</string>
+    <string name="tip_leave">افصل عن شبكة الواي فاي</string>
+    <string name="tip_leave_text">هذا أكبر فرق في السرعة. أبقِ الواي فاي نفسه مفعّلًا.</string>
+    <string name="tip_hotspot">أوقف نقطة الاتصال</string>
+    <string name="tip_hotspot_text">يصنع برق اتصاله الخاص بين الهاتفين.</string>
+    <string name="tip_close">ضع الهاتفين بجانب بعضهما</string>
+    <string name="tip_close_text">أبقِ برق مفتوحًا على الهاتفين حتى ينتهي.</string>
+    <string name="tip_location_text">أندرويد يطلبه، وبرق لا ينظر إلى مكانك أبدًا.</string>
 </resources>

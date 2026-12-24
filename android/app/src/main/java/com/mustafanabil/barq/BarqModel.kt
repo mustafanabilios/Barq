@@ -69,6 +69,9 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     /** The picture shown while the current transfer runs. */
     var poster by mutableStateOf<Poster?>(null)
         private set
+    /** The radio is divided between our own network and a router's. Leaving the router's makes files much faster. */
+    var tornApart by mutableStateOf(false)
+        private set
     /** Shared into Barq from another app, waiting for an iPhone. */
     var waiting by mutableStateOf<List<Uri>>(emptyList())
         private set
@@ -138,6 +141,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         if (testMode) return
         watching = viewModelScope.launch {
             while (true) {
+                tornApart = network.isTornApart
                 delay(3000)
                 if (transfer == null && !network.isUp()) {
                     peer = null
@@ -408,7 +412,8 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         receiving = null
     }
 
-    fun demo(screen: Screen, transfer: Transfer?, waiting: List<Uri> = emptyList(), poster: Poster? = null) {
+    fun demo(screen: Screen, transfer: Transfer?, waiting: List<Uri> = emptyList(), poster: Poster? = null, tornApart: Boolean = false) {
+        this.tornApart = tornApart
         this.screen = screen
         this.poster = poster
         this.transfer = transfer

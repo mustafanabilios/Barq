@@ -49,4 +49,13 @@
     <string name="disconnect">Disconnect</string>
     <string name="notification_channel">Transfers</string>
     <string name="notification_title">Moving files…</string>
+    <string name="top_speed">For top speed</string>
+    <string name="tip_wifi">On both phones, even without internet.</string>
+    <string name="tip_leave">Leave your Wi‑Fi network</string>
+    <string name="tip_leave_text">The biggest difference. Keep Wi‑Fi itself on.</string>
+    <string name="tip_hotspot">Turn off the hotspot</string>
+    <string name="tip_hotspot_text">Barq makes its own link between the phones.</string>
+    <string name="tip_close">Put the phones side by side</string>
+    <string name="tip_close_text">Keep Barq open on both until it’s done.</string>
+    <string name="tip_location_text">Android asks for it. Barq never looks where you are.</string>
 </resources>

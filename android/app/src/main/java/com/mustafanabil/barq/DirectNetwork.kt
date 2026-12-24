@@ -37,6 +37,13 @@ class DirectNetwork(private val context: Context) {
     private var channel: WifiP2pManager.Channel? = null
     private var hotspot: WifiManager.LocalOnlyHotspotReservation? = null
     private var groupName: String? = null
+    private var groupFrequency = 0
+
+    /** On a router's network as well, on another channel. The radio then jumps back and forth, and files crawl. */
+    val isTornApart: Boolean get() { val other = routerFrequency; return groupFrequency > 0 && other > 0 && other != groupFrequency }
+
+    @Suppress("DEPRECATION")
+    private val routerFrequency: Int get() = try { wifi.connectionInfo?.takeIf { it.networkId != -1 || it.linkSpeed > 0 }?.frequency ?: 0 } catch (_: SecurityException) { 0 }
 
     suspend fun start(): Info {
         if (!wifi.isWifiEnabled) throw ProblemException(Problem.WIFI_OFF)
@@ -44,6 +51,14 @@ class DirectNetwork(private val context: Context) {
             throw ProblemException(Problem.LOCATION_OFF)
         }
         stop()
+        // Joined to a fast router: its channel is the one place where the radio doesn't have to jump.
+        // (Only channels every phone may open a network on.)
+        val router = routerFrequency
+        if (router in 5180..5240 || router in 5745..5825) {
+            createGroup(0, router)?.let { return it }
+            removeGroup()
+            delay(400)
+        }
         // 5 GHz first: several times faster than 2.4 GHz. Try it twice, since the first request
         // after another app used Wi-Fi Direct often comes back "busy".
         for (band in listOf(WifiP2pConfig.GROUP_OWNER_BAND_5GHZ, WifiP2pConfig.GROUP_OWNER_BAND_5GHZ, WifiP2pConfig.GROUP_OWNER_BAND_AUTO)) {
@@ -60,6 +75,7 @@ class DirectNetwork(private val context: Context) {
         hotspot?.close()
         hotspot = null
         groupName = null
+        groupFrequency = 0
     }
 
     /** False once Android has taken the network down, for example because Wi-Fi was switched off. */
@@ -74,13 +90,14 @@ class DirectNetwork(private val context: Context) {
     private fun openChannel(): WifiP2pManager.Channel? =
         channel ?: p2p?.initialize(context, Looper.getMainLooper()) { channel = null }.also { channel = it }
 
-    private suspend fun createGroup(band: Int): Info? {
+    private suspend fun createGroup(band: Int, frequency: Int = 0): Info? {
         val manager = p2p ?: return null
         val ch = openChannel() ?: return null
         val name = "DIRECT-" + random(2) + "-Barq"
         val password = random(12)
         val config = try {
-            WifiP2pConfig.Builder().setNetworkName(name).setPassphrase(password).setGroupOperatingBand(band).build()
+            WifiP2pConfig.Builder().setNetworkName(name).setPassphrase(password)
+                .apply { if (frequency > 0) setGroupOperatingFrequency(frequency) else setGroupOperatingBand(band) }.build()
         } catch (e: IllegalArgumentException) {
             return null
         }
@@ -100,6 +117,7 @@ class DirectNetwork(private val context: Context) {
                 val address = addressOf(group.`interface`) ?: ownerAddress()
                 if (address != null) {
                     groupName = name
+                    groupFrequency = group.frequency
                     return Info(name, group.passphrase ?: password, address, group.frequency >= 4900)
                 }
             }

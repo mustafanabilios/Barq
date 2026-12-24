@@ -1,6 +1,7 @@
 #!/bin/bash
 # The real app on two simulated iPhones: one sends files again and again, and between sends the
 # other one is left for another app and opened again, like someone looking at what arrived.
+# Twice both apps are closed completely, and once the receiver opens only after the sender has started.
 # Usage: two_phones.sh <Barq.app> <report folder> [rounds]
 set -uo pipefail
 APP="$1"; OUT="$2"; ROUNDS="${3:-13}"; ID=com.mustafanabil.barq
@@ -18,10 +19,12 @@ done
 RD="$(xcrun simctl get_app_container "$R" $ID data)/Documents"
 SD="$(xcrun simctl get_app_container "$S" $ID data)/Documents"
 start() { # device, role, documents folder. A busy test machine sometimes needs a second try.
+  local before
+  before=$(grep -c ready "$3/auto.log" 2>/dev/null)
   for try in 1 2 3 4; do
     xcrun simctl terminate "$1" $ID > /dev/null 2>&1
     xcrun simctl launch "$1" $ID -auto "$2" 2>&1 | sed "s/^/$2, try $try: /" | tee -a "$NOTES"
-    for _ in $(seq 45); do grep -q ready "$3/auto.log" 2>/dev/null && return; sleep 1; done
+    for _ in $(seq 45); do [ "$(grep -c ready "$3/auto.log" 2>/dev/null)" -gt "${before:-0}" ] 2>/dev/null && return; sleep 1; done
   done
   echo "$2 never started" | tee -a "$NOTES"
 }
@@ -34,10 +37,16 @@ for round in $(seq "$ROUNDS"); do
   echo "round $round: receiver process ${RP:-?} listens on ${PORT:-nothing}" | tee -a "$NOTES"
   # The sender keeps using the address it learned first, like a phone that remembers where the other one was.
   FIRST="${FIRST:-$PORT}"; PORT="$FIRST"
+  [ "$round" -eq 5 ] && xcrun simctl terminate "$R" $ID && echo "round 5: the receiver is closed" | tee -a "$NOTES"
   echo "$PORT" > "$SD/go.tmp"; mv "$SD/go.tmp" "$SD/go$round"
+  [ "$round" -eq 5 ] && sleep 5 && start "$R" receive "$RD"
   for _ in $(seq 110); do grep -q "round $round " "$SD/auto.log" && break; sleep 1; done
+  if [ "$round" -eq 2 ] || [ "$round" -eq 4 ]; then
+    echo "round $round: both apps closed and opened again" | tee -a "$NOTES"
+    xcrun simctl terminate "$S" $ID; xcrun simctl terminate "$R" $ID
+    start "$R" receive "$RD"; start "$S" send "$SD"
   # Leave Barq for another app, for longer each time, then come back. After five rounds only the speed is measured.
-  if [ $((round % 4)) -ne 0 ] && [ "$round" -le 5 ]; then
+  elif [ "$round" -le 5 ]; then
     xcrun simctl launch "$R" com.apple.Preferences > /dev/null
     sleep 1
     [ -n "$RP" ] && sudo -n "$TOOL" "$RP" 2>&1 | tee -a "$NOTES"

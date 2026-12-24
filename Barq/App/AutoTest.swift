@@ -77,8 +77,11 @@ enum AutoTest {
     /// Sends a small batch each time the script drops a "go" file in Documents.
     private static func send(_ flow: Flow) async {
         let center = TransferCenter.shared
+        // The script closes the app now and then. Go on with the round after the last one.
+        let before = (try? String(contentsOf: FileStore.documents.appendingPathComponent("auto.log"), encoding: .utf8)) ?? ""
+        let first = before.split(separator: "\n").filter { $0.contains(" round ") }.count + 1
         log("ready")
-        for round in 1... {
+        for round in first... {
             let go = FileStore.documents.appendingPathComponent("go\(round)")
             while !FileManager.default.fileExists(atPath: go.path) { await pause(0.1) }
             let folder = FileStore.newFolder(in: FileStore.outgoingRoot)
@@ -120,6 +123,7 @@ enum AutoTest {
             _ = await wait(75, until: { center.active?.isFinal ?? true })
             let phase = center.active?.phase
             let took = String(format: "%.1f s", Date().timeIntervalSince(began))
+            if phase != .done || ConnectionLog.text.contains("newer address") { log("connection log:\n" + ConnectionLog.text.suffix(1500)) }
             log("round \(round) " + (phase == .done ? "OK " : "FAILED \(String(describing: phase)) ") + took
                 + (measuring ? (DotPipeline.isOff ? ", 600 MB without dots" : ", 600 MB with dots") : ""))
             if center.active?.isFinal == true { center.dismissActive() } else { center.cancelActive() }

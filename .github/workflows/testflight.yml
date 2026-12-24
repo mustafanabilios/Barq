@@ -204,8 +204,11 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "android-$BUILD_NUMBER" "$RUNNER_TEMP/barq.apk" --target "$GITHUB_SHA" --latest \
-            --title "Barq for Android 1.1 ($BUILD_NUMBER)" --notes "Open barq.apk on the Android phone and tap Install."
+          VERSION=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' android/app/build.gradle.kts)
+          # Only main moves the download link that everybody uses. Other branches make a test version.
+          KIND=--latest; [ "$GITHUB_REF" = refs/heads/main ] || KIND=--prerelease
+          gh release create "android-$BUILD_NUMBER" "$RUNNER_TEMP/barq.apk" --target "$GITHUB_SHA" $KIND \
+            --title "Barq for Android $VERSION ($BUILD_NUMBER)" --notes "Open barq.apk on the Android phone and tap Install."
 
       - name: Report
         if: always()

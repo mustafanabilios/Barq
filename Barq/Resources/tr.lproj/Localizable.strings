@@ -96,3 +96,6 @@
 "iPhone" = "iPhone";
 "iPhone browser" = "iPhone tarayıcısı";
 "wants to send you" = "sana göndermek istiyor";
+"It’s here!" = "Geldi!";
+"To %@" = "Alıcı: %@";
+"From %@" = "Gönderen: %@";

@@ -10,6 +10,7 @@ struct ActiveTransfer: Equatable {
         case failed(String)
     }
 
+    var id = UUID()
     var direction: TransferDirection
     var peerName: String
     var isAndroid: Bool
@@ -75,6 +76,8 @@ final class TransferCenter: ObservableObject {
     @Published var incoming: IncomingRequest?
     @Published private(set) var history: [TransferRecord] = []
     @Published var notice: String?
+    /// The picture shown while the current transfer runs.
+    @Published var poster: Poster?
 
     private var sendSession: SendSession?
     private var receiveSession: ReceiveSession?
@@ -110,7 +113,15 @@ final class TransferCenter: ObservableObject {
 
     private func send(_ files: [OutgoingFile], target: SendSession.Target, name: String, isAndroid: Bool) {
         guard !isBusy, !files.isEmpty else { return }
-        let session = SendSession(files: files, to: target, senderID: AppSettings.shared.deviceID, senderName: AppSettings.shared.displayName)
+        let making = Poster.prepare(files)
+        let session = SendSession(files: files, to: target, senderID: AppSettings.shared.deviceID, senderName: AppSettings.shared.displayName) {
+            await making?.value.encoded
+        }
+        poster = nil
+        Task {
+            let made = await making?.value
+            if self.sendSession === session { self.poster = made }
+        }
         sendSession = session
         receiveSession = nil
         active = ActiveTransfer(direction: .sent, peerName: name, isAndroid: isAndroid, fileCount: files.count,
@@ -207,6 +218,12 @@ final class TransferCenter: ObservableObject {
     private func receive(_ session: ReceiveSession, isAndroid: Bool) {
         receiveSession = session
         sendSession = nil
+        poster = nil
+        let (picture, name) = (session.offer.picture, session.offer.files.first?.name ?? "")
+        Task {
+            let made = await Task.detached(priority: .userInitiated) { Poster.received(picture, firstFile: name) }.value
+            if self.receiveSession === session { self.poster = made }
+        }
         active = ActiveTransfer(direction: .received, peerName: session.offer.senderName, isAndroid: isAndroid,
                                 fileCount: session.offer.files.count, totalBytes: session.totalBytes, phase: .transferring)
         started()
@@ -229,6 +246,15 @@ final class TransferCenter: ObservableObject {
         case .finished(let photos, let files): succeed(photos: photos, files: files)
         case .failed(let error): fail(error)
         }
+    }
+
+    /// How far the current transfer is right now, for the screen. Cheap enough to ask for every frame.
+    var liveFraction: Double {
+        guard let active else { return 0 }
+        if active.phase == .done { return 1 }
+        guard active.totalBytes > 0 else { return 0 }
+        let raw = sendSession?.progress.value ?? receiveSession?.progress.value ?? 0
+        return min(1, max(0, Double(max(raw, active.transferred)) / Double(active.totalBytes)))
     }
 
     // MARK: Lifecycle
@@ -322,7 +348,8 @@ final class TransferCenter: ObservableObject {
         current.savedToFiles = files
         active = current
         BackgroundActivity.shared.end(success: true)
-        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        // The transfer screen adds the success tap, at the moment the picture is whole.
+        if !DotPipeline.isAvailable { UINotificationFeedbackGenerator().notificationOccurred(.success) }
         record(current, succeeded: true)
     }
 

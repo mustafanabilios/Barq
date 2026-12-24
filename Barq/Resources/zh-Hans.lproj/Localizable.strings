@@ -96,3 +96,6 @@
 "iPhone" = "iPhone";
 "iPhone browser" = "iPhone 浏览器";
 "wants to send you" = "想发给你";
+"It’s here!" = "收到了！";
+"To %@" = "发给 %@";
+"From %@" = "来自 %@";

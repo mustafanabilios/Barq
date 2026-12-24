@@ -96,3 +96,6 @@
 "iPhone" = "iPhone";
 "iPhone browser" = "iPhone 브라우저";
 "wants to send you" = "님이 보내려고 해요";
+"It’s here!" = "도착했어요!";
+"To %@" = "받는 사람: %@";
+"From %@" = "보낸 사람: %@";

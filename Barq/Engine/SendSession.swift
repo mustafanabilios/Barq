@@ -89,8 +89,11 @@ final class SendSession {
     private var pinned: NWInterface?        // force data over this interface (the direct link)
     private var routeGeneration = 0
     private var workers: [Task<Void, Never>] = []
+    private var picture: String?
+    private var pictureReady = true
 
-    init(files: [OutgoingFile], to target: Target, senderID: String, senderName: String) {
+    /// `picture` is shown on the other phone while files arrive. The question waits for it a moment, never longer.
+    init(files: [OutgoingFile], to target: Target, senderID: String, senderName: String, picture: (() async -> String?)? = nil) {
         self.files = files
         self.target = target
         self.senderID = senderID
@@ -105,6 +108,15 @@ final class SendSession {
             }
         }
         queue = SegmentQueue(segments, workers: NetConfig.dataStreams)
+        guard let picture else { return }
+        pictureReady = false
+        Task {
+            let made = await picture()
+            self.lock.withLock {
+                self.picture = made
+                self.pictureReady = true
+            }
+        }
     }
 
     // MARK: Control
@@ -113,6 +125,7 @@ final class SendSession {
     func run() async throws -> CompleteMessage {
         defer { shutdown() }
         guard var link = await open(for: NetConfig.connectLimit) else { throw isCancelled ? BarqError.cancelled : BarqError.noRoute }
+        for _ in 0..<20 where !lock.withLock({ pictureReady }) { try? await Task.sleep(nanoseconds: 20_000_000) }
         // Until the other phone has answered, it may never have seen the offer, so it is sent again.
         var delivered = false
         var started = false
@@ -197,7 +210,8 @@ final class SendSession {
         var token: String?
         if case .android(_, _, let t) = target { token = t }
         return OfferMessage(version: NetConfig.protocolVersion, sessionID: sessionID, senderID: senderID, senderName: senderName,
-                            files: files.map { OfferFile(name: $0.name, size: $0.size) }, streams: NetConfig.dataStreams, token: token)
+                            files: files.map { OfferFile(name: $0.name, size: $0.size) }, streams: NetConfig.dataStreams, token: token,
+                            picture: lock.withLock { picture })
     }
 
     private static func error(for reason: DeclineMessage.Reason) -> BarqError {

@@ -9,7 +9,9 @@ final class SendSelection: ObservableObject {
         var total: Int
     }
 
-    @Published private(set) var files: [OutgoingFile] = []
+    @Published private(set) var files: [OutgoingFile] = [] {
+        didSet { Poster.prepare(files) }
+    }
     @Published private(set) var preparing: Preparing?
     private var folder: URL?
     private var work: Task<Void, Never>?

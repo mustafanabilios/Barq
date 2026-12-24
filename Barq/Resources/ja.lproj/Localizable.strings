@@ -96,3 +96,6 @@
 "iPhone" = "iPhone";
 "iPhone browser" = "iPhoneのブラウザ";
 "wants to send you" = "さんから届いています";
+"It’s here!" = "届きました！";
+"To %@" = "%@ へ";
+"From %@" = "%@ から";

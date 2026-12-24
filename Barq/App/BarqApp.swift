@@ -18,6 +18,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         FileStore.cleanCaches()
         BackgroundActivity.registerHandlers()
         AndroidLink.forgetOldNetworks()
+        DispatchQueue.global(qos: .utility).async { _ = DotPipeline.shared }
         return true
     }
 }

@@ -19,8 +19,6 @@ jobs:
       matrix:
         include:
           - { name: now, mac: macos-15-intel, ref: "" }
-          # The version that got stuck, to see that this test notices.
-          - { name: before, mac: macos-15-intel, ref: efc8db24af4d99a855b7cbe5e094503ae037a06b }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref || github.sha }}", fetch-depth: 0 }

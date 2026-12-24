@@ -252,4 +252,6 @@ struct LocalNetworkWarning: View {
 
 enum Haptics {
     static func tap() { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
+    static func strike() { UIImpactFeedbackGenerator(style: .rigid).impactOccurred() }
+    static func success() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
 }

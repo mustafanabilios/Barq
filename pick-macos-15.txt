@@ -1,149 +1,150 @@
 commit: 1c8a893a13f816f0cf76f77d1946b29943049f87
 PICK picker: 4 files, open button: true
-PICK Files 1: 2 chosen, arrived after 2.2 s
+PICK Files 1: 2 chosen, arrived after 1.7 s
 PICK picker: 4 files, open button: true
-PICK Files 2: 3 chosen, arrived after 1.2 s
+PICK Files 2: 3 chosen, arrived after 1.1 s
 PICK picker: 4 files, open button: true
-PICK Files 3: 1 chosen, arrived after 1.0 s
+PICK Files 3: 1 chosen, arrived after 1.3 s
 PICK picker: 4 files, open button: true
 PICK Files 4: 2 chosen, arrived after 1.1 s
 PICK picker: 4 files, open button: true
-PICK Files 5: 3 chosen, arrived after 1.2 s
+PICK Files 5: 3 chosen, arrived after 2.1 s
 PICK picker: 4 files, open button: true
-PICK Files 6: 1 chosen, arrived after 1.3 s
+PICK Files 6: 1 chosen, arrived after 1.2 s
 PICK picker: 4 files, open button: true
-PICK Files 7: 2 chosen, arrived after 2.1 s
+PICK Files 7: 2 chosen, arrived after 1.2 s
 PICK picker: 4 files, open button: true
-PICK Files 8: 3 chosen, arrived after 1.2 s
+PICK Files 8: 3 chosen, arrived after 2.1 s
 PICK picker: 4 files, open button: true
 PICK Files 9: 1 chosen, arrived after 1.1 s
 PICK picker: 4 files, open button: true
-PICK Files 10: 2 chosen, arrived after 1.1 s
+PICK Files 10: 2 chosen, arrived after 2.1 s
 PICK Files: 10 of 10 arrived
-Test Case '-[BarqUITests.PickTests testFilesArrive]' passed (176.971 seconds).
-PICK Photos 1: 2 chosen, arrived after 3.1 s
-PICK Photos 2: 3 chosen, arrived after 1.1 s
+Test Case '-[BarqUITests.PickTests testFilesArrive]' passed (181.587 seconds).
+PICK Photos 1: 2 chosen, arrived after 2.2 s
+PICK Photos 2: 3 chosen, arrived after 1.0 s
 PICK Photos 3: 1 chosen, arrived after 1.1 s
 PICK Photos 4: 2 chosen, arrived after 1.1 s
-PICK Photos 5: 3 chosen, arrived after 1.0 s
-PICK Photos 6: 1 chosen, arrived after 1.0 s
+PICK Photos 5: 3 chosen, arrived after 1.1 s
+PICK Photos 6: 1 chosen, arrived after 1.1 s
 PICK Photos: 6 of 6 arrived
-Test Case '-[BarqUITests.PickTests testPhotosArrive]' passed (117.532 seconds).
+Test Case '-[BarqUITests.PickTests testPhotosArrive]' passed (113.150 seconds).
 exit 0
 -- what the app says
-12-24 21:57:40.042 screen: home
-12-24 21:57:41.778 screen: sendWhat
-12-24 21:57:43.110 pick: files shown on UIHostingController<ModifiedContent<AnyV
-12-24 21:58:07.670 pick: 2 files chosen
-12-24 21:58:08.271 pick: 2 of 2 ready
-12-24 21:58:08.600 screen: sendWho
-12-24 21:58:09.058 screen: sendWhat
-12-24 21:58:11.080 screen: home
-12-24 21:58:12.633 screen: sendWhat
-12-24 21:58:14.566 pick: files shown on UIHostingController<ModifiedContent<AnyV
-12-24 21:58:26.881 pick: 3 files chosen
-12-24 21:58:26.964 pick: 3 of 3 ready
-12-24 21:58:27.071 screen: sendWho
-12-24 21:58:27.486 screen: sendWhat
-12-24 21:58:28.995 screen: home
-12-24 21:58:30.487 screen: sendWhat
-12-24 21:58:31.949 pick: files shown on UIHostingController<ModifiedContent<AnyV
-12-24 21:58:40.826 pick: 1 files chosen
-12-24 21:58:40.872 pick: 1 of 1 ready
-12-24 21:58:40.975 screen: sendWho
-12-24 21:58:41.421 screen: sendWhat
-12-24 21:58:42.892 screen: home
-12-24 21:58:44.356 screen: sendWhat
-12-24 21:58:45.781 pick: files shown on UIHostingController<ModifiedContent<AnyV
-12-24 21:58:55.151 pick: 2 files chosen
-12-24 21:58:55.267 pick: 2 of 2 ready
-12-24 21:58:55.393 screen: sendWho
-12-24 21:58:56.588 screen: sendWhat
-12-24 21:58:58.071 screen: home
-12-24 21:58:59.622 screen: sendWhat
-12-24 21:59:01.049 pick: files shown on UIHostingController<ModifiedContent<AnyV
-12-24 21:59:11.280 pick: 3 files chosen
-12-24 21:59:11.419 pick: 3 of 3 ready
-12-24 21:59:11.522 screen: sendWho
-12-24 21:59:12.114 screen: sendWhat did not appear, drawing again
-12-24 21:59:12.122 screen: sendWhat
-12-24 21:59:13.458 screen: home
-12-24 21:59:15.147 screen: sendWhat
-12-24 21:59:16.653 pick: files shown on UIHostingController<ModifiedContent<AnyV
-12-24 21:59:26.413 pick: 1 files chosen
-12-24 21:59:26.507 pick: 1 of 1 ready
-12-24 21:59:26.613 screen: sendWho
-12-24 21:59:27.239 screen: sendWhat
-12-24 21:59:28.693 screen: home
-12-24 21:59:30.173 screen: sendWhat
-12-24 21:59:31.582 pick: files shown on UIHostingController<ModifiedContent<AnyV
-12-24 21:59:40.123 pick: 2 files chosen
-12-24 21:59:40.312 pick: 2 of 2 ready
-12-24 21:59:40.434 screen: sendWho
-12-24 21:59:41.411 screen: sendWhat
-12-24 21:59:42.973 screen: home
-12-24 21:59:44.385 screen: sendWhat
-12-24 21:59:45.815 pick: files shown on UIHostingController<ModifiedContent<AnyV
-12-24 21:59:56.315 pick: 3 files chosen
-12-24 21:59:56.374 pick: 3 of 3 ready
-12-24 21:59:56.466 screen: sendWho
-12-24 21:59:57.169 screen: sendWhat
-12-24 21:59:58.590 screen: home
-12-24 22:00:00.041 screen: sendWhat
-12-24 22:00:01.516 pick: files shown on UIHostingController<ModifiedContent<AnyV
-12-24 22:00:11.727 pick: 1 files chosen
-12-24 22:00:11.775 pick: 1 of 1 ready
-12-24 22:00:11.860 screen: sendWho
-12-24 22:00:12.535 screen: sendWhat
-12-24 22:00:14.125 screen: home
-12-24 22:00:15.635 screen: sendWhat
-12-24 22:00:17.083 pick: files shown on UIHostingController<ModifiedContent<AnyV
-12-24 22:00:26.180 pick: 2 files chosen
-12-24 22:00:26.239 pick: 2 of 2 ready
-12-24 22:00:26.321 screen: sendWho
-12-24 22:00:27.081 screen: sendWhat did not appear, drawing again
-12-24 22:00:27.087 screen: sendWhat
-12-24 22:00:28.254 screen: home
-12-24 22:00:34.875 screen: home
-12-24 22:00:36.644 screen: sendWhat
-12-24 22:00:38.140 pick: photos shown on UIHostingController<ModifiedContent<AnyV
-12-24 22:00:52.803 pick: 2 photos chosen
-12-24 22:00:54.793 pick: 2 of 2 ready
-12-24 22:00:54.978 screen: sendWho
-12-24 22:00:56.108 screen: sendWhat
-12-24 22:00:57.539 screen: home
-12-24 22:00:58.976 screen: sendWhat
-12-24 22:01:00.423 pick: photos shown on UIHostingController<ModifiedContent<AnyV
-12-24 22:01:11.350 pick: 3 photos chosen
-12-24 22:01:12.073 pick: 3 of 3 ready
-12-24 22:01:12.176 screen: sendWho
-12-24 22:01:13.486 screen: sendWhat
-12-24 22:01:14.891 screen: home
-12-24 22:01:16.289 screen: sendWhat
-12-24 22:01:17.737 pick: photos shown on UIHostingController<ModifiedContent<AnyV
-12-24 22:01:32.017 pick: 1 photos chosen
-12-24 22:01:32.620 pick: 1 of 1 ready
-12-24 22:01:32.732 screen: sendWho
-12-24 22:01:34.075 screen: sendWhat
-12-24 22:01:35.526 screen: home
-12-24 22:01:36.992 screen: sendWhat
-12-24 22:01:38.437 pick: photos shown on UIHostingController<ModifiedContent<AnyV
-12-24 22:01:49.860 pick: 2 photos chosen
-12-24 22:01:50.969 pick: 2 of 2 ready
-12-24 22:01:51.094 screen: sendWho
-12-24 22:01:52.157 screen: sendWhat
-12-24 22:01:53.655 screen: home
-12-24 22:01:55.159 screen: sendWhat
-12-24 22:01:56.657 pick: photos shown on UIHostingController<ModifiedContent<AnyV
-12-24 22:02:08.757 pick: 3 photos chosen
-12-24 22:02:09.909 pick: 3 of 3 ready
-12-24 22:02:10.015 screen: sendWho
-12-24 22:02:10.692 screen: sendWhat
-12-24 22:02:12.137 screen: home
-12-24 22:02:13.540 screen: sendWhat
-12-24 22:02:15.015 pick: photos shown on UIHostingController<ModifiedContent<AnyV
-12-24 22:02:22.421 pick: 1 photos chosen
-12-24 22:02:23.098 pick: 1 of 1 ready
-12-24 22:02:23.217 screen: sendWho
-12-24 22:02:24.436 screen: sendWhat
-12-24 22:02:25.838 screen: home
+12-24 22:21:17.193 screen: home
+12-24 22:21:18.983 screen: sendWhat
+12-24 22:21:20.408 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:21:40.744 pick: 2 files chosen
+12-24 22:21:40.939 pick: 2 of 2 ready
+12-24 22:21:41.335 screen: sendWho
+12-24 22:21:41.975 screen: sendWhat did not appear, drawing again
+12-24 22:21:41.982 screen: sendWhat
+12-24 22:21:43.188 screen: home
+12-24 22:21:44.634 screen: sendWhat
+12-24 22:21:46.043 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:21:57.448 pick: 3 files chosen
+12-24 22:21:57.525 pick: 3 of 3 ready
+12-24 22:21:57.622 screen: sendWho
+12-24 22:21:58.140 screen: sendWhat
+12-24 22:21:59.576 screen: home
+12-24 22:22:01.009 screen: sendWhat
+12-24 22:22:02.488 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:22:11.720 pick: 1 files chosen
+12-24 22:22:11.829 pick: 1 of 1 ready
+12-24 22:22:11.969 screen: sendWho
+12-24 22:22:12.562 screen: sendWhat
+12-24 22:22:14.065 screen: home
+12-24 22:22:15.549 screen: sendWhat
+12-24 22:22:16.975 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:22:27.524 pick: 2 files chosen
+12-24 22:22:27.619 pick: 2 of 2 ready
+12-24 22:22:27.715 screen: sendWho
+12-24 22:22:28.347 screen: sendWhat did not appear, drawing again
+12-24 22:22:28.353 screen: sendWhat
+12-24 22:22:29.574 screen: home
+12-24 22:22:31.054 screen: sendWhat
+12-24 22:22:32.855 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:22:43.903 pick: 3 files chosen
+12-24 22:22:43.965 pick: 3 of 3 ready
+12-24 22:22:44.049 screen: sendWho
+12-24 22:22:45.315 screen: sendWhat
+12-24 22:22:46.949 screen: home
+12-24 22:22:48.651 screen: sendWhat
+12-24 22:22:50.363 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:23:00.726 pick: 1 files chosen
+12-24 22:23:00.803 pick: 1 of 1 ready
+12-24 22:23:00.904 screen: sendWho
+12-24 22:23:01.407 screen: sendWhat
+12-24 22:23:02.865 screen: home
+12-24 22:23:04.442 screen: sendWhat
+12-24 22:23:05.885 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:23:17.100 pick: 2 files chosen
+12-24 22:23:17.197 pick: 2 of 2 ready
+12-24 22:23:17.303 screen: sendWho
+12-24 22:23:17.701 screen: sendWhat
+12-24 22:23:19.148 screen: home
+12-24 22:23:20.628 screen: sendWhat
+12-24 22:23:22.108 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:23:33.354 pick: 3 files chosen
+12-24 22:23:33.441 pick: 3 of 3 ready
+12-24 22:23:33.552 screen: sendWho
+12-24 22:23:34.756 screen: sendWhat
+12-24 22:23:36.238 screen: home
+12-24 22:23:37.793 screen: sendWhat
+12-24 22:23:39.268 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:23:48.175 pick: 1 files chosen
+12-24 22:23:48.329 pick: 1 of 1 ready
+12-24 22:23:48.427 screen: sendWho
+12-24 22:23:48.939 screen: sendWhat
+12-24 22:23:50.382 screen: home
+12-24 22:23:51.846 screen: sendWhat
+12-24 22:23:53.324 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:24:05.195 pick: 2 files chosen
+12-24 22:24:05.384 pick: 2 of 2 ready
+12-24 22:24:05.497 screen: sendWho
+12-24 22:24:06.491 screen: sendWhat
+12-24 22:24:07.972 screen: home
+12-24 22:24:16.420 screen: home
+12-24 22:24:18.225 screen: sendWhat
+12-24 22:24:19.752 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:24:34.613 pick: 2 photos chosen
+12-24 22:24:36.211 pick: 2 of 2 ready
+12-24 22:24:36.397 screen: sendWho
+12-24 22:24:37.091 screen: sendWhat
+12-24 22:24:38.725 screen: home
+12-24 22:24:40.154 screen: sendWhat
+12-24 22:24:41.590 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:24:53.053 pick: 3 photos chosen
+12-24 22:24:54.123 pick: 3 of 3 ready
+12-24 22:24:54.225 screen: sendWho
+12-24 22:24:55.043 screen: sendWhat
+12-24 22:24:56.544 screen: home
+12-24 22:24:58.014 screen: sendWhat
+12-24 22:24:59.493 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:25:07.934 pick: 1 photos chosen
+12-24 22:25:08.610 pick: 1 of 1 ready
+12-24 22:25:08.779 screen: sendWho
+12-24 22:25:10.107 screen: sendWhat
+12-24 22:25:11.590 screen: home
+12-24 22:25:13.186 screen: sendWhat
+12-24 22:25:14.756 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:25:24.247 pick: 2 photos chosen
+12-24 22:25:25.079 pick: 2 of 2 ready
+12-24 22:25:25.204 screen: sendWho
+12-24 22:25:26.226 screen: sendWhat
+12-24 22:25:27.688 screen: home
+12-24 22:25:29.143 screen: sendWhat
+12-24 22:25:30.627 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:25:43.353 pick: 3 photos chosen
+12-24 22:25:44.486 pick: 3 of 3 ready
+12-24 22:25:44.617 screen: sendWho
+12-24 22:25:45.325 screen: sendWhat did not appear, drawing again
+12-24 22:25:45.335 screen: sendWhat
+12-24 22:25:46.507 screen: home
+12-24 22:25:47.959 screen: sendWhat
+12-24 22:25:49.370 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:25:57.517 pick: 1 photos chosen
+12-24 22:25:58.194 pick: 1 of 1 ready
+12-24 22:25:58.312 screen: sendWho
+12-24 22:25:59.642 screen: sendWhat
+12-24 22:26:01.167 screen: home

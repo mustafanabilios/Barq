@@ -24,11 +24,11 @@ concurrency:
 
 jobs:
   iphone:
-    # Apple chip: several times faster here. If GitHub has none free, add macos-15-intel to the list.
+    # Apple chip: several times faster here. Whichever is free first gives the answer.
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-15, macos-26]
+        mac: [macos-15, macos-26, macos-15-intel]
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 75
     steps:

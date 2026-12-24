@@ -33,4 +33,3 @@ jobs:
         run: |
           R="$RUNNER_TEMP/report"; mkdir -p "$R"; cp "$RUNNER_TEMP/check.log" "$R/check.txt"
           scripts/publish_log.sh "$R" "check ${GITHUB_SHA::7}"
-

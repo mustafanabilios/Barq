@@ -36,9 +36,26 @@ final class Flow: ObservableObject {
     @Published private(set) var screen = Screen.home
     let selection = SendSelection()
 
+    /// What is really on the glass. Every screen says so itself when it appears.
+    fileprivate var showing = Screen.home
+
     func go(_ next: Screen) {
         withAnimation(.snappy(duration: 0.28)) { screen = next }
+        guard showing != next else { return }
+        Task {
+            // SwiftUI now and then forgets to draw the next screen, mostly when Apple's file or photo picker
+            // has only just closed. The files were ready, but the person still saw the old screen.
+            for _ in 0..<8 {
+                try? await Task.sleep(nanoseconds: 250_000_000)
+                guard screen == next, showing != next else { return }
+                ConnectionLog.add("screen: \(next) did not appear, drawing again")
+                redraw += 1
+            }
+        }
     }
+
+    /// Goes up when the screens have to be drawn again.
+    @Published private(set) var redraw = 0
 
     func goHome() {
         AndroidLink.shared.disconnect()
@@ -118,15 +135,24 @@ struct RootView: View {
 
     @ViewBuilder
     private var screen: some View {
-        switch flow.screen {
-        case .home: HomeView()
-        case .sendWhat: SendWhatView(selection: flow.selection)
-        case .sendWho: SendWhoView(selection: flow.selection)
-        case .receive: ReceiveView()
-        case .android: AndroidView()
-        case .linked: LinkedView(selection: flow.selection)
-        case .web: WebShareView(selection: flow.selection)
+        let now = flow.screen
+        Group {
+            switch now {
+            case .home: HomeView()
+            case .sendWhat: SendWhatView(selection: flow.selection)
+            case .sendWho: SendWhoView(selection: flow.selection)
+            case .receive: ReceiveView()
+            case .android: AndroidView()
+            case .linked: LinkedView(selection: flow.selection)
+            case .web: WebShareView(selection: flow.selection)
+            }
         }
+        .onAppear {
+            ConnectionLog.add("screen: \(now)")
+            flow.showing = now
+        }
+        // A new number makes it a new view, so that it cannot be forgotten twice.
+        .id("\(now) \(flow.redraw)")
     }
 
     /// Turns Apple's direct link on only where two iPhones need it. It slows every other kind of Wi-Fi.

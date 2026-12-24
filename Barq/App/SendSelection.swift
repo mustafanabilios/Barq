@@ -54,6 +54,8 @@ final class SendSelection: ObservableObject {
         preparing = Preparing(done: 0, total: count)
         work = Task {
             let loaded = await loader(folder)
+            // The picker is still sliding away. Let it finish: a new screen in the middle of that can get lost.
+            await Pickers.shared.closed()
             ConnectionLog.add("pick: \(loaded.count) of \(count) ready\(Task.isCancelled ? ", but not wanted any more" : "")")
             guard !Task.isCancelled else { return }
             files = loaded

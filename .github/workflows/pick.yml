@@ -3,13 +3,13 @@ name: pick
 # Only the test that chooses files and photos, for branch `pick`. Quicker than the whole iphone workflow.
 on:
   push:
-    branches: [pick]
+    branches: [pick, pick2]
 
 permissions:
   contents: write
 
 concurrency:
-  group: pick
+  group: pick-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -17,9 +17,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-15, macos-26]
+        mac: [macos-15, macos-26, macos-15-intel]
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 40
+    timeout-minutes: 70
     steps:
       - uses: actions/checkout@v4
       - name: Choosing files and photos with a finger

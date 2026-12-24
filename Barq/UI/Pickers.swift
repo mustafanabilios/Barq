@@ -38,6 +38,16 @@ final class Pickers: NSObject, PHPickerViewControllerDelegate, UIDocumentPickerD
         show(picker)
     }
 
+    /// Waits until nothing covers the app any more, but never for long.
+    func closed() async {
+        for _ in 0..<60 {
+            let covered = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
+                .contains { $0.rootViewController?.presentedViewController != nil }
+            if !covered { return }
+            try? await Task.sleep(nanoseconds: 25_000_000)
+        }
+    }
+
     private func show(_ picker: UIViewController) {
         let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
         let window = scenes.flatMap(\.windows).first(where: \.isKeyWindow) ?? scenes.first?.windows.first

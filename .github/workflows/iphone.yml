@@ -61,6 +61,10 @@ jobs:
       - name: Screenshots
         if: ${{ !cancelled() }}
         continue-on-error: true
+        timeout-minutes: 35
+        env:
+          # A commit message with [motion] asks only for the screens that move.
+          SET: ${{ contains(github.event.head_commit.message, '[motion]') && 'motion' || 'all' }}
         run: |
           set -o pipefail
           scripts/screenshots.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/shots" 2>&1 | tee "$RUNNER_TEMP/shots.log" | tail -20

@@ -1,109 +1,149 @@
-commit: c31a6d45e5f69ba98c77b4bdf4355e5a308f5356
+commit: 1c8a893a13f816f0cf76f77d1946b29943049f87
 PICK picker: 4 files, open button: true
-PICK Files 1: 2 chosen, arrived after 3.6 s
+PICK Files 1: 2 chosen, arrived after 4.1 s
 PICK picker: 4 files, open button: true
-PICK Files 2: 3 chosen, arrived after 2.1 s
+PICK Files 2: 3 chosen, arrived after 2.2 s
 PICK picker: 4 files, open button: true
-PICK Files 3: 1 chosen, arrived after 2.2 s
+PICK Files 3: 1 chosen, arrived after 2.1 s
 PICK picker: 4 files, open button: true
-PICK Files 4: 2 chosen, arrived after 2.2 s
+PICK Files 4: 2 chosen, arrived after 3.7 s
 PICK picker: 4 files, open button: true
-PICK Files 5: 3 chosen, arrived after 2.2 s
+PICK Files 5: 3 chosen, arrived after 2.0 s
 PICK picker: 4 files, open button: true
 PICK Files 6: 1 chosen, arrived after 2.1 s
 PICK picker: 4 files, open button: true
-PICK Files 7: 2 chosen, arrived after 2.1 s
+PICK Files 7: 2 chosen, arrived after 2.3 s
 PICK picker: 4 files, open button: true
-PICK Files 8: 3 chosen, arrived after 2.1 s
+PICK Files 8: 3 chosen, arrived after 2.0 s
 PICK picker: 4 files, open button: true
 PICK Files 9: 1 chosen, arrived after 2.1 s
 PICK picker: 4 files, open button: true
 PICK Files 10: 2 chosen, arrived after 2.1 s
 PICK Files: 10 of 10 arrived
-Test Case '-[BarqUITests.PickTests testFilesArrive]' passed (212.695 seconds).
-PICK Photos 1: 2 chosen, LOST
-    Window (Main), 0x10663dea0, {{0.0, 0.0}, {402.0, 874.0}}
-      Other, 0x10663e260, {{0.0, 0.0}, {402.0, 874.0}}
-        Other, 0x10663e380, {{0.0, 0.0}, {402.0, 874.0}}
-          Other, 0x10663dfc0, {{0.0, 0.0}, {402.0, 874.0}}
-            Other, 0x10663e0e0, {{0.0, 0.0}, {402.0, 874.0}}
-              Button, 0x10663e4a0, {{20.0, 82.0}, {50.0, 50.0}}, identifier: 'chevron.backward', label: 'Back'
-              StaticText, 0x10663e5c0, {{20.0, 148.0}, {300.7, 81.3}}, label: 'What do you want to send?'
-              Button, 0x10663e6e0, {{20.0, 249.3}, {362.0, 277.3}}, label: 'Photos'
-                Image, 0x10663e800, {{150.7, 317.3}, {100.0, 84.0}}, identifier: 'photo.on.rectangle.angled', label: 'photo.on.rectangle.angled'
-                StaticText, 0x10663e920, {{139.3, 423.5}, {123.3, 43.0}}, label: 'Photos'
-              Button, 0x10663ea40, {{20.0, 542.7}, {362.0, 277.3}}, label: 'Files'
-                Image, 0x10663eb60, {{157.7, 617.0}, {86.7, 71.3}}, identifier: 'folder', label: 'Move'
-                StaticText, 0x10663ec80, {{160.3, 716.8}, {81.3, 43.0}}, label: 'Files'
-    Application, 0x10660b050, pid: 12327, label: 'Barq'
-PICK Photos 2: 3 chosen, LOST
-PICK Photos 3: 1 chosen, LOST
-PICK Photos 4: 2 chosen, LOST
-PICK Photos 5: 3 chosen, LOST
-PICK Photos 6: 1 chosen, LOST
-PICK Photos: 0 of 6 arrived
-/Users/runner/work/Barq/Barq/UITests/PickTests.swift:44: error: -[BarqUITests.PickTests testPhotosArrive] : XCTAssertEqual failed: ("6") is not equal to ("0")
-Test Case '-[BarqUITests.PickTests testPhotosArrive]' failed (210.302 seconds).
-exit 65
-==== the same test on build 3
-PICK picker: 4 files, open button: true
-PICK Files 1: 2 chosen, LOST
-    Window (Main), 0x10553f970, {{0.0, 0.0}, {402.0, 874.0}}
-      Other, 0x1055579d0, {{0.0, 0.0}, {402.0, 874.0}}
-        Other, 0x1055561c0, {{0.0, 0.0}, {402.0, 874.0}}
-          Other, 0x105576d60, {{0.0, 0.0}, {402.0, 874.0}}
-            Other, 0x105541ee0, {{0.0, 0.0}, {402.0, 874.0}}
-              Button, 0x1055403c0, {{20.0, 82.0}, {50.0, 50.0}}, identifier: 'chevron.backward', label: 'Back'
-              StaticText, 0x105555760, {{20.0, 148.0}, {300.7, 81.3}}, label: 'What do you want to send?'
-              Button, 0x105557320, {{20.0, 249.3}, {362.0, 277.3}}, label: 'Photos'
-                Image, 0x105557670, {{150.7, 317.3}, {100.0, 84.0}}, identifier: 'photo.on.rectangle.angled', label: 'photo.on.rectangle.angled'
-                StaticText, 0x105555ac0, {{139.3, 423.5}, {123.3, 43.0}}, label: 'Photos'
-              Button, 0x105540040, {{20.0, 542.7}, {362.0, 277.3}}, label: 'Files'
-                Image, 0x105556fa0, {{157.7, 617.0}, {86.7, 71.3}}, identifier: 'folder', label: 'Move'
-                StaticText, 0x105556520, {{160.3, 716.8}, {81.3, 43.0}}, label: 'Files'
-    Application, 0x1071499c0, pid: 27082, label: 'Barq'
-PICK picker: 4 files, open button: true
-PICK Files 2: 3 chosen, LOST
-PICK picker: 4 files, open button: true
-PICK Files 3: 1 chosen, arrived after 2.0 s
-PICK picker: 4 files, open button: true
-PICK Files 4: 2 chosen, LOST
-PICK picker: 4 files, open button: true
-PICK Files 5: 3 chosen, arrived after 2.1 s
-PICK picker: 4 files, open button: true
-PICK Files 6: 1 chosen, arrived after 2.1 s
-PICK picker: 4 files, open button: true
-PICK Files 7: 2 chosen, arrived after 1.2 s
-PICK picker: 4 files, open button: true
-PICK Files 8: 3 chosen, LOST
-PICK picker: 4 files, open button: true
-PICK Files 9: 1 chosen, arrived after 1.2 s
-PICK picker: 4 files, open button: true
-PICK Files 10: 2 chosen, LOST
-PICK Files: 5 of 10 arrived
-/Users/runner/work/Barq/Barq/UITests/PickTests.swift:44: error: -[BarqUITests.PickTests testFilesArrive] : XCTAssertEqual failed: ("5") is not equal to ("0")
-Test Case '-[BarqUITests.PickTests testFilesArrive]' failed (277.394 seconds).
-PICK Photos 1: 2 chosen, arrived after 1.1 s
-PICK Photos 2: 3 chosen, LOST
-    Window (Main), 0x10707a950, {{0.0, 0.0}, {402.0, 874.0}}
-      Other, 0x107039d70, {{0.0, 0.0}, {402.0, 874.0}}
-        Other, 0x10706b830, {{0.0, 0.0}, {402.0, 874.0}}
-          Other, 0x107038c40, {{0.0, 0.0}, {402.0, 874.0}}
-            Other, 0x10703d120, {{0.0, 0.0}, {402.0, 874.0}}
-              Button, 0x107053250, {{20.0, 82.0}, {50.0, 50.0}}, identifier: 'chevron.backward', label: 'Back'
-              StaticText, 0x10703e920, {{20.0, 148.0}, {300.7, 81.3}}, label: 'What do you want to send?'
-              Button, 0x1070464a0, {{20.0, 249.3}, {362.0, 277.3}}, label: 'Photos'
-                Image, 0x10706d0a0, {{150.7, 317.3}, {100.0, 84.0}}, identifier: 'photo.on.rectangle.angled', label: 'photo.on.rectangle.angled'
-                StaticText, 0x1070591f0, {{139.3, 423.5}, {123.3, 43.0}}, label: 'Photos'
-              Button, 0x107073660, {{20.0, 542.7}, {362.0, 277.3}}, label: 'Files'
-                Image, 0x1070456a0, {{157.7, 617.0}, {86.7, 71.3}}, identifier: 'folder', label: 'Move'
-                StaticText, 0x107031650, {{160.3, 716.8}, {81.3, 43.0}}, label: 'Files'
-    Application, 0x107109b50, pid: 38086, label: 'Barq'
-PICK Photos 3: 1 chosen, arrived after 1.1 s
-PICK Photos 4: 2 chosen, LOST
-PICK Photos 5: 3 chosen, LOST
-PICK Photos 6: 1 chosen, LOST
-PICK Photos: 2 of 6 arrived
-/Users/runner/work/Barq/Barq/UITests/PickTests.swift:44: error: -[BarqUITests.PickTests testPhotosArrive] : XCTAssertEqual failed: ("4") is not equal to ("0")
-Test Case '-[BarqUITests.PickTests testPhotosArrive]' failed (176.793 seconds).
-exit 65
+Test Case '-[BarqUITests.PickTests testFilesArrive]' passed (230.251 seconds).
+PICK Photos 1: 2 chosen, arrived after 6.2 s
+PICK Photos 2: 3 chosen, arrived after 2.3 s
+PICK Photos 3: 1 chosen, arrived after 1.2 s
+PICK Photos 4: 2 chosen, arrived after 2.1 s
+PICK Photos 5: 3 chosen, arrived after 2.0 s
+PICK Photos 6: 1 chosen, arrived after 1.5 s
+PICK Photos: 6 of 6 arrived
+Test Case '-[BarqUITests.PickTests testPhotosArrive]' passed (161.607 seconds).
+exit 0
+-- what the app says
+12-24 22:04:01.926 screen: home
+12-24 22:04:04.618 screen: sendWhat
+12-24 22:04:06.109 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:04:31.817 pick: 2 files chosen
+12-24 22:04:31.948 pick: 2 of 2 ready
+12-24 22:04:32.390 screen: sendWho
+12-24 22:04:32.879 screen: sendWhat
+12-24 22:04:34.412 screen: home
+12-24 22:04:35.858 screen: sendWhat
+12-24 22:04:37.263 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:04:51.410 pick: 3 files chosen
+12-24 22:04:51.640 pick: 3 of 3 ready
+12-24 22:04:51.747 screen: sendWho
+12-24 22:04:52.757 screen: sendWhat
+12-24 22:04:54.259 screen: home
+12-24 22:04:55.705 screen: sendWhat
+12-24 22:04:57.132 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:05:09.144 pick: 1 files chosen
+12-24 22:05:09.220 pick: 1 of 1 ready
+12-24 22:05:09.327 screen: sendWho
+12-24 22:05:12.669 screen: sendWhat
+12-24 22:05:14.149 screen: home
+12-24 22:05:15.556 screen: sendWhat
+12-24 22:05:17.313 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:05:34.891 pick: 2 files chosen
+12-24 22:05:35.543 pick: 2 of 2 ready
+12-24 22:05:35.649 screen: sendWho
+12-24 22:05:37.489 screen: sendWhat
+12-24 22:05:39.077 screen: home
+12-24 22:05:40.568 screen: sendWhat
+12-24 22:05:41.980 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:05:58.147 pick: 3 files chosen
+12-24 22:05:58.327 pick: 3 of 3 ready
+12-24 22:05:58.436 screen: sendWho
+12-24 22:05:59.236 screen: sendWhat
+12-24 22:06:00.760 screen: home
+12-24 22:06:02.235 screen: sendWhat
+12-24 22:06:03.714 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:06:16.645 pick: 1 files chosen
+12-24 22:06:16.701 pick: 1 of 1 ready
+12-24 22:06:16.793 screen: sendWho
+12-24 22:06:17.484 screen: sendWhat
+12-24 22:06:19.040 screen: home
+12-24 22:06:20.553 screen: sendWhat
+12-24 22:06:22.063 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:06:35.435 pick: 2 files chosen
+12-24 22:06:35.505 pick: 2 of 2 ready
+12-24 22:06:35.602 screen: sendWho
+12-24 22:06:36.691 screen: sendWhat
+12-24 22:06:38.177 screen: home
+12-24 22:06:39.620 screen: sendWhat
+12-24 22:06:41.063 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:06:53.105 pick: 3 files chosen
+12-24 22:06:53.204 pick: 3 of 3 ready
+12-24 22:06:53.310 screen: sendWho
+12-24 22:06:54.068 screen: sendWhat
+12-24 22:06:55.522 screen: home
+12-24 22:06:56.956 screen: sendWhat
+12-24 22:06:58.380 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:07:10.909 pick: 1 files chosen
+12-24 22:07:11.128 pick: 1 of 1 ready
+12-24 22:07:11.228 screen: sendWho
+12-24 22:07:12.188 screen: sendWhat
+12-24 22:07:13.640 screen: home
+12-24 22:07:15.068 screen: sendWhat
+12-24 22:07:16.535 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:07:31.844 pick: 2 files chosen
+12-24 22:07:31.958 pick: 2 of 2 ready
+12-24 22:07:32.052 screen: sendWho
+12-24 22:07:32.906 screen: sendWhat
+12-24 22:07:34.441 screen: home
+12-24 22:07:44.045 screen: home
+12-24 22:07:45.770 screen: sendWhat
+12-24 22:07:47.256 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:08:22.693 pick: 2 photos chosen
+12-24 22:08:27.668 pick: 2 of 2 ready
+12-24 22:08:28.109 screen: sendWho
+12-24 22:08:28.687 screen: sendWhat
+12-24 22:08:30.077 screen: home
+12-24 22:08:32.163 screen: sendWhat
+12-24 22:08:33.638 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:08:51.913 pick: 3 photos chosen
+12-24 22:08:53.969 pick: 3 of 3 ready
+12-24 22:08:54.114 screen: sendWho
+12-24 22:08:54.739 screen: sendWhat
+12-24 22:08:56.211 screen: home
+12-24 22:08:57.764 screen: sendWhat
+12-24 22:08:59.175 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:09:09.000 pick: 1 photos chosen
+12-24 22:09:10.006 pick: 1 of 1 ready
+12-24 22:09:10.209 screen: sendWho
+12-24 22:09:10.985 screen: sendWhat did not appear, drawing again
+12-24 22:09:10.999 screen: sendWhat
+12-24 22:09:12.236 screen: home
+12-24 22:09:13.786 screen: sendWhat
+12-24 22:09:15.240 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:09:28.112 pick: 2 photos chosen
+12-24 22:09:30.099 pick: 2 of 2 ready
+12-24 22:09:30.232 screen: sendWho
+12-24 22:09:30.969 screen: sendWhat
+12-24 22:09:32.532 screen: home
+12-24 22:09:34.006 screen: sendWhat
+12-24 22:09:35.428 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:09:52.827 pick: 3 photos chosen
+12-24 22:09:54.286 pick: 3 of 3 ready
+12-24 22:09:54.545 screen: sendWho
+12-24 22:09:55.238 screen: sendWhat
+12-24 22:09:56.675 screen: home
+12-24 22:09:58.122 screen: sendWhat
+12-24 22:09:59.681 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 22:10:11.823 pick: 1 photos chosen
+12-24 22:10:13.058 pick: 1 of 1 ready
+12-24 22:10:13.368 screen: sendWho
+12-24 22:10:14.074 screen: sendWhat did not appear, drawing again
+12-24 22:10:14.085 screen: sendWhat
+12-24 22:10:15.259 screen: home

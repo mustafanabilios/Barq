@@ -63,7 +63,7 @@ public final class Peer {
             public void onUnlinked(Node.Peer p, boolean goodbye) { System.out.println("  [java] unlinked"); }
             public void onOffer(ReceiveSession s) {
                 long t0 = System.nanoTime();
-                if (!s.picture.isEmpty()) System.out.println("  [java] " + (s.picture.equals(PICTURE) ? "picture arrived" : "PICTURE BROKEN"));
+                if (!s.picture.isEmpty()) System.out.println("  [java] " + (s.picture.equals(PICTURE) ? "picture arrived" : s.picture.startsWith("/9j/") ? "picture arrived, a JPEG of " + s.picture.length() * 3 / 4000 + " KB" : "PICTURE BROKEN"));
                 try {
                     s.accept(new DirSink(out), new ReceiveSession.Listener() {
                         public void onReconnecting(boolean r) { System.out.println("  [java] receiver reconnecting=" + r); }

@@ -1,6 +1,7 @@
 package com.mustafanabil.barq
 
 import android.os.Build
+import android.os.PowerManager
 import android.provider.Settings
 import android.view.HapticFeedbackConstants
 import androidx.compose.foundation.Canvas
@@ -83,6 +84,10 @@ class Motion(private val progress: () -> Double) {
         private set
     @Volatile var over = false
         private set
+    /** Time between two pictures. Doubles on a phone that is busy or hot: files come first. */
+    @Volatile var pace = 16_000_000L
+        private set
+    private var usualGap = 1 / 60.0
 
     // What the drawing needs
 
@@ -131,6 +136,10 @@ class Motion(private val progress: () -> Double) {
         }
         val gap = if (last == 0L) 0.0 else (nanos - last) / 1e9
         last = nanos
+        if (gap in 0.001..0.2) {
+            usualGap += (gap - usualGap) * 0.05
+            if (usualGap > 0.024 && pace < 30_000_000L) pace = 33_000_000L
+        }
         // The app was away. Files kept moving, the screen did not.
         if (now.running && ((runningSince < 0 && now.late) || gap > 0.7)) catchUp(now)
         step(min(gap, 0.05), progress(), now)
@@ -363,12 +372,14 @@ private fun Dots(motion: Motion) {
     }
     val context = LocalContext.current
     val surface = remember { DotSurface(context, motion) }
+    val power = remember { context.getSystemService(PowerManager::class.java) }
     AndroidView({ surface }, Modifier.fillMaxSize())
     LaunchedEffect(Unit) {
         var last = 0L
         while (!motion.over) withFrameNanos { now ->
-            // 60 pictures a second are enough, also on faster screens.
-            if (now - last < 12_000_000) return@withFrameNanos
+            // Never more than 60 pictures a second, also on faster screens.
+            val pace = if (power.currentThermalStatus >= PowerManager.THERMAL_STATUS_SEVERE) 33_000_000L else motion.pace
+            if (now - last < pace - 4_000_000) return@withFrameNanos
             last = now
             surface.requestRender()
         }

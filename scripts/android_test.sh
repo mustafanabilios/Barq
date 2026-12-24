@@ -37,6 +37,7 @@ echo "== round trip through the real app"
 adb forward tcp:47811 tcp:47800
 adb reverse tcp:47900 tcp:47900
 adb shell settings put global animator_duration_scale 1
+adb shell settings put global hide_error_dialogs 1
 round() { # folder, extra options
   # Leftovers would be saved again under other names.
   adb shell rm -rf /sdcard/Pictures/Barq /sdcard/Movies/Barq /sdcard/Download/Barq
@@ -58,7 +59,7 @@ done
 # What the drawing costs while a picture is moving.
 adb shell am force-stop $APP
 adb shell am start -W -n $APP/.MainActivity --es demo slowly > /dev/null
-sleep 3; shoot moving; adb shell top -H -b -n 2 -d 3 -o TID,%CPU,CMD,ARGS | grep -E "GLThread|RenderThread|mustafanabil" | tail -8 || true
+sleep 3; shoot moving; echo "drawing thread by thread, in % of one processor core:"; adb shell top -H -b -n 2 -d 4 -o TID,%CPU,CMD,ARGS | awk '/%CPU/{n++} n==2 && /mustafanabil/' | sort -k2 -rn | head -6 || true
 echo "-- plain adb, for comparison"; adb push "$W/video/big.bin" /data/local/tmp/ 2>&1 | tail -1
 sleep 1; shoot after-test
 
@@ -74,7 +75,7 @@ for lang in ar en; do
     [ $lang = en ] && [ $s != code ] && [ $s != linked ] && continue
     adb shell am force-stop $APP
     adb shell am start -W -n $APP/.MainActivity --es demo $s > /dev/null
-    sleep 2; shoot "$lang-$s"
+    sleep 4; shoot "$lang-$s"
   done
 done
 adb shell am force-stop $APP

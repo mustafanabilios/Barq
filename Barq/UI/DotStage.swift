@@ -198,6 +198,8 @@ final class DotStageView: UIView {
     private var finishedAt: Double?
     private var held = 0.0
     private var missedSome = false
+    private var usualGap = 1 / 60.0
+    private var busy = false
     private var frozen = false
     private var picture: SIMD4<Double>?
 
@@ -304,9 +306,13 @@ final class DotStageView: UIView {
         advance(min(gap, 0.05), toward: progress())
         draw()
 
-        // Smooth while things move, thrifty when they don't, and gentle with a hot phone.
+        // Smooth while things move, thrifty when they don't, and gentle with a hot or busy phone: files come first.
+        if gap > 0.001, gap < 0.2, scene?.running == true {
+            usualGap += (gap - usualGap) * 0.05
+            if usualGap > 0.024 { busy = true }
+        }
         let hot = ProcessInfo.processInfo.thermalState.rawValue >= ProcessInfo.ThermalState.serious.rawValue
-        let wanted: Float = hot || scene?.running != true ? 30 : 60
+        let wanted: Float = hot || busy || scene?.running != true ? 30 : 60
         if link.preferredFrameRateRange.preferred != wanted {
             link.preferredFrameRateRange = CAFrameRateRange(minimum: 24, maximum: wanted, preferred: wanted)
         }

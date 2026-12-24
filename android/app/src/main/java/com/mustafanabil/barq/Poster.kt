@@ -86,10 +86,15 @@ class Poster(val bitmap: Bitmap) {
             for (uri in uris.take(20)) {
                 val type = resolver.getType(uri).orEmpty()
                 try {
-                    if (type.startsWith("image/")) return Poster(cover(decode(ImageDecoder.createSource(resolver, uri))))
-                    if (type.startsWith("video/")) return Poster(cover(resolver.loadThumbnail(uri, Size(960, 960), null)))
+                    // Android usually has a small copy at hand, which is much faster than opening the photo.
+                    if (type.startsWith("image/") || type.startsWith("video/")) return Poster(cover(resolver.loadThumbnail(uri, Size(960, 960), null)))
                 } catch (_: Exception) {
-                    break
+                    if (!type.startsWith("image/")) break
+                    try {
+                        return Poster(cover(decode(ImageDecoder.createSource(resolver, uri))))
+                    } catch (_: Exception) {
+                        break
+                    }
                 }
             }
             return page(names.firstOrNull().orEmpty())

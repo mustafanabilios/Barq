@@ -1,0 +1,56 @@
+commit: c31a6d45e5f69ba98c77b4bdf4355e5a308f5356
+exit 65
+==== the same test on build 3
+PICK picker: 4 files, open button: true
+PICK Files 1: 2 chosen, LOST
+    Window (Main), 0x1020309e0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10202c6a0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x102031b80, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10202fd40, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10202c280, {{0.0, 0.0}, {402.0, 874.0}}
+              Button, 0x10202f920, {{20.0, 82.0}, {50.0, 50.0}}, identifier: 'chevron.backward', label: 'Back'
+              StaticText, 0x102030290, {{20.0, 148.0}, {300.7, 81.3}}, label: 'What do you want to send?'
+              Button, 0x102030e00, {{20.0, 249.3}, {362.0, 277.3}}, label: 'Photos'
+                Image, 0x102029990, {{150.7, 317.3}, {100.0, 84.0}}, identifier: 'photo.on.rectangle.angled', label: 'photo.on.rectangle.angled'
+                StaticText, 0x102031220, {{139.3, 423.5}, {123.3, 43.0}}, label: 'Photos'
+              Button, 0x10202bce0, {{20.0, 542.7}, {362.0, 277.3}}, label: 'Files'
+                Image, 0x102031640, {{157.7, 617.0}, {86.7, 71.3}}, identifier: 'folder', label: 'Move'
+                StaticText, 0x10202e8e0, {{160.3, 716.8}, {81.3, 43.0}}, label: 'Files'
+    Window, 0x10202d750, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10202d870, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10202d990, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x102446470, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x102452ba0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x102445620, {{0.0, 0.0}, {134.0, 291.3}}
+      Other, 0x1024452c0, {{0.0, 0.0}, {134.0, 291.3}}
+    Application, 0x102215530, pid: 42823, label: 'Barq'
+PICK picker: 4 files, open button: true
+PICK Files 2: 3 chosen, LOST
+PICK picker: 4 files, open button: true
+PICK Files 3: 1 chosen, LOST
+PICK picker: 4 files, open button: true
+PICK Files 4: 2 chosen, arrived after 5.2 s
+PICK picker: 4 files, open button: true
+PICK Files 5: 3 chosen, arrived after 4.1 s
+PICK picker: 4 files, open button: true
+PICK Files 6: 1 chosen, LOST
+PICK picker: 4 files, open button: true
+PICK Files 7: 2 chosen, LOST
+PICK picker: 4 files, open button: true
+PICK Files 8: 3 chosen, LOST
+PICK picker: 4 files, open button: true
+PICK Files 9: 1 chosen, LOST
+PICK picker: 4 files, open button: true
+PICK Files 10: 2 chosen, arrived after 6.2 s
+PICK Files: 3 of 10 arrived
+/Users/runner/work/Barq/Barq/UITests/PickTests.swift:44: error: -[BarqUITests.PickTests testFilesArrive] : XCTAssertEqual failed: ("7") is not equal to ("0")
+Test Case '-[BarqUITests.PickTests testFilesArrive]' failed (535.511 seconds).
+PICK Photos 1: 2 chosen, arrived after 4.2 s
+PICK Photos 2: 3 chosen, arrived after 2.3 s
+PICK Photos 3: 1 chosen, arrived after 1.1 s
+PICK Photos 4: 2 chosen, arrived after 2.2 s
+PICK Photos 5: 3 chosen, arrived after 2.4 s
+PICK Photos 6: 1 chosen, arrived after 1.5 s
+PICK Photos: 6 of 6 arrived
+Test Case '-[BarqUITests.PickTests testPhotosArrive]' passed (206.947 seconds).
+exit 65

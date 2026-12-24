@@ -1,4 +1,4 @@
-commit: c31a6d45e5f69ba98c77b4bdf4355e5a308f5356
+commit: 695374830f065f79b9f6b40e46d138dc44732d6e
 status: success
 xcode: Xcode 26.3
 mac: macos-15
@@ -6,9 +6,83 @@ mac: macos-15
 ---- warnings ----
 /Users/runner/work/Barq/Barq/Barq/Core/NetworkKit.swift:133:20: warning: capture of 'once' with non-Sendable type 'OnceFlag' in a '@Sendable' closure
 /Users/runner/work/Barq/Barq/Barq/Engine/ReceiveSession.swift:283:43: warning: capture of 'self' with non-Sendable type 'ReceiveSession' in a '@Sendable' closure
-/Users/runner/work/Barq/Barq/Barq/UI/Pickers.swift:147:28: warning: capture of 'provider' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure
+/Users/runner/work/Barq/Barq/Barq/UI/Pickers.swift:163:28: warning: capture of 'provider' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure
 ---- interop ----
+== build
+== test files
+== iPhone -> Android, then Android -> iPhone (big files)
+  [java] listening on 47811
+  [swift] paired with Java Phone
+  [java] linked to هاتف Swift at /127.0.0.1:54687
+  [java] picture arrived
+  [swift] sent 4 files, 213 MB/s
+  [java] received 4 files, 947175401 bytes, 214 MB/s
+  [swift] picture arrived
+  [java] accepted
+  [swift] received 4 files, 493 MB/s
+  [java] sent back 4 files, 486 MB/s
+  [java] unlinked
+  OK identical: 4 files
+  OK identical: 4 files
+== iPhone -> Android, then Android -> iPhone (400 photos)
+  [java] listening on 47812
+  [swift] paired with Java Phone
+  [java] linked to هاتف Swift at /127.0.0.1:54688
+  [java] picture arrived
+  [swift] sent 400 files, 419 MB/s
+  [java] received 400 files, 262758400 bytes, 450 MB/s
+  [swift] picture arrived
+  [java] accepted
+  [swift] received 400 files, 540 MB/s
+  [java] sent back 400 files, 527 MB/s
+  [java] unlinked
+  OK identical: 400 files
+  OK identical: 400 files
+== iPhone -> Android while the link is cut twice
+  [java] listening on 47813
+  [java] picture arrived
+  [java] receiver reconnecting=true
+  [swift] sender reconnecting=true
+  [swift] sender reconnecting=false
+  [java] receiver reconnecting=false
+  [java] receiver reconnecting=true
+  [swift] sender reconnecting=true
+  [java] receiver reconnecting=false
+  [swift] sender reconnecting=false
+  [swift] sent 4 files, 187 MB/s
+  [proxy] cutting 5 connections for 900 ms
+  [proxy] cutting 5 connections for 900 ms
+  [java] received 4 files, 947175401 bytes, 189 MB/s
+  OK identical: 4 files
+== Android -> iPhone while the link is cut twice
+  [java] accepted
+  [java] reconnecting
+  [java] sent 4 files, 197 MB/s
+  [proxy] cutting 1 connections for 900 ms
+  [proxy] cutting 5 connections for 900 ms
+  [swift] picture arrived
+  [swift] receiver reconnecting=true
+  [swift] receiver reconnecting=false
+  [swift] receiver reconnecting=true
+  [swift] receiver reconnecting=false
+  [swift] received 4 files, 199 MB/s
+  OK identical: 4 files
+== iPhone -> iPhone
+  [swift] picture arrived
+  [swift] received 4 files, 437 MB/s
+  [swift] sent 4 files, 428 MB/s
+  OK identical: 4 files
+== sleeping receiver, lost question, stopping early
+  [swift] receiver was asleep: 4.7 s
+  [swift] ten in a row: 0.2 s
+  [swift] same port again, question got lost: 1.0 s
+  [swift] stopping while connecting: nobody was asked
+== browser server
+  download 719660682 B/s
+  OK identical
+  upload 724700223 B/s
+  OK identical
+INTEROP PASSED
+interop/run.sh: line 64:  6651 Terminated: 15          "$W/harness" web "$W/big" "$W/s6" > "$W/web.log"
 ---- screenshots ----
-An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405):
-Unable to boot device in current state: Booted
-     121 store screens
+      51 screenshots

@@ -86,7 +86,8 @@ enum AutoTest {
             let measuring = round > 5
             DotPipeline.isOff = measuring && round % 2 == 0
             let kind = DotPipeline.isOff ? "plain" : "report"
-            for (index, size) in (measuring ? [600_000_000] : [30_000_000, 1_200_000, 0, 77]).enumerated() {
+            let sizes: [Int] = measuring ? [600_000_000] : [30_000_000, 1_200_000, 0, 77]
+            for (index, size) in sizes.enumerated() {
                 let url = folder.appendingPathComponent("\(kind) \(round)-\(index).pdf")
                 FileManager.default.createFile(atPath: url.path, contents: measuring ? nil : Data(repeating: UInt8(round & 255), count: size))
                 if measuring, let handle = try? FileHandle(forWritingTo: url) {

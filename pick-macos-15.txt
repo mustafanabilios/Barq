@@ -1,0 +1,108 @@
+commit: c31a6d45e5f69ba98c77b4bdf4355e5a308f5356
+PICK picker: 4 files, open button: true
+PICK Files 1: 2 chosen, LOST
+    Window (Main), 0x101532380, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1015320e0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x101532200, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x1015212d0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10153fa10, {{0.0, 0.0}, {402.0, 874.0}}
+              Button, 0x10153b3a0, {{20.0, 82.0}, {50.0, 50.0}}, identifier: 'chevron.backward', label: 'Back'
+              StaticText, 0x10153b4c0, {{20.0, 148.0}, {300.7, 81.3}}, label: 'What do you want to send?'
+              Button, 0x101536fe0, {{20.0, 249.3}, {362.0, 277.3}}, label: 'Photos'
+                Image, 0x101537100, {{150.7, 317.3}, {100.0, 84.0}}, identifier: 'photo.on.rectangle.angled', label: 'photo.on.rectangle.angled'
+                StaticText, 0x10152d5f0, {{139.3, 423.5}, {123.3, 43.0}}, label: 'Photos'
+              Button, 0x1014cf550, {{20.0, 542.7}, {362.0, 277.3}}, label: 'Files'
+                Image, 0x1016360e0, {{157.7, 617.0}, {86.7, 71.3}}, identifier: 'folder', label: 'Move'
+                StaticText, 0x10163bef0, {{160.3, 716.8}, {81.3, 43.0}}, label: 'Files'
+    Window, 0x101642480, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10163b3f0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10163b510, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1016392b0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1016393d0, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x10163c3b0, {{0.0, 0.0}, {134.0, 291.3}}
+      Other, 0x10163c4d0, {{0.0, 0.0}, {134.0, 291.3}}
+    Application, 0x1014c3c90, pid: 20332, label: 'Barq'
+PICK picker: 4 files, open button: true
+PICK Files 2: 3 chosen, arrived after 1.3 s
+PICK picker: 4 files, open button: true
+PICK Files 3: 1 chosen, LOST
+PICK picker: 4 files, open button: true
+PICK Files 4: 2 chosen, arrived after 3.2 s
+PICK picker: 4 files, open button: true
+PICK Files 5: 3 chosen, arrived after 2.1 s
+PICK picker: 4 files, open button: true
+PICK Files 6: 1 chosen, arrived after 1.1 s
+PICK picker: 4 files, open button: true
+PICK Files 7: 2 chosen, arrived after 1.2 s
+PICK picker: 4 files, open button: true
+PICK Files 8: 3 chosen, LOST
+PICK picker: 4 files, open button: true
+PICK Files 9: 1 chosen, arrived after 1.2 s
+PICK picker: 4 files, open button: true
+PICK Files 10: 2 chosen, LOST
+PICK Files: 6 of 10 arrived
+/Users/runner/work/Barq/Barq/UITests/PickTests.swift:44: error: -[BarqUITests.PickTests testFilesArrive] : XCTAssertEqual failed: ("4") is not equal to ("0")
+Test Case '-[BarqUITests.PickTests testFilesArrive]' failed (266.355 seconds).
+PICK Photos 1: 2 chosen, arrived after 2.6 s
+PICK Photos 2: 3 chosen, arrived after 1.0 s
+PICK Photos 3: 1 chosen, arrived after 1.0 s
+PICK Photos 4: 2 chosen, arrived after 1.1 s
+PICK Photos 5: 3 chosen, arrived after 1.1 s
+PICK Photos 6: 1 chosen, arrived after 1.1 s
+PICK Photos: 6 of 6 arrived
+Test Case '-[BarqUITests.PickTests testPhotosArrive]' passed (117.364 seconds).
+exit 65
+==== the same test on build 3
+PICK picker: 4 files, open button: true
+PICK Files 1: 2 chosen, arrived after 2.0 s
+PICK picker: 4 files, open button: true
+PICK Files 2: 3 chosen, arrived after 1.3 s
+PICK picker: 4 files, open button: true
+PICK Files 3: 1 chosen, arrived after 1.1 s
+PICK picker: 4 files, open button: true
+PICK Files 4: 2 chosen, arrived after 1.5 s
+PICK picker: 4 files, open button: true
+PICK Files 5: 3 chosen, arrived after 2.1 s
+PICK picker: 4 files, open button: true
+PICK Files 6: 1 chosen, arrived after 1.1 s
+PICK picker: 4 files, open button: true
+PICK Files 7: 2 chosen, arrived after 1.5 s
+PICK picker: 4 files, open button: true
+PICK Files 8: 3 chosen, arrived after 1.2 s
+PICK picker: 4 files, open button: true
+PICK Files 9: 1 chosen, LOST
+    Window (Main), 0x104036ad0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x1040360b0, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1040316f0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x104031a80, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x104038310, {{0.0, 0.0}, {402.0, 874.0}}
+              Button, 0x10403f530, {{20.0, 82.0}, {50.0, 50.0}}, identifier: 'chevron.backward', label: 'Back'
+              StaticText, 0x104031010, {{20.0, 148.0}, {300.7, 81.3}}, label: 'What do you want to send?'
+              Button, 0x10403cef0, {{20.0, 249.3}, {362.0, 277.3}}, label: 'Photos'
+                Image, 0x10403afc0, {{150.7, 317.3}, {100.0, 84.0}}, identifier: 'photo.on.rectangle.angled', label: 'photo.on.rectangle.angled'
+                StaticText, 0x104033290, {{139.3, 423.5}, {123.3, 43.0}}, label: 'Photos'
+              Button, 0x104038d90, {{20.0, 542.7}, {362.0, 277.3}}, label: 'Files'
+                Image, 0x10403a8e0, {{157.7, 617.0}, {86.7, 71.3}}, identifier: 'folder', label: 'Move'
+                StaticText, 0x1040356a0, {{160.3, 716.8}, {81.3, 43.0}}, label: 'Files'
+    Window, 0x1040359f0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x104036410, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x1040371c0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10403d270, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10403e090, {{0.0, 0.0}, {402.0, 874.0}}
+    Window, 0x104035d50, {{0.0, 0.0}, {134.0, 291.3}}
+      Other, 0x104032140, {{0.0, 0.0}, {134.0, 291.3}}
+    Application, 0x104059ff0, pid: 42162, label: 'Barq'
+PICK picker: 4 files, open button: true
+PICK Files 10: 2 chosen, LOST
+PICK Files: 8 of 10 arrived
+/Users/runner/work/Barq/Barq/UITests/PickTests.swift:44: error: -[BarqUITests.PickTests testFilesArrive] : XCTAssertEqual failed: ("2") is not equal to ("0")
+Test Case '-[BarqUITests.PickTests testFilesArrive]' failed (205.280 seconds).
+PICK Photos 1: 2 chosen, arrived after 1.0 s
+PICK Photos 2: 3 chosen, arrived after 1.1 s
+PICK Photos 3: 1 chosen, arrived after 1.0 s
+PICK Photos 4: 2 chosen, arrived after 1.0 s
+PICK Photos 5: 3 chosen, arrived after 1.1 s
+PICK Photos 6: 1 chosen, arrived after 1.0 s
+PICK Photos: 6 of 6 arrived
+Test Case '-[BarqUITests.PickTests testPhotosArrive]' passed (103.816 seconds).
+exit 65

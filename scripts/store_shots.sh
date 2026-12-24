@@ -38,7 +38,10 @@ boot "$BIG"
 WAIT=6 shoot "$BIG" en en_US home warmup 300
 for pair in $LANGS; do
   l="${pair%%:*}"; loc="${pair##*:}"
-  for s in ${SCREENS:-home what who progress linked receive reconnecting done}; do shoot "$BIG" "$l" "$loc" "$s" "$l-$s" 1080; done
+  for s in ${SCREENS:-home what who progress linked receive reconnecting done}; do
+    # "done" plays its little show first.
+    if [ "$s" = done ]; then WAIT=6 shoot "$BIG" "$l" "$loc" "$s" "$l-$s" 1080; else shoot "$BIG" "$l" "$loc" "$s" "$l-$s" 1080; fi
+  done
 done
 # The longest languages on the smallest iPhone.
 if [ -n "$SMALL" ] && [ -z "${SCREENS:-}" ]; then

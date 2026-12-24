@@ -56,5 +56,6 @@ for round in $(seq "$ROUNDS"); do
   fi
 done
 { echo "== script"; cat "$NOTES"; echo "== sender"; cat "$SD/auto.log"; echo "== receiver"; cat "$RD/auto.log"; } | tee "$OUT/two-phones.txt"
+echo "$(grep -c "question is on the screen" "$RD/auto.log") questions seen, $(grep -c "DID NOT APPEAR" "$RD/auto.log") not" | tee -a "$OUT/two-phones.txt"
 OK=$(grep -c "OK" "$SD/auto.log"); echo "$OK of $ROUNDS sends arrived" | tee -a "$OUT/two-phones.txt"
 [ "$OK" = "$ROUNDS" ]

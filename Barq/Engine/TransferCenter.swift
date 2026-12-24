@@ -184,13 +184,34 @@ final class TransferCenter: ObservableObject {
             return
         }
         pendingSession = session
-        incoming = IncomingRequest(id: offer.sessionID, senderName: offer.senderName, files: offer.files, totalBytes: offer.totalBytes)
+        let request = IncomingRequest(id: offer.sessionID, senderName: offer.senderName, files: offer.files, totalBytes: offer.totalBytes)
+        incoming = request
+        makeSureItShows(request)
         UINotificationFeedbackGenerator().notificationOccurred(.warning)
         let timeout = DispatchWorkItem { [weak self] in
             Task { @MainActor in self?.answer(accept: false) }
         }
         decisionTimeout = timeout
         DispatchQueue.main.asyncAfter(deadline: .now() + 180, execute: timeout)
+    }
+
+    /// The question that is really on the glass, as it says itself when it appears.
+    var shownQuestion: String?
+    /// Goes up when the question has to be drawn again.
+    @Published private(set) var redraw = 0
+
+    /// A question that nobody sees looks like an app that hangs. SwiftUI can forget to draw a screen when much
+    /// changes in the same instant, so this looks, and draws it again if it isn't there.
+    private func makeSureItShows(_ request: IncomingRequest) {
+        Task {
+            for _ in 0..<20 {
+                try? await Task.sleep(nanoseconds: 400_000_000)
+                guard incoming?.id == request.id, shownQuestion != request.id else { return }
+                guard UIApplication.shared.applicationState == .active else { continue }
+                ConnectionLog.add("receive: the question did not appear, drawing again")
+                redraw += 1
+            }
+        }
     }
 
     /// A phone sends one batch at a time. A new offer from it means its previous one is over, even if

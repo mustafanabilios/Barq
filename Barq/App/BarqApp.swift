@@ -87,7 +87,13 @@ struct RootView: View {
                     TransferView().transition(.move(edge: .bottom).combined(with: .opacity)).zIndex(1)
                 }
                 if let request = center.incoming {
-                    IncomingView(request: request).transition(.opacity).zIndex(2)
+                    IncomingView(request: request)
+                        .onAppear {
+                            ConnectionLog.add("receive: the question is on the screen")
+                            center.shownQuestion = request.id
+                        }
+                        .id("\(request.id) \(center.redraw)")
+                        .transition(.opacity).zIndex(2)
                 }
             }
             if splashing {

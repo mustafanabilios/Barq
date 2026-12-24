@@ -63,6 +63,8 @@ enum AutoTest {
             if let request = center.incoming {
                 log("asked \(request.files.count) files")
                 DotPipeline.isOff = request.files.first?.name.contains("plain") == true
+                // A person can only say yes to a question that is on the screen.
+                if await wait(5, until: { center.shownQuestion == request.id }) { log("the question is on the screen") } else { log("the question DID NOT APPEAR") }
                 await pause(0.4)
                 center.answer(accept: true)
             }

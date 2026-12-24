@@ -14,7 +14,7 @@
    "Straight into your Photos",
    "No account.\nNo ads."
   ],
-  "whatsNew": "Watch your picture travel. It breaks into dots, crosses to the other phone in the shape of a lightning bolt, and comes back together over there in full color. The dots move exactly as fast as your files do."
+  "whatsNew": "Watch your picture travel. It breaks into dots, crosses to the other phone in the shape of a lightning bolt, and comes back together over there in full color. The dots move exactly as fast as your files do.\n\n• New: short notes on how to get top speed, for iPhone and for Android.\n• New: a lightning strike when Barq opens, and a quick tour the first time.\n• Fixed: a second send in a row could wait forever.\n• Fixed: files you chose sometimes didn’t show up."
  },
  "ar-SA": {
   "name": "برق: نقل ملفات سريع",
@@ -31,7 +31,7 @@
    "تصل إلى ألبوم صورك مباشرة",
    "بلا حساب.\nبلا إعلانات."
   ],
-  "whatsNew": "شاهد صورتك وهي تنتقل. تتحول إلى نقاط، وتعبر إلى الهاتف الآخر على شكل برق، ثم تتجمع هناك بألوانها. تتحرك النقاط بسرعة ملفاتك نفسها."
+  "whatsNew": "شاهد صورتك وهي تنتقل. تتحول إلى نقاط، وتعبر إلى الهاتف الآخر على شكل برق، ثم تتجمع هناك بألوانها. تتحرك النقاط بسرعة ملفاتك نفسها.\n\n• جديد: ملاحظات قصيرة تساعدك على الوصول إلى أعلى سرعة، للآيفون وللأندرويد.\n• جديد: صاعقة برق عند فتح التطبيق، وجولة سريعة في المرة الأولى.\n• إصلاح: كان الإرسال الثاني على التوالي ينتظر أحيانًا دون أن يصل.\n• إصلاح: كانت الملفات التي تختارها لا تظهر أحيانًا."
  },
  "es-ES": {
   "name": "Barq: Pasar archivos rápido",
@@ -48,7 +48,7 @@
    "Directo a tus fotos",
    "Sin cuenta.\nSin anuncios."
   ],
-  "whatsNew": "Mira cómo viaja tu foto. Se convierte en puntos, cruza al otro teléfono con forma de rayo y allí se recompone a todo color. Los puntos van exactamente a la velocidad de tus archivos."
+  "whatsNew": "Mira cómo viaja tu foto. Se convierte en puntos, cruza al otro teléfono con forma de rayo y allí se recompone a todo color. Los puntos van exactamente a la velocidad de tus archivos.\n\n• Nuevo: consejos breves para lograr la máxima velocidad, en iPhone y en Android.\n• Nuevo: un rayo al abrir Barq y una visita rápida la primera vez.\n• Corregido: un segundo envío seguido podía quedarse esperando sin fin.\n• Corregido: a veces los archivos elegidos no aparecían."
  },
  "fr-FR": {
   "name": "Barq : transfert de fichiers",
@@ -65,7 +65,7 @@
    "Directement dans tes photos",
    "Sans compte.\nSans pub."
   ],
-  "whatsNew": "Regardez votre photo voyager. Elle se change en points, traverse vers l’autre téléphone en forme d’éclair et se recompose là-bas en couleurs. Les points avancent exactement à la vitesse de vos fichiers."
+  "whatsNew": "Regardez votre photo voyager. Elle se change en points, traverse vers l’autre téléphone en forme d’éclair et se recompose là-bas en couleurs. Les points avancent exactement à la vitesse de vos fichiers.\n\n• Nouveau : de courts conseils pour atteindre la vitesse maximale, sur iPhone et sur Android.\n• Nouveau : un éclair à l’ouverture de Barq et une visite rapide la première fois.\n• Corrigé : un deuxième envoi à la suite pouvait attendre sans fin.\n• Corrigé : les fichiers choisis n’apparaissaient pas toujours."
  },
  "de-DE": {
   "name": "Barq: Dateien schnell senden",
@@ -82,7 +82,7 @@
    "Direkt in deine Fotos",
    "Kein Konto.\nKeine Werbung."
   ],
-  "whatsNew": "Sieh deinem Foto beim Reisen zu. Es zerfällt in Punkte, wandert als Blitz zum anderen Telefon und setzt sich dort in Farbe wieder zusammen. Die Punkte sind genau so schnell wie deine Dateien."
+  "whatsNew": "Sieh deinem Foto beim Reisen zu. Es zerfällt in Punkte, wandert als Blitz zum anderen Telefon und setzt sich dort in Farbe wieder zusammen. Die Punkte sind genau so schnell wie deine Dateien.\n\n• Neu: kurze Tipps für die höchste Geschwindigkeit, für iPhone und für Android.\n• Neu: ein Blitzeinschlag beim Öffnen von Barq und eine kurze Tour beim ersten Mal.\n• Behoben: Ein zweites Senden direkt danach konnte endlos warten.\n• Behoben: Ausgewählte Dateien wurden manchmal nicht angezeigt."
  },
  "pt-BR": {
   "name": "Barq: Transferir Arquivos",
@@ -99,7 +99,7 @@
    "Direto nas suas fotos",
    "Sem conta.\nSem anúncios."
   ],
-  "whatsNew": "Veja sua foto viajar. Ela vira pontos, atravessa para o outro celular em forma de raio e se recompõe lá, em cores. Os pontos andam exatamente na velocidade dos seus arquivos."
+  "whatsNew": "Veja sua foto viajar. Ela vira pontos, atravessa para o outro celular em forma de raio e se recompõe lá, em cores. Os pontos andam exatamente na velocidade dos seus arquivos.\n\n• Novo: dicas curtas para chegar à velocidade máxima, no iPhone e no Android.\n• Novo: um raio ao abrir o Barq e um tour rápido na primeira vez.\n• Corrigido: um segundo envio seguido podia ficar esperando para sempre.\n• Corrigido: às vezes os arquivos escolhidos não apareciam."
  },
  "tr": {
   "name": "Barq: Hızlı Dosya Aktarımı",
@@ -116,7 +116,7 @@
    "Doğrudan fotoğraflarına",
    "Hesap yok.\nReklam yok."
   ],
-  "whatsNew": "Fotoğrafının yolculuğunu izle. Noktalara ayrılır, şimşek şeklinde diğer telefona geçer ve orada renkleriyle yeniden birleşir. Noktalar tam olarak dosyaların hızında ilerler."
+  "whatsNew": "Fotoğrafının yolculuğunu izle. Noktalara ayrılır, şimşek şeklinde diğer telefona geçer ve orada renkleriyle yeniden birleşir. Noktalar tam olarak dosyaların hızında ilerler.\n\n• Yeni: iPhone ve Android için en yüksek hıza ulaşmanın kısa ipuçları.\n• Yeni: Barq açılırken çakan şimşek ve ilk açılışta kısa bir tur.\n• Düzeltildi: Art arda ikinci gönderim sonsuza kadar bekleyebiliyordu.\n• Düzeltildi: Seçilen dosyalar bazen görünmüyordu."
  },
  "ru": {
   "name": "Barq: быстрая передача файлов",
@@ -133,7 +133,7 @@
    "Сразу в ваши фото",
    "Без аккаунта.\nБез рекламы."
   ],
-  "whatsNew": "Смотрите, как летит ваше фото. Оно рассыпается на точки, переходит на другой телефон в форме молнии и собирается там в цвете. Точки движутся ровно с той же скоростью, что и файлы."
+  "whatsNew": "Смотрите, как летит ваше фото. Оно рассыпается на точки, переходит на другой телефон в форме молнии и собирается там в цвете. Точки движутся ровно с той же скоростью, что и файлы.\n\n• Новое: короткие советы, как получить максимальную скорость на iPhone и на Android.\n• Новое: удар молнии при открытии Barq и короткое знакомство при первом запуске.\n• Исправлено: вторая отправка подряд могла ждать бесконечно.\n• Исправлено: выбранные файлы иногда не появлялись."
  },
  "ja": {
   "name": "Barq: 高速ファイル転送",
@@ -150,7 +150,7 @@
    "そのまま\n写真アプリへ",
    "登録なし。\n広告なし。"
   ],
-  "whatsNew": "写真が移動する様子が見えるようになりました。写真は点に分かれ、稲妻の形で相手のスマートフォンへ渡り、そこで色つきの写真に戻ります。点の速さは、ファイルの転送速度そのものです。"
+  "whatsNew": "写真が移動する様子が見えるようになりました。写真は点に分かれ、稲妻の形で相手のスマートフォンへ渡り、そこで色つきの写真に戻ります。点の速さは、ファイルの転送速度そのものです。\n\n• 新機能：最高速度で送るための短いヒント（iPhone用とAndroid用）。\n• 新機能：起動時の稲妻と、初回のかんたんな紹介。\n• 修正：続けて2回目に送ると、待機したままになることがありました。\n• 修正：選んだファイルが表示されないことがありました。"
  },
  "ko": {
   "name": "Barq: 빠른 파일 전송",
@@ -167,7 +167,7 @@
    "바로\n사진 앱으로",
    "계정 없이.\n광고 없이."
   ],
-  "whatsNew": "사진이 이동하는 모습을 볼 수 있어요. 사진이 점으로 흩어져 번개 모양으로 상대방 휴대폰에 건너가고, 그곳에서 다시 컬러 사진이 됩니다. 점은 파일이 전송되는 속도 그대로 움직여요."
+  "whatsNew": "사진이 이동하는 모습을 볼 수 있어요. 사진이 점으로 흩어져 번개 모양으로 상대방 휴대폰에 건너가고, 그곳에서 다시 컬러 사진이 됩니다. 점은 파일이 전송되는 속도 그대로 움직여요.\n\n• 새로운 기능: 최고 속도를 내는 간단한 팁(iPhone용, Android용).\n• 새로운 기능: Barq를 열 때 치는 번개와 첫 실행 시 짧은 소개.\n• 수정: 연달아 두 번째로 보낼 때 계속 대기하는 문제가 있었습니다.\n• 수정: 선택한 파일이 가끔 표시되지 않는 문제가 있었습니다."
  },
  "zh-Hans": {
   "name": "Barq：快速传文件",
@@ -184,7 +184,7 @@
    "直接存进\n你的照片",
    "无需账号\n没有广告"
   ],
-  "whatsNew": "看着照片“飞”过去。照片化作圆点，沿着闪电的形状传到另一部手机，再在那里还原成彩色照片。圆点的速度就是文件传输的真实速度。"
+  "whatsNew": "看着照片“飞”过去。照片化作圆点，沿着闪电的形状传到另一部手机，再在那里还原成彩色照片。圆点的速度就是文件传输的真实速度。\n\n• 新增：在 iPhone 和安卓手机上达到最高速度的小提示。\n• 新增：打开 Barq 时的闪电动画，以及首次使用的简短介绍。\n• 修复：连续第二次发送时可能一直等待。\n• 修复：选好的文件有时不显示。"
  },
  "hi": {
   "name": "Barq: तेज़ फ़ाइल ट्रांसफ़र",
@@ -201,6 +201,6 @@
    "सीधे आपकी फ़ोटो में",
    "न अकाउंट।\nन विज्ञापन।"
   ],
-  "whatsNew": "अपनी फ़ोटो को सफ़र करते देखें। वह बिंदुओं में बदलती है, बिजली के आकार में दूसरे फ़ोन तक जाती है और वहाँ पूरे रंगों में फिर से बन जाती है। बिंदु ठीक उतनी ही तेज़ी से चलते हैं जितनी तेज़ी से फ़ाइलें।"
+  "whatsNew": "अपनी फ़ोटो को सफ़र करते देखें। वह बिंदुओं में बदलती है, बिजली के आकार में दूसरे फ़ोन तक जाती है और वहाँ पूरे रंगों में फिर से बन जाती है। बिंदु ठीक उतनी ही तेज़ी से चलते हैं जितनी तेज़ी से फ़ाइलें।\n\n• नया: iPhone और Android पर सबसे तेज़ रफ़्तार पाने के छोटे सुझाव।\n• नया: Barq खुलते ही बिजली की चमक, और पहली बार में एक छोटा परिचय।\n• ठीक किया: लगातार दूसरी बार भेजने पर कभी-कभी इंतज़ार ख़त्म नहीं होता था।\n• ठीक किया: चुनी हुई फ़ाइलें कभी-कभी दिखती नहीं थीं।"
  }
 }

@@ -20,5 +20,6 @@ for i in 1 2 3 4; do head -c $((i * 40000000)) /dev/urandom > "$DOCS/report $i.p
 xcodebuild test-without-building -project Barq.xcodeproj -scheme Barq -destination "id=$DEV" -derivedDataPath "$T/dd" \
   CODE_SIGNING_ALLOWED=NO > "$T/pick.log" 2>&1
 CODE=$?
-{ grep -E "^PICK|^ +(Element|Application|Window|Cell|Button|Image|Other|StaticText|NavigationBar|TabBar)|error:|Test Case .*(passed|failed)" "$T/pick.log" | cut -c1-220 | head -220; echo "exit $CODE"; } | tee "$OUT"
+{ grep -E "^PICK|^ +(Element|Application|Window|Cell|Button|Image|Other|StaticText|NavigationBar|TabBar)|error:|Test Case .*(passed|failed)" "$T/pick.log" | cut -c1-220 | head -220; echo "exit $CODE"
+  echo "-- what the app says"; cat "$(xcrun simctl get_app_container "$DEV" $ID data)/Library/Caches/connections.log" 2>/dev/null | tail -90; echo; } | tee "$OUT"
 exit $CODE

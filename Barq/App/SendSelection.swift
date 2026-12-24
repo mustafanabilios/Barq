@@ -54,6 +54,7 @@ final class SendSelection: ObservableObject {
         preparing = Preparing(done: 0, total: count)
         work = Task {
             let loaded = await loader(folder)
+            ConnectionLog.add("pick: \(loaded.count) of \(count) ready\(Task.isCancelled ? ", but not wanted any more" : "")")
             guard !Task.isCancelled else { return }
             files = loaded
             preparing = nil

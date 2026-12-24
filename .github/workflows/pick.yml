@@ -1,0 +1,40 @@
+name: pick
+
+# Only the test that chooses files and photos, for branch `pick`. Quicker than the whole iphone workflow.
+on:
+  push:
+    branches: [pick]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pick
+  cancel-in-progress: true
+
+jobs:
+  pick:
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-15, macos-26]
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choosing files and photos with a finger
+        run: |
+          X=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          [ -n "$X" ] && sudo xcode-select -s "$X"
+          brew install xcodegen
+          xcodegen generate
+          scripts/pick_test.sh "$RUNNER_TEMP/pick.txt"
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R="$RUNNER_TEMP/report"; mkdir -p "$R"
+          { echo "commit: $GITHUB_SHA"; cat "$RUNNER_TEMP/pick.txt"; } > "$R/pick-${{ matrix.mac }}.txt"
+          [ -d /tmp/barq-pick ] && cp -R /tmp/barq-pick "$R/pick-${{ matrix.mac }}"
+          scripts/publish_log.sh "$R" "pick ${{ matrix.mac }} ${GITHUB_SHA::7}: ${{ job.status }}"

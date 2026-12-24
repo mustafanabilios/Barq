@@ -34,6 +34,7 @@ final class PickTests: XCTestCase {
             } else {
                 lost += 1
                 note("\(kind) \(round): \(round % 3 + 1) chosen, LOST\n" + (lost == 1 ? String(app.debugDescription.prefix(7000)) : ""))
+                look("\(kind)-\(round)-lost")
                 // The picker is still there: that was the finger's fault, not the app's.
                 if app.buttons["Cancel"].exists, app.buttons["Cancel"].isHittable { app.buttons["Cancel"].tap() }
             }
@@ -62,6 +63,7 @@ final class PickTests: XCTestCase {
         guard file.firstMatch.waitForExistence(timeout: 5) else { return false }
         sleep(1)
         for index in 0..<count { file.element(boundBy: index).tap() }
+        look("Files-\(count)-chosen")
         let open = app.buttons["Open"]
         note("picker: \(file.count) files, open button: \(open.exists)")
         if open.waitForExistence(timeout: 3), open.isEnabled { open.tap() }
@@ -73,10 +75,17 @@ final class PickTests: XCTestCase {
         guard photo.firstMatch.waitForExistence(timeout: 25) else { return false }
         sleep(2)
         for index in 0..<count { photo.element(boundBy: index).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
+        look("Photos-\(count)-chosen")
         let add = app.buttons["Add"]
         guard add.waitForExistence(timeout: 5) else { return false }
         add.tap()
         return true
+    }
+
+    /// What the finger saw, for scripts/pick_test.sh.
+    private func look(_ name: String) {
+        try? FileManager.default.createDirectory(atPath: "/tmp/barq-pick", withIntermediateDirectories: true)
+        try? XCUIScreen.main.screenshot().image.jpegData(compressionQuality: 0.4)?.write(to: URL(fileURLWithPath: "/tmp/barq-pick/\(name).jpg"))
     }
 
     private func note(_ text: String) { print("PICK " + text) }

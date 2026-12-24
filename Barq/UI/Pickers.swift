@@ -44,7 +44,8 @@ final class Pickers: NSObject, PHPickerViewControllerDelegate, UIDocumentPickerD
         var top = window?.rootViewController
         while let next = top?.presentedViewController, !next.isBeingDismissed { top = next }
         // A quick second tap on the button.
-        if top is PHPickerViewController || top is UIDocumentPickerViewController { return }
+        if top is PHPickerViewController || top is UIDocumentPickerViewController { return ConnectionLog.add("pick: a picker is open already") }
+        ConnectionLog.add("pick: \(picker is PHPickerViewController ? "photos" : "files") shown on \(top.map { String(describing: type(of: $0)).prefix(40) } ?? "nothing")")
         top?.present(picker, animated: true)
     }
 
@@ -52,6 +53,7 @@ final class Pickers: NSObject, PHPickerViewControllerDelegate, UIDocumentPickerD
         MainActor.assumeIsolated {
             let done = onPhotos
             onPhotos = nil
+            ConnectionLog.add("pick: \(results.count) photos chosen\(done == nil ? ", nobody is listening" : "")")
             picker.dismiss(animated: true)
             done?(results)
         }
@@ -61,12 +63,16 @@ final class Pickers: NSObject, PHPickerViewControllerDelegate, UIDocumentPickerD
         MainActor.assumeIsolated {
             let done = onFiles
             onFiles = nil
+            ConnectionLog.add("pick: \(urls.count) files chosen\(done == nil ? ", nobody is listening" : "")")
             done?(urls)
         }
     }
 
     nonisolated func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
-        MainActor.assumeIsolated { onFiles = nil }
+        MainActor.assumeIsolated {
+            ConnectionLog.add("pick: files cancelled")
+            onFiles = nil
+        }
     }
 }
 

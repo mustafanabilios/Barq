@@ -85,6 +85,12 @@ enum Demo {
     }
 
     private static func show(_ transfer: ActiveTransfer) {
+        var transfer = transfer
+        transfer.withDots = true
+        guard DotPipeline.isReady else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { show(transfer) }
+            return
+        }
         TransferCenter.shared.active = transfer
         TransferCenter.shared.poster = Poster(image: art)
     }
@@ -96,6 +102,8 @@ enum Demo {
             transfer.id = UUID()
             transfer.direction = direction
             transfer.delivered = true
+            transfer.withDots = true
+            while !DotPipeline.isReady { try? await Task.sleep(nanoseconds: 100_000_000) }
             if direction == .sent {
                 show(transfer)
                 try? await Task.sleep(nanoseconds: 1_500_000_000)

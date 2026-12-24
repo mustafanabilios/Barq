@@ -61,6 +61,7 @@ enum AutoTest {
         while true {
             if let request = center.incoming {
                 log("asked \(request.files.count) files")
+                DotPipeline.isOff = request.files.first?.name.contains("plain") == true
                 await pause(0.4)
                 center.answer(accept: true)
             }
@@ -81,9 +82,17 @@ enum AutoTest {
             while !FileManager.default.fileExists(atPath: go.path) { await pause(0.1) }
             let folder = FileStore.newFolder(in: FileStore.outgoingRoot)
             var files: [OutgoingFile] = []
-            for (index, size) in [30_000_000, 1_200_000, 0, 77].enumerated() {
-                let url = folder.appendingPathComponent("report \(round)-\(index).pdf")
-                FileManager.default.createFile(atPath: url.path, contents: Data(repeating: UInt8(round & 255), count: size))
+            // After the first five rounds: big files, every other time without the moving picture.
+            let measuring = round > 5
+            DotPipeline.isOff = measuring && round % 2 == 0
+            let kind = DotPipeline.isOff ? "plain" : "report"
+            for (index, size) in (measuring ? [600_000_000] : [30_000_000, 1_200_000, 0, 77]).enumerated() {
+                let url = folder.appendingPathComponent("\(kind) \(round)-\(index).pdf")
+                FileManager.default.createFile(atPath: url.path, contents: measuring ? nil : Data(repeating: UInt8(round & 255), count: size))
+                if measuring, let handle = try? FileHandle(forWritingTo: url) {
+                    try? handle.truncate(atOffset: UInt64(size))
+                    try? handle.close()
+                }
                 files.append(OutgoingFile(url: url))
             }
             flow.go(.sendWhat)
@@ -109,7 +118,8 @@ enum AutoTest {
             _ = await wait(75, until: { center.active?.isFinal ?? true })
             let phase = center.active?.phase
             let took = String(format: "%.1f s", Date().timeIntervalSince(began))
-            log("round \(round) " + (phase == .done ? "OK " : "FAILED \(String(describing: phase)) ") + took)
+            log("round \(round) " + (phase == .done ? "OK " : "FAILED \(String(describing: phase)) ") + took
+                + (measuring ? (DotPipeline.isOff ? ", 600 MB without dots" : ", 600 MB with dots") : ""))
             if center.active?.isFinal == true { center.dismissActive() } else { center.cancelActive() }
             flow.goHome()
         }

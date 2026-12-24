@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { name: now, mac: macos-15-intel, ref: "" }
+          - { name: now, mac: macos-15, ref: "" }
     steps:
       - uses: actions/checkout@v4
         with: { ref: "${{ matrix.ref || github.sha }}", fetch-depth: 0 }

@@ -32,11 +32,10 @@ struct TransferMotion<Buttons: View>: View {
                     .frame(height: top + gap + largest + 40)
                     .offset(y: -top)
                     .accessibilityHidden(true)
-                if let struckAt {
-                    Strike(sending: sending, start: struckAt)
-                        .frame(height: top + gap)
-                        .offset(y: -top)
-                }
+                // Always there, so nothing has to be set up at the moment it strikes.
+                Strike(sending: sending, start: struckAt)
+                    .frame(height: top + gap)
+                    .offset(y: -top)
                 MotionLayout(gap: gap, largest: largest, spot: spot) {
                     result
                     words.frame(maxWidth: .infinity, minHeight: Theme.size(118))
@@ -202,15 +201,16 @@ private struct MotionLayout: Layout {
 /// The bolt between the picture and the top edge. It leaves the sender's picture and enters the receiver from above.
 private struct Strike: View {
     let sending: Bool
-    let start: Date
+    let start: Date?
 
     private static let shape: [(y: CGFloat, x: CGFloat)] = [(0, 0), (0.44, -20), (0.5, 24), (1, -32)]
     private static let halfWidth: [CGFloat] = [17, 15, 15, 1]
 
     var body: some View {
-        TimelineView(.animation(paused: isFrozen)) { context in
-            let time = isFrozen ? frozenTime : context.date.timeIntervalSince(start)
+        TimelineView(.animation(paused: isFrozen || start == nil)) { context in
+            let time = isFrozen ? frozenTime : context.date.timeIntervalSince(start ?? .distantFuture)
             Canvas { canvas, size in
+                guard start != nil, time < 0.42 else { return }
                 let grow = sending ? part(time, 0, 0.09) : part(time, 0.05, 0.16)
                 let scale = size.width / 390
                 canvas.opacity = 1 - part(time, 0.2, 0.42)

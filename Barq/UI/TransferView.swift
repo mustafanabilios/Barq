@@ -10,7 +10,7 @@ struct TransferView: View {
 
     var body: some View {
         Group {
-            if let transfer = center.active, transfer.canMove, DotPipeline.isAvailable {
+            if let transfer = center.active, transfer.canMove {
                 TransferMotion(transfer: transfer, poster: center.poster) { bottom(transfer) }
                     .id(transfer.id)
             } else {
@@ -162,7 +162,13 @@ struct TransferView: View {
 }
 
 private extension ActiveTransfer {
-    var canMove: Bool { if case .failed = phase { return false } else { return true } }
+    @MainActor var canMove: Bool {
+        switch phase {
+        case .waiting: return DotPipeline.isReady
+        case .transferring, .done: return withDots
+        case .failed: return false
+        }
+    }
 }
 
 /// Two phones with dots running from one to the other.

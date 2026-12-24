@@ -3,7 +3,7 @@
 # other one is left for another app and opened again, like someone looking at what arrived.
 # Usage: two_phones.sh <Barq.app> <report folder> [rounds]
 set -uo pipefail
-APP="$1"; OUT="$2"; ROUNDS="${3:-5}"; ID=com.mustafanabil.barq
+APP="$1"; OUT="$2"; ROUNDS="${3:-13}"; ID=com.mustafanabil.barq
 mkdir -p "$OUT"
 NOTES="$OUT/notes.log"; : > "$NOTES"
 TOOL="$(mktemp -d)/reclaim"
@@ -36,8 +36,8 @@ for round in $(seq "$ROUNDS"); do
   FIRST="${FIRST:-$PORT}"; PORT="$FIRST"
   echo "$PORT" > "$SD/go.tmp"; mv "$SD/go.tmp" "$SD/go$round"
   for _ in $(seq 110); do grep -q "round $round " "$SD/auto.log" && break; sleep 1; done
-  # Leave Barq for another app, for longer each time, then come back.
-  if [ $((round % 4)) -ne 0 ]; then
+  # Leave Barq for another app, for longer each time, then come back. After five rounds only the speed is measured.
+  if [ $((round % 4)) -ne 0 ] && [ "$round" -le 5 ]; then
     xcrun simctl launch "$R" com.apple.Preferences > /dev/null
     sleep 1
     [ -n "$RP" ] && sudo -n "$TOOL" "$RP" 2>&1 | tee -a "$NOTES"

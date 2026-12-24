@@ -47,10 +47,27 @@ struct DotStage: UIViewRepresentable {
     static func dismantleUIView(_ view: DotStageView, coordinator: ()) { view.stop() }
 }
 
-/// The part that is the same for every transfer. Prepared once, when the app starts.
+/// The part that is the same for every transfer. Prepared once, in the background, when the app starts.
+/// Nothing ever waits for it: a transfer that starts earlier shows the plain ring.
 final class DotPipeline {
-    static let shared = DotPipeline()
-    static var isAvailable: Bool { shared != nil }
+    @MainActor private(set) static var shared: DotPipeline?
+    @MainActor static var isReady: Bool {
+        #if DEBUG
+        if isOff { return false }
+        #endif
+        return shared != nil
+    }
+    #if DEBUG
+    /// To measure what the dots cost.
+    @MainActor static var isOff = false
+    #endif
+
+    static func prepare() {
+        DispatchQueue.global(qos: .userInitiated).async {
+            let made = DotPipeline()
+            DispatchQueue.main.async { MainActor.assumeIsolated { shared = made } }
+        }
+    }
 
     let device: MTLDevice
     let queue: MTLCommandQueue
@@ -258,7 +275,7 @@ final class DotStageView: UIView {
     }
 
     private func wake() {
-        guard link == nil, window != nil, scene != nil, DotPipeline.isAvailable else { return }
+        guard link == nil, window != nil, scene != nil, DotPipeline.shared != nil else { return }
         lastStep = 0
         let link = CADisplayLink(target: self, selector: #selector(step))
         link.add(to: .main, forMode: .common)

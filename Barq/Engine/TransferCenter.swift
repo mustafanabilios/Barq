@@ -29,6 +29,8 @@ struct ActiveTransfer: Equatable {
     var reconnecting = false
     /// Data goes through a router instead of straight across.
     var viaRouter = false
+    /// The picture travels on screen. Settled at the start, so the screen never changes half way.
+    var withDots = false
     /// Slow because this iPhone sits on a Wi-Fi network: worth telling the person.
     var suggestLeavingWiFi = false
 
@@ -293,6 +295,7 @@ final class TransferCenter: ObservableObject {
     private func started() {
         guard var current = active else { return }
         current.phase = .transferring
+        current.withDots = DotPipeline.isReady
         current.startedAt = Date()
         active = current
         meter.reset()
@@ -349,7 +352,7 @@ final class TransferCenter: ObservableObject {
         active = current
         BackgroundActivity.shared.end(success: true)
         // The transfer screen adds the success tap, at the moment the picture is whole.
-        if !DotPipeline.isAvailable { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+        if !current.withDots { UINotificationFeedbackGenerator().notificationOccurred(.success) }
         record(current, succeeded: true)
     }
 

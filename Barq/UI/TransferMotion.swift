@@ -199,7 +199,7 @@ private struct MotionLayout: Layout {
 }
 
 /// The bolt between the picture and the top edge. It leaves the sender's picture and enters the receiver from above.
-private struct Strike: View {
+struct Strike: View {
     let sending: Bool
     let start: Date?
 
@@ -241,7 +241,7 @@ private struct Strike: View {
 }
 
 /// One ring that spreads out from the middle.
-private struct Burst: View {
+struct Burst: View {
     let quiet: Bool
     @State private var out = false
 

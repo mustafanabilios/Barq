@@ -35,11 +35,27 @@ targets:
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
         ENABLE_PREVIEWS: NO
         LOCALIZATION_PREFERS_STRING_CATALOGS: NO
+  BarqUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: UITests
+    dependencies:
+      - target: Barq
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mustafanabil.barq.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Barq
 schemes:
   Barq:
     build:
       targets:
         Barq: all
+        BarqUITests: [test]
+    test:
+      config: Debug
+      targets: [BarqUITests]
     run:
       config: Debug
     archive:

@@ -55,11 +55,14 @@ struct RootView: View {
     @ObservedObject private var android = AndroidLink.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var wasAway = false
+    @State private var splashing = RootView.startsWithSplash
 
     var body: some View {
         ZStack {
             Theme.page.ignoresSafeArea()
-            if !settings.onboarded {
+            if !settings.onboarded, !settings.sawIntro {
+                OnboardingView { settings.sawIntro = true }.transition(.opacity)
+            } else if !settings.onboarded {
                 WelcomeView().transition(.opacity)
             } else {
                 screen.transition(.opacity)
@@ -70,14 +73,22 @@ struct RootView: View {
                     IncomingView(request: request).transition(.opacity).zIndex(2)
                 }
             }
+            if splashing {
+                SplashView { splashing = false }.zIndex(3)
+            }
         }
         .environmentObject(flow)
         .animation(.snappy(duration: 0.3), value: center.active == nil)
         .animation(.snappy(duration: 0.3), value: center.incoming)
         .animation(.snappy(duration: 0.3), value: settings.onboarded)
+        .animation(.snappy(duration: 0.3), value: settings.sawIntro)
+        // The first pages are black in every mode, so the clock at the top has to be white.
+        .preferredColorScheme(settings.onboarded || settings.sawIntro ? nil : .dark)
+        .statusBarHidden(splashing)
         .onChange(of: flow.screen) { _, _ in updateRadio() }
         .onChange(of: center.active == nil) { _, _ in updateRadio() }
         .onChange(of: center.active?.isFinal) { _, _ in updateRadio() }
+        .onChange(of: center.active?.delivered) { _, _ in updateRadio() }
         .onChange(of: scenePhase) { _, phase in
             updateRadio()
             if phase == .background { wasAway = true }
@@ -126,8 +137,9 @@ struct RootView: View {
         #endif
         let peers = PeerService.shared
         if let active = center.active, !active.isAndroid, !active.isFinal || active.direction == .sent {
-            // A receiver must stay reachable so the sender can come back after a drop.
-            peers.set(active.direction == .received ? .receive : .off)
+            // A receiver must stay reachable so the sender can come back after a drop. A sender keeps looking
+            // until the other iPhone has answered, because the address it knows may be an old one.
+            peers.set(active.direction == .received ? .receive : active.phase == .waiting && !active.delivered ? .send : .off)
         } else if scenePhase == .background || android.isActive {
             peers.set(.off)
         } else {
@@ -155,7 +167,17 @@ struct RootView: View {
         }
     }
 
+    private static var startsWithSplash: Bool {
+        #if DEBUG
+        if UserDefaults.standard.bool(forKey: "nosplash") || AutoTest.role != nil { return false }
+        if Demo.isOn { return Demo.name?.hasPrefix("splash") == true }
+        #endif
+        return true
+    }
+
     private func open(_ url: URL) {
+        // Somebody tapped a file or a code: straight to it.
+        splashing = false
         if let code = AndroidCode(url.absoluteString) {
             flow.go(.android)
             android.connect(code)

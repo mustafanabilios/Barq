@@ -13,6 +13,8 @@ final class SendSelection: ObservableObject {
         didSet { Poster.prepare(files) }
     }
     @Published private(set) var preparing: Preparing?
+    /// Something was picked but none of it could be read. Never go back to the buttons without a word.
+    @Published var nothingCame = false
     private var folder: URL?
     private var work: Task<Void, Never>?
 
@@ -33,7 +35,9 @@ final class SendSelection: ObservableObject {
     func add(documents urls: [URL], then: @escaping () -> Void) {
         guard !urls.isEmpty else { return }
         load(count: urls.count, then: then) { folder in
-            await Task.detached(priority: .userInitiated) { PickLoader.load(documents: urls, into: folder) }.value
+            await PickLoader.load(documents: urls, into: folder) { done, total in
+                self.preparing = Preparing(done: done, total: total)
+            }
         }
     }
 
@@ -53,7 +57,7 @@ final class SendSelection: ObservableObject {
             guard !Task.isCancelled else { return }
             files = loaded
             preparing = nil
-            if !loaded.isEmpty { then() }
+            if loaded.isEmpty { nothingCame = true } else { then() }
         }
     }
 

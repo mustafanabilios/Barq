@@ -14,6 +14,7 @@ enum AutoTest {
         guard let role, !running else { return }
         running = true
         AppSettings.shared.onboarded = true
+        AppSettings.shared.sawIntro = true
         AppSettings.shared.saveMediaToPhotos = false
         AppSettings.shared.deviceName = role == "send" ? "Sender" : "Receiver"
         Task {

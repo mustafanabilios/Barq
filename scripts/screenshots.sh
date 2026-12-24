@@ -24,13 +24,13 @@ boot() {
 
 film() { # The moving picture in real time.
   xcrun simctl terminate "$DEV" $ID 2>/dev/null || true
-  python3 - "$DEV" "$OUT/live.mov" $ID <<'PY'
+  python3 - "$DEV" "$OUT/${LIVE:-live}.mov" $ID "${LIVE:-live}" <<'PY'
 import signal, subprocess, sys, time
-device, out, app = sys.argv[1:]
+device, out, app, demo = sys.argv[1:]
 camera = subprocess.Popen(["xcrun", "simctl", "io", device, "recordVideo", "--codec", "h264", "--force", out])
 time.sleep(3)
-subprocess.run(["xcrun", "simctl", "launch", device, app, "-demo", "live", "-AppleLanguages", "(ar)", "-AppleLocale", "ar"], stdout=subprocess.DEVNULL, timeout=60)
-time.sleep(22)
+subprocess.run(["xcrun", "simctl", "launch", device, app, "-demo", demo, "-AppleLanguages", "(ar)", "-AppleLocale", "ar"], stdout=subprocess.DEVNULL, timeout=60)
+time.sleep(22 if demo == "live" else 9)
 camera.send_signal(signal.SIGINT)
 try:
     camera.wait(40)
@@ -41,8 +41,35 @@ PY
   cat "$(xcrun simctl get_app_container "$DEV" $ID data)/Documents/motion.log" 2>/dev/null || echo none
 }
 
+NEW="intro1 intro2 intro3 intro4 welcome home tips tipsandroid"
+splash() { # moments of the splash
+  for t in 0.2 0.3 0.5 0.66 0.8 1.0 1.3 1.42; do
+    xcrun simctl terminate "$DEV" $ID 2>/dev/null || true
+    xcrun simctl launch "$DEV" $ID -demo splash -splashClock $t > /dev/null
+    sleep 2.5
+    xcrun simctl io "$DEV" screenshot --type=png "$RAW/x.png" > /dev/null 2>&1
+    sips -Z 1000 -s format jpeg -s formatOptions 70 "$RAW/x.png" --out "$OUT/splash-$t.jpg" > /dev/null
+  done
+}
 MOVING="waiting strike progress hint reconnecting strikeget getting reveal done sent"
 boot "$DEV"
+if [ "${SET:-all}" = new ]; then
+  for s in $NEW; do WAIT=4.5 shoot "$DEV" ar $s "ar-$s"; done
+  for s in intro1 intro2 intro3 intro4 tips; do WAIT=4.5 shoot "$DEV" en $s "en-$s"; done
+  splash
+  LIVE=splashlive film || true
+  LIVE=intro1 film || true
+  xcrun simctl ui "$DEV" appearance dark
+  for s in home tips; do shoot "$DEV" ar $s "dark-$s"; done
+  if [ -n "$SMALL" ]; then
+    boot "$SMALL"
+    WAIT=6
+    for s in intro1 intro2 intro3 intro4 home tips; do shoot "$SMALL" de $s "small-$s"; done
+    for s in intro3 intro4 tipsandroid; do shoot "$SMALL" ru $s "small-ru-$s"; done
+  fi
+  echo "$(ls "$OUT" | wc -l) files"
+  exit 0
+fi
 if [ "${SET:-all}" = motion ]; then
   for s in $MOVING failed; do shoot "$DEV" ar $s "ar-$s"; done
   film || true
@@ -56,7 +83,7 @@ if [ "${SET:-all}" = motion ]; then
   echo "$(ls "$OUT" | wc -l) files"
   exit 0
 fi
-for s in welcome home what looking who receive incoming scan joining web linked $MOVING failed; do
+for s in $NEW what looking who receive incoming scan joining web linked $MOVING failed; do
   shoot "$DEV" ar $s "ar-$s"
 done
 for s in home who receive progress done; do shoot "$DEV" en $s "en-$s"; done

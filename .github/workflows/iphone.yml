@@ -8,6 +8,8 @@ on:
       - 'Config/**'
       - 'project.yml'
       - 'interop/**'
+      - 'UITests/**'
+      - 'scripts/pick_test.sh'
       - 'android/app/src/main/java/com/mustafanabil/barq/engine/**'
       - 'scripts/strings.py'
       - 'scripts/screenshots.sh'
@@ -65,7 +67,7 @@ jobs:
         timeout-minutes: 35
         env:
           # A commit message with [motion] asks only for the screens that move.
-          SET: ${{ contains(github.event.head_commit.message, '[motion]') && 'motion' || 'all' }}
+          SET: ${{ contains(github.event.head_commit.message, '[new]') && 'new' || contains(github.event.head_commit.message, '[motion]') && 'motion' || 'all' }}
         run: |
           set -o pipefail
           scripts/screenshots.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/shots" 2>&1 | tee "$RUNNER_TEMP/shots.log" | tail -20
@@ -75,6 +77,12 @@ jobs:
         continue-on-error: true
         timeout-minutes: 30
         run: scripts/two_phones.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/phones"
+
+      - name: Choosing files and photos with a finger
+        if: ${{ !cancelled() && contains(github.event.head_commit.message, '[pick]') }}
+        continue-on-error: true
+        timeout-minutes: 35
+        run: scripts/pick_test.sh "$RUNNER_TEMP/pick.txt"
 
       - name: App Store screens
         # Slow. Only when a commit message on dev asks for it.
@@ -104,6 +112,7 @@ jobs:
             echo "---- screenshots ----"; tail -40 "$RUNNER_TEMP/shots.log"
           } > "$R/iphone-${{ matrix.mac }}.txt"
           if [ -d "$RUNNER_TEMP/shots" ]; then cp -R "$RUNNER_TEMP/shots" "$R/iphone-${{ matrix.mac }}"; fi
+          if [ -f "$RUNNER_TEMP/pick.txt" ]; then { echo "commit: $GITHUB_SHA"; cat "$RUNNER_TEMP/pick.txt"; } > "$R/pick-${{ matrix.mac }}.txt"; fi
           if [ -f "$RUNNER_TEMP/phones/two-phones.txt" ]; then { echo "commit: $GITHUB_SHA"; cat "$RUNNER_TEMP/phones/two-phones.txt"; } > "$R/two-phones-${{ matrix.mac }}.txt"; fi
           if [ -d "$RUNNER_TEMP/store" ]; then cp -R "$RUNNER_TEMP/store" "$R/store"; fi
           scripts/publish_log.sh "$R" "iphone ${{ matrix.mac }} ${GITHUB_SHA::7}: $STATUS"

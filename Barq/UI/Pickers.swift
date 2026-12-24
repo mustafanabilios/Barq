@@ -2,61 +2,71 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// Photos & videos picker that returns the original files (HEIC stays HEIC, 4K stays 4K).
-struct MediaPicker: UIViewControllerRepresentable {
-    let onPick: ([PHPickerResult]) -> Void
+/// Apple's photo and file pickers.
+///
+/// They are shown with UIKit and their answer comes to an object that always exists. Inside a SwiftUI sheet
+/// the Files picker closes itself first and answers afterwards. By then SwiftUI has thrown away whoever was
+/// supposed to hear the answer, and the chosen files were lost, most of the time but not always.
+@MainActor
+final class Pickers: NSObject, PHPickerViewControllerDelegate, UIDocumentPickerDelegate {
+    static let shared = Pickers()
 
-    func makeUIViewController(context: Context) -> PHPickerViewController {
+    private var onPhotos: (([PHPickerResult]) -> Void)?
+    private var onFiles: (([URL]) -> Void)?
+
+    /// Original files: HEIC stays HEIC, 4K stays 4K.
+    func photos(_ done: @escaping ([PHPickerResult]) -> Void) {
         var config = PHPickerConfiguration(photoLibrary: .shared())
         config.selectionLimit = 0
         config.filter = .any(of: [.images, .videos, .livePhotos])
         config.preferredAssetRepresentationMode = .current
         config.selection = .ordered
         let picker = PHPickerViewController(configuration: config)
-        picker.delegate = context.coordinator
-        return picker
+        picker.delegate = self
+        onPhotos = done
+        show(picker)
     }
 
-    func updateUIViewController(_ controller: PHPickerViewController, context: Context) {}
-
-    func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick) }
-
-    final class Coordinator: NSObject, PHPickerViewControllerDelegate {
-        let onPick: ([PHPickerResult]) -> Void
-        init(onPick: @escaping ([PHPickerResult]) -> Void) { self.onPick = onPick }
-
-        func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
-            onPick(results)
-        }
-    }
-}
-
-/// Files app picker. Picked items are copied into the app so they stay readable while sending.
-struct DocumentPicker: UIViewControllerRepresentable {
-    let onPick: ([URL]) -> Void
-
-    func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
-        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: true)
+    /// Without a copy made by iOS: the answer comes at once, however big the files are, and Barq shows how
+    /// far it is with getting them.
+    func files(_ done: @escaping ([URL]) -> Void) {
+        let picker = UIDocumentPickerViewController(forOpeningContentTypes: [.item], asCopy: false)
         picker.allowsMultipleSelection = true
-        picker.delegate = context.coordinator
-        return picker
+        picker.shouldShowFileExtensions = true
+        picker.delegate = self
+        onFiles = done
+        show(picker)
     }
 
-    func updateUIViewController(_ controller: UIDocumentPickerViewController, context: Context) {}
+    private func show(_ picker: UIViewController) {
+        let scenes = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+        let window = scenes.flatMap(\.windows).first(where: \.isKeyWindow) ?? scenes.first?.windows.first
+        var top = window?.rootViewController
+        while let next = top?.presentedViewController, !next.isBeingDismissed { top = next }
+        // A quick second tap on the button.
+        if top is PHPickerViewController || top is UIDocumentPickerViewController { return }
+        top?.present(picker, animated: true)
+    }
 
-    func makeCoordinator() -> Coordinator { Coordinator(onPick: onPick) }
-
-    final class Coordinator: NSObject, UIDocumentPickerDelegate {
-        let onPick: ([URL]) -> Void
-        init(onPick: @escaping ([URL]) -> Void) { self.onPick = onPick }
-
-        func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
-            onPick(urls)
+    nonisolated func picker(_ picker: PHPickerViewController, didFinishPicking results: [PHPickerResult]) {
+        MainActor.assumeIsolated {
+            let done = onPhotos
+            onPhotos = nil
+            picker.dismiss(animated: true)
+            done?(results)
         }
+    }
 
-        func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
-            onPick([])
+    nonisolated func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        MainActor.assumeIsolated {
+            let done = onFiles
+            onFiles = nil
+            done?(urls)
         }
+    }
+
+    nonisolated func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        MainActor.assumeIsolated { onFiles = nil }
     }
 }
 
@@ -74,11 +84,31 @@ enum PickLoader {
         return files
     }
 
-    static func load(documents urls: [URL], into folder: URL) -> [OutgoingFile] {
-        urls.compactMap { url in
-            let scoped = url.startAccessingSecurityScopedResource()
-            defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-            return try? FileStore.importForSending(url, move: true, into: folder)
+    static func load(documents urls: [URL], into folder: URL,
+                     progress: @escaping @MainActor (Int, Int) -> Void) async -> [OutgoingFile] {
+        // Permission for all of them first, before iOS can take it back.
+        let scoped = urls.filter { $0.startAccessingSecurityScopedResource() }
+        defer { scoped.forEach { $0.stopAccessingSecurityScopedResource() } }
+        var files: [OutgoingFile] = []
+        for (index, url) in urls.enumerated() {
+            await MainActor.run { progress(index, urls.count) }
+            if let file = await loadOne(url, into: folder) { files.append(file) }
+        }
+        return files
+    }
+
+    /// Asks for the file the polite way, which also downloads it if it is only in iCloud.
+    private static func loadOne(_ url: URL, into folder: URL) async -> OutgoingFile? {
+        await withCheckedContinuation { cont in
+            DispatchQueue.global(qos: .userInitiated).async {
+                var file: OutgoingFile?
+                var problem: NSError?
+                NSFileCoordinator().coordinate(readingItemAt: url, options: [], error: &problem) { ready in
+                    file = try? FileStore.importForSending(ready, preferredName: url.lastPathComponent, move: false, into: folder)
+                }
+                if file == nil { file = try? FileStore.importForSending(url, move: false, into: folder) }
+                cont.resume(returning: file)
+            }
         }
     }
 
@@ -97,7 +127,18 @@ enum PickLoader {
 
     private static func loadOne(_ provider: NSItemProvider, into folder: URL) async -> OutgoingFile? {
         guard let typeID = pickType(provider) else { return nil }
-        return await withCheckedContinuation { (cont: CheckedContinuation<OutgoingFile?, Never>) in
+        if let file = await loadOne(provider, typeID, into: folder) { return file }
+        // The first try fails now and then, for example while a photo is still coming from iCloud.
+        try? await Task.sleep(nanoseconds: 500_000_000)
+        if let file = await loadOne(provider, typeID, into: folder) { return file }
+        for other in provider.registeredTypeIdentifiers where other != typeID {
+            if let file = await loadOne(provider, other, into: folder) { return file }
+        }
+        return nil
+    }
+
+    private static func loadOne(_ provider: NSItemProvider, _ typeID: String, into folder: URL) async -> OutgoingFile? {
+        await withCheckedContinuation { (cont: CheckedContinuation<OutgoingFile?, Never>) in
             provider.loadFileRepresentation(forTypeIdentifier: typeID) { url, _ in
                 guard let url else {
                     cont.resume(returning: nil)

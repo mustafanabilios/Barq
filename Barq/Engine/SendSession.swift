@@ -72,9 +72,12 @@ final class SendSession {
     let files: [OutgoingFile]
     let progress = ByteCounter()
     var onStatus: ((Status) -> Void)?
+    /// Where the other iPhone is right now, while it is still being looked for. The address known at the
+    /// moment of the tap may be an old one.
+    var lookAgain: (() async -> PeerDevice?)?
     var totalBytes: Int64 { files.reduce(0) { $0 + $1.size } }
 
-    private let target: Target
+    private var target: Target                // changes only until connected, behind the lock
     private let senderID: String
     private let senderName: String
     private let queue: SegmentQueue
@@ -133,7 +136,12 @@ final class SendSession {
 
         while true {
             do {
-                if !delivered { link.onFirstWord = { [weak self] in self?.onStatus?(.delivered) } }
+                if !delivered {
+                    link.onFirstWord = { [weak self] in
+                        ConnectionLog.add("send: the other phone answered")
+                        self?.onStatus?(.delivered)
+                    }
+                }
                 if delivered {
                     try await link.send(.resume, SessionMessage(sessionID: sessionID))
                 } else {
@@ -173,6 +181,7 @@ final class SendSession {
                 throw error
             } catch {
                 delivered = !(error is OfferLost) && (delivered || link.hasSpoken)
+                ConnectionLog.add("send: link lost, \(delivered ? "after" : "before") the other phone answered, \(error)")
                 lock.withLock { linkUp = false }
                 link.close()
                 closeData()
@@ -208,7 +217,7 @@ final class SendSession {
 
     private func makeOffer() -> OfferMessage {
         var token: String?
-        if case .android(_, _, let t) = target { token = t }
+        if case .android(_, _, let t) = currentTarget { token = t }
         return OfferMessage(version: NetConfig.protocolVersion, sessionID: sessionID, senderID: senderID, senderName: senderName,
                             files: files.map { OfferFile(name: $0.name, size: $0.size) }, streams: NetConfig.dataStreams, token: token,
                             picture: lock.withLock { picture })
@@ -244,51 +253,109 @@ final class SendSession {
         return nil
     }
 
-    /// Tries the system's choice of route and, a moment later, the direct link as well. The first to
-    /// answer wins. Some routers don't let their guests talk to each other, and then only the direct link works.
+    /// Tries the system's choice of route and, a moment later, the direct link as well. If the other iPhone
+    /// shows up under a newer address meanwhile, that one joins the race at once. The first to answer wins.
+    /// Some routers don't let their guests talk to each other, and then only the direct link works.
     private func connectOnce() async -> NWConnection? {
-        var attempts = [(connection: makeConnection(interface: nil), delay: 0.0)]
-        if case .iphone(let peer) = target, let direct = peer.direct {
-            attempts.append((makeConnection(interface: direct), 1.0))
-        }
-        return await withTaskGroup(of: NWConnection?.self) { group in
-            for (index, attempt) in attempts.enumerated() {
+        await adoptNewest()
+        let began = Date()
+        let race = Race()
+        let winner = await withTaskGroup(of: (NWConnection?, watcher: Bool).self) { group in
+            var running = 1
+            group.addTask { (await self.attempt(interface: nil, after: 0, race, "first choice"), false) }
+            if case .iphone(let peer) = currentTarget {
+                if let direct = peer.direct {
+                    running += 1
+                    group.addTask { (await self.attempt(interface: direct, after: 1, race, "direct link"), false) }
+                }
                 group.addTask {
-                    if attempt.delay > 0 { try? await Task.sleep(nanoseconds: UInt64(attempt.delay * 1e9)) }
-                    guard !Task.isCancelled else { return nil }
-                    do {
-                        try await attempt.connection.startAndWait(queue: DispatchQueue(label: "barq.send.control.\(index)"), timeout: 5)
-                        return attempt.connection
-                    } catch {
-                        return nil
+                    while !Task.isCancelled {
+                        try? await Task.sleep(nanoseconds: 250_000_000)
+                        if await self.adoptNewest() { return (await self.attempt(interface: nil, after: 0, race, "newer address"), true) }
                     }
+                    return (nil, true)
                 }
             }
             var winner: NWConnection?
-            for await connection in group {
+            for await (connection, watcher) in group {
+                if !watcher { running -= 1 }
+                // Everything known has failed. Start over soon rather than wait for news.
+                if running == 0, winner == nil, connection == nil { group.cancelAll() }
                 guard let connection else { continue }
                 if winner == nil {
                     winner = connection
                     group.cancelAll()
-                    for attempt in attempts where attempt.connection !== connection { attempt.connection.cancel() }
+                    race.finish(keeping: connection)
                 } else {
                     connection.cancel()
                 }
             }
             return winner
         }
+        ConnectionLog.add(String(format: "send: %@ after %.1f s", winner == nil ? "nobody answered" : winner!.isDirect ? "connected directly" : "connected", Date().timeIntervalSince(began)))
+        return winner
     }
+
+    /// Every connection that is trying at the same time, so that the losers can be stopped.
+    private final class Race {
+        private let lock = NSLock()
+        private var runners: [NWConnection] = []
+        private var over = false
+
+        /// False when somebody has won already.
+        func join(_ connection: NWConnection) -> Bool {
+            lock.withLock {
+                if !over { runners.append(connection) }
+                return !over
+            }
+        }
+
+        func finish(keeping winner: NWConnection) {
+            let losers = lock.withLock { () -> [NWConnection] in
+                over = true
+                return runners.filter { $0 !== winner }
+            }
+            losers.forEach { $0.cancel() }
+        }
+    }
+
+    private func attempt(interface: NWInterface?, after delay: TimeInterval, _ race: Race, _ name: String) async -> NWConnection? {
+        if delay > 0 { try? await Task.sleep(nanoseconds: UInt64(delay * 1e9)) }
+        guard !Task.isCancelled else { return nil }
+        let connection = makeConnection(interface: interface)
+        guard race.join(connection) else { return nil }
+        do {
+            try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.control"), timeout: 5)
+            return connection
+        } catch {
+            connection.cancel()
+            if !Task.isCancelled { ConnectionLog.add("send: \(name) failed, \(error)") }
+            return nil
+        }
+    }
+
+    /// Takes over a newer address of the same iPhone. True if there was one.
+    @discardableResult
+    private func adoptNewest() async -> Bool {
+        guard case .iphone(let known) = currentTarget, let fresh = await lookAgain?(), fresh.id == known.id,
+              fresh.endpoint.endpoint != known.endpoint.endpoint || (known.direct == nil && fresh.direct != nil) else { return false }
+        lock.withLock { target = .iphone(fresh) }
+        ConnectionLog.add("send: the other iPhone has a newer address")
+        return true
+    }
+
+    private var currentTarget: Target { lock.withLock { target } }
 
     // MARK: Connections
 
     private var endpoint: NWEndpoint {
-        switch target {
+        switch currentTarget {
         case .iphone(let peer): return peer.endpoint.endpoint
         case .android(let host, let port, _): return .hostPort(host: NWEndpoint.Host(host), port: NWEndpoint.Port(rawValue: port) ?? 1)
         }
     }
 
-    private var isPeer: Bool { if case .iphone = target { return true } else { return false } }
+    private var isPeer: Bool { if case .iphone = currentTarget { return true } else { return false } }
 
     private func makeConnection(interface: NWInterface?, to endpoint: NWEndpoint? = nil) -> NWConnection {
         let params = NetConfig.tcpParameters(peerToPeer: isPeer)
@@ -299,7 +366,7 @@ final class SendSession {
     /// When both iPhones are on the same router, the system always sends traffic through it, even
     /// if it is slow. Check whether the direct link works too, and if so use it for the files.
     private func probeDirectLink(from link: ControlLink) {
-        guard case .iphone(let peer) = target, let interface = peer.direct, !link.connection.isDirect else { return }
+        guard case .iphone(let peer) = currentTarget, let interface = peer.direct, !link.connection.isDirect else { return }
         Task {
             let test = self.makeConnection(interface: interface)
             defer { test.cancel() }
@@ -451,7 +518,7 @@ final class SendSession {
             let speed = Double(now - windowBytes) / elapsed
             windowStart = Date()
             windowBytes = now
-            guard totalBytes - now > 40_000_000, case .iphone(let peer) = target, let interface = peer.direct else { continue }
+            guard totalBytes - now > 40_000_000, case .iphone(let peer) = currentTarget, let interface = peer.direct else { continue }
             if onDirect != nil, directSpeed == nil {
                 directSpeed = speed
                 // Unusually slow for a direct link: see if the router does better.

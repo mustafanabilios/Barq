@@ -5,8 +5,17 @@ import pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 LIT = r'"((?:[^"\\]|\\.)*)"'
 calls = re.compile(r'(?:\bText|\bButton|\bToggle|\bTextField|\bSection|\bShareLink|\bLink|LabeledContent|ContentUnavailableView|navigationTitle|String\(localized:|\btitle:|\blabel:)\s*\(?\s*' + LIT)
+# Our own small helpers: Tip("symbol", "title", "detail"), step(1, "text"), choice("text"), and ("symbol", "Name") pairs.
+more = [re.compile(p) for p in (r'\bTip\(' + LIT + r',\s*' + LIT + r',\s*' + LIT, r'\bstep\(\d,\s*' + LIT, r'\bchoice\(' + LIT,
+                                r'\bdetail:\s*' + LIT, r'\("[a-z.]+", ' + LIT + r'\)', r'\?\s*' + LIT + r'\s*:\s*"Next"', r':\s*' + LIT + r'\) \{\n\s+if page')]
 keys = {}
 for path in sorted((root / "Barq").rglob("*.swift")):
+    if path.name in ("OnboardingView.swift", "TipsView.swift"):
+        for pattern in more:
+            for m in pattern.finditer(path.read_text()):
+                for key in m.groups():
+                    if not re.fullmatch(r"[a-z0-9.]+", key):
+                        keys.setdefault(key, path.name)
     if path.name == "Demo.swift":
         continue
     for m in calls.finditer(path.read_text()):

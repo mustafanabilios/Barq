@@ -119,6 +119,10 @@ final class TransferCenter: ObservableObject {
         let session = SendSession(files: files, to: target, senderID: AppSettings.shared.deviceID, senderName: AppSettings.shared.displayName) {
             await making?.value.encoded
         }
+        if case .iphone(let peer) = target {
+            session.lookAgain = { await MainActor.run { PeerService.shared.peers.first { $0.id == peer.id } } }
+        }
+        ConnectionLog.add("send: \(files.count) files, \(session.totalBytes / 1_000_000) MB to \(isAndroid ? "an Android" : "an iPhone")")
         poster = nil
         Task {
             let made = await making?.value
@@ -155,8 +159,10 @@ final class TransferCenter: ObservableObject {
 
     func handleOffer(_ session: ReceiveSession) {
         let offer = session.offer
+        ConnectionLog.add("receive: asked, \(offer.files.count) files")
         dropOlder(from: offer.senderID)
         if isBusy {
+            ConnectionLog.add("receive: busy, so no")
             session.decline(.busy)
             return
         }
@@ -348,6 +354,8 @@ final class TransferCenter: ObservableObject {
         current.transferred = current.totalBytes
         current.finishedAt = Date()
         if current.startedAt == nil { current.startedAt = current.finishedAt }
+        ConnectionLog.add(String(format: "done: %@, %.1f MB/s", current.direction == .sent ? "sent" : "received", current.averageSpeed / 1e6)
+                          + (current.viaRouter ? ", through the router" : "") + (WiFiMonitor.shared.isOnWiFi ? ", on a Wi-Fi network" : ""))
         current.savedToPhotos = photos
         current.savedToFiles = files
         active = current
@@ -360,6 +368,7 @@ final class TransferCenter: ObservableObject {
     private func fail(_ error: Error) {
         stopTicker()
         BackgroundActivity.shared.end(success: false)
+        ConnectionLog.add("failed: \(error)")
         guard var current = active, !current.isFinal else { return }
         current.phase = .failed((error as? LocalizedError)?.errorDescription ?? error.localizedDescription)
         current.reconnecting = false

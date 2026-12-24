@@ -301,6 +301,7 @@ final class DotStageView: UIView {
         let now = link.timestamp
         let gap = lastStep == 0 ? 0 : now - lastStep
         lastStep = now
+        if gap > 0.1 { MotionLog.add(String(format: "%.2f s without a picture at %d%%", gap, model.percent)) }
         // The app was away. Files kept moving, the screen did not.
         if missedSome || (gap > 0.7 && scene?.running == true) { catchUp() }
         advance(min(gap, 0.05), toward: progress())
@@ -327,7 +328,9 @@ final class DotStageView: UIView {
         if !hold { clock += dt }
 
         let goal = SIMD4<Double>(scene.picture.minX, scene.picture.minY, scene.picture.width, scene.picture.height)
-        picture = picture.map { $0 + (goal - $0) * (dt == 0 ? 0 : 1 - exp(-12 * dt)) } ?? goal
+        if scene.picture.width > 1 {
+            picture = picture.map { $0 + (goal - $0) * (dt == 0 ? 0 : 1 - exp(-12 * dt)) } ?? goal
+        }
 
         guard let runningSince, !hold, clock - runningSince >= (scene.calm ? 0 : Self.headStart) else { return }
         let left = max(0, target - shown)
@@ -347,7 +350,7 @@ final class DotStageView: UIView {
     private func draw() {
         guard let scene, let picture, let dots, let launches, let count = poster?.dots.count, bounds.width > 1,
               UIApplication.shared.applicationState != .background,
-              let pipeline = DotPipeline.shared, let drawable = metal.nextDrawable(),
+              let pipeline = DotPipeline.shared, let drawable = MotionLog.time("next drawable", { metal.nextDrawable() }),
               let commands = pipeline.queue.makeCommandBuffer() else { return }
         let page: Double = scene.dark ? 0 : 1
         let ink = Float(1 - page)
@@ -396,4 +399,27 @@ final class DotStageView: UIView {
         draw()
     }
     #endif
+}
+
+/// Notes everything that takes long enough to be seen, in debug builds. scripts/screenshots.sh reads it.
+@MainActor
+enum MotionLog {
+    static func add(_ text: String) {
+        #if DEBUG
+        let url = FileStore.documents.appendingPathComponent("motion.log")
+        let old = (try? String(contentsOf: url, encoding: .utf8)) ?? ""
+        try? (old + text + "\n").write(to: url, atomically: true, encoding: .utf8)
+        #endif
+    }
+
+    static func time<T>(_ name: String, _ work: () -> T) -> T {
+        #if DEBUG
+        let start = CACurrentMediaTime()
+        defer {
+            let took = CACurrentMediaTime() - start
+            if took > 0.03 { add(String(format: "%@ took %.2f s", name, took)) }
+        }
+        #endif
+        return work()
+    }
 }

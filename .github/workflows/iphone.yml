@@ -24,11 +24,11 @@ concurrency:
 
 jobs:
   iphone:
-    # Both kinds, because one of them is often fully booked. Whichever starts first gives the answer.
+    # Apple chip: several times faster here. If GitHub has none free, add macos-15-intel to the list.
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-15, macos-15-intel]
+        mac: [macos-15]
     runs-on: ${{ matrix.mac }}
     timeout-minutes: 75
     steps:
@@ -91,7 +91,7 @@ jobs:
             echo "---- errors ----"; grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -100 || true
             echo "---- warnings ----"; grep -E "/Barq/.*warning:" "$RUNNER_TEMP/build.log" | sort -u | head -60 || true
             echo "---- interop ----"; tail -120 "$RUNNER_TEMP/interop.log"
-            echo "---- screenshots ----"; tail -20 "$RUNNER_TEMP/shots.log"
+            echo "---- screenshots ----"; tail -40 "$RUNNER_TEMP/shots.log"
           } > "$R/iphone-${{ matrix.mac }}.txt"
           if [ -d "$RUNNER_TEMP/shots" ]; then cp -R "$RUNNER_TEMP/shots" "$R/iphone-${{ matrix.mac }}"; fi
           if [ -d "$RUNNER_TEMP/store" ]; then cp -R "$RUNNER_TEMP/store" "$R/store"; fi

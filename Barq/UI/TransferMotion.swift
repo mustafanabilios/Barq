@@ -46,8 +46,10 @@ struct TransferMotion<Buttons: View>: View {
         }
         .background(Theme.page.ignoresSafeArea())
         .environment(\.colorScheme, shownScheme)
+        .onAppear { Haptics.getReady() }
         .onChange(of: running, initial: true) { _, now in if now { begin() } }
-        .onChange(of: stage.revealed) { _, now in if now, !late { Haptics.success() } }
+        .onChange(of: stage.percent >= 95) { _, near in if near { Haptics.getReady() } }
+        .onChange(of: stage.revealed) { _, now in if now, !late { MotionLog.time("success tap") { Haptics.success() } } }
     }
 
     private func scene(topInset: CGFloat) -> DotStage.Scene {
@@ -67,7 +69,7 @@ struct TransferMotion<Buttons: View>: View {
         #endif
         guard !late, !calm else { return }
         struckAt = Date()
-        Haptics.strike()
+        MotionLog.time("strike tap") { Haptics.strike() }
         Task {
             try? await Task.sleep(nanoseconds: 30_000_000)
             flash = !noFlash

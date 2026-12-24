@@ -37,6 +37,8 @@ try:
 except subprocess.TimeoutExpired:
     camera.kill()
 PY
+  echo "-- slow moments of the moving picture"
+  cat "$(xcrun simctl get_app_container "$DEV" $ID data)/Documents/motion.log" 2>/dev/null || echo none
 }
 
 MOVING="waiting strike progress hint reconnecting strikeget getting reveal done sent"

@@ -250,8 +250,19 @@ struct LocalNetworkWarning: View {
     if let url = URL(string: "photos-redirect://") { UIApplication.shared.open(url) }
 }
 
+@MainActor
 enum Haptics {
-    static func tap() { UIImpactFeedbackGenerator(style: .medium).impactOccurred() }
-    static func strike() { UIImpactFeedbackGenerator(style: .rigid).impactOccurred() }
-    static func success() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
+    // Making one of these can take long enough to skip a few pictures, so they are made once and kept.
+    private static let button = UIImpactFeedbackGenerator(style: .medium)
+    private static let bolt = UIImpactFeedbackGenerator(style: .rigid)
+    private static let result = UINotificationFeedbackGenerator()
+
+    static func tap() { button.impactOccurred() }
+    static func strike() { bolt.impactOccurred() }
+    static func success() { result.notificationOccurred(.success) }
+    /// Wakes the part of the phone that taps, a moment before it is needed.
+    static func getReady() {
+        bolt.prepare()
+        result.prepare()
+    }
 }

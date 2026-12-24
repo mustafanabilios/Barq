@@ -1,0 +1,17 @@
+commit: 93e44d99a466ba62bd03be81cd62feb80d6f5fb8
+PICK Files 1: 2 chosen, LOST
+PICK Files 2: 3 chosen, arrived after 2.2 s
+PICK Files 3: 1 chosen, arrived after 2.1 s
+PICK Files 4: 2 chosen, arrived after 2.2 s
+PICK Files 5: 3 chosen, arrived after 2.1 s
+PICK Files 6: 1 chosen, arrived after 2.1 s
+PICK Files 7: 2 chosen, arrived after 1.6 s
+PICK Files 8: 3 chosen, arrived after 2.1 s
+PICK Files 9: 1 chosen, arrived after 4.1 s
+PICK Files 10: 2 chosen, arrived after 1.4 s
+PICK Files: 9 of 10 arrived
+/Users/runner/work/Barq/Barq/UITests/PickTests.swift:42: error: -[BarqUITests.PickTests testFilesArrive] : XCTAssertEqual failed: ("1") is not equal to ("0")
+Test Case '-[BarqUITests.PickTests testFilesArrive]' failed (216.120 seconds).
+<unknown>:0: error: -[BarqUITests.PickTests testPhotosArrive] : Failed to not hittable: Image, {{0.0, 312.0}, {132.9, 133.0}}, identifier: 'PXGGridLayout-Info', label: 'Photo, March 30, 2018, 7:14 PM'
+Test Case '-[BarqUITests.PickTests testPhotosArrive]' failed (35.073 seconds).
+exit 65

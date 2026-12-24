@@ -43,6 +43,7 @@ class MainActivity : ComponentActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         if (BuildConfig.DEBUG) {
             model.testMode = intent.getBooleanExtra("test", false)
+            Motion.off = intent.getBooleanExtra("nodots", false)
             demo = Demo.show(model, intent.getStringExtra("demo"))
         }
         if (savedInstanceState == null) takeShared(intent)
@@ -130,6 +131,10 @@ private object Demo {
             "strike" -> moving(model, linked, moving.copy(sending = true), 0.12)
             "tip" -> moving(model, linked, moving.copy(speed = 4_200_000.0, tip = true), 3.62)
             "reveal" -> moving(model, linked, moving.copy(done = true, average = 39_000_000.0, photos = 12), 6.35)
+            "slowly" -> {
+                model.demoSince = System.nanoTime()
+                model.demo(linked, moving.copy(moved = 0), poster = art)
+            }
             "done" -> model.demo(linked, moving.copy(done = true, average = 39_000_000.0, photos = 12), poster = art)
             "sent" -> model.demo(linked, moving.copy(sending = true, done = true, average = 39_000_000.0), poster = Poster.page("Report.pdf"))
             "failed" -> model.demo(linked, moving.copy(sending = true, error = R.string.err_lost))

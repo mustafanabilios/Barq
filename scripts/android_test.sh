@@ -36,16 +36,25 @@ from PIL import Image; im = Image.open('$W/s.png').convert('RGB'); im.thumbnail(
 echo "== round trip through the real app"
 adb forward tcp:47811 tcp:47800
 adb reverse tcp:47900 tcp:47900
-round() { # folder
+adb shell settings put global animator_duration_scale 1
+round() { # folder, extra options
   adb shell am force-stop $APP
-  adb shell am start -W -n $APP/.MainActivity --ez test true > /dev/null
+  adb shell am start -W -n $APP/.MainActivity --ez test true ${2:-} > /dev/null
   sleep 4
   timeout 200 $JAVA Peer phone 47811 "$W/$1" "$W/back-$1" 47900
   adb logcat -d -s BarqTest:I | tail -1
   diff -r "$W/$1" "$W/back-$1" && echo "OK identical: $(ls "$W/$1" | wc -l) files"
 }
-echo "-- 80 photos and two files"; round send
-echo "-- one 400 MB file"; round video
+for i in 1 2 3; do
+  echo "-- 80 photos and two files, no dots"; round send "--ez nodots true"
+  echo "-- 80 photos and two files"; round send
+  echo "-- one 400 MB file, no dots"; round video "--ez nodots true"
+  echo "-- one 400 MB file"; round video
+done
+# What the drawing costs while a picture is moving.
+adb shell am force-stop $APP
+adb shell am start -W -n $APP/.MainActivity --es demo slowly > /dev/null
+sleep 3; shoot moving; adb shell top -H -b -n 2 -d 3 -o TID,%CPU,CMD,ARGS | grep -E "GLThread|RenderThread|mustafanabil" | tail -8 || true
 echo "-- plain adb, for comparison"; adb push "$W/video/big.bin" /data/local/tmp/ 2>&1 | tail -1
 sleep 1; shoot after-test
 

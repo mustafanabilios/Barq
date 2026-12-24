@@ -13,6 +13,7 @@ import android.graphics.Typeface
 import android.net.Uri
 import android.util.Base64
 import android.util.Size
+import androidx.compose.ui.graphics.asImageBitmap
 import java.io.ByteArrayOutputStream
 import kotlin.math.floor
 import kotlin.math.max
@@ -24,6 +25,7 @@ import kotlin.math.sqrt
  * the batch, or a page when there are no photos. It also comes as dots. The iPhone has the same class.
  */
 class Poster(val bitmap: Bitmap) {
+    val image = bitmap.asImageBitmap()
     val count = COLUMNS * ROWS
     /** Inside the picture, 0 to 1. */
     val x = FloatArray(count)

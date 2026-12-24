@@ -92,6 +92,9 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     private val lock = app.getSystemService(WifiManager::class.java)
         .createWifiLock(@Suppress("DEPRECATION") WifiManager.WIFI_MODE_FULL_HIGH_PERF, "barq").apply { setReferenceCounted(false) }
 
+    /** Debug only: a made-up transfer of 20 seconds that began at this moment. */
+    var demoSince: Long? = null
+
     /** Set by the emulator test: no real Wi-Fi there, so listen on the loopback address and send files back. */
     var testMode = false
 
@@ -313,6 +316,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
 
     /** How far the current transfer is right now, for the screen. Cheap enough to ask for every frame. */
     fun liveFraction(): Double {
+        demoSince?.let { return ((System.nanoTime() - it) / 20e9).coerceIn(0.0, 1.0) }
         val t = transfer ?: return 0.0
         if (t.done) return 1.0
         if (t.total <= 0) return 0.0

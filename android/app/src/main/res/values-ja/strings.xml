@@ -20,6 +20,9 @@
     <string name="minutes_left">あと%1$d分</string>
     <string name="stop">中止</string>
     <string name="done">完了！</string>
+    <string name="its_here">届きました！</string>
+    <string name="to_name">%1$s へ</string>
+    <string name="from_name">%1$s から</string>
     <string name="ok">OK</string>
     <string name="see_photos">写真を見る</string>
     <string name="see_files">ファイルを見る</string>

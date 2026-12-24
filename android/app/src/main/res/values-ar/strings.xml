@@ -20,6 +20,9 @@
     <string name="minutes_left">باقي %1$d دقائق</string>
     <string name="stop">إيقاف</string>
     <string name="done">تم!</string>
+    <string name="its_here">وصلت!</string>
+    <string name="to_name">إلى %1$s</string>
+    <string name="from_name">من %1$s</string>
     <string name="ok">حسنًا</string>
     <string name="see_photos">شاهد الصور</string>
     <string name="see_files">شاهد الملفات</string>

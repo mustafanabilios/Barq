@@ -5,7 +5,6 @@ import androidx.annotation.StringRes
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -37,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,7 +47,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
@@ -269,49 +268,55 @@ private fun LinkedPage(screen: Screen.Linked, model: BarqModel, actions: Actions
 }
 
 @Composable
-private fun TransferPage(t: Transfer, model: BarqModel, actions: Actions) = Page {
+private fun TransferPage(t: Transfer, model: BarqModel, actions: Actions) {
+    if (t.error == null) {
+        key(t.id) {
+            MotionPage(t, model, { TransferWords(t, it) }) {
+                if (t.tip && !t.finished) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
+                TransferButtons(t, model, actions)
+            }
+        }
+        return
+    }
+    Page {
+        val c = LocalColors.current
+        Avatar(t.peer, 58.dp)
+        Words(t.peer, 17.sp, FontWeight.SemiBold, lines = 1)
+        Spacer(Modifier.weight(1f))
+        Box(Modifier.size(170.dp).border(6.dp, c.ink, CircleShape), Alignment.Center) { Icon(Icons.Alert, null, Modifier.size(90.dp), tint = c.ink) }
+        Words(stringResource(t.error), 24.sp)
+        Spacer(Modifier.weight(1f))
+        TransferButtons(t, model, actions)
+    }
+}
+
+@Composable
+private fun TransferWords(t: Transfer, motion: Motion) {
     val c = LocalColors.current
     val context = LocalContext.current
-    val count = if (t.count == 1) stringResource(R.string.one_file) else stringResource(R.string.n_files, t.count)
-    Avatar(t.peer, 58.dp)
-    Words(t.peer, 17.sp, FontWeight.SemiBold, lines = 1)
-    Spacer(Modifier.weight(1f))
     when {
-        t.done -> {
-            Box(Modifier.size(190.dp).background(c.ink, CircleShape), Alignment.Center) { Icon(Icons.Check, null, Modifier.size(110.dp), tint = c.page) }
-            Words(stringResource(R.string.done), 44.sp, FontWeight.Black)
+        t.waiting -> Words(stringResource(R.string.starting), 26.sp, FontWeight.Black)
+        motion.revealed -> {
+            val count = if (t.count == 1) stringResource(R.string.one_file) else stringResource(R.string.n_files, t.count)
+            Words(stringResource(if (t.sending) R.string.done else R.string.its_here), 42.sp, FontWeight.Black, lines = 1)
+            Words(stringResource(if (t.sending) R.string.to_name else R.string.from_name, t.peer), 19.sp, FontWeight.SemiBold, c.muted, 1)
             Words(count + " · " + Formatter.formatShortFileSize(context, t.total) + " · " + speed(t.average), 18.sp, FontWeight.SemiBold)
         }
-        t.error != null -> {
-            Box(Modifier.size(170.dp).border(6.dp, c.ink, CircleShape), Alignment.Center) { Icon(Icons.Alert, null, Modifier.size(90.dp), tint = c.ink) }
-            Words(stringResource(t.error), 24.sp)
-        }
-        t.waiting -> {
-            Pulse(260.dp) { Avatar(t.peer, 110.dp) }
-            Words(stringResource(R.string.starting), 26.sp, FontWeight.Black)
-        }
         else -> {
-            val shown by animateFloatAsState(t.fraction, tween(250, easing = LinearEasing), label = "progress")
-            Box(Modifier.widthIn(max = 290.dp).fillMaxWidth(0.8f).aspectRatio(1f).alpha(if (t.reconnecting) 0.35f else 1f), Alignment.Center) {
-                Canvas(Modifier.fillMaxSize().padding(12.dp)) {
-                    drawCircle(c.card, style = Stroke(24.dp.toPx()))
-                    drawArc(c.ink, -90f, maxOf(1.5f, 360 * shown), false, style = Stroke(24.dp.toPx(), cap = StrokeCap.Round))
-                }
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Words("${(t.fraction * 100).toInt()}%", 66.sp, FontWeight.Black, lines = 1)
-                    Words(if (t.reconnecting || t.saving) "" else speed(t.speed), 20.sp, color = c.muted, lines = 1)
-                }
+            Words("${motion.percent}%", 64.sp, FontWeight.Black, lines = 1)
+            when {
+                t.reconnecting -> Words(stringResource(R.string.hold_on), 20.sp)
+                t.saving -> Words(stringResource(R.string.saving), 20.sp)
+                t.done -> Words(stringResource(R.string.almost_done), 20.sp, FontWeight.SemiBold, c.muted, 1)
+                t.speed < 50_000 -> Words(stringResource(R.string.starting), 20.sp, FontWeight.SemiBold, c.muted, 1)
+                else -> Words(speed(t.speed) + "  ·  " + timeLeft((t.total - t.moved) / t.speed), 20.sp, FontWeight.SemiBold, c.muted, 1)
             }
-            Words(when {
-                t.reconnecting -> stringResource(R.string.hold_on)
-                t.saving -> stringResource(R.string.saving)
-                t.speed < 50_000 -> stringResource(R.string.starting)
-                else -> timeLeft((t.total - t.moved) / t.speed)
-            }, 26.sp, FontWeight.Black)
         }
     }
-    if (t.tip && !t.finished) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
-    Spacer(Modifier.weight(1f))
+}
+
+@Composable
+private fun TransferButtons(t: Transfer, model: BarqModel, actions: Actions) {
     when {
         t.done -> {
             if (!t.sending && t.photos > 0) BigButton(R.string.see_photos, Icons.Photo, false) { actions.seePhotos(t) }

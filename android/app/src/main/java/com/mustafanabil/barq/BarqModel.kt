@@ -21,9 +21,11 @@ import com.mustafanabil.barq.engine.ReceiveSession
 import com.mustafanabil.barq.engine.SendSession
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.UUID
 
 sealed interface Screen {
@@ -51,6 +53,7 @@ data class Transfer(
     val lastPhoto: Uri? = null,
     /** Slow because this phone is also on a Wi-Fi network, so its radio is shared: say how to fix it. */
     val tip: Boolean = false,
+    val id: Long = System.nanoTime(),
 ) {
     val fraction: Float get() = if (done) 1f else if (total <= 0) 0f else (moved.toDouble() / total).toFloat().coerceIn(0f, 1f)
     val saving: Boolean get() = !done && total > 0 && moved >= total
@@ -62,6 +65,9 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     var screen by mutableStateOf<Screen>(Screen.Preparing)
         private set
     var transfer by mutableStateOf<Transfer?>(null)
+        private set
+    /** The picture shown while the current transfer runs. */
+    var poster by mutableStateOf<Poster?>(null)
         private set
     /** Shared into Barq from another app, waiting for an iPhone. */
     var waiting by mutableStateOf<List<Uri>>(emptyList())
@@ -215,8 +221,10 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         if (uris.isEmpty() || transfer?.finished == false) return
         lastUris = uris
         transfer = Transfer(sending = true, peer = to.name, count = uris.size, total = 0, waiting = true)
+        poster = null
         viewModelScope.launch(Dispatchers.IO) {
             val sources = Picked.sources(getApplication(), uris)
+            val picture = viewModelScope.async(Dispatchers.IO) { Poster.make(getApplication(), uris, sources.map { it.name() }).let { it to it.encoded() } }
             if (sources.isEmpty()) {
                 main { transfer = transfer?.copy(error = R.string.err_file) }
                 return@launch
@@ -224,6 +232,12 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
             val session = SendSession(to.address, sources, id, name, token)
             sending = session
             receiving = null
+            viewModelScope.launch {
+                val made = picture.await().first
+                if (sending === session) poster = made
+            }
+            // The files wait for the picture a moment, never longer.
+            session.picture = withTimeoutOrNull(400) { picture.await().second }.orEmpty()
             main {
                 transfer = transfer?.copy(count = sources.size, total = session.total())
                 start { session.transferred() }
@@ -263,6 +277,11 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         receiving = session
         sending = null
         transfer = Transfer(sending = false, peer = session.senderName, count = session.items.size, total = session.total())
+        poster = null
+        viewModelScope.launch {
+            val made = withContext(Dispatchers.Default) { Poster.received(session.picture, session.items.firstOrNull()?.name.orEmpty()) }
+            if (receiving === session) poster = made
+        }
         start { session.transferred() }
         val sink = MediaSink(getApplication())
         val began = System.nanoTime()
@@ -291,6 +310,14 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     private fun io(block: () -> Unit) { viewModelScope.launch(Dispatchers.IO) { block() } }
 
     // Progress
+
+    /** How far the current transfer is right now, for the screen. Cheap enough to ask for every frame. */
+    fun liveFraction(): Double {
+        val t = transfer ?: return 0.0
+        if (t.done) return 1.0
+        if (t.total <= 0) return 0.0
+        return (maxOf(t.moved, sending?.transferred() ?: receiving?.transferred() ?: 0L).toDouble() / t.total).coerceIn(0.0, 1.0)
+    }
 
     private fun start(moved: () -> Long) {
         lock.acquire()
@@ -377,8 +404,9 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         receiving = null
     }
 
-    fun demo(screen: Screen, transfer: Transfer?, waiting: List<Uri> = emptyList()) {
+    fun demo(screen: Screen, transfer: Transfer?, waiting: List<Uri> = emptyList(), poster: Poster? = null) {
         this.screen = screen
+        this.poster = poster
         this.transfer = transfer
         this.waiting = waiting
     }

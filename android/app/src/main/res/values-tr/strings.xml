@@ -20,6 +20,9 @@
     <string name="minutes_left">%1$d dakika kaldı</string>
     <string name="stop">Durdur</string>
     <string name="done">Bitti!</string>
+    <string name="its_here">Geldi!</string>
+    <string name="to_name">Alıcı: %1$s</string>
+    <string name="from_name">Gönderen: %1$s</string>
     <string name="ok">Tamam</string>
     <string name="see_photos">Fotoğrafları gör</string>
     <string name="see_files">Dosyaları gör</string>

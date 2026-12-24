@@ -58,6 +58,8 @@ public final class ReceiveSession {
     public final String senderId;
     public final String senderName;
     public final String token;
+    /** See SendSession.picture. Empty when the other phone runs Barq 1.1. */
+    public final String picture;
     public final List<Item> items;
     private final long total;
     private final AtomicLong received = new AtomicLong();
@@ -87,6 +89,7 @@ public final class ReceiveSession {
         senderId = Json.string(offer, "senderID", "");
         senderName = Json.string(offer, "senderName", "iPhone");
         token = Json.string(offer, "token", "");
+        picture = Json.string(offer, "picture", "");
         Object raw = offer.get("files");
         if (sessionId.isEmpty() || !(raw instanceof List)) throw new BarqException(BarqException.Kind.PROTOCOL, "offer");
         List<Item> list = new ArrayList<>();

@@ -20,6 +20,9 @@
     <string name="minutes_left">%1$d분 남음</string>
     <string name="stop">중지</string>
     <string name="done">완료!</string>
+    <string name="its_here">도착했어요!</string>
+    <string name="to_name">받는 사람: %1$s</string>
+    <string name="from_name">보낸 사람: %1$s</string>
     <string name="ok">확인</string>
     <string name="see_photos">사진 보기</string>
     <string name="see_files">파일 보기</string>

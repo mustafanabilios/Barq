@@ -21,11 +21,13 @@ func files(in dir: String) throws -> [OutgoingFile] {
         .map { OutgoingFile(url: $0) }
 }
 
+let testPicture = String(repeating: "aB3/+", count: 12_000)
+
 func rate(_ bytes: Int64, since start: Date) -> String { String(format: "%.0f MB/s", Double(bytes) / 1e6 / Date().timeIntervalSince(start)) }
 
 func send(_ dir: String, port: UInt16) async throws {
     let list = try files(in: dir)
-    let session = SendSession(files: list, to: .android(host: "127.0.0.1", port: port, token: token), senderID: "swift", senderName: "Swift Phone")
+    let session = SendSession(files: list, to: .android(host: "127.0.0.1", port: port, token: token), senderID: "swift", senderName: "Swift Phone") { testPicture }
     session.onStatus = { status in
         if case .reconnecting(let on) = status { say("sender reconnecting=\(on)") }
     }
@@ -51,6 +53,7 @@ func startReceiver(_ waiter: Waiter) async throws -> UInt16 {
     listener.newConnectionHandler = { connection in
         IncomingRouter.handle(connection) { session in
             let start = Date()
+            if let picture = session.offer.picture { say(picture == testPicture ? "picture arrived" : "PICTURE BROKEN") }
             session.onEvent = { event in
                 switch event {
                 case .reconnecting(let on): say("receiver reconnecting=\(on)")

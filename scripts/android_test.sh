@@ -57,7 +57,7 @@ sleep 25; shoot real-start
 echo "== screenshots"
 for lang in ar en; do
   adb shell cmd locale set-app-locales $APP --user 0 --locales $lang
-  for s in permission code slow linked progress tip done failed; do
+  for s in permission code slow linked strike sending progress reveal tip done sent failed; do
     [ $lang = en ] && [ $s != code ] && [ $s != linked ] && continue
     adb shell am force-stop $APP
     adb shell am start -W -n $APP/.MainActivity --es demo $s > /dev/null

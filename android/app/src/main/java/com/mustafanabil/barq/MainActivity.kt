@@ -5,6 +5,11 @@ import android.app.DownloadManager
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.Shader
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -120,13 +125,40 @@ private object Demo {
             "code" -> model.demo(code, null)
             "slow" -> model.demo(code.copy(fast = false), null)
             "linked" -> model.demo(linked, null)
-            "progress" -> model.demo(linked, moving)
-            "tip" -> model.demo(linked, moving.copy(speed = 4_200_000.0, tip = true))
-            "done" -> model.demo(linked, moving.copy(done = true, average = 39_000_000.0, photos = 12))
+            "progress" -> moving(model, linked, moving, 3.62)
+            "sending" -> moving(model, linked, moving.copy(sending = true), 3.62)
+            "strike" -> moving(model, linked, moving.copy(sending = true), 0.12)
+            "tip" -> moving(model, linked, moving.copy(speed = 4_200_000.0, tip = true), 3.62)
+            "reveal" -> moving(model, linked, moving.copy(done = true, average = 39_000_000.0, photos = 12), 6.35)
+            "done" -> model.demo(linked, moving.copy(done = true, average = 39_000_000.0, photos = 12), poster = art)
+            "sent" -> model.demo(linked, moving.copy(sending = true, done = true, average = 39_000_000.0), poster = Poster.page("Report.pdf"))
             "failed" -> model.demo(linked, moving.copy(sending = true, error = R.string.err_lost))
             "permission" -> model.demo(Screen.NeedPermission, null)
             else -> return false
         }
         return true
+    }
+
+    private fun moving(model: BarqModel, screen: Screen, transfer: Transfer, stopAt: Double) {
+        Motion.stopAt = stopAt
+        model.demo(screen, transfer, poster = art)
+    }
+
+    /** A sunset, so that no real photo is needed. */
+    private val art: Poster get() {
+        val bitmap = Bitmap.createBitmap(Poster.WIDTH, Poster.HEIGHT, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        paint.shader = LinearGradient(0f, 0f, 0f, 385f, intArrayOf(0xFF1B3A78.toInt(), 0xFFD9647A.toInt(), 0xFFFFB35C.toInt(), 0xFFFFE2A0.toInt()), floatArrayOf(0f, 0.45f, 0.85f, 1f), Shader.TileMode.CLAMP)
+        canvas.drawRect(0f, 0f, 480f, 385f, paint)
+        paint.shader = null
+        paint.color = 0xFFFFF6D8.toInt()
+        canvas.drawCircle(320f, 330f, 58f, paint)
+        paint.shader = LinearGradient(0f, 385f, 0f, 600f, intArrayOf(0xFFE58A5E.toInt(), 0xFF3F6F97.toInt(), 0xFF12325C.toInt()), floatArrayOf(0f, 0.3f, 1f), Shader.TileMode.CLAMP)
+        canvas.drawRect(0f, 385f, 480f, 600f, paint)
+        paint.shader = null
+        paint.color = 0xFF0D1A30.toInt()
+        canvas.drawOval(-120f, 520f, 420f, 760f, paint)
+        return Poster(bitmap)
     }
 }

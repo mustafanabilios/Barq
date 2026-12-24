@@ -15,6 +15,7 @@ import java.util.concurrent.*;
  */
 public final class Peer {
     static final String TOKEN = "interop-token";
+    static final String PICTURE = "aB3/+".repeat(12_000);
 
     static final class DirSink implements ReceiveSession.Sink {
         final Path dir;
@@ -62,6 +63,7 @@ public final class Peer {
             public void onUnlinked(Node.Peer p, boolean goodbye) { System.out.println("  [java] unlinked"); }
             public void onOffer(ReceiveSession s) {
                 long t0 = System.nanoTime();
+                if (!s.picture.isEmpty()) System.out.println("  [java] " + (s.picture.equals(PICTURE) ? "picture arrived" : "PICTURE BROKEN"));
                 try {
                     s.accept(new DirSink(out), new ReceiveSession.Listener() {
                         public void onReconnecting(boolean r) { System.out.println("  [java] receiver reconnecting=" + r); }
@@ -94,6 +96,7 @@ public final class Peer {
                 List<SendSession.Source> files = sources(Paths.get(a[3]));
                 InetSocketAddress to = a.length > 4 ? new InetSocketAddress("127.0.0.1", Integer.parseInt(a[4])) : peer.address;
                 SendSession s = new SendSession(to, files, "java-peer", "Java Phone", TOKEN);
+                s.picture = PICTURE;
                 long t0 = System.nanoTime();
                 SendSession.Result r = s.run(quiet());
                 System.out.println("  [java] sent back " + (r.photos + r.files) + " files, " + mbps(s.total(), System.nanoTime() - t0));
@@ -107,6 +110,7 @@ public final class Peer {
             InetSocketAddress android = new InetSocketAddress("127.0.0.1", Integer.parseInt(a[1]));
             System.out.println("  [phone] paired with " + PhoneClient.pair(android, TOKEN, "Test iPhone", mine));
             SendSession s = new SendSession(android, sources(Paths.get(a[2])), "test-phone", "Test iPhone", TOKEN);
+            s.picture = PICTURE;
             long t0 = System.nanoTime();
             SendSession.Result r = s.run(quiet());
             System.out.println("  [phone] sent; Android saved " + r.photos + " to the gallery, " + r.files + " to Downloads, " + mbps(s.total(), System.nanoTime() - t0));
@@ -116,6 +120,7 @@ public final class Peer {
             System.exit(0);
         } else if (a[0].equals("push")) {
             SendSession s = new SendSession(new InetSocketAddress("127.0.0.1", Integer.parseInt(a[1])), sources(Paths.get(a[2])), "java-peer", "Java Phone", TOKEN);
+            s.picture = PICTURE;
             long t0 = System.nanoTime();
             SendSession.Result r = s.run(quiet());
             System.out.println("  [java] sent " + (r.photos + r.files) + " files, " + mbps(s.total(), System.nanoTime() - t0));

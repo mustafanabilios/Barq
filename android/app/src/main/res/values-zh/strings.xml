@@ -20,6 +20,9 @@
     <string name="minutes_left">还剩 %1$d 分钟</string>
     <string name="stop">停止</string>
     <string name="done">完成！</string>
+    <string name="its_here">收到了！</string>
+    <string name="to_name">发给 %1$s</string>
+    <string name="from_name">来自 %1$s</string>
     <string name="ok">好</string>
     <string name="see_photos">查看照片</string>
     <string name="see_files">查看文件</string>

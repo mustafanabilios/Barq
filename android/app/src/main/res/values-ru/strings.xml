@@ -20,6 +20,9 @@
     <string name="minutes_left">Осталось %1$d мин</string>
     <string name="stop">Остановить</string>
     <string name="done">Готово!</string>
+    <string name="its_here">Всё пришло!</string>
+    <string name="to_name">Кому: %1$s</string>
+    <string name="from_name">От кого: %1$s</string>
     <string name="ok">OK</string>
     <string name="see_photos">Посмотреть фото</string>
     <string name="see_files">Посмотреть файлы</string>

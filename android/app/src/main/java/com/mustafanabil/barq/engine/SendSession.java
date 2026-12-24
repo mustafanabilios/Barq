@@ -106,6 +106,9 @@ public final class SendSession {
     private final AtomicLong sent = new AtomicLong();
     private final Queue queue;
 
+    /** A small JPEG of the first photo in base64, shown on the other phone while files arrive. Set before run(). */
+    public volatile String picture = "";
+
     private volatile Wire.Link control;
     private volatile boolean linkUp;
     private volatile boolean stopping;
@@ -151,7 +154,7 @@ public final class SendSession {
                 try {
                     if (!delivered) {
                         link.send(Wire.OFFER, Json.map("version", Wire.VERSION, "sessionID", sessionId, "senderID", senderId,
-                                "senderName", senderName, "files", list, "streams", Wire.STREAMS, "token", token));
+                                "senderName", senderName, "files", list, "streams", Wire.STREAMS, "token", token, "picture", picture));
                     } else {
                         link.send(Wire.RESUME, Json.map("sessionID", sessionId));
                     }

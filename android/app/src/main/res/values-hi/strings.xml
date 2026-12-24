@@ -20,6 +20,9 @@
     <string name="minutes_left">%1$d मिनट बाकी</string>
     <string name="stop">रोकें</string>
     <string name="done">हो गया!</string>
+    <string name="its_here">आ गया!</string>
+    <string name="to_name">%1$s को</string>
+    <string name="from_name">%1$s से</string>
     <string name="ok">ठीक है</string>
     <string name="see_photos">फ़ोटो देखें</string>
     <string name="see_files">फ़ाइलें देखें</string>

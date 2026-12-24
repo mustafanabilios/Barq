@@ -20,6 +20,9 @@
     <string name="minutes_left">Encore %1$d minutes</string>
     <string name="stop">Arrêter</string>
     <string name="done">Terminé !</string>
+    <string name="its_here">C’est arrivé !</string>
+    <string name="to_name">À %1$s</string>
+    <string name="from_name">De %1$s</string>
     <string name="ok">OK</string>
     <string name="see_photos">Voir les photos</string>
     <string name="see_files">Voir les fichiers</string>

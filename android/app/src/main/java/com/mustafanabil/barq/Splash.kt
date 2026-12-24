@@ -167,7 +167,8 @@ private fun DrawScope.strike(time: Double) {
     if (reach > 0 && glow > 0) branches(points[0]).forEachIndexed { i, branch ->
         val flicker = if (time < At.STRIKE) 1.0 else 0.55 + 0.45 * abs(cos((time - At.STRIKE) * 46))
         val strength = glow * flicker * if (i == 0) 1.0 else 0.7
-        val drawn = trimmed(branch, if (i == 0) reach else part(reach, 0.35, 1.0))
+        // A branch starts when the main bolt gets to where it splits off.
+        val drawn = trimmed(branch, if (i == 0) reach else part(reach, doubleArrayOf(0.31, 0.5, 0.69)[i - 1], 1.0))
         val width = if (i == 0) 1f else 0.5f
         line(drawn, 26 * width, 0.10 * strength)
         line(drawn, 12 * width, 0.22 * strength)

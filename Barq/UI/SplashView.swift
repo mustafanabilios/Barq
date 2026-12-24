@@ -106,7 +106,8 @@ struct SplashView: View {
                 // It flickers, like the real one.
                 let flicker = time < At.strike ? 1 : 0.55 + 0.45 * abs(cos((time - At.strike) * 46))
                 let strength = glow * flicker * (index == 0 ? 1 : 0.7)
-                let path = branch.trimmedPath(from: 0, to: index == 0 ? reach : part(reach, 0.35, 1))
+                // A branch starts when the main bolt gets to where it splits off.
+                let path = branch.trimmedPath(from: 0, to: index == 0 ? reach : part(reach, [0.31, 0.5, 0.69][index - 1], 1))
                 let width: CGFloat = index == 0 ? 1 : 0.5
                 for (thick, light) in [(26.0, 0.10), (12.0, 0.22), (5.0, 0.6), (2.2, 1.0)] {
                     canvas.stroke(path, with: .color(.white.opacity(light * strength)), style: StrokeStyle(lineWidth: thick * width, lineCap: .round, lineJoin: .round))

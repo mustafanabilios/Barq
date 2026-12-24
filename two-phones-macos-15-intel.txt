@@ -1,0 +1,93 @@
+commit: c31a6d45e5f69ba98c77b4bdf4355e5a308f5356
+== script
+receive, try 1: com.mustafanabil.barq: 81356
+send, try 1: com.mustafanabil.barq: 81635
+round 1: receiver process 81356 listens on 47810
+sockets of 81356 taken away: yes
+round 2: receiver process 81356 listens on 47810
+round 2: both apps closed and opened again
+receive, try 1: com.mustafanabil.barq: 86494
+send, try 1: com.mustafanabil.barq: 86794
+round 3: receiver process 86494 listens on 47810
+sockets of 86494 taken away: yes
+round 4: receiver process 86494 listens on 47810
+round 4: both apps closed and opened again
+receive, try 1: com.mustafanabil.barq: 89064
+send, try 1: com.mustafanabil.barq: 89109
+round 5: receiver process 89064 listens on 47810
+round 5: the receiver is closed
+receive, try 1: com.mustafanabil.barq: 90052
+sockets of 89064 taken away: No such process
+round 6: receiver process 90052 listens on 47810
+round 7: receiver process 90052 listens on 47810
+round 8: receiver process 90052 listens on 47810
+round 9: receiver process 90052 listens on 47810
+round 10: receiver process 90052 listens on 47810
+round 11: receiver process 90052 listens on 47810
+round 12: receiver process 90052 listens on 47810
+round 13: receiver process 90052 listens on 47810
+== sender
+  -0.00 ready
+  38.65 not discovered (denied: false), using the address
+  56.33 round 1 OK 17.7 s
+ 117.97 not discovered (denied: false), using the address
+ 122.22 round 2 OK 4.2 s
+  -0.00 ready
+  11.01 not discovered (denied: false), using the address
+  13.70 round 3 OK 2.7 s
+  45.58 not discovered (denied: false), using the address
+  50.17 round 4 OK 4.6 s
+  -0.00 ready
+  13.84 not discovered (denied: false), using the address
+  21.60 round 5 OK 7.8 s
+  49.10 not discovered (denied: false), using the address
+  65.33 round 6 OK 16.2 s, 600 MB without dots
+  78.63 not discovered (denied: false), using the address
+  91.68 round 7 OK 13.1 s, 600 MB with dots
+ 105.04 not discovered (denied: false), using the address
+ 116.84 round 8 OK 11.8 s, 600 MB without dots
+ 128.41 not discovered (denied: false), using the address
+ 147.02 round 9 OK 18.6 s, 600 MB with dots
+ 164.02 not discovered (denied: false), using the address
+ 176.32 round 10 OK 12.3 s, 600 MB without dots
+ 189.79 not discovered (denied: false), using the address
+ 204.02 round 11 OK 14.2 s, 600 MB with dots
+ 229.28 not discovered (denied: false), using the address
+ 239.16 round 12 OK 9.9 s, 600 MB without dots
+ 250.80 not discovered (denied: false), using the address
+ 264.83 round 13 OK 14.0 s, 600 MB with dots
+== receiver
+  -0.00 ready, visible: true, denied: false
+  98.22 asked 4 files
+ 106.62 done 4
+ 156.58 opened again
+ 169.48 asked 4 files
+ 171.59 done 4
+  -0.00 ready, visible: true, denied: false
+  15.60 asked 4 files
+  17.55 done 4
+  37.73 opened again
+  49.98 asked 4 files
+  54.43 done 4
+  -0.00 ready, visible: true, denied: false
+  -0.00 ready, visible: true, denied: false
+   0.48 asked 4 files
+   1.32 done 4
+  17.95 opened again
+  29.33 asked 1 files
+  45.01 done 1
+  58.40 asked 1 files
+  71.30 done 1
+  84.86 asked 1 files
+  96.52 done 1
+ 108.36 asked 1 files
+ 126.20 done 1
+ 144.20 asked 1 files
+ 156.09 done 1
+ 169.57 asked 1 files
+ 183.68 done 1
+ 209.69 asked 1 files
+ 218.85 done 1
+ 230.59 asked 1 files
+ 244.50 done 1
+13 of 13 sends arrived

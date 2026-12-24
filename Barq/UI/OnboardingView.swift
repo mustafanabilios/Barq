@@ -103,10 +103,11 @@ private struct OnboardingPage<Picture: View>: View {
 private struct TravellingPicture: View {
     let playing: Bool
     @State private var round = 0
+    @State private var ready = DotPipeline.shared != nil
 
     var body: some View {
         GeometryReader { space in
-            if playing, DotPipeline.shared != nil {
+            if playing, ready {
                 PictureTrip(sending: round % 2 == 0, size: space.size) { round += 1 }.id(round)
             } else {
                 Image(uiImage: Poster.sample.image)
@@ -118,6 +119,13 @@ private struct TravellingPicture: View {
             }
         }
         .accessibilityHidden(true)
+        .task {
+            // The very first launch: the drawing may still be getting ready.
+            while !ready, !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 100_000_000)
+                ready = DotPipeline.shared != nil
+            }
+        }
     }
 }
 
@@ -282,7 +290,7 @@ private struct BothWays: View {
         let from = left.maxX - width * 0.42, to = right.minX + width * 0.42
         for way in 0..<2 {
             var dots = Path()
-            for n in 0..<34 {
+            for n in 0..<60 {
                 let seed = n + way * 100
                 let speed = 0.42 + Lightning.random(seed) * 0.16
                 var along = (time * speed + Lightning.random(seed + 500)).truncatingRemainder(dividingBy: 1)

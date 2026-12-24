@@ -1,9 +1,13 @@
 #!/bin/bash
 # Chooses files and photos in the real app with a simulated finger, many times.
-# Usage: pick_test.sh <report file>
+# Usage: pick_test.sh <report file> [older commit whose app is tested instead]
 set -uo pipefail
 cd "$(dirname "$0")/.."
 OUT="$1"; ID=com.mustafanabil.barq; T="${RUNNER_TEMP:-/tmp}"
+if [ -n "${2:-}" ]; then
+  git fetch -q --depth 1 origin "$2"
+  rm -rf Barq && git checkout -q "$2" -- Barq && T="$T/older" && mkdir -p "$T" && xcodegen generate > /dev/null
+fi
 DEV=$(xcrun simctl list devices available | grep -E "iPhone (17|16)( Pro)? \(" | head -1 | grep -oE "[0-9A-F-]{36}")
 xcodebuild build-for-testing -project Barq.xcodeproj -scheme Barq -configuration Debug -destination "id=$DEV" \
   -derivedDataPath "$T/dd" CODE_SIGNING_ALLOWED=NO > "$T/pick-build.log" 2>&1 || { grep -E "error:" "$T/pick-build.log" | sort -u | head -20 | tee "$OUT"; exit 1; }

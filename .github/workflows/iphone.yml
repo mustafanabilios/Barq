@@ -72,17 +72,34 @@ jobs:
           set -o pipefail
           scripts/screenshots.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/shots" 2>&1 | tee "$RUNNER_TEMP/shots.log" | tail -20
 
+      - name: Choosing files and photos with a finger
+        if: ${{ !cancelled() && contains(github.event.head_commit.message, '[pick') }}
+        continue-on-error: true
+        timeout-minutes: 35
+        run: |
+          scripts/pick_test.sh "$RUNNER_TEMP/pick.txt" || true
+          if [ "${{ contains(github.event.head_commit.message, '[pick-old]') }}" = true ]; then
+            echo "==== the same test on build 3" >> "$RUNNER_TEMP/pick.txt"
+            scripts/pick_test.sh "$RUNNER_TEMP/pick-old.txt" 8368df648e008a47ac8bd23510f9e74a74eb01be || true
+            cat "$RUNNER_TEMP/pick-old.txt" >> "$RUNNER_TEMP/pick.txt"
+            git checkout -q HEAD -- Barq
+          fi
+
+      - name: First results
+        if: ${{ !cancelled() && contains(github.event.head_commit.message, '[pick') }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R="$RUNNER_TEMP/early"; mkdir -p "$R"
+          { echo "commit: $GITHUB_SHA"; cat "$RUNNER_TEMP/pick.txt"; } > "$R/pick-${{ matrix.mac }}.txt"
+          scripts/publish_log.sh "$R" "iphone ${{ matrix.mac }} ${GITHUB_SHA::7}: picking"
+
       - name: Speed between two iPhones, with and without the moving picture
         if: ${{ !cancelled() && contains(github.event.head_commit.message, '[motion]') }}
         continue-on-error: true
         timeout-minutes: 30
         run: scripts/two_phones.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/phones"
-
-      - name: Choosing files and photos with a finger
-        if: ${{ !cancelled() && contains(github.event.head_commit.message, '[pick]') }}
-        continue-on-error: true
-        timeout-minutes: 35
-        run: scripts/pick_test.sh "$RUNNER_TEMP/pick.txt"
 
       - name: App Store screens
         # Slow. Only when a commit message on dev asks for it.

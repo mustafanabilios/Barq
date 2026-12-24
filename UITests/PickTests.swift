@@ -33,7 +33,9 @@ final class PickTests: XCTestCase {
                 button("Back").tap()
             } else {
                 lost += 1
-                note("\(kind) \(round): \(round % 3 + 1) chosen, LOST")
+                note("\(kind) \(round): \(round % 3 + 1) chosen, LOST\n" + (lost == 1 ? String(app.debugDescription.prefix(7000)) : ""))
+                // The picker is still there: that was the finger's fault, not the app's.
+                if app.buttons["Cancel"].exists, app.buttons["Cancel"].isHittable { app.buttons["Cancel"].tap() }
             }
             if button("Back").waitForExistence(timeout: 5) { button("Back").tap() }
             _ = button("Send").waitForExistence(timeout: 5)
@@ -58,8 +60,10 @@ final class PickTests: XCTestCase {
             }
         }
         guard file.firstMatch.waitForExistence(timeout: 5) else { return false }
+        sleep(1)
         for index in 0..<count { file.element(boundBy: index).tap() }
         let open = app.buttons["Open"]
+        note("picker: \(file.count) files, open button: \(open.exists)")
         if open.waitForExistence(timeout: 3), open.isEnabled { open.tap() }
         return true
     }
@@ -67,7 +71,8 @@ final class PickTests: XCTestCase {
     private func pickPhotos(_ count: Int) -> Bool {
         let photo = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo' OR identifier == 'PXGGridLayout-Info'"))
         guard photo.firstMatch.waitForExistence(timeout: 25) else { return false }
-        for index in 0..<count { photo.element(boundBy: index).tap() }
+        sleep(2)
+        for index in 0..<count { photo.element(boundBy: index).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap() }
         let add = app.buttons["Add"]
         guard add.waitForExistence(timeout: 5) else { return false }
         add.tap()

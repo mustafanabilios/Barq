@@ -24,9 +24,12 @@ struct TransferMotion<Buttons: View>: View {
         GeometryReader { screen in
             let top = screen.safeAreaInsets.top
             let height = screen.size.height + top + screen.safeAreaInsets.bottom
+            let gap = max(52, height * 0.178 - top)
+            let largest = min(height * 0.42, 372)
             ZStack(alignment: .top) {
                 DotStage(scene: scene(topInset: top), model: stage) { TransferCenter.shared.liveFraction }
-                    .frame(height: picture.maxY + top + 40)
+                    // Always the same size, also when the picture makes room for a hint.
+                    .frame(height: top + gap + largest + 40)
                     .offset(y: -top)
                     .accessibilityHidden(true)
                 if let struckAt {
@@ -34,7 +37,7 @@ struct TransferMotion<Buttons: View>: View {
                         .frame(height: picture.minY + top)
                         .offset(y: -top)
                 }
-                content(gap: max(52, height * 0.178 - top), pictureHeight: min(height * 0.42, 372))
+                content(gap: gap, pictureHeight: largest)
             }
             .coordinateSpace(.named("stage"))
             .onPreferenceChange(PictureFrame.self) { frame in

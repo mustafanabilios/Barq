@@ -1,4 +1,4 @@
-commit: 1b6ed50240d8f29dc3f9abcc116bfee6819ceadc
+commit: c31a6d45e5f69ba98c77b4bdf4355e5a308f5356
 status: success
 xcode: Xcode 26.3
 mac: macos-15
@@ -6,7 +6,9 @@ mac: macos-15
 ---- warnings ----
 /Users/runner/work/Barq/Barq/Barq/Core/NetworkKit.swift:133:20: warning: capture of 'once' with non-Sendable type 'OnceFlag' in a '@Sendable' closure
 /Users/runner/work/Barq/Barq/Barq/Engine/ReceiveSession.swift:283:43: warning: capture of 'self' with non-Sendable type 'ReceiveSession' in a '@Sendable' closure
-/Users/runner/work/Barq/Barq/Barq/UI/Pickers.swift:106:28: warning: capture of 'provider' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure
+/Users/runner/work/Barq/Barq/Barq/UI/Pickers.swift:147:28: warning: capture of 'provider' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure
 ---- interop ----
 ---- screenshots ----
-      37 store screens
+An error was encountered processing the command (domain=com.apple.CoreSimulator.SimError, code=405):
+Unable to boot device in current state: Booted
+     121 store screens

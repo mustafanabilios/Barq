@@ -1,6 +1,9 @@
 name: testflight
 
+# Two ways to start it: Run workflow here, or a push to the branch called testflight.
 on:
+  push:
+    branches: [testflight]
   workflow_dispatch:
     inputs:
       build_number:
@@ -16,9 +19,15 @@ on:
 permissions:
   contents: write
 
+# One upload at a time, so two never ask for the same build number.
+concurrency:
+  group: testflight
+
 jobs:
   testflight:
-    runs-on: ${{ inputs.mac }}
+    # [dry] in the commit message only shows that the push arrived.
+    if: ${{ github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[dry]') }}
+    runs-on: ${{ inputs.mac || 'macos-15-intel' }}
     timeout-minutes: 80
     env:
       TEAM_ID: 6725Y7P8X6
@@ -205,8 +214,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           VERSION=$(sed -n 's/.*versionName = "\(.*\)".*/\1/p' android/app/build.gradle.kts)
-          # Only main moves the download link that everybody uses. Other branches make a test version.
-          KIND=--latest; [ "$GITHUB_REF" = refs/heads/main ] || KIND=--prerelease
+          # Only what is on main moves the download link that everybody uses. Anything else is a test version.
+          git fetch -q --depth 1 origin main
+          KIND=--prerelease; [ "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA" ] && KIND=--latest
           gh release create "android-$BUILD_NUMBER" "$RUNNER_TEMP/barq.apk" --target "$GITHUB_SHA" $KIND \
             --title "Barq for Android $VERSION ($BUILD_NUMBER)" --notes "Open barq.apk on the Android phone and tap Install."
 

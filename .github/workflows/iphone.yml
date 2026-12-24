@@ -54,12 +54,13 @@ jobs:
           grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"
 
       - name: iPhone engine against Android engine
+        if: ${{ !contains(github.event.head_commit.message, '[store') }}
         run: |
           set -o pipefail
           interop/run.sh 2>&1 | tee "$RUNNER_TEMP/interop.log"
 
       - name: Screenshots
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && !contains(github.event.head_commit.message, '[store') }}
         continue-on-error: true
         timeout-minutes: 35
         env:
@@ -77,8 +78,11 @@ jobs:
 
       - name: App Store screens
         # Slow. Only when a commit message on dev asks for it.
-        if: ${{ !cancelled() && github.ref == 'refs/heads/dev' && contains(github.event.head_commit.message, '[store]') }}
+        if: ${{ !cancelled() && github.ref == 'refs/heads/dev' && contains(github.event.head_commit.message, '[store') }}
         continue-on-error: true
+        env:
+          # [store-moving] takes only the screens with the moving picture.
+          SCREENS: ${{ contains(github.event.head_commit.message, '[store-moving]') && 'progress reconnecting done' || '' }}
         run: |
           set -o pipefail
           scripts/store_shots.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/store" 2>&1 | tee -a "$RUNNER_TEMP/shots.log" | tail -5

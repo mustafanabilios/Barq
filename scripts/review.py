@@ -24,6 +24,12 @@ def find():
     app = next(a for a in api("GET", "/v1/apps", filter__bundleId=bundle)["data"] if a["attributes"]["bundleId"] == bundle)
     versions = [v for v in everything(f"/v1/apps/{app['id']}/appStoreVersions") if v["attributes"]["platform"] == "IOS"]
     version = next((v for v in versions if v["attributes"]["versionString"] == store.VERSION), None)
+    if sys.argv[1] == "status":
+        for v in versions:
+            build = related(f"/v1/appStoreVersions/{v['id']}/build")
+            print(f"On the App Store page: {v['attributes']['versionString']}, {state(v)}, build {build['attributes']['version'] if build else 'none'}")
+        for b in api("GET", "/v1/builds", filter__app=app["id"], sort="-uploadedDate", limit=4, include="preReleaseVersion")["data"]:
+            print(f"Uploaded: build {b['attributes']['version']}, {b['attributes']['processingState']}, {b['attributes']['uploadedDate']}")
     if version is None and sys.argv[1] == "status" and versions:
         print(f"There is no {store.VERSION} on the App Store yet. This is the newest version there:")
         version = versions[0]

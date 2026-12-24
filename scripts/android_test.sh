@@ -38,12 +38,16 @@ adb forward tcp:47811 tcp:47800
 adb reverse tcp:47900 tcp:47900
 adb shell settings put global animator_duration_scale 1
 round() { # folder, extra options
+  # Leftovers would be saved again under other names.
+  adb shell rm -rf /sdcard/Pictures/Barq /sdcard/Movies/Barq /sdcard/Download/Barq
+  rm -rf "$W/back-$1"
   adb shell am force-stop $APP
   adb shell am start -W -n $APP/.MainActivity --ez test true ${2:-} > /dev/null
   sleep 4
   timeout 200 $JAVA Peer phone 47811 "$W/$1" "$W/back-$1" 47900
   adb logcat -d -s BarqTest:I | tail -1
-  diff -r "$W/$1" "$W/back-$1" && echo "OK identical: $(ls "$W/$1" | wc -l) files"
+  diff -r "$W/$1" "$W/back-$1" | head -5
+  diff -r "$W/$1" "$W/back-$1" > /dev/null && echo "OK identical: $(ls "$W/$1" | wc -l) files"
 }
 for i in 1 2 3; do
   echo "-- 80 photos and two files, no dots"; round send "--ez nodots true"

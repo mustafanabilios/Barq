@@ -1,0 +1,69 @@
+commit: 0c0180fb9a1938d837f4ed2e9b93d5bbe112c6c1
+== script
+receive, try 1: com.mustafanabil.barq: 30046
+send, try 1: com.mustafanabil.barq: 30406
+round 1: receiver process 30046 listens on 47810
+sockets of 30046 taken away: yes
+round 2: receiver process 30046 listens on 47810
+sockets of 30046 taken away: yes
+round 3: receiver process 30046 listens on 47810
+sockets of 30046 taken away: yes
+round 4: receiver process 30046 listens on 47810
+round 5: receiver process 30046 listens on 47810
+sockets of 30046 taken away: yes
+round 6: receiver process 30046 listens on 47810
+round 7: receiver process 30046 listens on 47810
+round 8: receiver process 30046 listens on 47810
+round 9: receiver process 30046 listens on 47810
+round 10: receiver process 30046 listens on 47810
+round 11: receiver process 30046 listens on 47810
+round 12: receiver process 30046 listens on 47810
+round 13: receiver process 30046 listens on 47810
+== sender
+  -0.00 ready
+  39.56 round 1 OK 2.2 s
+ 128.79 round 2 OK 1.5 s
+ 172.30 round 3 OK 1.4 s
+ 200.16 round 4 OK 1.3 s
+ 205.95 round 5 OK 1.5 s
+ 247.13 round 6 OK 3.2 s, 600 MB without dots
+ 270.72 round 7 OK 5.0 s, 600 MB with dots
+ 278.53 round 8 OK 2.3 s, 600 MB without dots
+ 282.86 round 9 OK 2.6 s, 600 MB with dots
+ 287.96 round 10 OK 2.3 s, 600 MB without dots
+ 293.20 round 11 OK 2.9 s, 600 MB with dots
+ 299.57 round 12 OK 2.2 s, 600 MB without dots
+ 304.53 round 13 OK 2.9 s, 600 MB with dots
+== receiver
+   0.00 ready, visible: true, denied: false
+  61.45 asked 4 files
+  62.36 done 4
+ 131.17 opened again
+ 150.74 asked 4 files
+ 151.75 done 4
+ 166.61 opened again
+ 194.02 asked 4 files
+ 195.21 done 4
+ 219.01 opened again
+ 221.96 asked 4 files
+ 223.11 done 4
+ 227.54 asked 4 files
+ 228.88 done 4
+ 241.74 opened again
+ 268.08 asked 1 files
+ 270.07 done 1
+ 289.21 asked 1 files
+ 293.64 done 1
+ 299.75 asked 1 files
+ 301.95 done 1
+ 303.69 asked 1 files
+ 305.80 done 1
+ 309.16 asked 1 files
+ 310.93 done 1
+ 313.79 asked 1 files
+ 316.17 done 1
+ 320.76 asked 1 files
+ 322.55 done 1
+ 325.14 asked 1 files
+ 327.50 done 1
+13 of 13 sends arrived

@@ -42,7 +42,7 @@ Reports and screenshots go to the `ci-logs` branch.
 
 - `iphone` builds the app, runs the engine tests and takes screenshots of every screen.
 - `android` builds the app and sends files through it on an emulator.
-- `testflight` runs only from **Actions › testflight › Run workflow**. It uploads the iPhone app to TestFlight and publishes `barq.apk` as the latest GitHub release, which is where https://mustafanabilios.github.io/Barq/android.html points.
+- `testflight` uploads the iPhone app to TestFlight and publishes `barq.apk`. It starts from **Actions › testflight › Run workflow**, or from a push: `git push -f origin HEAD:testflight` sends whatever HEAD is. Only a build of what is on `main` becomes the latest GitHub release, which is where https://mustafanabilios.github.io/Barq/android.html points; anything else is marked as a pre-release.
 
 These tests can't measure radio speed. That needs two real phones.
 

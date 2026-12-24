@@ -1,0 +1,533 @@
+commit: 03c868105de78233b050c3bc59e45a72ee218e67
+PICK == mode 0
+PICK picker: 4 files, open button: true
+PICK Files 1: 2 chosen, LOST
+    Window (Main), 0x102433ef0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x10243a820, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1024370e0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x102433450, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x1024345f0, {{0.0, 0.0}, {402.0, 874.0}}
+              Button, 0x102437b10, {{20.0, 82.0}, {50.0, 50.0}}, identifier: 'chevron.backward', label: 'Back'
+              StaticText, 0x1024490e0, {{20.0, 148.0}, {300.7, 81.3}}, label: 'What do you want to send?'
+              Button, 0x102449af0, {{20.0, 249.3}, {362.0, 277.3}}, label: 'Photos'
+                Image, 0x102443000, {{150.7, 317.3}, {100.0, 84.0}}, identifier: 'photo.on.rectangle.angled', label: 'photo.on.rectangle.angled'
+                StaticText, 0x1024417c0, {{139.3, 423.5}, {123.3, 43.0}}, label: 'Photos'
+              Button, 0x102444b80, {{20.0, 542.7}, {362.0, 277.3}}, label: 'Files'
+                Image, 0x10243cab0, {{157.7, 617.0}, {86.7, 71.3}}, identifier: 'folder', label: 'Move'
+                StaticText, 0x1024478c0, {{160.3, 716.8}, {81.3, 43.0}}, label: 'Files'
+    Application, 0x10243e710, pid: 5565, label: 'Barq'
+PICK picker: 4 files, open button: true
+PICK Files 2: 3 chosen, LOST
+PICK picker: 4 files, open button: true
+PICK Files 3: 1 chosen, arrived after 2.0 s
+PICK picker: 4 files, open button: true
+PICK Files 4: 2 chosen, LOST
+PICK picker: 4 files, open button: true
+PICK Files 5: 3 chosen, LOST
+PICK picker: 4 files, open button: true
+PICK Files 6: 1 chosen, arrived after 2.1 s
+PICK Files: 2 of 6 arrived
+/Users/runner/work/Barq/Barq/UITests/PickTests.swift:54: error: -[BarqUITests.PickTests test0] : XCTAssertEqual failed: ("4") is not equal to ("0")
+PICK Photos 1: 2 chosen, LOST
+    Window (Main), 0x10243fca0, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x102435410, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x10243a160, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10243ede0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x10244a1f0, {{0.0, 0.0}, {402.0, 874.0}}
+              Button, 0x102442920, {{20.0, 82.0}, {50.0, 50.0}}, identifier: 'chevron.backward', label: 'Back'
+              StaticText, 0x102441110, {{20.0, 148.0}, {300.7, 81.3}}, label: 'What do you want to send?'
+              StaticText, 0x102444810, {{174.7, 444.3}, {52.7, 36.0}}, label: '0/2'
+              StaticText, 0x102439a80, {{85.3, 571.3}, {231.3, 28.7}}, label: 'Getting them ready…'
+              Button, 0x102437450, {{20.0, 752.0}, {362.0, 68.0}}, label: 'Cancel'
+    Application, 0x10235ca40, pid: 5565, label: 'Barq'
+PICK Photos 2: 3 chosen, arrived after 1.3 s
+PICK Photos 3: 1 chosen, arrived after 1.2 s
+PICK Photos 4: 2 chosen, LOST
+PICK Photos 5: 3 chosen, LOST
+PICK Photos 6: 1 chosen, LOST
+PICK Photos: 2 of 6 arrived
+/Users/runner/work/Barq/Barq/UITests/PickTests.swift:54: error: -[BarqUITests.PickTests test0] : XCTAssertEqual failed: ("4") is not equal to ("0")
+Test Case '-[BarqUITests.PickTests test0]' failed (289.277 seconds).
+PICK == mode 1
+PICK picker: 4 files, open button: true
+PICK Files 1: 2 chosen, arrived after 2.5 s
+PICK picker: 4 files, open button: true
+PICK Files 2: 3 chosen, arrived after 2.3 s
+PICK picker: 4 files, open button: true
+PICK Files 3: 1 chosen, arrived after 2.1 s
+PICK picker: 4 files, open button: true
+PICK Files 4: 2 chosen, arrived after 2.1 s
+PICK picker: 4 files, open button: true
+PICK Files 5: 3 chosen, arrived after 2.2 s
+PICK picker: 4 files, open button: true
+PICK Files 6: 1 chosen, arrived after 2.1 s
+PICK Files: 6 of 6 arrived
+PICK Photos 1: 2 chosen, arrived after 2.5 s
+PICK Photos 2: 3 chosen, arrived after 1.1 s
+PICK Photos 3: 1 chosen, arrived after 1.4 s
+PICK Photos 4: 2 chosen, arrived after 1.7 s
+PICK Photos 5: 3 chosen, arrived after 2.1 s
+PICK Photos 6: 1 chosen, arrived after 1.3 s
+PICK Photos: 6 of 6 arrived
+Test Case '-[BarqUITests.PickTests test1]' passed (255.237 seconds).
+PICK == mode 2
+PICK picker: 4 files, open button: true
+PICK Files 1: 2 chosen, arrived after 2.1 s
+PICK picker: 4 files, open button: true
+PICK Files 2: 3 chosen, arrived after 2.1 s
+PICK picker: 4 files, open button: true
+PICK Files 3: 1 chosen, arrived after 2.2 s
+PICK picker: 4 files, open button: true
+PICK Files 4: 2 chosen, arrived after 2.0 s
+PICK picker: 4 files, open button: true
+PICK Files 5: 3 chosen, arrived after 2.1 s
+PICK picker: 4 files, open button: true
+PICK Files 6: 1 chosen, arrived after 2.1 s
+PICK Files: 6 of 6 arrived
+PICK Photos 1: 2 chosen, arrived after 3.1 s
+PICK Photos 2: 3 chosen, arrived after 1.1 s
+PICK Photos 3: 1 chosen, arrived after 1.3 s
+PICK Photos 4: 2 chosen, arrived after 1.3 s
+PICK Photos 5: 3 chosen, arrived after 2.1 s
+PICK Photos 6: 1 chosen, arrived after 1.2 s
+PICK Photos: 6 of 6 arrived
+Test Case '-[BarqUITests.PickTests test2]' passed (237.487 seconds).
+PICK == mode 3
+PICK picker: 4 files, open button: true
+PICK Files 1: 2 chosen, LOST
+    Window (Main), 0x10214d810, {{0.0, 0.0}, {402.0, 874.0}}
+      Other, 0x102144d40, {{0.0, 0.0}, {402.0, 874.0}}
+        Other, 0x1021538e0, {{0.0, 0.0}, {402.0, 874.0}}
+          Other, 0x10215f9f0, {{0.0, 0.0}, {402.0, 874.0}}
+            Other, 0x102166430, {{0.0, 0.0}, {402.0, 874.0}}
+              Button, 0x10216ba60, {{20.0, 82.0}, {50.0, 50.0}}, identifier: 'chevron.backward', label: 'Back'
+              StaticText, 0x1021753e0, {{20.0, 148.0}, {300.7, 81.3}}, label: 'What do you want to send?'
+              Button, 0x102170d00, {{20.0, 249.3}, {362.0, 277.3}}, label: 'Photos'
+                Image, 0x10213f040, {{150.7, 317.3}, {100.0, 84.0}}, identifier: 'photo.on.rectangle.angled', label: 'photo.on.rectangle.angled'
+                StaticText, 0x1021588d0, {{139.3, 423.5}, {123.3, 43.0}}, label: 'Photos'
+              Button, 0x1021618a0, {{20.0, 542.7}, {362.0, 277.3}}, label: 'Files'
+                Image, 0x102157b30, {{157.7, 617.0}, {86.7, 71.3}}, identifier: 'folder', label: 'Move'
+                StaticText, 0x10215ca00, {{160.3, 716.8}, {81.3, 43.0}}, label: 'Files'
+    Application, 0x10235c4d0, pid: 39843, label: 'Barq'
+PICK picker: 4 files, open button: true
+PICK Files 2: 3 chosen, arrived after 2.2 s
+PICK picker: 4 files, open button: true
+PICK Files 3: 1 chosen, arrived after 2.2 s
+PICK picker: 4 files, open button: true
+PICK Files 4: 2 chosen, arrived after 2.2 s
+PICK picker: 4 files, open button: true
+PICK Files 5: 3 chosen, arrived after 2.1 s
+PICK picker: 4 files, open button: true
+PICK Files 6: 1 chosen, arrived after 2.1 s
+PICK Files: 5 of 6 arrived
+/Users/runner/work/Barq/Barq/UITests/PickTests.swift:54: error: -[BarqUITests.PickTests test3] : XCTAssertEqual failed: ("1") is not equal to ("0")
+PICK Photos 1: 2 chosen, arrived after 1.6 s
+PICK Photos 2: 3 chosen, arrived after 4.1 s
+PICK Photos 3: 1 chosen, arrived after 1.3 s
+PICK Photos 4: 2 chosen, arrived after 1.4 s
+PICK Photos 5: 3 chosen, arrived after 1.6 s
+PICK Photos 6: 1 chosen, arrived after 1.0 s
+PICK Photos: 6 of 6 arrived
+Test Case '-[BarqUITests.PickTests test3]' failed (252.045 seconds).
+exit 65
+-- what the app says
+12-24 21:50:31.150 who: here
+12-24 21:50:31.663 what: gone
+12-24 21:50:32.212 screen: sendWho to sendWhat
+12-24 21:50:32.218 screen: changed to sendWhat
+12-24 21:50:32.219 what: here
+12-24 21:50:32.563 who: gone
+12-24 21:50:32.666 screen: is sendWhat
+12-24 21:50:33.616 screen: sendWhat to home
+12-24 21:50:33.629 screen: changed to home
+12-24 21:50:33.755 screen: is home
+12-24 21:50:34.002 what: gone
+12-24 21:50:35.063 screen: home to sendWhat
+12-24 21:50:35.074 screen: changed to sendWhat
+12-24 21:50:35.075 what: here
+12-24 21:50:35.149 screen: is sendWhat
+12-24 21:50:37.196 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:50:37.202 screen: is sendWhat
+12-24 21:51:00.671 pick: 2 photos chosen
+12-24 21:51:02.339 pick: 2 of 2 ready
+12-24 21:51:02.341 pick: picker still there: false
+12-24 21:51:02.437 screen: sendWhat to sendWho
+12-24 21:51:02.483 screen: changed to sendWho
+12-24 21:51:02.651 who: here
+12-24 21:51:03.003 what: gone
+12-24 21:51:03.696 screen: sendWho to sendWhat
+12-24 21:51:03.712 screen: changed to sendWhat
+12-24 21:51:03.715 what: here
+12-24 21:51:04.048 who: gone
+12-24 21:51:04.215 screen: is sendWhat
+12-24 21:51:05.196 screen: sendWhat to home
+12-24 21:51:05.226 screen: changed to home
+12-24 21:51:05.235 screen: is home
+12-24 21:51:05.599 what: gone
+12-24 21:51:06.646 screen: home to sendWhat
+12-24 21:51:06.654 screen: changed to sendWhat
+12-24 21:51:06.660 what: here
+12-24 21:51:06.762 screen: is sendWhat
+12-24 21:51:08.216 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:51:08.222 screen: is sendWhat
+12-24 21:51:23.975 pick: 3 photos chosen
+12-24 21:51:25.093 pick: 3 of 3 ready
+12-24 21:51:25.094 pick: picker still there: false
+12-24 21:51:25.159 screen: sendWhat to sendWho
+12-24 21:51:25.165 screen: changed to sendWho
+12-24 21:51:25.228 who: here
+12-24 21:51:25.545 screen: sendWho to sendWhat
+12-24 21:51:25.549 screen: changed to sendWhat
+12-24 21:51:25.896 who: gone
+12-24 21:51:26.752 screen: is sendWhat
+12-24 21:51:26.930 screen: sendWhat to home
+12-24 21:51:26.944 screen: changed to home
+12-24 21:51:27.095 screen: is home
+12-24 21:51:27.313 what: gone
+12-24 21:51:28.295 screen: home to sendWhat
+12-24 21:51:28.302 screen: changed to sendWhat
+12-24 21:51:28.303 what: here
+12-24 21:51:28.497 screen: is sendWhat
+12-24 21:51:29.719 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:51:29.807 screen: is sendWhat
+12-24 21:51:39.110 pick: 1 photos chosen
+12-24 21:51:40.054 pick: 1 of 1 ready
+12-24 21:51:40.055 pick: picker still there: true
+12-24 21:51:40.125 screen: sendWhat to sendWho
+12-24 21:51:40.136 screen: changed to sendWho
+12-24 21:51:40.256 who: here
+12-24 21:51:40.612 what: gone
+12-24 21:51:40.879 screen: sendWho to sendWhat
+12-24 21:51:40.884 screen: changed to sendWhat
+12-24 21:51:40.886 what: here
+12-24 21:51:41.379 who: gone
+12-24 21:51:41.741 screen: is sendWhat
+12-24 21:51:42.298 screen: sendWhat to home
+12-24 21:51:42.309 screen: changed to home
+12-24 21:51:42.399 screen: is home
+12-24 21:51:42.829 what: gone
+12-24 21:51:43.762 screen: home to sendWhat
+12-24 21:51:43.778 screen: changed to sendWhat
+12-24 21:51:43.780 what: here
+12-24 21:51:43.831 screen: is sendWhat
+12-24 21:51:45.169 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:51:45.337 screen: is sendWhat
+12-24 21:51:57.832 pick: 2 photos chosen
+12-24 21:51:58.729 pick: 2 of 2 ready
+12-24 21:51:58.731 pick: picker still there: false
+12-24 21:51:58.796 screen: sendWhat to sendWho
+12-24 21:51:58.811 screen: changed to sendWho
+12-24 21:51:59.021 who: here
+12-24 21:51:59.380 what: gone
+12-24 21:51:59.596 screen: sendWho to sendWhat
+12-24 21:51:59.610 screen: changed to sendWhat
+12-24 21:51:59.613 what: here
+12-24 21:52:00.115 who: gone
+12-24 21:52:00.556 screen: is sendWhat
+12-24 21:52:00.947 screen: sendWhat to home
+12-24 21:52:00.961 screen: changed to home
+12-24 21:52:01.140 screen: is home
+12-24 21:52:01.330 what: gone
+12-24 21:52:02.362 screen: home to sendWhat
+12-24 21:52:02.371 screen: changed to sendWhat
+12-24 21:52:02.372 what: here
+12-24 21:52:02.467 screen: is sendWhat
+12-24 21:52:03.812 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:52:03.887 screen: is sendWhat
+12-24 21:52:16.419 pick: 3 photos chosen
+12-24 21:52:17.687 pick: 3 of 3 ready
+12-24 21:52:17.688 pick: picker still there: false
+12-24 21:52:17.837 screen: sendWhat to sendWho
+12-24 21:52:17.842 screen: changed to sendWho
+12-24 21:52:17.870 who: here
+12-24 21:52:18.246 what: gone
+12-24 21:52:18.945 screen: sendWho to sendWhat
+12-24 21:52:18.954 screen: changed to sendWhat
+12-24 21:52:18.955 what: here
+12-24 21:52:19.313 who: gone
+12-24 21:52:19.434 screen: is sendWhat
+12-24 21:52:20.381 screen: sendWhat to home
+12-24 21:52:20.391 screen: changed to home
+12-24 21:52:20.480 screen: is home
+12-24 21:52:20.764 what: gone
+12-24 21:52:21.863 screen: home to sendWhat
+12-24 21:52:21.875 screen: changed to sendWhat
+12-24 21:52:21.877 what: here
+12-24 21:52:21.931 screen: is sendWhat
+12-24 21:52:23.272 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:52:23.430 screen: is sendWhat
+12-24 21:52:33.492 pick: 1 photos chosen
+12-24 21:52:34.252 pick: 1 of 1 ready
+12-24 21:52:34.256 pick: picker still there: true
+12-24 21:52:34.325 screen: sendWhat to sendWho
+12-24 21:52:34.351 screen: changed to sendWho
+12-24 21:52:34.594 who: here
+12-24 21:52:35.107 what: gone
+12-24 21:52:35.329 screen: sendWho to sendWhat
+12-24 21:52:35.336 screen: changed to sendWhat
+12-24 21:52:35.337 what: here
+12-24 21:52:35.846 who: gone
+12-24 21:52:36.228 screen: is sendWhat
+12-24 21:52:36.782 screen: sendWhat to home
+12-24 21:52:36.800 screen: changed to home
+12-24 21:52:36.849 screen: is home
+12-24 21:52:37.314 what: gone
+12-24 21:52:38.387 screen: is home
+12-24 21:52:46.772 phase: active
+12-24 21:52:48.248 screen: home to sendWhat
+12-24 21:52:48.357 screen: changed to sendWhat
+12-24 21:52:48.360 what: here
+12-24 21:52:49.630 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:52:49.919 screen: is sendWhat
+12-24 21:53:08.751 pick: 2 files chosen
+12-24 21:53:08.911 pick: 2 of 2 ready
+12-24 21:53:08.913 pick: picker still there: false
+12-24 21:53:08.915 screen: sendWhat to sendWho
+12-24 21:53:10.533 screen: is sendWho
+12-24 21:53:14.817 screen: sendWho to home
+12-24 21:53:15.037 screen: changed to sendWho
+12-24 21:53:15.039 who: here
+12-24 21:53:15.049 screen: changed to home
+12-24 21:53:15.051 what: gone
+12-24 21:53:15.580 who: gone
+12-24 21:53:16.296 screen: home to sendWhat
+12-24 21:53:16.308 screen: changed to sendWhat
+12-24 21:53:16.310 what: here
+12-24 21:53:16.587 screen: is sendWhat
+12-24 21:53:17.813 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:53:17.827 screen: is sendWhat
+12-24 21:53:31.537 pick: 3 files chosen
+12-24 21:53:31.646 pick: 3 of 3 ready
+12-24 21:53:31.650 pick: picker still there: false
+12-24 21:53:31.655 screen: sendWhat to sendWho
+12-24 21:53:31.693 screen: changed to sendWho
+12-24 21:53:31.838 who: here
+12-24 21:53:32.146 screen: sendWho to sendWhat
+12-24 21:53:32.149 screen: changed to sendWhat
+12-24 21:53:32.613 who: gone
+12-24 21:53:33.441 screen: is sendWhat
+12-24 21:53:33.567 screen: sendWhat to home
+12-24 21:53:33.591 screen: changed to home
+12-24 21:53:33.664 screen: is home
+12-24 21:53:33.948 what: gone
+12-24 21:53:35.046 screen: home to sendWhat
+12-24 21:53:35.057 screen: changed to sendWhat
+12-24 21:53:35.058 what: here
+12-24 21:53:35.115 screen: is sendWhat
+12-24 21:53:36.497 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:53:36.569 screen: is sendWhat
+12-24 21:53:49.059 pick: 1 files chosen
+12-24 21:53:49.152 pick: 1 of 1 ready
+12-24 21:53:49.158 pick: picker still there: false
+12-24 21:53:49.163 screen: sendWhat to sendWho
+12-24 21:53:49.182 screen: changed to sendWho
+12-24 21:53:49.261 who: here
+12-24 21:53:49.795 what: gone
+12-24 21:53:49.996 screen: sendWho to sendWhat
+12-24 21:53:50.019 screen: changed to sendWhat
+12-24 21:53:50.022 what: here
+12-24 21:53:50.646 who: gone
+12-24 21:53:50.864 screen: is sendWhat
+12-24 21:53:51.491 screen: sendWhat to home
+12-24 21:53:51.512 screen: changed to home
+12-24 21:53:51.564 screen: is home
+12-24 21:53:52.014 what: gone
+12-24 21:53:52.980 screen: home to sendWhat
+12-24 21:53:53.001 screen: changed to sendWhat
+12-24 21:53:53.004 what: here
+12-24 21:53:53.066 screen: is sendWhat
+12-24 21:53:54.449 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:53:54.525 screen: is sendWhat
+12-24 21:54:08.078 pick: 2 files chosen
+12-24 21:54:08.189 pick: 2 of 2 ready
+12-24 21:54:08.191 pick: picker still there: false
+12-24 21:54:08.197 screen: sendWhat to sendWho
+12-24 21:54:08.229 screen: changed to sendWho
+12-24 21:54:08.275 who: here
+12-24 21:54:08.812 what: gone
+12-24 21:54:09.346 screen: sendWho to sendWhat
+12-24 21:54:09.362 screen: changed to sendWhat
+12-24 21:54:09.367 what: here
+12-24 21:54:09.808 screen: is sendWhat
+12-24 21:54:09.879 who: gone
+12-24 21:54:10.832 screen: sendWhat to home
+12-24 21:54:10.851 screen: changed to home
+12-24 21:54:10.896 screen: is home
+12-24 21:54:11.212 what: gone
+12-24 21:54:12.363 screen: home to sendWhat
+12-24 21:54:12.378 screen: changed to sendWhat
+12-24 21:54:12.380 what: here
+12-24 21:54:12.384 screen: is sendWhat
+12-24 21:54:13.918 screen: is sendWhat
+12-24 21:54:14.013 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:54:26.493 pick: 3 files chosen
+12-24 21:54:26.602 pick: 3 of 3 ready
+12-24 21:54:26.607 pick: picker still there: false
+12-24 21:54:26.614 screen: sendWhat to sendWho
+12-24 21:54:26.641 screen: changed to sendWho
+12-24 21:54:26.685 who: here
+12-24 21:54:27.062 what: gone
+12-24 21:54:27.365 screen: sendWho to sendWhat
+12-24 21:54:27.377 screen: changed to sendWhat
+12-24 21:54:27.378 what: here
+12-24 21:54:27.729 who: gone
+12-24 21:54:28.200 screen: is sendWhat
+12-24 21:54:28.836 screen: sendWhat to home
+12-24 21:54:28.852 screen: changed to home
+12-24 21:54:28.895 screen: is home
+12-24 21:54:29.212 what: gone
+12-24 21:54:30.262 screen: home to sendWhat
+12-24 21:54:30.272 screen: changed to sendWhat
+12-24 21:54:30.273 what: here
+12-24 21:54:30.378 screen: is sendWhat
+12-24 21:54:31.718 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:54:31.806 screen: is sendWhat
+12-24 21:54:43.093 pick: 1 files chosen
+12-24 21:54:43.174 pick: 1 of 1 ready
+12-24 21:54:43.177 pick: picker still there: false
+12-24 21:54:43.181 screen: sendWhat to sendWho
+12-24 21:54:43.204 screen: changed to sendWho
+12-24 21:54:43.262 who: here
+12-24 21:54:43.781 what: gone
+12-24 21:54:44.179 screen: sendWho to sendWhat
+12-24 21:54:44.185 screen: changed to sendWhat
+12-24 21:54:44.187 what: here
+12-24 21:54:44.531 who: gone
+12-24 21:54:44.784 screen: is sendWhat
+12-24 21:54:45.564 screen: sendWhat to home
+12-24 21:54:45.578 screen: changed to home
+12-24 21:54:45.695 screen: is home
+12-24 21:54:45.945 what: gone
+12-24 21:54:47.029 screen: home to sendWhat
+12-24 21:54:47.039 screen: changed to sendWhat
+12-24 21:54:47.040 what: here
+12-24 21:54:47.083 screen: is sendWhat
+12-24 21:54:48.557 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:54:48.576 screen: is sendWhat
+12-24 21:55:06.724 pick: 2 photos chosen
+12-24 21:55:07.897 pick: 2 of 2 ready
+12-24 21:55:07.899 pick: picker still there: false
+12-24 21:55:07.906 screen: sendWhat to sendWho
+12-24 21:55:07.943 screen: changed to sendWho
+12-24 21:55:07.981 who: here
+12-24 21:55:08.541 what: gone
+12-24 21:55:08.709 screen: sendWho to sendWhat
+12-24 21:55:08.732 screen: changed to sendWhat
+12-24 21:55:08.733 what: here
+12-24 21:55:09.246 who: gone
+12-24 21:55:09.599 screen: is sendWhat
+12-24 21:55:10.082 screen: sendWhat to home
+12-24 21:55:10.091 screen: changed to home
+12-24 21:55:10.291 screen: is home
+12-24 21:55:10.463 what: gone
+12-24 21:55:11.645 screen: is home
+12-24 21:55:11.712 screen: home to sendWhat
+12-24 21:55:11.719 screen: changed to sendWhat
+12-24 21:55:11.721 what: here
+12-24 21:55:13.187 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:55:13.238 screen: is sendWhat
+12-24 21:55:27.191 pick: 3 photos chosen
+12-24 21:55:29.003 pick: 3 of 3 ready
+12-24 21:55:29.005 pick: picker still there: false
+12-24 21:55:29.006 screen: sendWhat to sendWho
+12-24 21:55:29.019 screen: changed to sendWho
+12-24 21:55:29.187 who: here
+12-24 21:55:30.413 what: gone
+12-24 21:55:30.754 screen: is sendWho
+12-24 21:55:32.647 screen: sendWho to sendWhat
+12-24 21:55:32.665 screen: changed to sendWhat
+12-24 21:55:32.668 what: here
+12-24 21:55:33.164 who: gone
+12-24 21:55:34.402 screen: is sendWhat
+12-24 21:55:35.297 screen: sendWhat to home
+12-24 21:55:35.309 screen: changed to home
+12-24 21:55:35.664 what: gone
+12-24 21:55:36.917 screen: is home
+12-24 21:55:37.129 screen: home to sendWhat
+12-24 21:55:37.146 screen: changed to sendWhat
+12-24 21:55:37.155 what: here
+12-24 21:55:39.047 screen: is sendWhat
+12-24 21:55:39.751 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:55:50.062 pick: 1 photos chosen
+12-24 21:55:51.285 pick: 1 of 1 ready
+12-24 21:55:51.286 pick: picker still there: false
+12-24 21:55:51.287 screen: sendWhat to sendWho
+12-24 21:55:51.303 screen: changed to sendWho
+12-24 21:55:51.583 who: here
+12-24 21:55:51.931 what: gone
+12-24 21:55:52.079 screen: sendWho to sendWhat
+12-24 21:55:52.092 screen: changed to sendWhat
+12-24 21:55:52.098 what: here
+12-24 21:55:52.446 who: gone
+12-24 21:55:52.799 screen: is sendWhat
+12-24 21:55:53.622 screen: is sendWhat
+12-24 21:55:53.699 screen: sendWhat to home
+12-24 21:55:53.712 screen: changed to home
+12-24 21:55:54.078 what: gone
+12-24 21:55:55.242 screen: is home
+12-24 21:55:55.912 screen: home to sendWhat
+12-24 21:55:55.924 screen: changed to sendWhat
+12-24 21:55:55.925 what: here
+12-24 21:55:57.438 screen: is sendWhat
+12-24 21:55:57.479 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:56:09.391 pick: 2 photos chosen
+12-24 21:56:10.443 pick: 2 of 2 ready
+12-24 21:56:10.447 pick: picker still there: true
+12-24 21:56:10.483 screen: sendWhat to sendWho
+12-24 21:56:10.512 screen: changed to sendWho
+12-24 21:56:10.721 who: here
+12-24 21:56:11.246 what: gone
+12-24 21:56:11.363 screen: sendWho to sendWhat
+12-24 21:56:11.380 screen: changed to sendWhat
+12-24 21:56:11.383 what: here
+12-24 21:56:11.896 who: gone
+12-24 21:56:12.251 screen: is sendWhat
+12-24 21:56:12.783 screen: sendWhat to home
+12-24 21:56:12.798 screen: changed to home
+12-24 21:56:12.985 screen: is home
+12-24 21:56:13.162 what: gone
+12-24 21:56:14.145 screen: home to sendWhat
+12-24 21:56:14.152 screen: changed to sendWhat
+12-24 21:56:14.153 what: here
+12-24 21:56:14.313 screen: is sendWhat
+12-24 21:56:15.589 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:56:15.662 screen: is sendWhat
+12-24 21:56:29.034 pick: 3 photos chosen
+12-24 21:56:30.127 pick: 3 of 3 ready
+12-24 21:56:30.128 pick: picker still there: false
+12-24 21:56:30.130 screen: sendWhat to sendWho
+12-24 21:56:30.142 screen: changed to sendWho
+12-24 21:56:30.175 who: here
+12-24 21:56:30.714 what: gone
+12-24 21:56:30.979 screen: sendWho to sendWhat
+12-24 21:56:30.987 screen: changed to sendWhat
+12-24 21:56:30.989 what: here
+12-24 21:56:31.496 who: gone
+12-24 21:56:31.712 screen: is sendWhat
+12-24 21:56:32.380 screen: sendWhat to home
+12-24 21:56:32.388 screen: changed to home
+12-24 21:56:32.529 screen: is home
+12-24 21:56:32.762 what: gone
+12-24 21:56:33.923 screen: is home
+12-24 21:56:34.697 screen: home to sendWhat
+12-24 21:56:34.706 screen: changed to sendWhat
+12-24 21:56:34.708 what: here
+12-24 21:56:36.139 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-24 21:56:36.214 screen: is sendWhat
+12-24 21:56:45.463 pick: 1 photos chosen
+12-24 21:56:46.400 pick: 1 of 1 ready
+12-24 21:56:46.401 pick: picker still there: false
+12-24 21:56:46.402 screen: sendWhat to sendWho
+12-24 21:56:46.411 screen: changed to sendWho
+12-24 21:56:46.467 who: here
+12-24 21:56:46.815 what: gone
+12-24 21:56:47.479 screen: sendWho to sendWhat
+12-24 21:56:47.485 screen: changed to sendWhat
+12-24 21:56:47.487 what: here
+12-24 21:56:47.830 who: gone
+12-24 21:56:48.028 screen: is sendWhat
+12-24 21:56:48.898 screen: sendWhat to home
+12-24 21:56:48.910 screen: changed to home
+12-24 21:56:49.002 screen: is home
+12-24 21:56:49.280 what: gone
+12-24 21:56:50.428 screen: is home

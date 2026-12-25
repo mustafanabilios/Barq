@@ -1,141 +1,159 @@
 IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
-made 60 photos, two videos and a Live Photo in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.W010IdsQvp/a
-made 40 photos in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.W010IdsQvp/b
-[0:22] 104 files made
-[1:47] a phone is ready
+made 60 photos, two videos and a Live Photo in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.5zMBFT24Ie/a
+made 40 photos in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.5zMBFT24Ie/b
+[0:26] 104 files made
+[2:34] a phone is ready
 kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 
-[4:18] a phone is ready
+[8:29] a phone is ready
 kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 
-[4:54] 60 photos and videos are in the library
-[4:57] simctl terminate 30C6870E-AA68-44A7-B12E-03E531DF4DD1: 3
-[9:00] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 142
-[12:43] == 1. everything, and the receiver leaves for a moment
-[13:33] move 1 takes long, looking inside the receiver
-[14:07] looked inside
-[15:33] after 0 photos the receiver opens another app
-sockets of 9080 taken away: yes
-[16:04] == 2. the same again
-[17:16] waited too long for:  move 2 (OK|FAILED|nothing)
-[17:16] == 3. 40 new photos, and the sender's app is closed half way
-[19:20] closed after 0 of them
-[19:21] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
-[19:24] == 4. started again
+[9:55] 60 photos and videos are in the library
+[9:56] simctl terminate 30C6870E-AA68-44A7-B12E-03E531DF4DD1: 3
+[10:01]    0.94 the photo library was busy for 0 s
+[10:02] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
+[10:04] == 1. everything, and the receiver leaves for a moment
+[10:50] after 69 photos the receiver opens another app
+sockets of 9646 taken away: yes
+[12:37] == 2. the same again
+[12:41] == 3. 40 new photos, and the sender's app is closed half way
+[16:02] closed after 7 of them
+[16:09] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
+[16:13] == 4. started again
 == sender
   -0.00 opened, access to photos 3, to add 3
-   1.17 ready: 67 photos and 2 videos, access all
-   5.19 library listed, 69 items
-   5.19 move 1 starts, 69 in the library
- 155.99 move 1 FAILED Optional(Barq.ActiveTransfer.Phase.transferring) 150.1 s, 24 moved, 0 left, 21 MB, 2 MB/s
- 155.99 connection log:
-12-25 15:39:20.226 screen: home
-12-25 15:39:25.374 screen: sendWho
-12-25 15:39:25.564 look: 998B since 12699 in 1 answers
-12-25 15:39:25.627 move: 69 photos, about 250 MB
-12-25 15:39:25.873 send: connected after 0.1 s
-12-25 15:39:25.940 send: the other phone answered
-12-25 15:39:26.729 send: connected after 0.1 s
-12-25 15:39:26.841 send: the other phone answered
-12-25 15:39:27.630 send: connected after 0.5 s
-12-25 15:39:27.653 send: the other phone answered
- 205.75 library listed, 69 items
- 205.75 move 2 starts, 69 in the library
-   0.00 opened, access to photos 3, to add 3
-   0.28 ready: 107 photos and 2 videos, access all
-   2.59 library listed, 109 items
-   2.59 move 3 starts, 109 in the library
-   0.00 opened, access to photos 3, to add 3
-   0.23 ready: 107 photos and 2 videos, access all
-   1.97 library listed, 109 items
-   1.97 move 4 starts, 109 in the library
-  66.71 move 4 OK 64.5 s, 109 moved, 0 left, 98 MB, 2 MB/s
+   0.54 ready: 67 photos and 2 videos, access all
+   1.96 library listed, 69 items
+   1.96 move 1 starts, 69 in the library
+   7.73 the screen says Saving, advice about Wi-Fi: false
+  30.03 photos are moving again
+  35.75 move 1 OK 33.5 s, 69 moved, 0 left, 64 MB, 2 MB/s
+ 154.73 library listed, 69 items
+ 154.73 move 2 starts, 69 in the library
+ 155.28 move 2 nothing new
+  -0.00 opened, access to photos 3, to add 3
+   0.38 ready: 107 photos and 2 videos, access all
+ 140.35 library listed, 109 items
+ 140.36 move 3 starts, 109 in the library
+  -0.00 opened, access to photos 3, to add 3
+   0.29 ready: 107 photos and 2 videos, access all
+   2.02 library listed, 109 items
+   2.03 move 4 starts, 109 in the library
+   5.61 move 4 OK 3.5 s, 33 moved, 0 left, 27 MB, 10 MB/s
 
 == receiver
    0.00 opened, access to photos 3, to add 3
-   0.87 library listed, 7 items
-   0.87 ready, visible: true, denied: false
- 466.98 asked for a move of 69
- 466.98 the question is on the screen
- 616.79 failed failed("The other phone stopped the transfer.")
- 616.79 connection log:
-12-25 15:31:39.202 screen: home
-12-25 15:31:39.413 screen: receive
-12-25 15:31:39.448 listen: ready on 47810
-12-25 15:39:25.939 receive: asked, a move of 69 photos, step 0
-12-25 15:39:26.010 receive: the question is on the screen
-12-25 15:39:26.961 photos: saving 1
-12-25 15:39:26.962 photos: library is listening after 0.0 s
-12-25 15:41:55.782 failed: remoteCancelled
- 617.22 library listed, 7 items
- 652.22 opened again
- 667.10 asked for a move of 69
- 667.11 the question is on the screen
- 754.83 asked for a move of 109
- 754.83 the question is on the screen
- 867.27 asked for a move of 109
- 867.28 the question is on the screen
- 931.60 done 109
- 931.60 connection log:
-.829 photos: not saved after 0.0 s, PHPhotosErrorDomain -1
-12-25 15:47:01.833 photos: saving 11
-12-25 15:47:01.834 photos: library is listening after 0.0 s
-12-25 15:47:02.460 photos: saved 11 in 0.6 s
-12-25 15:47:02.466 photos: saving 11
-12-25 15:47:02.467 photos: library is listening after 0.0 s
-12-25 15:47:03.187 photos: saved 11 in 0.7 s
-12-25 15:47:03.190 photos: saving 1
-12-25 15:47:03.191 photos: library is listening after 0.0 s
-12-25 15:47:03.471 photos: saved 1 in 0.3 s
-12-25 15:47:03.473 photos: saving 1
-12-25 15:47:03.473 photos: library is listening after 0.0 s
-12-25 15:47:03.540 photos: saved 1 in 0.1 s
-12-25 15:47:03.542 photos: saving 11
-12-25 15:47:03.542 photos: library is listening after 0.0 s
-12-25 15:47:04.093 photos: saved 11 in 0.6 s
-12-25 15:47:04.099 photos: saving 11
-12-25 15:47:04.101 photos: library is listening after 0.0 s
-12-25 15:47:04.756 photos: saved 11 in 0.7 s
-12-25 15:47:04.760 photos: saving 1
-12-25 15:47:04.762 photos: library is listening after 0.0 s
-12-25 15:47:04.903 photos: saved 1 in 0.1 s
-12-25 15:47:04.905 photos: saving 1
-12-25 15:47:04.907 photos: library is listening after 0.0 s
-12-25 15:47:04.958 photos: saved 1 in 0.1 s
-12-25 15:47:04.960 photos: saving 11
-12-25 15:47:04.961 photos: library is listening after 0.0 s
-12-25 15:47:05.551 photos: saved 11 in 0.6 s
-12-25 15:47:05.558 photos: saving 11
-12-25 15:47:05.561 photos: library is listening after 0.0 s
-12-25 15:47:06.627 photos: saved 11 in 1.1 s
-12-25 15:47:06.633 photos: saving 1
-12-25 15:47:06.635 photos: library is listening after 0.0 s
-12-25 15:47:07.035 photos: saved 1 in 0.4 s
-12-25 15:47:07.037 photos: saving 1
-12-25 15:47:07.038 photos: library is listening after 0.0 s
-12-25 15:47:07.101 photos: saved 1 in 0.1 s
-12-25 15:47:07.103 photos: saving 11
-12-25 15:47:07.103 photos: library is listening after 0.0 s
-12-25 15:47:08.399 photos: saved 11 in 1.3 s
-12-25 15:47:08.408 photos: saving 11
-12-25 15:47:08.436 photos: library is listening after 0.0 s
-12-25 15:47:09.278 photos: saved 11 in 0.9 s
-12-25 15:47:09.287 photos: saving 1
-12-25 15:47:09.288 photos: library is listening after 0.0 s
-12-25 15:47:09.675 photos: saved 1 in 0.4 s
-12-25 15:47:09.677 photos: saving 1
-12-25 15:47:09.678 photos: library is listening after 0.0 s
-12-25 15:47:09.775 photos: saved 1 in 0.1 s
-12-25 15:47:09.786 photos: saving 11
-12-25 15:47:09.788 photos: library is listening after 0.0 s
-12-25 15:47:10.534 photos: saved 11 in 0.7 s
-12-25 15:47:10.554 done: received, 1.5 MB/s
- 932.78 library listed, 116 items
+   0.94 the photo library was busy for 0 s
+   1.31 library listed, 7 items
+   1.31 ready, visible: true, denied: false
+   6.96 asked for a move of 69
+   6.96 the question is on the screen
+  12.00 the screen says Saving, advice about Wi-Fi: false
+  34.59 photos are moving again
+  40.20 done 69
+  40.21 connection log:
+12-25 16:59:31.641 screen: home
+12-25 16:59:31.923 screen: receive
+12-25 16:59:31.943 listen: ready on 47810
+12-25 16:59:38.310 receive: asked, a move of 69 photos, step 0
+12-25 16:59:38.345 receive: the question is on the screen
+12-25 16:59:39.003 photos: saving 1
+12-25 17:00:04.037 photos: library is listening after 25.0 s
+12-25 17:00:04.222 photos: saved 1 in 25.2 s
+12-25 17:00:04.235 photos: saving 1
+12-25 17:00:04.236 photos: library is listening after 0.0 s
+12-25 17:00:04.340 photos: saved 1 in 0.1 s
+12-25 17:00:04.379 photos: saving 11
+12-25 17:00:04.380 photos: library is listening after 0.0 s
+12-25 17:00:05.651 photos: saved 11 in 1.3 s
+12-25 17:00:05.674 photos: saving 11
+12-25 17:00:05.675 photos: library is listening after 0.0 s
+12-25 17:00:06.910 photos: saved 11 in 1.2 s
+12-25 17:00:06.932 photos: saving 1
+12-25 17:00:06.938 photos: library is listening after 0.0 s
+12-25 17:00:07.123 photos: saved 1 in 0.2 s
+12-25 17:00:07.126 photos: saving 1
+12-25 17:00:07.127 photos: library is listening after 0.0 s
+12-25 17:00:07.196 photos: saved 1 in 0.1 s
+12-25 17:00:07.209 photos: saving 11
+12-25 17:00:07.210 photos: library is listening after 0.0 s
+12-25 17:00:08.923 photos: saved 11 in 1.7 s
+12-25 17:00:08.927 photos: saving 11
+12-25 17:00:08.933 photos: library is listening after 0.0 s
+12-25 17:00:09.773 photos: saved 11 in 0.8 s
+12-25 17:00:09.787 photos: saving 1
+12-25 17:00:09.789 photos: library is listening after 0.0 s
+12-25 17:00:09.935 photos: saved 1 in 0.1 s
+12-25 17:00:09.936 photos: saving 1
+12-25 17:00:09.937 photos: library is listening after 0.0 s
+12-25 17:00:10.103 photos: saved 1 in 0.2 s
+12-25 17:00:10.120 photos: saving 11
+12-25 17:00:10.121 photos: library is listening after 0.0 s
+12-25 17:00:10.857 photos: saved 11 in 0.7 s
+12-25 17:00:10.865 photos: saving 8
+12-25 17:00:10.866 photos: library is listening after 0.0 s
+12-25 17:00:11.535 photos: saved 8 in 0.7 s
+12-25 17:00:11.545 done: received, 2.0 MB/s
+  41.03 library listed, 76 items
+  91.12 opened again
+ 358.02 asked for a move of 40
+ 358.02 the question is on the screen
+ 375.40 asked for a move of 33
+ 375.41 the question is on the screen
+ 378.57 done 33
+ 378.57 connection log:
+0 listen: failed, POSIXErrorCode(rawValue: 48): Address already in use
+12-25 17:01:02.472 listen: ready on 47810
+12-25 17:05:29.356 receive: asked, a move of 40 photos, step 0
+12-25 17:05:29.403 receive: the question is on the screen
+12-25 17:05:30.105 photos: saving 1
+12-25 17:05:30.129 photos: library is listening after 0.0 s
+12-25 17:05:30.959 photos: saved 1 in 0.9 s
+12-25 17:05:30.969 photos: saving 1
+12-25 17:05:30.993 photos: library is listening after 0.0 s
+12-25 17:05:31.155 photos: saved 1 in 0.2 s
+12-25 17:05:31.167 photos: saving 1
+12-25 17:05:31.168 photos: library is listening after 0.0 s
+12-25 17:05:31.787 photos: saved 1 in 0.6 s
+12-25 17:05:31.791 photos: saving 1
+12-25 17:05:31.801 photos: library is listening after 0.0 s
+12-25 17:05:32.001 photos: saved 1 in 0.2 s
+12-25 17:05:32.057 photos: saving 1
+12-25 17:05:32.059 photos: library is listening after 0.0 s
+12-25 17:05:32.183 photos: saved 1 in 0.1 s
+12-25 17:05:32.227 photos: saving 1
+12-25 17:05:32.235 photos: library is listening after 0.0 s
+12-25 17:05:32.670 photos: saved 1 in 0.4 s
+12-25 17:05:32.685 photos: saving 1
+12-25 17:05:32.687 photos: library is listening after 0.0 s
+12-25 17:05:32.814 photos: saved 1 in 0.1 s
+12-25 17:05:32.818 photos: saving 1
+12-25 17:05:32.820 photos: library is listening after 0.0 s
+12-25 17:05:33.110 photos: saved 1 in 0.3 s
+12-25 17:05:33.112 photos: saving 1
+12-25 17:05:33.113 photos: library is listening after 0.0 s
+12-25 17:05:33.291 photos: saved 1 in 0.2 s
+12-25 17:05:46.744 receive: asked, a move of 33 photos, step 0
+12-25 17:05:46.763 receive: the question is on the screen
+12-25 17:05:47.445 photos: saving 4
+12-25 17:05:47.457 photos: library is listening after 0.0 s
+12-25 17:05:48.146 photos: saved 4 in 0.7 s
+12-25 17:05:48.149 photos: saving 1
+12-25 17:05:48.150 photos: library is listening after 0.0 s
+12-25 17:05:48.222 photos: saved 1 in 0.1 s
+12-25 17:05:48.224 photos: saving 6
+12-25 17:05:48.225 photos: library is listening after 0.0 s
+12-25 17:05:48.606 photos: saved 6 in 0.4 s
+12-25 17:05:48.666 photos: saving 11
+12-25 17:05:48.668 photos: library is listening after 0.0 s
+12-25 17:05:49.353 photos: saved 11 in 0.7 s
+12-25 17:05:49.359 photos: saving 1
+12-25 17:05:49.360 photos: library is listening after 0.0 s
+12-25 17:05:49.438 photos: saved 1 in 0.1 s
+12-25 17:05:49.441 photos: saving 8
+12-25 17:05:49.445 photos: library is listening after 0.0 s
+12-25 17:05:49.939 photos: saved 8 in 0.5 s
+12-25 17:05:49.950 done: received, 9.8 MB/s
+ 379.85 library listed, 116 items
 
-first move: 69 photos and videos on the sender (1 live, 3 with a heart), 69 missing or different, 0 too many
-  missing 1 1255122560 - - - 1:IMG_0002.JPG:de54fee9832f
-  missing 1 1299975445 - - 38.037,-122.803 1:IMG_0001.JPG:a7f1d7c31aa8
-  missing 1 1344451931 - - 65.683,-17.549 1:IMG_0003.JPG:85f9341bffbf
-  missing 1 1344461389 - - 64.753,-14.539 1:IMG_0004.JPG:5864d328a5b0
-  missing 1 1344462930 - - 63.531,-19.511 1:IMG_0005.JPG:02361b650636
-  missing 1 1452345678 - - - 1:IMG_0001.JPG:edfd63ad421b
+first move: 69 photos and videos on the sender (1 live, 3 with a heart), 0 missing or different, 0 too many
 in the end: 109 photos and videos on the sender (1 live, 3 with a heart), 0 missing or different, 0 too many
-MOVE FAILED
+MOVE PASSED

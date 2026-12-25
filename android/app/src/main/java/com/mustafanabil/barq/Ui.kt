@@ -105,6 +105,8 @@ object Icons {
     val Place = icon("M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7zM12,11.5c-1.38,0 -2.5,-1.12 -2.5,-2.5s1.12,-2.5 2.5,-2.5 2.5,1.12 2.5,2.5 -1.12,2.5 -2.5,2.5z")
     val Stack = icon("M3,6L1,6v14c0,1.1 0.9,2 2,2h14v-2L3,20L3,6zM21,2L7,2c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2L23,4c0,-1.1 -0.9,-2 -2,-2zM8.5,14l2.8,-3.6 2,2.4 2.9,-3.8L20,14z")
     val Video = icon("M17,10.5V7c0,-0.6 -0.4,-1 -1,-1H4c-0.6,0 -1,0.4 -1,1v10c0,0.6 0.4,1 1,1h12c0.6,0 1,-0.4 1,-1v-3.5l4,4v-11l-4,4z")
+    val Again = icon("M17.65,6.35C16.2,4.9 14.21,4 12,4c-4.42,0 -7.99,3.58 -7.99,8s3.57,8 7.99,8c3.73,0 6.84,-2.55 7.73,-6h-2.08c-0.82,2.33 -3.04,4 -5.65,4 -3.31,0 -6,-2.69 -6,-6s2.69,-6 6,-6c1.66,0 3.14,0.69 4.22,1.78L13,11h7V4l-2.35,2.35z")
+    val Star = icon("M12,1.5c1.1,6 4.5,9.4 10.5,10.5 -6,1.1 -9.4,4.5 -10.5,10.5 -1.1,-6 -4.5,-9.4 -10.5,-10.5C7.5,10.9 10.9,7.5 12,1.5z")
     val Plug = icon("M16,7V3h-2v4h-4V3H8v4C6.9,7 6,7.9 6,9v5.5L9.5,18v3h5v-3l3.5,-3.5V9c0,-1.1 -0.9,-2 -2,-2z")
     val On = icon("M12,2C6.5,2 2,6.5 2,12s4.5,10 10,10 10,-4.5 10,-10S17.5,2 12,2zM10,17l-5,-5 1.9,-1.9 3.1,3.1 7.1,-7.1L19,8l-9,9z")
     val Off = icon("M12,2C6.5,2 2,6.5 2,12s4.5,10 10,10 10,-4.5 10,-10S17.5,2 12,2zM12,19.6c-4.2,0 -7.6,-3.4 -7.6,-7.6S7.8,4.4 12,4.4s7.6,3.4 7.6,7.6 -3.4,7.6 -7.6,7.6z")
@@ -216,12 +218,15 @@ fun Page(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-fun BarqScreens(model: BarqModel, dark: Boolean, actions: Actions, startWithTips: Boolean = false) {
+fun BarqScreens(model: BarqModel, dark: Boolean, actions: Actions, startWithTips: Boolean = false, news: Boolean = false, newsSeen: () -> Unit = {}) {
     CompositionLocalProvider(LocalColors provides if (dark) DarkColors else LightColors) {
         val transfer = model.transfer
         var tips by rememberSaveable { mutableStateOf(startWithTips) }
         if (transfer != null) {
             if (transfer.move != null) MovePage(transfer, transfer.move, model, actions) else TransferPage(transfer, model, actions)
+        } else if (news) {
+            BackHandler(onBack = newsSeen)
+            NewsPage(newsSeen)
         } else if (model.showLibrary && model.screen is Screen.Linked) {
             BackHandler { model.showLibrary = false }
             LibraryPage(model, actions)
@@ -301,6 +306,36 @@ private fun Head(@StringRes title: Int, close: () -> Unit) {
         val label = stringResource(R.string.close)
         Box(Modifier.size(50.dp).clip(CircleShape).background(c.card).clickable(role = Role.Button, onClick = close).semantics { contentDescription = label }, Alignment.Center) {
             Icon(Icons.Close, null, Modifier.size(24.dp), tint = c.ink)
+        }
+    }
+}
+
+/** The version [NewsPage] is about. Rewritten for each version; scripts/strings.py compares it with the app's. */
+const val NEWS_VERSION = "1.3"
+
+/** What changed, once after every update. */
+@Composable
+private fun NewsPage(close: () -> Unit) = Page {
+    val c = LocalColors.current
+    Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(22.dp), Alignment.CenterHorizontally) {
+        Box(Modifier.padding(top = 14.dp).size(96.dp).background(c.ink, CircleShape), Alignment.Center) { Icon(Icons.Bolt, null, Modifier.size(50.dp), tint = c.page) }
+        Words(stringResource(R.string.whats_new), 40.sp, FontWeight.Black)
+        Words("Barq $NEWS_VERSION", 18.sp, FontWeight.SemiBold, c.muted)
+        NewsRow(Icons.Stack, R.string.news_1, R.string.news_1_text)
+        NewsRow(Icons.Again, R.string.news_2, R.string.news_2_text)
+        NewsRow(Icons.Star, R.string.news_3, R.string.news_3_text)
+    }
+    BigButton(R.string.lets_go, onClick = close)
+}
+
+@Composable
+private fun NewsRow(icon: ImageVector, @StringRes title: Int, @StringRes text: Int) {
+    val c = LocalColors.current
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp), Alignment.Top) {
+        Box(Modifier.size(50.dp).background(c.ink, CircleShape), Alignment.Center) { Icon(icon, null, Modifier.size(26.dp), tint = c.page) }
+        Column(Modifier.weight(1f), Arrangement.spacedBy(3.dp)) {
+            Text(stringResource(title), color = c.ink, fontSize = 20.sp, fontWeight = FontWeight.Bold, lineHeight = 26.sp)
+            Text(stringResource(text), color = c.muted, fontSize = 17.sp, fontWeight = FontWeight.Medium, lineHeight = 23.sp)
         }
     }
 }

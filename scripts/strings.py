@@ -42,4 +42,19 @@ news = re.search(r'static let version = "([^"]+)"', (root / "Barq/UI/WhatsNewVie
 if version != news:
     print(f"The What's New sheet is about {news}, but this is {version}: rewrite it")
     bad += 1
+android = re.search(r'NEWS_VERSION = "([^"]+)"', (root / "android/app/src/main/java/com/mustafanabil/barq/Ui.kt").read_text()).group(1)
+name = re.search(r'versionName = "([^"]+)"', next((root / "android/app").glob("build.gradle*")).read_text()).group(1)
+if not android == name == version:
+    print(f"Android's What's New is about {android}, Android is {name}, the iPhone is {version}")
+    bad += 1
+# Every Android text in every language, with the same placeholders.
+texts = lambda f: dict(re.findall(r'<string name="([a-z_0-9]+)">(.*?)</string>', f.read_text(), re.S))
+first = texts(root / "android/app/src/main/res/values/strings.xml")
+for f in sorted((root / "android/app/src/main/res").glob("values-*/strings.xml")):
+    have = texts(f)
+    gone = [k for k in first if k not in have and k != "app_name"]
+    wrong = [k for k in have if spec(have[k]) != spec(first.get(k, ""))]
+    if gone or wrong:
+        print(f"Android {f.parent.name}: missing {gone}, wrong placeholders {wrong}")
+    bad += len(gone) + len(wrong)
 sys.exit(1 if bad else 0)

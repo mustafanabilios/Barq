@@ -72,4 +72,12 @@
     <string name="already_there">%1$s are already there. Next time only the rest goes.</string>
     <string name="not_read">%1$s couldn’t be read, so they stayed.</string>
     <string name="stayed">%1$s stayed on the other phone.</string>
+    <string name="whats_new">What’s New</string>
+    <string name="news_1">All your photos, in one tap</string>
+    <string name="news_1_text">Move every photo and video between this phone and an iPhone, with their dates.</string>
+    <string name="news_2">It goes on where it stopped</string>
+    <string name="news_2_text">Stop whenever you like. Next time only what is missing goes.</string>
+    <string name="news_3">Polishing up the app to the perfect experience</string>
+    <string name="news_3_text">Lost connections come back faster, and many small fixes.</string>
+    <string name="lets_go">Let’s go</string>
 </resources>

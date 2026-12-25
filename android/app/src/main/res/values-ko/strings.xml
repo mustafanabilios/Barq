@@ -72,4 +72,12 @@
     <string name="already_there">%1$s개는 이미 옮겨졌어요. 다음에는 나머지만 보내요.</string>
     <string name="not_read">%1$s개는 읽을 수 없어서 남았어요.</string>
     <string name="stayed">%1$s개는 상대 휴대폰에 남았어요.</string>
+    <string name="whats_new">새로운 기능</string>
+    <string name="news_1">모든 사진을 한 번에</string>
+    <string name="news_1_text">이 휴대폰과 iPhone 사이에서 모든 사진과 동영상을 날짜 그대로 옮겨요.</string>
+    <string name="news_2">멈춘 곳부터 이어서</string>
+    <string name="news_2_text">언제든 멈춰도 돼요. 다음에는 빠진 것만 보내요.</string>
+    <string name="news_3">완벽한 경험을 위한 마무리 손질</string>
+    <string name="news_3_text">끊긴 연결이 더 빨리 돌아오고, 작은 문제도 많이 고쳤어요.</string>
+    <string name="lets_go">시작하기</string>
 </resources>

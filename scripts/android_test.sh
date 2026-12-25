@@ -83,8 +83,8 @@ sleep 25; shoot real-start
 echo "== screenshots"
 for lang in ar en; do
   adb shell cmd locale set-app-locales $APP --user 0 --locales $lang
-  for s in permission code slow linked strike sending progress reveal tip done sent failed tips torn library moving moved movestopped; do
-    [ $lang = en ] && [ $s != code ] && [ $s != linked ] && [ $s != library ] && [ $s != moving ] && continue
+  for s in permission code slow linked strike sending progress reveal tip done sent failed tips torn news library moving moved movestopped; do
+    [ $lang = en ] && [ $s != code ] && [ $s != linked ] && [ $s != library ] && [ $s != news ] && [ $s != moving ] && continue
     adb shell am force-stop $APP
     # The emulator's own home screen likes to hang, and its complaint covers Barq.
     adb shell am force-stop com.google.android.apps.nexuslauncher

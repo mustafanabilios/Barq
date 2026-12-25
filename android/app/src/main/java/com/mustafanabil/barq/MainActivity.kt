@@ -80,8 +80,12 @@ class MainActivity : ComponentActivity() {
                 if (t != null) { if (t.finished) model.dismiss() } else model.disconnect()
             }
             var splash by remember { mutableStateOf(splashAtStart) }
+            var news by remember { mutableStateOf(demoName == "news" || isUpdated()) }
             Box {
-                BarqScreens(model, isSystemInDarkTheme(), actions, demoName == "tips")
+                BarqScreens(model, isSystemInDarkTheme(), actions, demoName == "tips", news) {
+                    news = false
+                    getPreferences(MODE_PRIVATE).edit().putString("news", NEWS_VERSION).apply()
+                }
                 if (splash) Splash(splashStop) { splash = false }
             }
         }
@@ -117,6 +121,13 @@ class MainActivity : ComponentActivity() {
 
     private fun granted() = checkSelfPermission(permissions[0]) == PackageManager.PERMISSION_GRANTED
 
+    /** The first start after an update, but never for somebody who just installed Barq. */
+    private fun isUpdated(): Boolean {
+        if (demo || model.testMode || intent.action != Intent.ACTION_MAIN) return false
+        val info = packageManager.getPackageInfo(packageName, 0)
+        return info.lastUpdateTime > info.firstInstallTime && getPreferences(MODE_PRIVATE).getString("news", null) != NEWS_VERSION
+    }
+
     private fun takeShared(intent: Intent) {
         val uris: List<Uri> = when (intent.action) {
             @Suppress("DEPRECATION")
@@ -142,7 +153,7 @@ private object Demo {
         val linked = Screen.Linked("Mustafa")
         val moving = Transfer(sending = false, peer = "Mustafa", count = 12, total = 340_800_000, moved = 218_000_000, speed = 41_300_000.0)
         when (name) {
-            "code", "tips", "splash", "splashlive" -> model.demo(code, null)
+            "code", "tips", "news", "splash", "splashlive" -> model.demo(code, null)
             "torn" -> model.demo(linked, null, tornApart = true)
             "library" -> {
                 model.demo(linked, null)

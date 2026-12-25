@@ -72,4 +72,12 @@
     <string name="already_there">%1$s уже там. В следующий раз перейдёт только остальное.</string>
     <string name="not_read">%1$s не удалось прочитать, поэтому они остались.</string>
     <string name="stayed">%1$s остались на другом телефоне.</string>
+    <string name="whats_new">Что нового</string>
+    <string name="news_1">Все ваши фото одним нажатием</string>
+    <string name="news_1_text">Переносите все фото и видео между этим телефоном и iPhone, вместе с датами.</string>
+    <string name="news_2">Продолжает с того же места</string>
+    <string name="news_2_text">Остановите когда угодно. В следующий раз перейдёт только недостающее.</string>
+    <string name="news_3">Шлифуем приложение до идеала</string>
+    <string name="news_3_text">Потерянная связь возвращается быстрее, и много мелких исправлений.</string>
+    <string name="lets_go">Поехали</string>
 </resources>

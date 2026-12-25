@@ -72,4 +72,12 @@
     <string name="already_there">%1$s पहले ही पहुँच चुकी हैं। अगली बार सिर्फ़ बाकी जाएँगी।</string>
     <string name="not_read">%1$s पढ़ी नहीं जा सकीं, इसलिए रह गईं।</string>
     <string name="stayed">%1$s दूसरे फ़ोन पर रह गईं।</string>
+    <string name="whats_new">नया क्या है</string>
+    <string name="news_1">आपकी सारी फ़ोटो, एक टैप में</string>
+    <string name="news_1_text">इस फ़ोन और iPhone के बीच हर फ़ोटो और वीडियो उसकी तारीख़ के साथ ले जाएँ।</string>
+    <string name="news_2">जहाँ रुका, वहीं से आगे</string>
+    <string name="news_2_text">जब चाहें रोकें। अगली बार सिर्फ़ बाकी चीज़ें जाएँगी।</string>
+    <string name="news_3">बेहतरीन अनुभव के लिए ऐप को और निखारा</string>
+    <string name="news_3_text">टूटा कनेक्शन जल्दी लौटता है, और कई छोटे सुधार।</string>
+    <string name="lets_go">चलिए</string>
 </resources>

@@ -72,4 +72,12 @@
     <string name="already_there">%1$s sind schon dort. Beim nächsten Mal kommt nur der Rest.</string>
     <string name="not_read">%1$s ließen sich nicht lesen und blieben hier.</string>
     <string name="stayed">%1$s blieben auf dem anderen Handy.</string>
+    <string name="whats_new">Neuigkeiten</string>
+    <string name="news_1">Alle deine Fotos, mit einem Tipp</string>
+    <string name="news_1_text">Übertrage jedes Foto und jedes Video zwischen diesem Handy und einem iPhone, mit Datum.</string>
+    <string name="news_2">Es geht weiter, wo es aufhörte</string>
+    <string name="news_2_text">Halte an, wann du willst. Beim nächsten Mal kommt nur, was fehlt.</string>
+    <string name="news_3">Feinschliff für das perfekte Erlebnis</string>
+    <string name="news_3_text">Verlorene Verbindungen kommen schneller zurück, dazu viele kleine Korrekturen.</string>
+    <string name="lets_go">Los geht’s</string>
 </resources>

@@ -72,4 +72,12 @@
     <string name="already_there">%1$s öğe zaten orada. Bir dahaki sefere yalnızca kalanlar gider.</string>
     <string name="not_read">%1$s öğe okunamadı, bu yüzden kaldı.</string>
     <string name="stayed">%1$s öğe diğer telefonda kaldı.</string>
+    <string name="whats_new">Yenilikler</string>
+    <string name="news_1">Tüm fotoğrafların, tek dokunuşla</string>
+    <string name="news_1_text">Her fotoğrafı ve videoyu bu telefonla bir iPhone arasında tarihiyle taşı.</string>
+    <string name="news_2">Kaldığı yerden devam eder</string>
+    <string name="news_2_text">İstediğin zaman durdur. Bir dahaki sefere yalnızca eksikler gider.</string>
+    <string name="news_3">Kusursuz deneyim için ince ayarlar</string>
+    <string name="news_3_text">Kopan bağlantılar daha hızlı geri gelir; pek çok küçük düzeltme de var.</string>
+    <string name="lets_go">Haydi</string>
 </resources>

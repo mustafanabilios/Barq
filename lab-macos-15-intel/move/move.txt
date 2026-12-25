@@ -1,0 +1,16 @@
+made 60 photos, two videos and a Live Photo in /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.offAioPRtE/a
+made 40 photos in /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.offAioPRtE/b
+[5:05] a phone is ready
+[15:12] simctl bootstatus 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
+[20:12] simctl install 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
+[20:12] a phone is ready
+[22:18] simctl privacy 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
+[27:39] simctl privacy 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
+scripts/move_test.sh: line 16: 49962 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "${LIMIT:-90}" xcrun simctl "$@"
+[32:52] simctl addmedia 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
+[32:52] simctl addmedia 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
+[32:57] 60 photos and videos are in the library
+[35:45] simctl terminate F745E27E-1E61-4B8F-AD2F-9FCBF8AE6D18: 3
+[38:49] simctl terminate 707D1699-9C03-4134-BE07-F6F8F9BCA031: 3
+[43:37] simctl terminate 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
+[47:03] simctl launch 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142

@@ -1,6 +1,6 @@
 name: check
 
-# Reads the state of the App Store page and reports what is missing. Changes nothing there. Last asked after build 6.
+# Reads the state of the App Store page and reports what is missing. Changes nothing there. Last asked after 1.2 was sent to review.
 on:
   workflow_dispatch:
   push:

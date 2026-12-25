@@ -1,0 +1,14 @@
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+made 60 photos, two videos and a Live Photo in /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.1wDwE3lmtQ/a
+[1:34] the phone is ready
+kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 
+[5:35] photos added
+   0.00 opened, access to photos 3, to add 3
+   1.23 library listed, 69 items
+   2.11 batch of 25: 26 files read, 26 saved, failed: none
+   3.20 batch of 25: 25 files read, 25 saved, failed: none
+   3.92 batch of 19: 19 files read, 19 saved, failed: none
+   3.92 copied 70 files in 2.7 s, 0 left behind
+   4.74 library listed, 138 items
+   4.75 copy PASSED: 69 photos and videos, 1 live, 3 with a heart
+[5:45] over

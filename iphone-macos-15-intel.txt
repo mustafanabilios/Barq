@@ -1,11 +1,11 @@
-commit: dc9c76b686c8d79b66e005c526a3d79a0d0cc6fb
-status: success
+commit: 3072406dc75ec49667ee890dd64c843525225b05
+status: cancelled
 xcode: Xcode 26.3
 mac: macos-15-intel
 ---- errors ----
 ---- warnings ----
 /Users/runner/work/Barq/Barq/Barq/Core/NetworkKit.swift:133:20: warning: capture of 'once' with non-Sendable type 'OnceFlag' in a '@Sendable' closure
-/Users/runner/work/Barq/Barq/Barq/Engine/ReceiveSession.swift:283:43: warning: capture of 'self' with non-Sendable type 'ReceiveSession' in a '@Sendable' closure
+/Users/runner/work/Barq/Barq/Barq/Engine/ReceiveSession.swift:296:43: warning: capture of 'self' with non-Sendable type 'ReceiveSession' in a '@Sendable' closure
 /Users/runner/work/Barq/Barq/Barq/UI/Pickers.swift:163:28: warning: capture of 'provider' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure
 ---- interop ----
 == build
@@ -13,27 +13,27 @@ mac: macos-15-intel
 == iPhone -> Android, then Android -> iPhone (big files)
   [java] listening on 47811
   [swift] paired with Java Phone
-  [java] linked to هاتف Swift at /127.0.0.1:58790
+  [java] linked to هاتف Swift at /127.0.0.1:60856
   [java] picture arrived
-  [swift] sent 4 files, 84 MB/s
-  [java] received 4 files, 947175401 bytes, 85 MB/s
+  [swift] sent 4 files, 216 MB/s
+  [java] received 4 files, 947175401 bytes, 218 MB/s
   [swift] picture arrived
   [java] accepted
-  [swift] received 4 files, 144 MB/s
-  [java] sent back 4 files, 143 MB/s
+  [swift] received 4 files, 501 MB/s
+  [java] sent back 4 files, 492 MB/s
   OK identical: 4 files
   OK identical: 4 files
 == iPhone -> Android, then Android -> iPhone (400 photos)
   [java] listening on 47812
   [swift] paired with Java Phone
-  [java] linked to هاتف Swift at /127.0.0.1:58791
+  [java] linked to هاتف Swift at /127.0.0.1:60857
   [java] picture arrived
-  [swift] sent 400 files, 140 MB/s
-  [java] received 400 files, 262758400 bytes, 143 MB/s
+  [swift] sent 400 files, 204 MB/s
+  [java] received 400 files, 262758400 bytes, 212 MB/s
   [swift] picture arrived
   [java] accepted
-  [swift] received 400 files, 345 MB/s
-  [java] sent back 400 files, 337 MB/s
+  [swift] received 400 files, 55 MB/s
+  [java] sent back 400 files, 55 MB/s
   [java] unlinked
   OK identical: 400 files
   OK identical: 400 files
@@ -48,34 +48,67 @@ mac: macos-15-intel
   [swift] sender reconnecting=true
   [java] receiver reconnecting=false
   [swift] sender reconnecting=false
-  [swift] sent 4 files, 34 MB/s
+  [swift] sent 4 files, 24 MB/s
   [proxy] cutting 5 connections for 900 ms
   [proxy] cutting 5 connections for 900 ms
-  [java] received 4 files, 947175401 bytes, 34 MB/s
+  [java] received 4 files, 947175401 bytes, 24 MB/s
   OK identical: 4 files
 == Android -> iPhone while the link is cut twice
   [java] accepted
-  [java] sent 4 files, 54 MB/s
+  [java] reconnecting
+  [java] sent 4 files, 126 MB/s
   [proxy] cutting 0 connections for 900 ms
-  [proxy] cutting 0 connections for 900 ms
+  [proxy] cutting 5 connections for 900 ms
   [swift] picture arrived
-  [swift] received 4 files, 58 MB/s
+  [swift] receiver reconnecting=true
+  [swift] receiver reconnecting=false
+  [swift] received 4 files, 148 MB/s
   OK identical: 4 files
+== a whole library, iPhone -> Android
+  [java] listening on 47816
+  [java] a move of 400 in 10 batches is over, 400 files, 0 left behind
+  [swift] moved 400 files, 188 MB/s, all remembered
+  OK identical: 400 files
+  OK dates kept
+== a whole library, Android -> iPhone while the link is cut twice
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] reconnecting
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] all 400 confirmed
+  [java] accepted
+  [java] moved 400 files, 133 MB/s, 100%
+  [proxy] cutting 0 connections for 300 ms
+  [proxy] cutting 10 connections for 300 ms
+  [swift] PICTURE BROKEN
+  [swift] PICTURE BROKEN
+  [swift] PICTURE BROKEN
+  [swift] received 0 files, 0 MB/s
+  OK identical: 400 files
+  OK dates kept
 == iPhone -> iPhone
   [swift] picture arrived
-  [swift] received 4 files, 94 MB/s
-  [swift] sent 4 files, 94 MB/s
+  [swift] received 4 files, 81 MB/s
+  [swift] sent 4 files, 81 MB/s
   OK identical: 4 files
 == sleeping receiver, lost question, stopping early
-  [swift] receiver was asleep: 4.4 s
-  [swift] ten in a row: 0.6 s
-  [swift] same port again, question got lost: 1.1 s
+  [swift] receiver was asleep: 4.5 s
+  [swift] ten in a row: 0.3 s
+  [swift] same port again, question got lost: 1.0 s
   [swift] stopping while connecting: nobody was asked
 == browser server
-  download 174076193 B/s
+  download 476841478 B/s
   OK identical
-  upload 170516212 B/s
+  upload 327381718 B/s
   OK identical
 INTEROP PASSED
-interop/run.sh: line 64: 19312 Terminated: 15          "$W/harness" web "$W/big" "$W/s6" > "$W/web.log"
+interop/run.sh: line 78: 25046 Terminated: 15          "$W/harness" web "$W/big" "$W/s6" > "$W/web.log"
 ---- screenshots ----

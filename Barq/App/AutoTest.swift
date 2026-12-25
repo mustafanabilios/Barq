@@ -25,13 +25,14 @@ enum AutoTest {
         AppSettings.shared.seenVersion = WhatsNewView.version
         AppSettings.shared.saveMediaToPhotos = UserDefaults.standard.bool(forKey: "photos")
         AppSettings.shared.deviceName = role == "receive" ? "Receiver" : "Sender"
-        if role == "move" || AppSettings.shared.saveMediaToPhotos {
+        if role == "move" || role == "copy" || AppSettings.shared.saveMediaToPhotos {
             log("opened, access to photos \(PHPhotoLibrary.authorizationStatus(for: .readWrite).rawValue), to add \(PHPhotoLibrary.authorizationStatus(for: .addOnly).rawValue)")
         }
         Task {
             switch role {
             case "send": await send(flow)
             case "move": await move(flow)
+            case "copy": await copy()
             default: await receive(flow)
             }
         }
@@ -95,7 +96,8 @@ enum AutoTest {
 
     /// Everything in Photos, one line each, so that both phones can be compared: what Photos says about it, and
     /// a fingerprint of every file it is made of.
-    private static func listLibrary() async {
+    @discardableResult
+    private static func listLibrary() async -> [String] {
         var lines: [String] = []
         let result = PHAsset.fetchAssets(with: nil)
         for index in 0..<result.count {
@@ -116,6 +118,51 @@ enum AutoTest {
         let url = FileStore.documents.appendingPathComponent("library.txt")
         try? lines.sorted().joined(separator: "\n").write(to: url, atomically: true, encoding: .utf8)
         log("library listed, \(lines.count) items")
+        return lines
+    }
+
+    /// One phone, no link: everything is read from Photos the way a move reads it, and saved the way a move saves it.
+    /// Afterwards the library must hold everything exactly twice.
+    private static func copy() async {
+        _ = await PHPhotoLibrary.requestAuthorization(for: .readWrite)
+        await heart(3)
+        let before = await listLibrary()
+        let options = PHFetchOptions()
+        options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+        let found = PHAsset.fetchAssets(with: options)
+        let source = LibrarySource((0..<found.count).map { found.object(at: $0) }, forAndroid: false, fromCloud: false)
+        let began = Date()
+        var files = 0
+        while let batch = await source.next() {
+            let folder = FileStore.newFolder(in: FileStore.incomingRoot)
+            var groups: [Int: [Arrived]] = [:]
+            for (n, file) in batch.files.enumerated() {
+                let url = folder.appendingPathComponent("\(n)." + file.url.pathExtension)
+                do { try FileManager.default.copyItem(at: file.url, to: url) } catch { log("copy FAILED \(file.name): \(error)") }
+                groups[file.info?.group ?? 1_000_000 + n, default: []].append(Arrived(url: url, name: file.name, info: file.info))
+            }
+            let result = await FileStore.finalize(groups.sorted { $0.key < $1.key }.map(\.value))
+            files += result.photos
+            log("batch of \(batch.items): \(batch.files.count) files read, \(result.photos) saved, failed: \(result.failed ?? "none")")
+        }
+        log(String(format: "copied %d files in %.1f s, %d left behind", files, Date().timeIntervalSince(began), source.left))
+        let after = await listLibrary()
+        func counts(_ lines: [String]) -> [String: Int] { lines.reduce(into: [:]) { $0[$1, default: 0] += 1 } }
+        let now = counts(after), wanted = counts(before).mapValues { $0 * 2 }
+        for (line, count) in wanted where now[line, default: 0] != count { log("wanted \(count), have \(now[line, default: 0]): \(line.prefix(260))") }
+        for (line, count) in now where wanted[line] == nil { log("not expected, \(count): \(line.prefix(260))") }
+        let live = before.filter { $0.contains(" live ") }.count, hearts = before.filter { $0.contains(" fav ") }.count
+        log("copy \(now == wanted && !before.isEmpty ? "PASSED" : "FAILED"): \(before.count) photos and videos, \(live) live, \(hearts) with a heart")
+    }
+
+    private static func heart(_ count: Int) async {
+        let options = PHFetchOptions()
+        options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+        options.fetchLimit = count
+        let newest = PHAsset.fetchAssets(with: options)
+        try? await PHPhotoLibrary.shared().performChanges {
+            newest.enumerateObjects { asset, _, _ in PHAssetChangeRequest(for: asset).isFavorite = true }
+        }
     }
 
     /// Moves the whole library each time the script asks for it.
@@ -130,14 +177,7 @@ enum AutoTest {
             let go = FileStore.documents.appendingPathComponent("go\(round)")
             while !FileManager.default.fileExists(atPath: go.path) { await pause(0.1) }
             if round == 1 {
-                // The three newest get a heart.
-                let options = PHFetchOptions()
-                options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
-                options.fetchLimit = 3
-                let newest = PHAsset.fetchAssets(with: options)
-                try? await PHPhotoLibrary.shared().performChanges {
-                    newest.enumerateObjects { asset, _, _ in PHAssetChangeRequest(for: asset).isFavorite = true }
-                }
+                await heart(3)
             }
             await plan.load()
             await listLibrary()

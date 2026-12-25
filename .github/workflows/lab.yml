@@ -1,6 +1,6 @@
 name: lab
 
-# One test at a time, quicker than the whole iphone workflow: push to branch `lab` with [move], [phones], [pick],
+# One test at a time, quicker than the whole iphone workflow: push to branch `lab` with [move], [copy], [phones], [pick],
 # [new] (screens of the newest version), [store] (the changed App Store screens in 12 languages) or nothing (only builds) in the commit message.
 on:
   push:
@@ -20,7 +20,7 @@ jobs:
       matrix:
         mac: [macos-15, macos-26, macos-15-intel]
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 70
+    timeout-minutes: 100
     env:
       SAID: ${{ github.event.head_commit.message }}
     steps:
@@ -37,11 +37,14 @@ jobs:
           grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -50 || true
           grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"
       - name: Test
-        timeout-minutes: 48
+        timeout-minutes: 75
         run: |
           APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app"; R="$RUNNER_TEMP/report"; mkdir -p "$R"
           CODE=0
-          case "$SAID" in *"[move]"*) scripts/move_test.sh "$APP" "$R/move" || CODE=1;; esac
+          case "$SAID" in *"[move]"*)
+            # The Intel Mac is too slow for two phones with photos.
+            [ "${{ matrix.mac }}" = macos-15-intel ] || scripts/move_test.sh "$APP" "$R/move" || CODE=1;; esac
+          case "$SAID" in *"[copy]"*) scripts/library_test.sh "$APP" "$R/copy" || CODE=1;; esac
           case "$SAID" in *"[phones]"*) scripts/two_phones.sh "$APP" "$R/phones" || CODE=1;; esac
           case "$SAID" in *"[pick]"*) scripts/pick_test.sh "$R/pick.txt" || CODE=1;; esac
           case "$SAID" in *"[store]"*) SCREENS="move moving linked" scripts/store_shots.sh "$APP" "$R/store" || CODE=1;; esac

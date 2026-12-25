@@ -26,11 +26,7 @@ for d in "$R" "$S"; do
   LIMIT=600 sim bootstatus "$d" -b > /dev/null
   LIMIT=300 sim install "$d" "$APP"
   say "a phone is ready"
-  sim privacy "$d" grant photos-add $ID; sim privacy "$d" grant photos $ID
-  # simctl writes the old kind of permission, which PhotoKit takes for "not asked yet". Version 2 means all photos.
-  TCC="$HOME/Library/Developer/CoreSimulator/Devices/$d/data/Library/TCC/TCC.db"
-  sqlite3 "$TCC" "DELETE FROM access WHERE service='kTCCServicePhotos' AND client='$ID'; INSERT INTO access (service, client, client_type, auth_value, auth_reason, auth_version, flags) VALUES ('kTCCServicePhotos', '$ID', 0, 2, 2, 2, 0);" 2>&1 | tee -a "$L"
-  sqlite3 "$TCC" "SELECT service, auth_value, auth_version FROM access WHERE client='$ID'" 2>&1 | tr '\n' ' ' | tee -a "$L"
+  bash scripts/photo_access.sh "$d" 2>&1 | tee -a "$L"
 done
 LIMIT=240 sim addmedia "$S" "$W"/a/* 2>&1 | tee -a "$L"
 sleep 5; say "60 photos and videos are in the library"

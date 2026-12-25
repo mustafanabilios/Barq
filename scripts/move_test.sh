@@ -50,12 +50,25 @@ await() { for _ in $(seq "$2"); do grep -qE "$1" "$SD/auto.log" && return 0; sle
 listed() { # The receiver writes its library down after each move.
   for _ in $(seq 60); do [ "$(grep -c "library listed" "$RD/auto.log")" -ge "$1" ] && return; sleep 1; done; say "the receiver did not list its library"; }
 
+# When the first move hangs: what are the receiver and its photo library waiting for?
+stuck() {
+  sleep 50; grep -qE " move 1 (OK|FAILED|nothing)" "$SD/auto.log" 2>/dev/null && return
+  say "move 1 takes long, looking inside the receiver"
+  { echo "== busiest"; top -l 2 -n 14 -o cpu -stats pid,command,cpu,time,state | tail -15; } > "$OUT/stuck.txt" 2>&1
+  xcrun simctl spawn "$R" launchctl list 2>/dev/null | grep -E "UIKitApplication:$ID|photolibraryd|assetsd|photoanalysisd|mediaanalysisd|PhotoLibraryServices" > "$W/pids"
+  cat "$W/pids" >> "$OUT/stuck.txt"
+  while read -r pid _ name; do
+    [ "$pid" = - ] && continue
+    sample "$pid" 2 -file "$OUT/sample-$(echo "$name" | tr -c 'A-Za-z0-9\n' _ | cut -c1-50).txt" > /dev/null 2>&1
+  done < "$W/pids"
+  say "looked inside"
+}
 start "$R" "$RD" -auto receive -photos YES
 listed 1; cp "$RD/library.txt" "$W/r0.txt"
 start "$S" "$SD" -auto move -moveBatch 12
 
 say "== 1. everything, and the receiver leaves for a moment"
-touch "$SD/go1"
+touch "$SD/go1"; stuck &
 for _ in $(seq 400); do [ "$(moved)" -ge 12 ] && break; sleep 0.2; done
 say "after $(moved) photos the receiver opens another app"
 RP=$(xcrun simctl spawn "$R" launchctl list 2>/dev/null | awk '/UIKitApplication:com.mustafanabil.barq/{print $1; exit}')

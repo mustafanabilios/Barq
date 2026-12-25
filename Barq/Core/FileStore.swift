@@ -223,8 +223,13 @@ enum MediaSaver {
     static func save(_ groups: [[Arrived]]) async -> Bool {
         guard !groups.isEmpty else { return true }
         let single = groups.count == 1 && groups[0].count == 1
+        let began = Date()
+        func after() -> String { String(format: "%.1f s", Date().timeIntervalSince(began)) }
+        // Written down when it starts too: a save that never ends would otherwise leave no trace.
+        ConnectionLog.add("photos: saving \(groups.count)")
         do {
             try await PHPhotoLibrary.shared().performChanges {
+                ConnectionLog.add("photos: library is listening after \(after())")
                 for group in groups {
                     let request = PHAssetCreationRequest.forAsset()
                     // The place among the other photos, not today.
@@ -241,9 +246,11 @@ enum MediaSaver {
                     }
                 }
             }
+            ConnectionLog.add("photos: saved \(groups.count) in \(after())")
             if !single { groups.joined().forEach { try? FileManager.default.removeItem(at: $0.url) } }
             return true
         } catch {
+            ConnectionLog.add("photos: not saved after \(after()), \((error as NSError).domain) \((error as NSError).code)")
             return false
         }
     }

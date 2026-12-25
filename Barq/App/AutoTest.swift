@@ -88,7 +88,10 @@ enum AutoTest {
             if let active = center.active, active.isFinal, let at = active.finishedAt, at != reported {
                 reported = at
                 log(active.phase == .done ? "done \(active.fileCount)" : "failed \(active.phase)")
-                if active.move != nil { await listLibrary() }
+                if active.move != nil {
+                    log("connection log:\n" + ConnectionLog.text.suffix(2500))
+                    await listLibrary()
+                }
             }
             await pause(0.05)
         }

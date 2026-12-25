@@ -1,0 +1,31 @@
+made 60 photos, two videos and a Live Photo in /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.pgKKiylORG/a
+made 40 photos in /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.pgKKiylORG/b
+[2:40] a phone is ready
+[7:14] a phone is ready
+[7:46] 60 photos and videos are in the library
+[9:19] simctl terminate E532DC3C-15C7-4959-93EC-4FB8FC0D4585: 142
+[10:50] simctl launch E532DC3C-15C7-4959-93EC-4FB8FC0D4585: 142
+[13:29] simctl terminate E532DC3C-15C7-4959-93EC-4FB8FC0D4585: 142
+[14:59] simctl launch E532DC3C-15C7-4959-93EC-4FB8FC0D4585: 142
+[17:09] simctl terminate FE35E0E6-E9D0-43D9-B622-8DC82794E7D8: 3
+[21:33] -auto move -moveBatch 12 never started
+[21:33] == 1. everything, and the receiver leaves for a moment
+[23:54] after 0 photos the receiver opens another app
+sockets of 32561 taken away: yes
+[28:26] waited too long for:  move 1 (OK|FAILED|nothing)
+[29:37] the receiver did not list its library
+[29:37] == 2. the same again
+[30:45] waited too long for:  move 2 (OK|FAILED|nothing)
+[30:45] == 3. 40 new photos, and the sender's app is closed half way
+[33:59] closed after 0 of them
+[34:03] simctl terminate FE35E0E6-E9D0-43D9-B622-8DC82794E7D8: 3
+[38:03] -auto move -moveBatch 12 never started
+[38:03] == 4. started again
+[41:58] waited too long for:  move 4 (OK|FAILED|nothing)
+[43:11] the receiver did not list its library
+== sender
+
+== receiver
+  -0.00 library listed, 0 items
+   0.00 ready, visible: true, denied: false
+

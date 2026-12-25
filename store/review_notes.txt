@@ -14,18 +14,25 @@ TEST WITH TWO IPHONES
 2. On iPhone B tap Send, choose photos, then tap iPhone A's name.
 3. On iPhone A tap "Yes, get it".
 
+TEST "ALL MY PHOTOS" WITH TWO IPHONES (new in 1.3)
+1. On iPhone A tap Receive.
+2. On iPhone B tap Send, then "All my photos". Allow access to all photos. Barq shows how many photos and videos there are.
+3. Tap Next, then iPhone A's name. On iPhone A tap "Yes, get it".
+4. Every photo and video moves, with its date. If you stop half way and start again, only what is missing goes. A second time, Barq says that everything is already there.
+
 WHY THE APP MENTIONS ANDROID (guideline 2.3.10)
 Sending files between an iPhone and an Android phone is a working, interactive feature of the app. The iPhone scans a code on the Android's screen, both phones connect directly, and files can be sent both ways. The word is only used to explain this feature. The app does not offer or link to Android software inside its own screens, and it works without any other app: two iPhones need only Barq, and any other device can use its browser. When an Android phone opens the browser page, that page shows it a link to our website, where Barq for Android is available.
 
-NEW IN 1.2
-- While files are sent, the first photo travels to the other phone as moving dots.
-- An opening animation, four pages for first-time users, and "For top speed" on the home screen: short advice about Wi-Fi settings.
-- Fixes: a second send in a row could wait forever, and chosen files sometimes did not appear.
+NEW IN 1.3
+- "All my photos": moves the whole photo library to a new phone next to you (iPhone or Android), with dates.
+- A "What's New" page opens once after an update. It can be opened again in Settings.
+- Fixes: lost connections come back faster, and many small fixes.
 
 PERMISSIONS
 - Local Network: finds nearby phones and sends files to them.
 - Camera: only reads the code on the other phone's screen.
 - Add to Photos: saves received photos and videos.
+- Full access to Photos: asked only after the person taps "All my photos", because that feature moves the whole library. To send a few photos the app uses the system picker, which needs no permission. Photos go straight to the phone the person chose, over the local link, and nowhere else.
 - Hotspot Configuration: joins the temporary Wi-Fi network created by the Android phone for the transfer. iOS asks the user first.
 
 The app collects no data and uses no server.

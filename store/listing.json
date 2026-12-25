@@ -2,205 +2,217 @@
  "en-US": {
   "name": "Barq: Fast File Transfer",
   "subtitle": "Send photos & videos nearby",
-  "keywords": "share,android,big,large,wifi,phone,wireless,move,copy,document,offline,direct,computer,pc,browser",
-  "promotionalText": "Two big buttons: Send and Receive. Move photos, videos and files to the phone next to you, with no cable and no internet.",
-  "description": "Send photos, videos and files to the phone next to you. No cable, no internet, no account.\n\nSO EASY ANYONE CAN USE IT\nTwo big buttons: Send and Receive. Pick your files, tap the person, and you're done.\n\nIPHONE TO IPHONE\nThe two phones connect directly. You don't need a Wi‑Fi network.\n\nIPHONE AND ANDROID\nScan the code on the Android's screen and the phones connect. Send in both directions. The other phone needs Barq for Android, or just its browser on the same Wi‑Fi.\n\nBIG VIDEOS WELCOME\nBarq sets no size limit, and your files arrive exactly as they left. If the connection drops, Barq carries on from where it stopped.\n\nCOMPUTERS TOO\nOpen the address Barq shows in any browser on the same Wi‑Fi, and move files either way.\n\nYOUR FILES STAY YOURS\nNo account, no ads, no tracking. Files go straight from one device to the other and never pass through a server.",
+  "keywords": "share,android,big,wifi,phone,wireless,move,switch,new,library,offline,direct,computer,pc,browser",
+  "promotionalText": "New phone? Move all your photos and videos to it in one tap, iPhone or Android, with no cable and no internet.",
+  "description": "Send photos, videos and files to the phone next to you. No cable, no internet, no account.\n\nSO EASY ANYONE CAN USE IT\nTwo big buttons: Send and Receive. Pick your files, tap the person, and you're done.\n\nA NEW PHONE?\nTap All my photos. Barq moves every photo and video with its date, from iPhone to iPhone or between iPhone and Android. Stop whenever you like: next time only what is missing goes.\n\nIPHONE TO IPHONE\nThe two phones connect directly. You don't need a Wi‑Fi network.\n\nIPHONE AND ANDROID\nScan the code on the Android's screen and the phones connect. Send in both directions. The other phone needs Barq for Android, or just its browser on the same Wi‑Fi.\n\nBIG VIDEOS WELCOME\nBarq sets no size limit, and your files arrive exactly as they left. If the connection drops, Barq carries on from where it stopped.\n\nCOMPUTERS TOO\nOpen the address Barq shows in any browser on the same Wi‑Fi, and move files either way.\n\nYOUR FILES STAY YOURS\nNo account, no ads, no tracking. Files go straight from one device to the other and never pass through a server.",
   "captions": [
    "Send big files, phone to phone",
    "No cable.\nNo internet.",
+   "New phone?\nTake every photo",
    "Just tap who gets it",
    "iPhone and Android.\nBoth ways.",
    "Lost connection?\nIt carries on",
    "Straight into your Photos",
    "No account.\nNo ads."
   ],
-  "whatsNew": "Watch your picture travel. It breaks into dots, crosses to the other phone in the shape of a lightning bolt, and comes back together over there in full color. The dots move exactly as fast as your files do.\n\n• New: short notes on how to get top speed, for iPhone and for Android.\n• New: a lightning strike when Barq opens, and a quick tour the first time.\n• Fixed: a second send in a row could wait forever.\n• Fixed: files you chose sometimes didn’t show up."
+  "whatsNew": "Got a new phone? Tap All my photos, and every photo and video moves to it. iPhone to iPhone, or between iPhone and Android.\n\n• Your photos keep their dates, so the new phone shows them in the right order.\n• Stop whenever you like. Next time only what is missing goes, with nothing twice.\n• Live Photos stay live from iPhone to iPhone, and your favorites stay favorites.\n• And polishing up the app to the perfect experience: lost connections come back faster, and many small fixes."
  },
  "ar-SA": {
   "name": "برق: نقل ملفات سريع",
   "subtitle": "أرسل الصور والفيديو لمن حولك",
-  "keywords": "مشاركة,ارسال,أندرويد,واي فاي,هاتف,كبيرة,مستندات,بدون نت,مباشر,كمبيوتر,متصفح,استقبال,جوال,الى",
-  "promotionalText": "زرّان كبيران: إرسال واستقبال. انقل الصور والفيديو والملفات إلى الهاتف الذي بجانبك، بلا كابل وبلا إنترنت.",
-  "description": "أرسل الصور والفيديو والملفات إلى الهاتف الذي بجانبك. بلا كابل، وبلا إنترنت، وبلا حساب.\n\nسهل على الجميع\nزرّان كبيران: إرسال واستقبال. اختر ملفاتك، اضغط على الشخص، وانتهى الأمر.\n\nمن آيفون إلى آيفون\nيتصل الهاتفان ببعضهما مباشرة. لا تحتاج إلى شبكة واي فاي.\n\nبين الآيفون والأندرويد\nامسح الرمز الظاهر على شاشة الأندرويد فيتصل الهاتفان، وأرسل في الاتجاهين. يحتاج الهاتف الآخر إلى برق للأندرويد، أو إلى متصفحه فقط على نفس شبكة الواي فاي.\n\nالفيديوهات الكبيرة أهلًا بها\nلا يضع برق حدًّا للحجم، وتصل ملفاتك كما هي تمامًا. وإذا انقطع الاتصال، يكمل برق من حيث توقف.\n\nومع الكمبيوتر أيضًا\nافتح العنوان الذي يعرضه برق في أي متصفح على نفس شبكة الواي فاي، وانقل الملفات في الاتجاهين.\n\nملفاتك لك وحدك\nبلا حساب، وبلا إعلانات، وبلا تتبّع. تنتقل الملفات مباشرة من جهاز إلى آخر ولا تمرّ بأي خادم.",
+  "keywords": "مشاركة,ارسال,أندرويد,واي فاي,هاتف جديد,كبيرة,بدون نت,مباشر,كمبيوتر,متصفح,استقبال,جوال,كل,الى",
+  "promotionalText": "هاتف جديد؟ انقل إليه كل صورك وفيديوهاتك بضغطة واحدة، آيفون كان أو أندرويد، بلا كابل وبلا إنترنت.",
+  "description": "أرسل الصور والفيديو والملفات إلى الهاتف الذي بجانبك. بلا كابل، وبلا إنترنت، وبلا حساب.\n\nسهل على الجميع\nزرّان كبيران: إرسال واستقبال. اختر ملفاتك، اضغط على الشخص، وانتهى الأمر.\n\nعندك هاتف جديد؟\nاضغط «كل صوري»، وينقل برق كل الصور والفيديو بتواريخها، من آيفون إلى آيفون أو بين آيفون وأندرويد. أوقفه متى شئت: في المرة القادمة ينتقل الناقص فقط.\n\nمن آيفون إلى آيفون\nيتصل الهاتفان ببعضهما مباشرة. لا تحتاج إلى شبكة واي فاي.\n\nبين الآيفون والأندرويد\nامسح الرمز الظاهر على شاشة الأندرويد فيتصل الهاتفان، وأرسل في الاتجاهين. يحتاج الهاتف الآخر إلى برق للأندرويد، أو إلى متصفحه فقط على نفس شبكة الواي فاي.\n\nالفيديوهات الكبيرة أهلًا بها\nلا يضع برق حدًّا للحجم، وتصل ملفاتك كما هي تمامًا. وإذا انقطع الاتصال، يكمل برق من حيث توقف.\n\nومع الكمبيوتر أيضًا\nافتح العنوان الذي يعرضه برق في أي متصفح على نفس شبكة الواي فاي، وانقل الملفات في الاتجاهين.\n\nملفاتك لك وحدك\nبلا حساب، وبلا إعلانات، وبلا تتبّع. تنتقل الملفات مباشرة من جهاز إلى آخر ولا تمرّ بأي خادم.",
   "captions": [
    "أرسل الملفات الكبيرة من هاتف لهاتف",
    "بلا كابل.\nبلا إنترنت.",
+   "هاتف جديد؟\nخذ كل صورك معك",
    "اضغط على الشخص فقط",
    "آيفون وأندرويد في الاتجاهين",
    "انقطع الاتصال؟\nيكمل وحده",
    "تصل إلى ألبوم صورك مباشرة",
    "بلا حساب.\nبلا إعلانات."
   ],
-  "whatsNew": "شاهد صورتك وهي تنتقل. تتحول إلى نقاط، وتعبر إلى الهاتف الآخر على شكل برق، ثم تتجمع هناك بألوانها. تتحرك النقاط بسرعة ملفاتك نفسها.\n\n• جديد: ملاحظات قصيرة تساعدك على الوصول إلى أعلى سرعة، للآيفون وللأندرويد.\n• جديد: صاعقة برق عند فتح التطبيق، وجولة سريعة في المرة الأولى.\n• إصلاح: كان الإرسال الثاني على التوالي ينتظر أحيانًا دون أن يصل.\n• إصلاح: كانت الملفات التي تختارها لا تظهر أحيانًا."
+  "whatsNew": "عندك هاتف جديد؟ اضغط «كل صوري» فتنتقل إليه كل الصور والفيديو. من آيفون إلى آيفون، أو بين آيفون وأندرويد.\n\n• تحتفظ صورك بتواريخها، فتظهر على الهاتف الجديد بترتيبها الصحيح.\n• أوقفه متى شئت. في المرة القادمة ينتقل الناقص فقط، ولا يتكرر شيء.\n• تبقى الصور الحية حية بين جهازي آيفون، وتبقى المفضلة مفضلة.\n• ولمسات أخيرة لتجربة مثالية: يعود الاتصال المقطوع أسرع، مع إصلاحات صغيرة كثيرة."
  },
  "es-ES": {
   "name": "Barq: Pasar archivos rápido",
   "subtitle": "Envía fotos y vídeos cerca",
-  "keywords": "compartir,transferir,android,grande,wifi,móvil,inalámbrico,mover,documento,directo,ordenador,pc",
-  "promotionalText": "Dos botones grandes: Enviar y Recibir. Pasa fotos, vídeos y archivos al teléfono de al lado, sin cable y sin internet.",
-  "description": "Envía fotos, vídeos y archivos al teléfono que tienes al lado. Sin cable, sin internet y sin cuenta.\n\nTAN FÁCIL QUE LO USA CUALQUIERA\nDos botones grandes: Enviar y Recibir. Elige los archivos, toca a la persona y listo.\n\nDE IPHONE A IPHONE\nLos dos teléfonos se conectan directamente. No necesitas una red Wi‑Fi.\n\nIPHONE Y ANDROID\nEscanea el código de la pantalla del Android y los teléfonos se conectan. Envía en los dos sentidos. El otro teléfono necesita Barq para Android, o solo su navegador en la misma red Wi‑Fi.\n\nVÍDEOS GRANDES, SIN PROBLEMA\nBarq no pone límite de tamaño y tus archivos llegan tal como salieron. Si se corta la conexión, Barq sigue donde se quedó.\n\nTAMBIÉN CON ORDENADORES\nAbre la dirección que muestra Barq en cualquier navegador de la misma red Wi‑Fi y pasa archivos en los dos sentidos.\n\nTUS ARCHIVOS SON TUYOS\nSin cuenta, sin anuncios y sin seguimiento. Los archivos van directos de un dispositivo a otro y nunca pasan por un servidor.",
+  "keywords": "compartir,transferir,android,grande,wifi,móvil,nuevo,inalámbrico,mover,cambiar,directo,ordenador,pc",
+  "promotionalText": "¿Móvil nuevo? Pasa todas tus fotos y vídeos con un toque, a un iPhone o a un Android, sin cable y sin internet.",
+  "description": "Envía fotos, vídeos y archivos al teléfono que tienes al lado. Sin cable, sin internet y sin cuenta.\n\nTAN FÁCIL QUE LO USA CUALQUIERA\nDos botones grandes: Enviar y Recibir. Elige los archivos, toca a la persona y listo.\n\n¿MÓVIL NUEVO?\nToca Todas mis fotos. Barq pasa cada foto y cada vídeo con su fecha, de iPhone a iPhone o entre iPhone y Android. Para cuando quieras: la próxima vez solo irá lo que falte.\n\nDE IPHONE A IPHONE\nLos dos teléfonos se conectan directamente. No necesitas una red Wi‑Fi.\n\nIPHONE Y ANDROID\nEscanea el código de la pantalla del Android y los teléfonos se conectan. Envía en los dos sentidos. El otro teléfono necesita Barq para Android, o solo su navegador en la misma red Wi‑Fi.\n\nVÍDEOS GRANDES, SIN PROBLEMA\nBarq no pone límite de tamaño y tus archivos llegan tal como salieron. Si se corta la conexión, Barq sigue donde se quedó.\n\nTAMBIÉN CON ORDENADORES\nAbre la dirección que muestra Barq en cualquier navegador de la misma red Wi‑Fi y pasa archivos en los dos sentidos.\n\nTUS ARCHIVOS SON TUYOS\nSin cuenta, sin anuncios y sin seguimiento. Los archivos van directos de un dispositivo a otro y nunca pasan por un servidor.",
   "captions": [
    "Archivos grandes, de móvil a móvil",
    "Sin cable.\nSin internet.",
+   "¿Móvil nuevo?\nLlévate cada foto",
    "Toca a la persona y ya",
    "iPhone y Android, en los dos sentidos",
    "¿Se corta?\nSigue donde iba",
    "Directo a tus fotos",
    "Sin cuenta.\nSin anuncios."
   ],
-  "whatsNew": "Mira cómo viaja tu foto. Se convierte en puntos, cruza al otro teléfono con forma de rayo y allí se recompone a todo color. Los puntos van exactamente a la velocidad de tus archivos.\n\n• Nuevo: consejos breves para lograr la máxima velocidad, en iPhone y en Android.\n• Nuevo: un rayo al abrir Barq y una visita rápida la primera vez.\n• Corregido: un segundo envío seguido podía quedarse esperando sin fin.\n• Corregido: a veces los archivos elegidos no aparecían."
+  "whatsNew": "¿Móvil nuevo? Toca Todas mis fotos y todas tus fotos y vídeos pasan a él. De iPhone a iPhone, o entre iPhone y Android.\n\n• Tus fotos conservan su fecha, así que en el móvil nuevo salen en su orden.\n• Para cuando quieras. La próxima vez solo va lo que falta, sin nada repetido.\n• Entre iPhone, las Live Photos siguen siendo Live Photos y las favoritas siguen siendo favoritas.\n• Y muchos retoques para que todo vaya perfecto: las conexiones perdidas vuelven antes, y muchos arreglos pequeños."
  },
  "fr-FR": {
   "name": "Barq : transfert de fichiers",
   "subtitle": "Photos et vidéos, tout près",
-  "keywords": "partager,envoyer,android,gros,wifi,téléphone,sans fil,rapide,document,direct,ordinateur,pc,recevoir",
-  "promotionalText": "Deux gros boutons : Envoyer et Recevoir. Passe photos, vidéos et fichiers au téléphone d’à côté, sans câble et sans internet.",
-  "description": "Envoie photos, vidéos et fichiers au téléphone d’à côté. Sans câble, sans internet, sans compte.\n\nSI SIMPLE QUE TOUT LE MONDE Y ARRIVE\nDeux gros boutons : Envoyer et Recevoir. Choisis tes fichiers, touche la personne, c’est fini.\n\nD’IPHONE À IPHONE\nLes deux téléphones se connectent directement. Pas besoin de réseau Wi‑Fi.\n\nIPHONE ET ANDROID\nScanne le code affiché sur l’écran de l’Android et les téléphones se connectent. Envoie dans les deux sens. L’autre téléphone a besoin de Barq pour Android, ou simplement de son navigateur sur le même Wi‑Fi.\n\nLES GROSSES VIDÉOS SONT LES BIENVENUES\nBarq ne fixe aucune limite de taille et tes fichiers arrivent tels quels. Si la connexion se coupe, Barq reprend là où il s’est arrêté.\n\nAVEC UN ORDINATEUR AUSSI\nOuvre l’adresse affichée par Barq dans n’importe quel navigateur sur le même Wi‑Fi, et transfère dans les deux sens.\n\nTES FICHIERS RESTENT À TOI\nPas de compte, pas de pub, pas de suivi. Les fichiers vont directement d’un appareil à l’autre, sans passer par un serveur.",
+  "keywords": "partager,envoyer,android,gros,wifi,téléphone,nouveau,sans fil,changer,direct,ordinateur,pc,recevoir",
+  "promotionalText": "Nouveau téléphone ? Emporte toutes tes photos et vidéos en une touche, vers iPhone ou Android, sans câble et sans internet.",
+  "description": "Envoie photos, vidéos et fichiers au téléphone d’à côté. Sans câble, sans internet, sans compte.\n\nSI SIMPLE QUE TOUT LE MONDE Y ARRIVE\nDeux gros boutons : Envoyer et Recevoir. Choisis tes fichiers, touche la personne, c’est fini.\n\nUN NOUVEAU TÉLÉPHONE ?\nTouche Toutes mes photos. Barq transfère chaque photo et chaque vidéo avec sa date, d’iPhone à iPhone ou entre iPhone et Android. Arrête quand tu veux : la prochaine fois, seul ce qui manque partira.\n\nD’IPHONE À IPHONE\nLes deux téléphones se connectent directement. Pas besoin de réseau Wi‑Fi.\n\nIPHONE ET ANDROID\nScanne le code affiché sur l’écran de l’Android et les téléphones se connectent. Envoie dans les deux sens. L’autre téléphone a besoin de Barq pour Android, ou simplement de son navigateur sur le même Wi‑Fi.\n\nLES GROSSES VIDÉOS SONT LES BIENVENUES\nBarq ne fixe aucune limite de taille et tes fichiers arrivent tels quels. Si la connexion se coupe, Barq reprend là où il s’est arrêté.\n\nAVEC UN ORDINATEUR AUSSI\nOuvre l’adresse affichée par Barq dans n’importe quel navigateur sur le même Wi‑Fi, et transfère dans les deux sens.\n\nTES FICHIERS RESTENT À TOI\nPas de compte, pas de pub, pas de suivi. Les fichiers vont directement d’un appareil à l’autre, sans passer par un serveur.",
   "captions": [
    "De gros fichiers, de téléphone à téléphone",
    "Sans câble.\nSans internet.",
+   "Nouveau téléphone ?\nPrends chaque photo",
    "Touche la personne, c’est tout",
    "iPhone et Android, dans les deux sens",
    "Coupure ?\nBarq reprend seul",
    "Directement dans tes photos",
    "Sans compte.\nSans pub."
   ],
-  "whatsNew": "Regardez votre photo voyager. Elle se change en points, traverse vers l’autre téléphone en forme d’éclair et se recompose là-bas en couleurs. Les points avancent exactement à la vitesse de vos fichiers.\n\n• Nouveau : de courts conseils pour atteindre la vitesse maximale, sur iPhone et sur Android.\n• Nouveau : un éclair à l’ouverture de Barq et une visite rapide la première fois.\n• Corrigé : un deuxième envoi à la suite pouvait attendre sans fin.\n• Corrigé : les fichiers choisis n’apparaissaient pas toujours."
+  "whatsNew": "Un nouveau téléphone ? Touche Toutes mes photos, et toutes tes photos et vidéos y arrivent. D’iPhone à iPhone, ou entre iPhone et Android.\n\n• Tes photos gardent leur date : elles s’affichent dans le bon ordre sur le nouveau téléphone.\n• Arrête quand tu veux. La prochaine fois, seul ce qui manque part, sans doublon.\n• Entre iPhone, les Live Photos restent animées et les favoris restent des favoris.\n• Et des finitions pour une expérience parfaite : les connexions perdues reviennent plus vite, avec beaucoup de petites corrections."
  },
  "de-DE": {
   "name": "Barq: Dateien schnell senden",
   "subtitle": "Fotos & Videos direkt teilen",
-  "keywords": "übertragen,android,groß,wlan,handy,kabellos,verschieben,dokument,offline,computer,pc,browser",
-  "promotionalText": "Zwei große Tasten: Senden und Empfangen. Fotos, Videos und Dateien aufs Handy nebenan, ohne Kabel und ohne Internet.",
-  "description": "Sende Fotos, Videos und Dateien an das Handy neben dir. Ohne Kabel, ohne Internet, ohne Konto.\n\nSO EINFACH, DASS ES JEDER KANN\nZwei große Tasten: Senden und Empfangen. Dateien auswählen, auf die Person tippen, fertig.\n\nVON IPHONE ZU IPHONE\nDie beiden Handys verbinden sich direkt. Du brauchst kein WLAN-Netz.\n\nIPHONE UND ANDROID\nScanne den Code auf dem Android-Bildschirm und die Handys verbinden sich. Senden geht in beide Richtungen. Das andere Handy braucht Barq für Android oder einfach seinen Browser im selben WLAN.\n\nGROSSE VIDEOS WILLKOMMEN\nBarq setzt keine Größengrenze, und deine Dateien kommen genau so an, wie sie losgeschickt wurden. Bricht die Verbindung ab, macht Barq dort weiter, wo es aufgehört hat.\n\nAUCH MIT COMPUTERN\nÖffne die Adresse, die Barq anzeigt, in einem Browser im selben WLAN und übertrage Dateien in beide Richtungen.\n\nDEINE DATEIEN GEHÖREN DIR\nKein Konto, keine Werbung, kein Tracking. Dateien gehen direkt von Gerät zu Gerät und nie über einen Server.",
+  "keywords": "übertragen,android,groß,wlan,handy,neu,umzug,kabellos,verschieben,offline,computer,pc,browser",
+  "promotionalText": "Neues Handy? Alle Fotos und Videos mit einem Tipp hinüber, auf iPhone oder Android, ohne Kabel und ohne Internet.",
+  "description": "Sende Fotos, Videos und Dateien an das Handy neben dir. Ohne Kabel, ohne Internet, ohne Konto.\n\nSO EINFACH, DASS ES JEDER KANN\nZwei große Tasten: Senden und Empfangen. Dateien auswählen, auf die Person tippen, fertig.\n\nNEUES HANDY?\nTippe auf Alle meine Fotos. Barq überträgt jedes Foto und jedes Video mit Datum, von iPhone zu iPhone oder zwischen iPhone und Android. Hör auf, wann du willst: Beim nächsten Mal kommt nur, was fehlt.\n\nVON IPHONE ZU IPHONE\nDie beiden Handys verbinden sich direkt. Du brauchst kein WLAN-Netz.\n\nIPHONE UND ANDROID\nScanne den Code auf dem Android-Bildschirm und die Handys verbinden sich. Senden geht in beide Richtungen. Das andere Handy braucht Barq für Android oder einfach seinen Browser im selben WLAN.\n\nGROSSE VIDEOS WILLKOMMEN\nBarq setzt keine Größengrenze, und deine Dateien kommen genau so an, wie sie losgeschickt wurden. Bricht die Verbindung ab, macht Barq dort weiter, wo es aufgehört hat.\n\nAUCH MIT COMPUTERN\nÖffne die Adresse, die Barq anzeigt, in einem Browser im selben WLAN und übertrage Dateien in beide Richtungen.\n\nDEINE DATEIEN GEHÖREN DIR\nKein Konto, keine Werbung, kein Tracking. Dateien gehen direkt von Gerät zu Gerät und nie über einen Server.",
   "captions": [
    "Große Dateien von Handy zu Handy",
    "Kein Kabel.\nKein Internet.",
+   "Neues Handy?\nNimm jedes Foto mit",
    "Einfach auf die Person tippen",
    "iPhone und Android, beide Richtungen",
    "Verbindung weg?\nEs geht weiter",
    "Direkt in deine Fotos",
    "Kein Konto.\nKeine Werbung."
   ],
-  "whatsNew": "Sieh deinem Foto beim Reisen zu. Es zerfällt in Punkte, wandert als Blitz zum anderen Telefon und setzt sich dort in Farbe wieder zusammen. Die Punkte sind genau so schnell wie deine Dateien.\n\n• Neu: kurze Tipps für die höchste Geschwindigkeit, für iPhone und für Android.\n• Neu: ein Blitzeinschlag beim Öffnen von Barq und eine kurze Tour beim ersten Mal.\n• Behoben: Ein zweites Senden direkt danach konnte endlos warten.\n• Behoben: Ausgewählte Dateien wurden manchmal nicht angezeigt."
+  "whatsNew": "Neues Handy? Tippe auf Alle meine Fotos, und alle Fotos und Videos ziehen um. Von iPhone zu iPhone oder zwischen iPhone und Android.\n\n• Deine Fotos behalten ihr Datum und stehen auf dem neuen Handy in der richtigen Reihenfolge.\n• Hör auf, wann du willst. Beim nächsten Mal kommt nur, was fehlt, und nichts doppelt.\n• Zwischen iPhones bleiben Live Photos lebendig und Favoriten bleiben Favoriten.\n• Dazu viel Feinschliff: Verlorene Verbindungen kommen schneller zurück, und viele kleine Fehler sind weg."
  },
  "pt-BR": {
   "name": "Barq: Transferir Arquivos",
   "subtitle": "Envie fotos e vídeos por perto",
-  "keywords": "compartilhar,android,grande,wifi,celular,sem fio,rápido,mover,documento,direto,computador,pc,passar",
-  "promotionalText": "Dois botões grandes: Enviar e Receber. Passe fotos, vídeos e arquivos para o celular ao lado, sem cabo e sem internet.",
-  "description": "Envie fotos, vídeos e arquivos para o celular ao seu lado. Sem cabo, sem internet e sem conta.\n\nTÃO FÁCIL QUE QUALQUER UM USA\nDois botões grandes: Enviar e Receber. Escolha os arquivos, toque na pessoa e pronto.\n\nDE IPHONE PARA IPHONE\nOs dois celulares se conectam direto. Você não precisa de uma rede Wi‑Fi.\n\nIPHONE E ANDROID\nEscaneie o código na tela do Android e os celulares se conectam. Envie nos dois sentidos. O outro celular precisa do Barq para Android, ou só do navegador no mesmo Wi‑Fi.\n\nVÍDEOS GRANDES SÃO BEM-VINDOS\nO Barq não impõe limite de tamanho, e seus arquivos chegam exatamente como saíram. Se a conexão cair, o Barq continua de onde parou.\n\nCOM COMPUTADORES TAMBÉM\nAbra o endereço que o Barq mostra em qualquer navegador no mesmo Wi‑Fi e passe arquivos nos dois sentidos.\n\nSEUS ARQUIVOS SÃO SEUS\nSem conta, sem anúncios e sem rastreamento. Os arquivos vão direto de um aparelho para o outro e nunca passam por um servidor.",
+  "keywords": "compartilhar,android,grande,wifi,celular,novo,sem fio,mover,trocar,direto,computador,pc,passar",
+  "promotionalText": "Celular novo? Leve todas as suas fotos e vídeos com um toque, para iPhone ou Android, sem cabo e sem internet.",
+  "description": "Envie fotos, vídeos e arquivos para o celular ao seu lado. Sem cabo, sem internet e sem conta.\n\nTÃO FÁCIL QUE QUALQUER UM USA\nDois botões grandes: Enviar e Receber. Escolha os arquivos, toque na pessoa e pronto.\n\nCELULAR NOVO?\nToque em Todas as minhas fotos. O Barq leva cada foto e cada vídeo com a data, de iPhone para iPhone ou entre iPhone e Android. Pare quando quiser: na próxima vez só vai o que falta.\n\nDE IPHONE PARA IPHONE\nOs dois celulares se conectam direto. Você não precisa de uma rede Wi‑Fi.\n\nIPHONE E ANDROID\nEscaneie o código na tela do Android e os celulares se conectam. Envie nos dois sentidos. O outro celular precisa do Barq para Android, ou só do navegador no mesmo Wi‑Fi.\n\nVÍDEOS GRANDES SÃO BEM-VINDOS\nO Barq não impõe limite de tamanho, e seus arquivos chegam exatamente como saíram. Se a conexão cair, o Barq continua de onde parou.\n\nCOM COMPUTADORES TAMBÉM\nAbra o endereço que o Barq mostra em qualquer navegador no mesmo Wi‑Fi e passe arquivos nos dois sentidos.\n\nSEUS ARQUIVOS SÃO SEUS\nSem conta, sem anúncios e sem rastreamento. Os arquivos vão direto de um aparelho para o outro e nunca passam por um servidor.",
   "captions": [
    "Arquivos grandes, de celular para celular",
    "Sem cabo.\nSem internet.",
+   "Celular novo?\nLeve todas as fotos",
    "É só tocar na pessoa",
    "iPhone e Android, nos dois sentidos",
    "A conexão caiu?\nEle continua",
    "Direto nas suas fotos",
    "Sem conta.\nSem anúncios."
   ],
-  "whatsNew": "Veja sua foto viajar. Ela vira pontos, atravessa para o outro celular em forma de raio e se recompõe lá, em cores. Os pontos andam exatamente na velocidade dos seus arquivos.\n\n• Novo: dicas curtas para chegar à velocidade máxima, no iPhone e no Android.\n• Novo: um raio ao abrir o Barq e um tour rápido na primeira vez.\n• Corrigido: um segundo envio seguido podia ficar esperando para sempre.\n• Corrigido: às vezes os arquivos escolhidos não apareciam."
+  "whatsNew": "Celular novo? Toque em Todas as minhas fotos, e todas as suas fotos e vídeos vão para ele. De iPhone para iPhone, ou entre iPhone e Android.\n\n• As fotos mantêm a data e aparecem na ordem certa no celular novo.\n• Pare quando quiser. Na próxima vez só vai o que falta, sem nada repetido.\n• Entre iPhones, as Live Photos continuam vivas e as favoritas continuam favoritas.\n• E muito polimento para uma experiência perfeita: conexões perdidas voltam mais rápido, além de muitas pequenas correções."
  },
  "tr": {
   "name": "Barq: Hızlı Dosya Aktarımı",
   "subtitle": "Fotoğraf ve video gönder",
-  "keywords": "paylaş,android,büyük,wifi,telefon,kablosuz,taşı,belge,çevrimdışı,bilgisayar,tarayıcı,transfer,pc",
-  "promotionalText": "İki büyük düğme: Gönder ve Al. Fotoğrafları, videoları ve dosyaları yanındaki telefona kablosuz ve internetsiz aktar.",
-  "description": "Fotoğrafları, videoları ve dosyaları yanındaki telefona gönder. Kablo yok, internet yok, hesap yok.\n\nHERKESİN KULLANABİLECEĞİ KADAR KOLAY\nİki büyük düğme: Gönder ve Al. Dosyalarını seç, kişiye dokun, bu kadar.\n\nIPHONE’DAN IPHONE’A\nİki telefon doğrudan bağlanır. Wi‑Fi ağına gerek yok.\n\nIPHONE VE ANDROID\nAndroid’in ekranındaki kodu tara, telefonlar bağlansın. İki yönde de gönder. Diğer telefonda Android için Barq ya da aynı Wi‑Fi’deki tarayıcısı yeterli.\n\nBÜYÜK VİDEOLAR SORUN DEĞİL\nBarq boyut sınırı koymaz ve dosyaların olduğu gibi ulaşır. Bağlantı koparsa Barq kaldığı yerden devam eder.\n\nBİLGİSAYARLA DA ÇALIŞIR\nBarq’ın gösterdiği adresi aynı Wi‑Fi’deki herhangi bir tarayıcıda aç ve iki yönde dosya aktar.\n\nDOSYALARIN SENİN\nHesap yok, reklam yok, takip yok. Dosyalar doğrudan bir cihazdan diğerine gider, hiçbir sunucudan geçmez.",
+  "keywords": "paylaş,android,büyük,wifi,telefon,yeni,kablosuz,taşı,geçiş,çevrimdışı,bilgisayar,tarayıcı,pc",
+  "promotionalText": "Yeni telefon mu? Tüm fotoğraf ve videolarını tek dokunuşla taşı, iPhone ya da Android, kablosuz ve internetsiz.",
+  "description": "Fotoğrafları, videoları ve dosyaları yanındaki telefona gönder. Kablo yok, internet yok, hesap yok.\n\nHERKESİN KULLANABİLECEĞİ KADAR KOLAY\nİki büyük düğme: Gönder ve Al. Dosyalarını seç, kişiye dokun, bu kadar.\n\nYENİ TELEFON MU?\nTüm fotoğraflarım’a dokun. Barq her fotoğrafı ve videoyu tarihiyle taşır, iPhone’dan iPhone’a ya da iPhone ile Android arasında. İstediğin zaman durdur: Bir dahaki sefere yalnızca eksikler gider.\n\nIPHONE’DAN IPHONE’A\nİki telefon doğrudan bağlanır. Wi‑Fi ağına gerek yok.\n\nIPHONE VE ANDROID\nAndroid’in ekranındaki kodu tara, telefonlar bağlansın. İki yönde de gönder. Diğer telefonda Android için Barq ya da aynı Wi‑Fi’deki tarayıcısı yeterli.\n\nBÜYÜK VİDEOLAR SORUN DEĞİL\nBarq boyut sınırı koymaz ve dosyaların olduğu gibi ulaşır. Bağlantı koparsa Barq kaldığı yerden devam eder.\n\nBİLGİSAYARLA DA ÇALIŞIR\nBarq’ın gösterdiği adresi aynı Wi‑Fi’deki herhangi bir tarayıcıda aç ve iki yönde dosya aktar.\n\nDOSYALARIN SENİN\nHesap yok, reklam yok, takip yok. Dosyalar doğrudan bir cihazdan diğerine gider, hiçbir sunucudan geçmez.",
   "captions": [
    "Büyük dosyalar, telefondan telefona",
    "Kablo yok.\nİnternet yok.",
+   "Yeni telefon mu?\nHer fotoğrafı al",
    "Sadece kişiye dokun",
    "iPhone ve Android, iki yönlü",
    "Bağlantı mı koptu?\nDevam eder",
    "Doğrudan fotoğraflarına",
    "Hesap yok.\nReklam yok."
   ],
-  "whatsNew": "Fotoğrafının yolculuğunu izle. Noktalara ayrılır, şimşek şeklinde diğer telefona geçer ve orada renkleriyle yeniden birleşir. Noktalar tam olarak dosyaların hızında ilerler.\n\n• Yeni: iPhone ve Android için en yüksek hıza ulaşmanın kısa ipuçları.\n• Yeni: Barq açılırken çakan şimşek ve ilk açılışta kısa bir tur.\n• Düzeltildi: Art arda ikinci gönderim sonsuza kadar bekleyebiliyordu.\n• Düzeltildi: Seçilen dosyalar bazen görünmüyordu."
+  "whatsNew": "Yeni telefon mu aldın? Tüm fotoğraflarım’a dokun, bütün fotoğraf ve videoların oraya geçsin. iPhone’dan iPhone’a ya da iPhone ile Android arasında.\n\n• Fotoğrafların tarihini korur, yeni telefonda doğru sırayla görünür.\n• İstediğin zaman durdur. Bir dahaki sefere yalnızca eksikler gider, hiçbir şey iki kez gitmez.\n• iPhone’lar arasında Live Photos canlı kalır, favoriler favori kalır.\n• Ayrıca kusursuz bir deneyim için son rötuşlar: Kopan bağlantılar daha hızlı geri gelir, birçok küçük hata düzeltildi."
  },
  "ru": {
   "name": "Barq: быстрая передача файлов",
   "subtitle": "Фото и видео на телефон рядом",
   "keywords": "отправить,обмен,андроид,android,большие,wifi,перенос,документы,без интернета,компьютер,пк,браузер",
-  "promotionalText": "Две большие кнопки: «Отправить» и «Получить». Передавайте фото, видео и файлы на телефон рядом без кабеля и интернета.",
-  "description": "Отправляйте фото, видео и файлы на телефон рядом. Без кабеля, без интернета, без аккаунта.\n\nСПРАВИТСЯ КАЖДЫЙ\nДве большие кнопки: «Отправить» и «Получить». Выберите файлы, нажмите на человека, и готово.\n\nС IPHONE НА IPHONE\nТелефоны соединяются напрямую. Сеть Wi‑Fi не нужна.\n\nIPHONE И ANDROID\nОтсканируйте код на экране Android, и телефоны соединятся. Отправляйте в обе стороны. На другом телефоне нужен Barq для Android или просто браузер в той же сети Wi‑Fi.\n\nБОЛЬШИЕ ВИДЕО НЕ ПРОБЛЕМА\nBarq не ограничивает размер, и файлы приходят точно такими, какими были. Если связь прервётся, Barq продолжит с того же места.\n\nИ С КОМПЬЮТЕРОМ ТОЖЕ\nОткройте адрес, который показывает Barq, в любом браузере в той же сети Wi‑Fi и передавайте файлы в обе стороны.\n\nВАШИ ФАЙЛЫ ОСТАЮТСЯ ВАШИМИ\nБез аккаунта, рекламы и слежки. Файлы идут напрямую с устройства на устройство и не проходят через серверы.",
+  "promotionalText": "Новый телефон? Перенесите все фото и видео одним нажатием, на iPhone или Android, без кабеля и без интернета.",
+  "description": "Отправляйте фото, видео и файлы на телефон рядом. Без кабеля, без интернета, без аккаунта.\n\nСПРАВИТСЯ КАЖДЫЙ\nДве большие кнопки: «Отправить» и «Получить». Выберите файлы, нажмите на человека, и готово.\n\nНОВЫЙ ТЕЛЕФОН?\nНажмите «Все мои фото». Barq перенесёт каждое фото и видео с датой, с iPhone на iPhone или между iPhone и Android. Остановить можно когда угодно: в следующий раз перейдёт только то, чего не хватает.\n\nС IPHONE НА IPHONE\nТелефоны соединяются напрямую. Сеть Wi‑Fi не нужна.\n\nIPHONE И ANDROID\nОтсканируйте код на экране Android, и телефоны соединятся. Отправляйте в обе стороны. На другом телефоне нужен Barq для Android или просто браузер в той же сети Wi‑Fi.\n\nБОЛЬШИЕ ВИДЕО НЕ ПРОБЛЕМА\nBarq не ограничивает размер, и файлы приходят точно такими, какими были. Если связь прервётся, Barq продолжит с того же места.\n\nИ С КОМПЬЮТЕРОМ ТОЖЕ\nОткройте адрес, который показывает Barq, в любом браузере в той же сети Wi‑Fi и передавайте файлы в обе стороны.\n\nВАШИ ФАЙЛЫ ОСТАЮТСЯ ВАШИМИ\nБез аккаунта, рекламы и слежки. Файлы идут напрямую с устройства на устройство и не проходят через серверы.",
   "captions": [
    "Большие файлы с телефона на телефон",
    "Без кабеля.\nБез интернета.",
+   "Новый телефон?\nЗаберите все фото",
    "Просто нажмите на человека",
    "iPhone и Android, в обе стороны",
    "Связь пропала?\nBarq продолжит",
    "Сразу в ваши фото",
    "Без аккаунта.\nБез рекламы."
   ],
-  "whatsNew": "Смотрите, как летит ваше фото. Оно рассыпается на точки, переходит на другой телефон в форме молнии и собирается там в цвете. Точки движутся ровно с той же скоростью, что и файлы.\n\n• Новое: короткие советы, как получить максимальную скорость на iPhone и на Android.\n• Новое: удар молнии при открытии Barq и короткое знакомство при первом запуске.\n• Исправлено: вторая отправка подряд могла ждать бесконечно.\n• Исправлено: выбранные файлы иногда не появлялись."
+  "whatsNew": "Новый телефон? Нажмите «Все мои фото», и все фото и видео переедут на него. С iPhone на iPhone или между iPhone и Android.\n\n• Фото сохраняют дату и стоят на новом телефоне в правильном порядке.\n• Остановить можно когда угодно. В следующий раз перейдёт только недостающее, без повторов.\n• Между iPhone Live Photos остаются живыми, а избранное остаётся избранным.\n• И доводим приложение до совершенства: потерянная связь возвращается быстрее, исправлено много мелочей."
  },
  "ja": {
   "name": "Barq: 高速ファイル転送",
   "subtitle": "写真も動画も、となりのスマホへ",
   "keywords": "共有,送る,送信,受信,android,アンドロイド,大容量,wifi,無線,移動,書類,オフライン,パソコン,pc,ブラウザ,データ移行,スマホ間,ビデオ",
-  "promotionalText": "大きなボタンは「送る」と「受け取る」の2つだけ。写真、動画、ファイルを、ケーブルもインターネットもなしで、となりのスマホへ。",
-  "description": "写真、動画、ファイルを、となりのスマホへ。ケーブルもインターネットもアカウントも不要です。\n\nだれでも使えるかんたんさ\n大きなボタンは「送る」と「受け取る」の2つ。ファイルを選んで、相手をタップするだけ。\n\niPhoneからiPhoneへ\n2台が直接つながります。Wi‑Fiネットワークは必要ありません。\n\niPhoneとAndroid\nAndroidの画面のコードを読み取るとつながり、どちらからでも送れます。相手のスマホにはAndroid版Barq、または同じWi‑Fi上のブラウザが必要です。\n\n大きな動画も大丈夫\nBarqにサイズ制限はありません。ファイルはそのままの状態で届きます。接続が切れても、続きから再開します。\n\nパソコンとも\nBarqに表示されるアドレスを同じWi‑Fi上のブラウザで開けば、双方向にファイルを送れます。\n\nファイルはあなたのもの\nアカウントなし、広告なし、トラッキングなし。ファイルは端末から端末へ直接届き、サーバーを通りません。",
+  "promotionalText": "新しいスマホに、写真とビデオをワンタップでまるごと。iPhoneへもAndroidへも、ケーブルもインターネットも不要です。",
+  "description": "写真、動画、ファイルを、となりのスマホへ。ケーブルもインターネットもアカウントも不要です。\n\nだれでも使えるかんたんさ\n大きなボタンは「送る」と「受け取る」の2つ。ファイルを選んで、相手をタップするだけ。\n\n新しいスマホに\n「写真をまるごと」をタップするだけ。iPhoneどうしでも、iPhoneとAndroidの間でも、すべての写真とビデオを日付ごと移します。途中で止めても、次回は残りだけを送ります。\n\niPhoneからiPhoneへ\n2台が直接つながります。Wi‑Fiネットワークは必要ありません。\n\niPhoneとAndroid\nAndroidの画面のコードを読み取るとつながり、どちらからでも送れます。相手のスマホにはAndroid版Barq、または同じWi‑Fi上のブラウザが必要です。\n\n大きな動画も大丈夫\nBarqにサイズ制限はありません。ファイルはそのままの状態で届きます。接続が切れても、続きから再開します。\n\nパソコンとも\nBarqに表示されるアドレスを同じWi‑Fi上のブラウザで開けば、双方向にファイルを送れます。\n\nファイルはあなたのもの\nアカウントなし、広告なし、トラッキングなし。ファイルは端末から端末へ直接届き、サーバーを通りません。",
   "captions": [
    "大きなファイルを\nスマホからスマホへ",
    "ケーブル不要。\nネット不要。",
+   "新しいスマホに\n写真をまるごと",
    "相手をタップ\nするだけ",
    "iPhoneとAndroid\nどちらからでも",
    "切れても\n続きから再開",
    "そのまま\n写真アプリへ",
    "登録なし。\n広告なし。"
   ],
-  "whatsNew": "写真が移動する様子が見えるようになりました。写真は点に分かれ、稲妻の形で相手のスマートフォンへ渡り、そこで色つきの写真に戻ります。点の速さは、ファイルの転送速度そのものです。\n\n• 新機能：最高速度で送るための短いヒント（iPhone用とAndroid用）。\n• 新機能：起動時の稲妻と、初回のかんたんな紹介。\n• 修正：続けて2回目に送ると、待機したままになることがありました。\n• 修正：選んだファイルが表示されないことがありました。"
+  "whatsNew": "新しいスマホに替えたら「写真をまるごと」をタップ。すべての写真とビデオが移ります。iPhoneどうしでも、iPhoneとAndroidの間でも使えます。\n\n• 写真の日付はそのまま。新しいスマホでも正しい順番に並びます。\n• いつ止めても大丈夫。次回は残りだけを送り、重複はありません。\n• iPhoneどうしなら、Live Photosもお気に入りもそのままです。\n• 最高の使い心地への仕上げ：切れた接続がより早く戻るようになり、細かな不具合もたくさん直しました。"
  },
  "ko": {
   "name": "Barq: 빠른 파일 전송",
   "subtitle": "사진과 동영상을 옆 휴대폰으로",
   "keywords": "공유,보내기,받기,안드로이드,android,대용량,와이파이,wifi,무선,이동,문서,오프라인,컴퓨터,pc,브라우저,비디오,직접,데이터",
-  "promotionalText": "큰 버튼 두 개, 보내기와 받기. 케이블도 인터넷도 없이 사진, 동영상, 파일을 옆 휴대폰으로 옮기세요.",
-  "description": "사진, 동영상, 파일을 옆에 있는 휴대폰으로 보내세요. 케이블도, 인터넷도, 계정도 필요 없어요.\n\n누구나 쓸 수 있을 만큼 쉬워요\n큰 버튼 두 개, 보내기와 받기. 파일을 고르고 받을 사람을 탭하면 끝이에요.\n\niPhone에서 iPhone으로\n두 휴대폰이 직접 연결돼요. Wi‑Fi 네트워크가 없어도 돼요.\n\niPhone과 Android\nAndroid 화면의 코드를 스캔하면 연결되고, 양쪽 모두 보낼 수 있어요. 상대 휴대폰에는 Android용 Barq이 있거나, 같은 Wi‑Fi에서 브라우저만 있으면 돼요.\n\n큰 동영상도 문제없어요\nBarq에는 크기 제한이 없고, 파일은 원래 그대로 도착해요. 연결이 끊겨도 멈춘 곳부터 이어서 보내요.\n\n컴퓨터와도\nBarq에 표시된 주소를 같은 Wi‑Fi의 브라우저에서 열면 양방향으로 파일을 옮길 수 있어요.\n\n내 파일은 내 것\n계정도, 광고도, 추적도 없어요. 파일은 기기에서 기기로 바로 가고 서버를 거치지 않아요.",
+  "promotionalText": "새 휴대폰으로 사진과 동영상을 한 번의 탭으로 모두 옮기세요. iPhone이든 Android든, 케이블도 인터넷도 필요 없어요.",
+  "description": "사진, 동영상, 파일을 옆에 있는 휴대폰으로 보내세요. 케이블도, 인터넷도, 계정도 필요 없어요.\n\n누구나 쓸 수 있을 만큼 쉬워요\n큰 버튼 두 개, 보내기와 받기. 파일을 고르고 받을 사람을 탭하면 끝이에요.\n\n새 휴대폰이 생겼나요?\n‘내 사진 전부’를 탭하세요. iPhone끼리도, iPhone과 Android 사이에서도 모든 사진과 동영상을 날짜 그대로 옮겨 줍니다. 언제든 멈춰도 돼요. 다음에는 빠진 것만 보냅니다.\n\niPhone에서 iPhone으로\n두 휴대폰이 직접 연결돼요. Wi‑Fi 네트워크가 없어도 돼요.\n\niPhone과 Android\nAndroid 화면의 코드를 스캔하면 연결되고, 양쪽 모두 보낼 수 있어요. 상대 휴대폰에는 Android용 Barq이 있거나, 같은 Wi‑Fi에서 브라우저만 있으면 돼요.\n\n큰 동영상도 문제없어요\nBarq에는 크기 제한이 없고, 파일은 원래 그대로 도착해요. 연결이 끊겨도 멈춘 곳부터 이어서 보내요.\n\n컴퓨터와도\nBarq에 표시된 주소를 같은 Wi‑Fi의 브라우저에서 열면 양방향으로 파일을 옮길 수 있어요.\n\n내 파일은 내 것\n계정도, 광고도, 추적도 없어요. 파일은 기기에서 기기로 바로 가고 서버를 거치지 않아요.",
   "captions": [
    "큰 파일도\n폰에서 폰으로",
    "케이블 없이.\n인터넷 없이.",
+   "새 휴대폰으로\n사진 전부",
    "받을 사람만\n탭하세요",
    "iPhone과 Android\n양방향으로",
    "끊겨도\n이어서 전송",
    "바로\n사진 앱으로",
    "계정 없이.\n광고 없이."
   ],
-  "whatsNew": "사진이 이동하는 모습을 볼 수 있어요. 사진이 점으로 흩어져 번개 모양으로 상대방 휴대폰에 건너가고, 그곳에서 다시 컬러 사진이 됩니다. 점은 파일이 전송되는 속도 그대로 움직여요.\n\n• 새로운 기능: 최고 속도를 내는 간단한 팁(iPhone용, Android용).\n• 새로운 기능: Barq를 열 때 치는 번개와 첫 실행 시 짧은 소개.\n• 수정: 연달아 두 번째로 보낼 때 계속 대기하는 문제가 있었습니다.\n• 수정: 선택한 파일이 가끔 표시되지 않는 문제가 있었습니다."
+  "whatsNew": "새 휴대폰이 생겼나요? ‘내 사진 전부’를 탭하면 모든 사진과 동영상이 옮겨집니다. iPhone끼리도, iPhone과 Android 사이에서도 돼요.\n\n• 사진의 날짜가 그대로 남아 새 휴대폰에서도 순서가 맞아요.\n• 언제든 멈춰도 돼요. 다음에는 빠진 것만 보내고, 중복은 없어요.\n• iPhone끼리는 Live Photos도, 즐겨찾기도 그대로예요.\n• 완벽한 경험을 위한 마무리: 끊긴 연결이 더 빨리 돌아오고, 작은 문제를 많이 고쳤어요."
  },
  "zh-Hans": {
   "name": "Barq：快速传文件",
   "subtitle": "照片视频，直接传到身边的手机",
   "keywords": "互传,快传,分享,发送,接收,安卓,android,大文件,无线,wifi,面对面,文档,离线,电脑,pc,浏览器,换机,传输,影片",
-  "promotionalText": "只有两个大按钮：发送和接收。无需数据线，无需网络，把照片、视频和文件传到身边的手机。",
-  "description": "把照片、视频和文件传到身边的手机。无需数据线，无需互联网，无需账号。\n\n简单到人人都会用\n两个大按钮：发送和接收。选好文件，轻点对方，就完成了。\n\niPhone 传 iPhone\n两台手机直接连接，不需要 Wi‑Fi 网络。\n\niPhone 与安卓\n扫描安卓手机屏幕上的二维码即可连接，双向都能传。对方手机需要安装安卓版 Barq，或在同一 Wi‑Fi 下使用浏览器。\n\n大视频也没问题\nBarq 不限制文件大小，文件原样送达。连接中断时，会从断开的地方继续。\n\n电脑也可以\n在同一 Wi‑Fi 下，用任意浏览器打开 Barq 显示的地址，就能双向传文件。\n\n你的文件只属于你\n无账号，无广告，无跟踪。文件直接从一台设备传到另一台，不经过任何服务器。",
+  "promotionalText": "换新手机？一键搬走全部照片和视频，iPhone 或安卓都行，无需数据线，无需网络。",
+  "description": "把照片、视频和文件传到身边的手机。无需数据线，无需互联网，无需账号。\n\n简单到人人都会用\n两个大按钮：发送和接收。选好文件，轻点对方，就完成了。\n\n换了新手机？\n轻点“我的全部照片”。无论 iPhone 传 iPhone，还是 iPhone 与安卓互传，每张照片、每段视频都会连同日期一起搬过去。随时可以停下，下次只传还缺的。\n\niPhone 传 iPhone\n两台手机直接连接，不需要 Wi‑Fi 网络。\n\niPhone 与安卓\n扫描安卓手机屏幕上的二维码即可连接，双向都能传。对方手机需要安装安卓版 Barq，或在同一 Wi‑Fi 下使用浏览器。\n\n大视频也没问题\nBarq 不限制文件大小，文件原样送达。连接中断时，会从断开的地方继续。\n\n电脑也可以\n在同一 Wi‑Fi 下，用任意浏览器打开 Barq 显示的地址，就能双向传文件。\n\n你的文件只属于你\n无账号，无广告，无跟踪。文件直接从一台设备传到另一台，不经过任何服务器。",
   "captions": [
    "大文件\n手机直传手机",
    "无需数据线\n无需网络",
+   "换新手机？\n带走每张照片",
    "轻点对方\n就能发送",
    "iPhone 与安卓\n双向互传",
    "断了也能\n接着传",
    "直接存进\n你的照片",
    "无需账号\n没有广告"
   ],
-  "whatsNew": "看着照片“飞”过去。照片化作圆点，沿着闪电的形状传到另一部手机，再在那里还原成彩色照片。圆点的速度就是文件传输的真实速度。\n\n• 新增：在 iPhone 和安卓手机上达到最高速度的小提示。\n• 新增：打开 Barq 时的闪电动画，以及首次使用的简短介绍。\n• 修复：连续第二次发送时可能一直等待。\n• 修复：选好的文件有时不显示。"
+  "whatsNew": "换了新手机？轻点“我的全部照片”，全部照片和视频都会搬过去。iPhone 传 iPhone 可以，iPhone 与安卓互传也可以。\n\n• 照片保留原来的日期，在新手机上顺序不乱。\n• 随时可以停下。下次只传还缺的，不会重复。\n• iPhone 之间，实况照片依然会动，个人收藏依然是收藏。\n• 精心打磨，力求完美：断开的连接恢复得更快，还修复了许多小问题。"
  },
  "hi": {
   "name": "Barq: तेज़ फ़ाइल ट्रांसफ़र",
   "subtitle": "फ़ोटो-वीडियो पास के फ़ोन में",
   "keywords": "share,android,एंड्रॉयड,शेयर,भेजें,wifi,बड़ी,फ़ोन,वायरलेस,दस्तावेज़,ऑफ़लाइन,कंप्यूटर,pc,file,transfer",
-  "promotionalText": "दो बड़े बटन: भेजें और पाएँ। बिना केबल और बिना इंटरनेट के फ़ोटो, वीडियो और फ़ाइलें पास के फ़ोन में भेजें।",
-  "description": "फ़ोटो, वीडियो और फ़ाइलें अपने पास वाले फ़ोन में भेजें। न केबल, न इंटरनेट, न अकाउंट।\n\nइतना आसान कि कोई भी चला ले\nदो बड़े बटन: भेजें और पाएँ। फ़ाइलें चुनें, व्यक्ति पर टैप करें, बस हो गया।\n\niPhone से iPhone\nदोनों फ़ोन सीधे जुड़ते हैं। Wi‑Fi नेटवर्क की ज़रूरत नहीं।\n\niPhone और Android\nAndroid की स्क्रीन पर दिखा कोड स्कैन करें और फ़ोन जुड़ जाएँगे। दोनों तरफ़ से भेजें। दूसरे फ़ोन में Android वाला Barq चाहिए, या उसी Wi‑Fi पर सिर्फ़ उसका ब्राउज़र।\n\nबड़े वीडियो भी चलेंगे\nBarq साइज़ की कोई सीमा नहीं रखता और फ़ाइलें जैसी थीं वैसी ही पहुँचती हैं। कनेक्शन टूटे तो Barq वहीं से आगे बढ़ता है जहाँ रुका था।\n\nकंप्यूटर के साथ भी\nBarq में दिखा पता उसी Wi‑Fi पर किसी भी ब्राउज़र में खोलें और दोनों तरफ़ फ़ाइलें भेजें।\n\nआपकी फ़ाइलें सिर्फ़ आपकी\nन अकाउंट, न विज्ञापन, न ट्रैकिंग। फ़ाइलें सीधे एक डिवाइस से दूसरे में जाती हैं, किसी सर्वर से होकर नहीं।",
+  "promotionalText": "नया फ़ोन? एक टैप में अपनी सारी फ़ोटो और वीडियो ले जाएँ, iPhone हो या Android, बिना केबल और बिना इंटरनेट।",
+  "description": "फ़ोटो, वीडियो और फ़ाइलें अपने पास वाले फ़ोन में भेजें। न केबल, न इंटरनेट, न अकाउंट।\n\nइतना आसान कि कोई भी चला ले\nदो बड़े बटन: भेजें और पाएँ। फ़ाइलें चुनें, व्यक्ति पर टैप करें, बस हो गया।\n\nनया फ़ोन लिया?\n‘मेरी सारी फ़ोटो’ पर टैप करें। Barq हर फ़ोटो और वीडियो उसकी तारीख़ के साथ ले जाता है, iPhone से iPhone या iPhone और Android के बीच। जब चाहें रोकें: अगली बार सिर्फ़ बाकी चीज़ें जाएँगी।\n\niPhone से iPhone\nदोनों फ़ोन सीधे जुड़ते हैं। Wi‑Fi नेटवर्क की ज़रूरत नहीं।\n\niPhone और Android\nAndroid की स्क्रीन पर दिखा कोड स्कैन करें और फ़ोन जुड़ जाएँगे। दोनों तरफ़ से भेजें। दूसरे फ़ोन में Android वाला Barq चाहिए, या उसी Wi‑Fi पर सिर्फ़ उसका ब्राउज़र।\n\nबड़े वीडियो भी चलेंगे\nBarq साइज़ की कोई सीमा नहीं रखता और फ़ाइलें जैसी थीं वैसी ही पहुँचती हैं। कनेक्शन टूटे तो Barq वहीं से आगे बढ़ता है जहाँ रुका था।\n\nकंप्यूटर के साथ भी\nBarq में दिखा पता उसी Wi‑Fi पर किसी भी ब्राउज़र में खोलें और दोनों तरफ़ फ़ाइलें भेजें।\n\nआपकी फ़ाइलें सिर्फ़ आपकी\nन अकाउंट, न विज्ञापन, न ट्रैकिंग। फ़ाइलें सीधे एक डिवाइस से दूसरे में जाती हैं, किसी सर्वर से होकर नहीं।",
   "captions": [
    "बड़ी फ़ाइलें, फ़ोन से फ़ोन",
    "न केबल।\nन इंटरनेट।",
+   "नया फ़ोन?\nहर फ़ोटो साथ ले जाएँ",
    "बस व्यक्ति पर टैप करें",
    "iPhone और Android, दोनों तरफ़",
    "कनेक्शन टूटा?\nआगे जारी रहेगा",
    "सीधे आपकी फ़ोटो में",
    "न अकाउंट।\nन विज्ञापन।"
   ],
-  "whatsNew": "अपनी फ़ोटो को सफ़र करते देखें। वह बिंदुओं में बदलती है, बिजली के आकार में दूसरे फ़ोन तक जाती है और वहाँ पूरे रंगों में फिर से बन जाती है। बिंदु ठीक उतनी ही तेज़ी से चलते हैं जितनी तेज़ी से फ़ाइलें।\n\n• नया: iPhone और Android पर सबसे तेज़ रफ़्तार पाने के छोटे सुझाव।\n• नया: Barq खुलते ही बिजली की चमक, और पहली बार में एक छोटा परिचय।\n• ठीक किया: लगातार दूसरी बार भेजने पर कभी-कभी इंतज़ार ख़त्म नहीं होता था।\n• ठीक किया: चुनी हुई फ़ाइलें कभी-कभी दिखती नहीं थीं।"
+  "whatsNew": "नया फ़ोन लिया? ‘मेरी सारी फ़ोटो’ पर टैप करें और सारी फ़ोटो और वीडियो उसमें पहुँच जाएँगी। iPhone से iPhone, या iPhone और Android के बीच।\n\n• फ़ोटो की तारीख़ वही रहती है, इसलिए नए फ़ोन में क्रम सही रहता है।\n• जब चाहें रोकें। अगली बार सिर्फ़ बाकी चीज़ें जाएँगी, कुछ भी दोबारा नहीं।\n• iPhone से iPhone में Live Photos चलती रहती हैं और पसंदीदा, पसंदीदा ही रहती हैं।\n• और ऐप को बेहतरीन बनाने के लिए कई सुधार: टूटा कनेक्शन जल्दी लौटता है, और बहुत-सी छोटी गड़बड़ियाँ ठीक हुईं।"
  }
 }

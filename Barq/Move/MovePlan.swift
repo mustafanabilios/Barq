@@ -40,7 +40,7 @@ final class MovePlan: ObservableObject {
 
     /// "≈ 64 GB · ≈ 18 min"
     func summary(android: Bool) -> String {
-        "≈ " + Format.bytes(units) + " · ≈ " + Format.minutes(Double(units) / (android ? 38e6 : 65e6))
+        Format.bytes(units) + " · ≈ " + Format.minutes(Double(units) / (android ? 38e6 : 65e6))
     }
 
     func reset() {

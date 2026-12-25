@@ -304,7 +304,10 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
 
     private var lastChoice = Triple(true, true, true)
 
+    private var pretend = false // a made-up gallery, for pictures of the screen
+
     fun readLibrary() {
+        if (pretend) return
         viewModelScope.launch {
             val all = withContext(Dispatchers.IO) { try { Library.read(getApplication()) } catch (_: RuntimeException) { emptyList() } }
             library = all
@@ -616,6 +619,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun demoLibrary(shots: List<Shot>) {
+        pretend = true
         library = shots
         showLibrary = true
     }

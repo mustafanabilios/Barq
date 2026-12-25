@@ -86,6 +86,8 @@ for lang in ar en; do
   for s in permission code slow linked strike sending progress reveal tip done sent failed tips torn library moving moved movestopped; do
     [ $lang = en ] && [ $s != code ] && [ $s != linked ] && [ $s != library ] && [ $s != moving ] && continue
     adb shell am force-stop $APP
+    # The emulator's own home screen likes to hang, and its complaint covers Barq.
+    adb shell am force-stop com.google.android.apps.nexuslauncher
     adb shell am start -W -n $APP/.MainActivity --es demo $s > /dev/null
     sleep 4; shoot "$lang-$s"
   done

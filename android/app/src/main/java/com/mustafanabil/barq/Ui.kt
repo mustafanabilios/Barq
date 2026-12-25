@@ -345,7 +345,7 @@ private fun LibraryPage(model: BarqModel, actions: Actions) = Page {
             val units = remember(all, photos, videos) { all.sumOf { if (if (it.video) videos else photos) it.size else 0L } }
             CountTile(counts.first, R.string.photos, Icons.Photo, photos, Modifier.weight(1f)) { photos = !photos }
             CountTile(counts.second, R.string.videos, Icons.Video, videos, Modifier.weight(1f)) { videos = !videos }
-            if (units > 0) Words("≈ " + Formatter.formatShortFileSize(context, units) + " · ≈ " + minutes(units / 38e6), 18.sp, FontWeight.SemiBold)
+            if (units > 0) Words(Formatter.formatShortFileSize(context, units) + " · ≈ " + minutes(units / 38e6), 18.sp, FontWeight.SemiBold)
             Hint(Icons.Plug, stringResource(R.string.plug_in))
             if (model.hasMovedBefore) Row(
                 Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(role = Role.Checkbox) { onlyNew = !onlyNew }.padding(8.dp),

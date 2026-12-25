@@ -1,96 +1,115 @@
-commit: dc9c76b686c8d79b66e005c526a3d79a0d0cc6fb
-status: success
+commit: 3072406dc75ec49667ee890dd64c843525225b05
+status: failure
 == script
-receive, try 1: com.mustafanabil.barq: 6925
-send, try 1: com.mustafanabil.barq: 40482
-round 1: receiver process 6925 listens on 47810
-sockets of 6925 taken away: yes
-round 2: receiver process 6925 listens on 47810
+receive, try 1: com.mustafanabil.barq: 7481
+send, try 1: com.mustafanabil.barq: 9336
+round 1: receiver process 7481 listens on 47810
+sockets of 7481 taken away: yes
+round 2: receiver process 7481 listens on 47810
 round 2: both apps closed and opened again
-receive, try 1: com.mustafanabil.barq: 42748
-send, try 1: com.mustafanabil.barq: 43072
-round 3: receiver process 42748 listens on 47810
-sockets of 42748 taken away: yes
-round 4: receiver process 42748 listens on 47810
+receive, try 1: com.mustafanabil.barq: 15145
+send, try 1: com.mustafanabil.barq: 15363
+round 3: receiver process 15145 listens on 47810
+sockets of 15145 taken away: yes
+round 4: receiver process 15145 listens on 47810
 round 4: both apps closed and opened again
-receive, try 1: com.mustafanabil.barq: 44800
-send, try 1: com.mustafanabil.barq: 44870
-round 5: receiver process 44800 listens on 47810
+receive, try 1: com.mustafanabil.barq: 17750
+send, try 1: com.mustafanabil.barq: 21696
+round 5: receiver process 17750 listens on 47810
 round 5: the receiver is closed
-receive, try 1: com.mustafanabil.barq: 45617
-sockets of 44800 taken away: No such process
-round 6: receiver process 45617 listens on 47810
-round 7: receiver process 45617 listens on 47810
-round 8: receiver process 45617 listens on 47810
-round 9: receiver process 45617 listens on 47810
-round 10: receiver process 45617 listens on 47810
-round 11: receiver process 45617 listens on 47810
-round 12: receiver process 45617 listens on 47810
-round 13: receiver process 45617 listens on 47810
+receive, try 1: com.mustafanabil.barq: 22971
+sockets of 17750 taken away: No such process
+round 6: receiver process 22971 listens on 47810
+round 7: receiver process 22971 listens on 47810
+round 8: receiver process 22971 listens on 47810
+round 9: receiver process 22971 listens on 47810
+round 10: receiver process 22971 listens on 47810
+round 11: receiver process 22971 listens on 47810
+round 12: receiver process 22971 listens on 47810
+round 13: receiver process 22971 listens on 47810
 == sender
   -0.00 ready
-  43.14 round 1 OK 6.4 s
-  68.86 round 2 OK 1.6 s
+  41.01 round 1 OK 6.7 s
+  74.59 round 2 OK 1.9 s
   -0.00 ready
-   6.88 round 3 OK 1.8 s
-  36.26 round 4 OK 1.1 s
+  17.87 round 3 OK 2.1 s
+  56.22 round 4 OK 1.3 s
   -0.00 ready
-  10.65 not discovered (denied: false), using the address
-  11.86 round 5 OK 1.2 s
-  31.60 round 6 OK 3.6 s, 600 MB without dots
-  36.87 round 7 OK 3.2 s, 600 MB with dots
-  41.40 round 8 OK 2.7 s, 600 MB without dots
-  46.77 round 9 OK 3.3 s, 600 MB with dots
-  53.13 round 10 OK 2.8 s, 600 MB without dots
-  62.03 round 11 OK 4.0 s, 600 MB with dots
-  70.93 round 12 OK 3.0 s, 600 MB without dots
-  76.53 round 13 OK 3.4 s, 600 MB with dots
+  16.74 not discovered (denied: false), using the address
+  37.46 connection log:
+.430 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-25 10:25:24.435 send: nobody answered after 0.0 s
+12-25 10:25:24.860 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-25 10:25:24.861 send: nobody answered after 0.0 s
+12-25 10:25:25.292 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-25 10:25:25.293 send: nobody answered after 0.0 s
+12-25 10:25:25.708 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-25 10:25:25.710 send: nobody answered after 0.0 s
+12-25 10:25:26.130 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-25 10:25:26.131 send: nobody answered after 0.0 s
+12-25 10:25:26.572 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-25 10:25:26.575 send: nobody answered after 0.0 s
+12-25 10:25:26.993 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-25 10:25:26.995 send: nobody answered after 0.0 s
+12-25 10:25:27.416 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-25 10:25:27.420 send: nobody answered after 0.0 s
+12-25 10:25:27.834 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-25 10:25:27.835 send: nobody answered after 0.0 s
+12-25 10:25:28.249 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-25 10:25:28.256 send: nobody answered after 0.0 s
+12-25 10:25:28.692 failed: noRoute
+  37.47 round 5 FAILED Optional(Barq.ActiveTransfer.Phase.failed("Couldn’t reach the other phone. Keep them close, with Wi‑Fi on.")) 20.7 s
+ 105.67 round 6 OK 3.8 s, 600 MB without dots
+ 113.98 round 7 OK 4.7 s, 600 MB with dots
+ 121.06 round 8 OK 3.2 s, 600 MB without dots
+ 131.49 round 9 OK 4.0 s, 600 MB with dots
+ 138.31 round 10 OK 3.2 s, 600 MB without dots
+ 145.80 round 11 OK 3.9 s, 600 MB with dots
+ 151.88 round 12 OK 2.8 s, 600 MB without dots
+ 164.02 round 13 OK 3.3 s, 600 MB with dots
 == receiver
-   0.00 ready, visible: true, denied: false
- 867.97 asked 4 files
- 867.97 the question is on the screen
- 873.67 done 4
- 893.49 opened again
- 898.05 asked 4 files
- 898.05 the question is on the screen
- 899.40 done 4
   -0.00 ready, visible: true, denied: false
-  13.15 asked 4 files
-  13.15 the question is on the screen
-  14.54 done 4
-  38.48 opened again
-  43.04 asked 4 files
-  43.04 the question is on the screen
-  44.66 done 4
-  -0.00 ready, visible: true, denied: false
+ 116.31 asked 4 files
+ 116.32 the question is on the screen
+ 122.15 done 4
+ 140.41 opened again
+ 154.48 asked 4 files
+ 154.48 the question is on the screen
+ 155.75 done 4
    0.00 ready, visible: true, denied: false
-   0.97 asked 4 files
-   0.97 the question is on the screen
-   2.04 done 4
-  14.89 opened again
-  19.83 asked 1 files
-  19.83 the question is on the screen
-  21.76 done 1
-  24.39 asked 1 files
-  24.39 the question is on the screen
-  27.03 done 1
-  29.50 asked 1 files
-  29.50 the question is on the screen
-  31.58 done 1
-  34.12 asked 1 files
-  34.12 the question is on the screen
-  36.97 done 1
-  41.08 asked 1 files
-  41.08 the question is on the screen
-  43.33 done 1
-  48.99 asked 1 files
-  49.00 the question is on the screen
-  52.18 done 1
-  58.71 asked 1 files
-  58.71 the question is on the screen
-  61.14 done 1
-  63.84 asked 1 files
-  63.85 the question is on the screen
-  66.75 done 1
-13 questions seen, 0 not
-13 of 13 sends arrived
+  24.66 asked 4 files
+  24.66 the question is on the screen
+  25.99 done 4
+  55.43 opened again
+  63.47 asked 4 files
+  63.48 the question is on the screen
+  64.34 done 4
+   0.00 ready, visible: true, denied: false
+  -0.00 ready, visible: true, denied: false
+  16.15 opened again
+  37.67 asked 1 files
+  37.68 the question is on the screen
+  39.64 done 1
+  43.86 asked 1 files
+  43.86 the question is on the screen
+  47.94 done 1
+  52.55 asked 1 files
+  52.55 the question is on the screen
+  54.97 done 1
+  62.03 asked 1 files
+  62.03 the question is on the screen
+  65.43 done 1
+  69.63 asked 1 files
+  69.69 the question is on the screen
+  72.18 done 1
+  76.39 asked 1 files
+  76.39 the question is on the screen
+  79.76 done 1
+  83.65 asked 1 files
+  83.65 the question is on the screen
+  85.85 done 1
+  95.33 asked 1 files
+  95.33 the question is on the screen
+  97.97 done 1
+12 questions seen, 0 not
+12 of 13 sends arrived

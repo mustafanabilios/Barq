@@ -1,52 +1,103 @@
 IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
-made 60 photos, two videos and a Live Photo in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.VZJ9P5GGdM/a
-made 40 photos in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.VZJ9P5GGdM/b
-[0:29] 104 files made
-[2:58] a phone is ready
-kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 [7:07] a phone is ready
-kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 [8:30] 60 photos and videos are in the library
-[8:42] simctl terminate 30C6870E-AA68-44A7-B12E-03E531DF4DD1: 3
-[9:03] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
-[9:22] == 1. everything, and the receiver leaves for a moment
-[9:30] after 12 photos the receiver opens another app
-sockets of 10133 taken away: yes
-[11:04] == 2. the same again
-[11:05] == 3. 40 new photos, and the sender's app is closed half way
-[11:26] closed after 40 of them
-[11:29] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
-[11:33] == 4. started again
+made 60 photos, two videos and a Live Photo in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.mBTaM3Akfe/a
+made 40 photos in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.mBTaM3Akfe/b
+[0:20] 104 files made
+[2:41] a phone is ready
+kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 
+[5:54] a phone is ready
+kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 
+[7:10] 60 photos and videos are in the library
+[7:14] simctl terminate 30C6870E-AA68-44A7-B12E-03E531DF4DD1: 3
+[8:25] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
+[9:32] == 1. everything, and the receiver leaves for a moment
+[11:58] after 0 photos the receiver opens another app
+sockets of 9074 taken away: yes
+[12:41] == 2. the same again
+[13:49] waited too long for:  move 2 (OK|FAILED|nothing)
+[13:49] == 3. 40 new photos, and the sender's app is closed half way
+scripts/move_test.sh: line 16: 30468 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "${LIMIT:-240}" xcrun simctl "$@"
+[17:50] simctl addmedia AB3D0BD7-4F97-49BB-9179-48D677108F9A: 142
+[17:50] simctl addmedia AB3D0BD7-4F97-49BB-9179-48D677108F9A: 142
+[19:15] closed after 6 of them
+[19:19] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
+[19:22] == 4. started again
 == sender
   -0.00 opened, access to photos 3, to add 3
-   0.94 ready: 67 photos and 2 videos, access all
-   4.09 library listed, 69 items
-   4.09 move 1 starts, 69 in the library
-  19.97 move 1 OK 15.4 s, 69 moved, 0 left, 64 MB, 4 MB/s
- 104.57 library listed, 69 items
- 104.57 move 2 starts, 69 in the library
- 105.08 move 2 nothing new
- 115.76 library listed, 109 items
- 115.76 move 3 starts, 109 in the library
- 119.59 move 3 OK 3.7 s, 40 moved, 0 left, 34 MB, 14 MB/s
+   4.70 ready: 67 photos and 2 videos, access all
+   6.78 library listed, 69 items
+   6.78 move 1 starts, 69 in the library
+ 157.44 move 1 FAILED Optional(Barq.ActiveTransfer.Phase.transferring) 150.1 s, 24 moved, 0 left, 21 MB, 2 MB/s
+ 157.45 connection log:
+12-25 14:45:35.036 screen: home
+12-25 14:45:41.701 screen: sendWho
+12-25 14:45:41.969 look: 1FFF since 9826 in 1 answers
+12-25 14:45:42.074 move: 69 photos, about 250 MB
+12-25 14:45:42.299 send: connected after 0.1 s
+12-25 14:45:42.334 send: the other phone answered
+12-25 14:45:42.965 send: connected after 0.1 s
+12-25 14:45:42.971 send: the other phone answered
+12-25 14:45:43.035 send: connected after 0.0 s
+12-25 14:45:43.038 send: the other phone answered
+ 195.87 library listed, 69 items
+ 195.87 move 2 starts, 69 in the library
+ 346.38 move 2 FAILED Optional(Barq.ActiveTransfer.Phase.transferring) 150.2 s, 24 moved, 0 left, 21 MB, 2 MB/s
+ 346.38 connection log:
+12-25 14:45:35.036 screen: home
+12-25 14:45:41.701 screen: sendWho
+12-25 14:45:41.969 look: 1FFF since 9826 in 1 answers
+12-25 14:45:42.074 move: 69 photos, about 250 MB
+12-25 14:45:42.299 send: connected after 0.1 s
+12-25 14:45:42.334 send: the other phone answered
+12-25 14:45:42.965 send: connected after 0.1 s
+12-25 14:45:42.971 send: the other phone answered
+12-25 14:45:43.035 send: connected after 0.0 s
+12-25 14:45:43.038 send: the other phone answered
+12-25 14:48:12.558 screen: home
+12-25 14:48:50.723 screen: sendWho
+12-25 14:48:50.857 look: 1FFF since 10118 in 1 answers
+12-25 14:48:50.975 move: 69 photos, about 250 MB
+12-25 14:48:51.158 send: connected after 0.2 s
+12-25 14:48:51.179 send: the other phone answered
+12-25 14:48:51.868 send: connected after 0.1 s
+12-25 14:48:51.875 send: the other phone answered
+12-25 14:48:51.934 send: connected after 0.0 s
+12-25 14:48:51.938 send: the other phone answered
   -0.00 opened, access to photos 3, to add 3
-   0.24 ready: 107 photos and 2 videos, access all
-   2.25 library listed, 109 items
-   2.25 move 4 starts, 109 in the library
-   2.70 move 4 nothing new
+   0.37 ready: 107 photos and 2 videos, access all
+   3.61 library listed, 109 items
+   3.61 move 3 starts, 109 in the library
+   0.00 opened, access to photos 3, to add 3
+   1.12 ready: 107 photos and 2 videos, access all
+  11.69 library listed, 109 items
+  11.70 move 4 starts, 109 in the library
+  87.94 move 4 OK 75.8 s, 103 moved, 0 left, 92 MB, 1 MB/s
 
 == receiver
   -0.00 opened, access to photos 3, to add 3
-   1.03 library listed, 6 items
-   1.03 ready, visible: true, denied: false
-  25.60 asked for a move of 69
-  25.60 the question is on the screen
-  40.64 done 69
-  41.48 library listed, 75 items
- 106.97 opened again
- 136.68 asked for a move of 40
- 136.68 the question is on the screen
- 140.25 done 40
- 141.34 library listed, 115 items
+  41.68 library listed, 7 items
+  41.68 ready, visible: true, denied: false
+ 116.76 asked for a move of 69
+ 116.76 the question is on the screen
+ 266.82 failed failed("The other phone stopped the transfer.")
+ 267.11 library listed, 7 items
+ 293.63 opened again
+ 305.57 asked for a move of 69
+ 305.57 the question is on the screen
+ 455.57 failed failed("The other phone stopped the transfer.")
+ 455.81 library listed, 7 items
+ 670.51 asked for a move of 109
+ 670.52 the question is on the screen
+ 716.54 asked for a move of 103
+ 716.54 the question is on the screen
+ 792.02 done 103
+ 793.32 library listed, 116 items
 
-first move: 69 photos and videos on the sender (1 live, 3 with a heart), 0 missing or different, 0 too many
+first move: 69 photos and videos on the sender (1 live, 3 with a heart), 69 missing or different, 0 too many
+  missing 1 1255122560 - - - 1:IMG_0002.JPG:de54fee9832f
+  missing 1 1299975445 - - 38.037,-122.803 1:IMG_0001.JPG:a7f1d7c31aa8
+  missing 1 1344451931 - - 65.683,-17.549 1:IMG_0003.JPG:85f9341bffbf
+  missing 1 1344461389 - - 64.753,-14.539 1:IMG_0004.JPG:5864d328a5b0
+  missing 1 1344462930 - - 63.531,-19.511 1:IMG_0005.JPG:02361b650636
+  missing 1 1452345678 - - - 1:IMG_0001.JPG:cd27a101b343
 in the end: 109 photos and videos on the sender (1 live, 3 with a heart), 0 missing or different, 0 too many
-MOVE PASSED
+MOVE FAILED

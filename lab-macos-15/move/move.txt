@@ -1,0 +1,24 @@
+made 60 photos, two videos and a Live Photo in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.ldocpMrgXO/a
+made 40 photos in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.ldocpMrgXO/b
+[3:19] a phone is ready
+[6:54] a phone is ready
+[9:21] 60 photos and videos are in the library
+[9:48] simctl terminate 30C6870E-AA68-44A7-B12E-03E531DF4DD1: 3
+[10:12] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
+[11:42] simctl launch AB3D0BD7-4F97-49BB-9179-48D677108F9A: 142
+[17:41] -auto move -moveBatch 12 never started
+[17:41] == 1. everything, and the receiver leaves for a moment
+[20:13] after 0 photos the receiver opens another app
+sockets of 11005 taken away: yes
+[24:57] waited too long for:  move 1 (OK|FAILED|nothing)
+[26:05] the receiver did not list its library
+[26:05] == 2. the same again
+[27:15] waited too long for:  move 2 (OK|FAILED|nothing)
+[27:15] == 3. 40 new photos, and the sender's app is closed half way
+scripts/move_test.sh: line 16: 58488 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "${LIMIT:-90}" xcrun simctl "$@"
+[31:16] simctl addmedia AB3D0BD7-4F97-49BB-9179-48D677108F9A: 142
+[31:16] simctl addmedia AB3D0BD7-4F97-49BB-9179-48D677108F9A: 142
+[36:49] closed after 0 of them
+[36:56] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
+[40:45] -auto move -moveBatch 12 never started
+[40:45] == 4. started again

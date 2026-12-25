@@ -1,26 +1,26 @@
-receive, try 1: com.mustafanabil.barq: 6925
-send, try 1: com.mustafanabil.barq: 40482
-round 1: receiver process 6925 listens on 47810
-sockets of 6925 taken away: yes
-round 2: receiver process 6925 listens on 47810
+receive, try 1: com.mustafanabil.barq: 10968
+send, try 1: com.mustafanabil.barq: 12522
+round 1: receiver process 10968 listens on 47810
+sockets of 10968 taken away: yes
+round 2: receiver process 10968 listens on 47810
 round 2: both apps closed and opened again
-receive, try 1: com.mustafanabil.barq: 42748
-send, try 1: com.mustafanabil.barq: 43072
-round 3: receiver process 42748 listens on 47810
-sockets of 42748 taken away: yes
-round 4: receiver process 42748 listens on 47810
+receive, try 1: com.mustafanabil.barq: 20828
+send, try 1: com.mustafanabil.barq: 21085
+round 3: receiver process 20828 listens on 47810
+sockets of 20828 taken away: yes
+round 4: receiver process 20828 listens on 47810
 round 4: both apps closed and opened again
-receive, try 1: com.mustafanabil.barq: 44800
-send, try 1: com.mustafanabil.barq: 44870
-round 5: receiver process 44800 listens on 47810
+receive, try 1: com.mustafanabil.barq: 21890
+send, try 1: com.mustafanabil.barq: 21912
+round 5: receiver process 21890 listens on 47810
 round 5: the receiver is closed
-receive, try 1: com.mustafanabil.barq: 45617
-sockets of 44800 taken away: No such process
-round 6: receiver process 45617 listens on 47810
-round 7: receiver process 45617 listens on 47810
-round 8: receiver process 45617 listens on 47810
-round 9: receiver process 45617 listens on 47810
-round 10: receiver process 45617 listens on 47810
-round 11: receiver process 45617 listens on 47810
-round 12: receiver process 45617 listens on 47810
-round 13: receiver process 45617 listens on 47810
+receive, try 1: com.mustafanabil.barq: 22556
+sockets of 21890 taken away: No such process
+round 6: receiver process 22556 listens on 47810
+round 7: receiver process 22556 listens on 47810
+round 8: receiver process 22556 listens on 47810
+round 9: receiver process 22556 listens on 47810
+round 10: receiver process 22556 listens on 47810
+round 11: receiver process 22556 listens on 47810
+round 12: receiver process 22556 listens on 47810
+round 13: receiver process 22556 listens on 47810

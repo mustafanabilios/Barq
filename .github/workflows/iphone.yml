@@ -2,7 +2,7 @@ name: iphone
 
 on:
   push:
-    branches: [main, dev]
+    branches: [main, 'release/**']
     paths:
       - 'Barq/**'
       - 'Config/**'
@@ -102,8 +102,8 @@ jobs:
         run: scripts/two_phones.sh "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app" "$RUNNER_TEMP/phones"
 
       - name: App Store screens
-        # Slow. Only when a commit message on dev asks for it.
-        if: ${{ !cancelled() && github.ref == 'refs/heads/dev' && contains(github.event.head_commit.message, '[store') }}
+        # Slow. Only when a commit message on a release branch asks for it.
+        if: ${{ !cancelled() && startsWith(github.ref, 'refs/heads/release/') && contains(github.event.head_commit.message, '[store') }}
         continue-on-error: true
         env:
           # [store-moving] takes only the screens with the moving picture.

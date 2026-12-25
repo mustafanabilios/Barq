@@ -4,7 +4,7 @@ name: images
 on:
   workflow_dispatch:
   push:
-    branches: [dev]
+    branches: ['release/**']
     paths: ['store/creative/**', '.github/workflows/images.yml']
 
 permissions:

@@ -1,0 +1,46 @@
+# The 10-day routine
+
+Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervises. This page is what every round follows, and the log at the end says what each round did.
+
+**Goal:** the fastest file transfer between iPhone and iPhone, and between iPhone and Android, so easy that a 10-year-old can use it alone. Black and white. Free, no account, no ads, no running costs.
+
+## Branches
+
+- `release/1.3`, `release/1.4` and so on: one branch per version, always made from the branch of the version before it. Nothing is deleted, so every version can be opened again.
+- `main` is what is on the App Store, or with App Review.
+
+## One round
+
+1. **Look back.** Is the last version approved and live? Read what Mustafa wrote since then, above all speeds and problems on his real phones. Those come first.
+2. **Branch.** `release/<next>` from the last release branch. Raise `MARKETING_VERSION` in `project.yml` and `versionName` in `android/app/build.gradle.kts`.
+3. **Read the whole code** of the iPhone app, the Android app and the two engines. Fix what is wrong. A bug counts as fixed when a test failed before the fix and passes after it.
+4. **Make what exists better:** speed, fewer taps, clearer words, smoother motion.
+5. **One big feature.** Brainstorm widely, look at the best apps of this kind and at what their users complain about, and pick the one that solves a real problem. No small features dressed up as big ones. It must not add a third big button, a server or a monthly cost.
+6. **What's New sheet** in the app (see below).
+7. **Test.** `iphone`, `android`, `two-phones` and `pick` must pass. Look at every changed screen, in Arabic too.
+8. **TestFlight.** `git push -f origin HEAD:testflight`, then ask Apple that the build is VALID (`check`).
+9. **App Store page.** `whatsNew` in `store/listing.json` in 12 languages, other texts if the feature needs it, a new screenshot if the feature deserves one, `store/review_notes.txt`.
+10. **48 hours** for Mustafa to try it on real phones. Simulators have no radio, so this step finds what tests can't. Real problems are fixed first.
+11. **Send to review**, unless he objected: `main` moves to the release branch, then `git push origin main:appstore`, look at the report, then `git push origin main:review`. It goes live by itself after approval. A new page can only be opened once the version before it is out.
+12. **Android download.** The round makes a pre-release. Mustafa makes it the public one: edit the release on GitHub, untick *pre-release*, tick *latest*.
+13. **Summary** to Mustafa in Arabic: what was wrong, what is better, the big feature and why, what could not be tested. Then a line in the log, and the next round is scheduled.
+
+## What's New sheet
+
+- Opens once, the first time Barq is opened after an update. Never on a new installation, and never on top of a transfer or a question.
+- Title: What's New, with the version number. One row for each thing people will notice, in plain words.
+- Small fixes share one row: "Polishing up the app to the perfect experience".
+- Rewritten for every version, in all 12 languages. Can be opened again from Settings.
+
+## Never
+
+- Secrets, keys or contact details in the repo or in the `ci-logs` branch. Both are public.
+- Data collection, ads, accounts, or anything that costs money every month, without asking Mustafa.
+
+## Log
+
+| Version | Date | What |
+|---|---|---|
+| 1.1 | Dec 2026 | First version on the App Store |
+| 1.2 | 25 Dec 2026 | Travelling dots, lightning splash, first pages, speed notes; second send and lost files fixed. Sent to review |
+| 1.3 | open | Round 1 |

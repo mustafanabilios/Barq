@@ -61,3 +61,7 @@ Repository secrets:
 - `python3 scripts/appstore.py --check` checks Apple's length and size limits.
 - The iPhone app doesn't link to the Android app. Only the browser page does, and only on an Android phone.
 - Don't use the word "AirDrop" in the texts or pictures.
+
+## Versions
+
+Every version has its own branch, `release/1.2`, `release/1.3` and so on. `ROUTINE.md` says how a new one is made.

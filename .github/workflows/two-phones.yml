@@ -4,7 +4,7 @@ name: two-phones
 on:
   workflow_dispatch:
   push:
-    branches: [dev]
+    branches: ['release/**']
     paths: ['Barq/**', 'interop/c/**', 'scripts/two_phones.sh', '.github/workflows/two-phones.yml']
 
 permissions:

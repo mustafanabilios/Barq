@@ -1,9 +1,9 @@
-commit: 15a4951e3edda8a480103a85d8b98a899ea1029a
+commit: afef17bba492a1dc57e86cfdfd6fe89e1b2adece
 status: success
 ---- errors ----
 ---- apk ----
--rw-r--r-- 1 runner runner 25423174 Dec 25 12:31 app/build/outputs/apk/debug/app-debug.apk
--rw-r--r-- 1 runner runner  1822312 Dec 25 12:32 app/build/outputs/apk/release/app-release.apk
+-rw-r--r-- 1 runner runner 25423174 Dec 25 15:51 app/build/outputs/apk/debug/app-debug.apk
+-rw-r--r-- 1 runner runner  1822312 Dec 25 15:52 app/build/outputs/apk/release/app-release.apk
 ---- emulator ----
 Performing Streamed Install
 Success
@@ -13,100 +13,101 @@ Success
 -- 80 photos and two files, no dots
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 10 MB/s
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 16 MB/s
   [java] picture arrived, a JPEG of 113 KB
-  [java] received 82 files, 186459557 bytes, 42 MB/s
-12-25 12:35:00.874  3704  3704 I BarqTest: 18.4 s, create 37948 ms, publish 51291 ms, 82 files
+  [java] received 82 files, 186459560 bytes, 60 MB/s
+12-25 15:54:57.841  4174  4174 I BarqTest: 11.2 s, create 25548 ms, publish 30122 ms, 82 files
 OK identical: 82 files
 -- 80 photos and two files
-  [phone] paired with sdk_gphone64_x86_64
-  [java] accepted
-  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 18 MB/s
-  [java] received 82 files, 186459557 bytes, 45 MB/s
-12-25 12:35:29.677  4990  4990 I BarqTest: 10.1 s, create 17351 ms, publish 28492 ms, 82 files
-OK identical: 82 files
--- one 400 MB file, no dots
-  [phone] paired with sdk_gphone64_x86_64
-  [java] accepted
-  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 63 MB/s
-  [java] picture arrived, a JPEG of 7 KB
-  [java] received 1 files, 400000000 bytes, 97 MB/s
-12-25 12:35:56.739  5215  5215 I BarqTest: 6.1 s, create 41 ms, publish 46 ms, 1 files
-OK identical: 1 files
--- one 400 MB file
-  [phone] paired with sdk_gphone64_x86_64
-  [java] accepted
-  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 42 MB/s
-  [java] received 1 files, 400000000 bytes, 72 MB/s
-12-25 12:36:20.450  5440  5440 I BarqTest: 9.3 s, create 323 ms, publish 490 ms, 1 files
-OK identical: 1 files
--- 80 photos and two files, no dots
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
   [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 16 MB/s
-  [java] picture arrived, a JPEG of 113 KB
-  [java] received 82 files, 186459557 bytes, 50 MB/s
-12-25 12:36:50.025  5756  5756 I BarqTest: 10.6 s, create 21021 ms, publish 26790 ms, 82 files
-OK identical: 82 files
--- 80 photos and two files
-  [phone] paired with sdk_gphone64_x86_64
-  [java] accepted
-  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 20 MB/s
-  [java] received 82 files, 186459557 bytes, 47 MB/s
-12-25 12:37:14.967  6321  6321 I BarqTest: 9.1 s, create 13593 ms, publish 21834 ms, 82 files
+  [java] received 82 files, 186459560 bytes, 46 MB/s
+12-25 15:55:22.593  4915  4915 I BarqTest: 11.6 s, create 18017 ms, publish 31385 ms, 82 files
 OK identical: 82 files
 -- one 400 MB file, no dots
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 71 MB/s
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 80 MB/s
   [java] picture arrived, a JPEG of 7 KB
-  [java] received 1 files, 400000000 bytes, 83 MB/s
-12-25 12:37:43.886  6522  6522 I BarqTest: 5.3 s, create 79 ms, publish 83 ms, 1 files
+  [java] received 1 files, 400000000 bytes, 70 MB/s
+12-25 15:55:45.389  5254  5254 I BarqTest: 4.7 s, create 345 ms, publish 248 ms, 1 files
 OK identical: 1 files
 -- one 400 MB file
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 51 MB/s
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 60 MB/s
   [java] picture arrived, a JPEG of 7 KB
-  [java] received 1 files, 400000000 bytes, 73 MB/s
-12-25 12:38:06.421  6622  6622 I BarqTest: 7.8 s, create 118 ms, publish 325 ms, 1 files
+  [java] received 1 files, 400000000 bytes, 85 MB/s
+12-25 15:56:07.268  5541  5541 I BarqTest: 6.4 s, create 386 ms, publish 130 ms, 1 files
 OK identical: 1 files
 -- 80 photos and two files, no dots
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 33 MB/s
-  [java] picture arrived, a JPEG of 114 KB
-  [java] received 82 files, 186459557 bytes, 75 MB/s
-12-25 12:38:29.208  6810  6810 I BarqTest: 5.4 s, create 11184 ms, publish 13522 ms, 82 files
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 31 MB/s
+  [java] picture arrived, a JPEG of 113 KB
+  [java] received 82 files, 186459560 bytes, 98 MB/s
+12-25 15:56:28.332  5814  5814 I BarqTest: 5.8 s, create 15358 ms, publish 16208 ms, 82 files
 OK identical: 82 files
 -- 80 photos and two files
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 21 MB/s
-  [java] picture arrived, a JPEG of 114 KB
-  [java] received 82 files, 186459557 bytes, 81 MB/s
-12-25 12:38:50.392  6938  6938 I BarqTest: 9.0 s, create 15054 ms, publish 22069 ms, 82 files
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 16 MB/s
+  [java] received 82 files, 186459560 bytes, 51 MB/s
+12-25 15:56:51.662  6202  6202 I BarqTest: 11.2 s, create 17323 ms, publish 29163 ms, 82 files
 OK identical: 82 files
 -- one 400 MB file, no dots
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 75 MB/s
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 94 MB/s
   [java] picture arrived, a JPEG of 7 KB
-  [java] received 1 files, 400000000 bytes, 97 MB/s
-12-25 12:39:13.909  7090  7090 I BarqTest: 5.3 s, create 44 ms, publish 103 ms, 1 files
+  [java] received 1 files, 400000000 bytes, 133 MB/s
+12-25 15:57:13.558  6493  6493 I BarqTest: 4.1 s, create 283 ms, publish 108 ms, 1 files
 OK identical: 1 files
 -- one 400 MB file
   [phone] paired with sdk_gphone64_x86_64
   [java] accepted
-  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 70 MB/s
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 104 MB/s
   [java] picture arrived, a JPEG of 7 KB
-  [java] received 1 files, 400000000 bytes, 72 MB/s
-12-25 12:39:33.053  7186  7186 I BarqTest: 5.7 s, create 31 ms, publish 40 ms, 1 files
+  [java] received 1 files, 400000000 bytes, 97 MB/s
+12-25 15:57:28.640  6651  6651 I BarqTest: 3.8 s, create 34 ms, publish 437 ms, 1 files
+OK identical: 1 files
+-- 80 photos and two files, no dots
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 44 MB/s
+  [java] picture arrived, a JPEG of 113 KB
+  [java] received 82 files, 186459560 bytes, 132 MB/s
+12-25 15:57:46.491  6754  6754 I BarqTest: 4.1 s, create 9510 ms, publish 10683 ms, 82 files
+OK identical: 82 files
+-- 80 photos and two files
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 80 to the gallery, 2 to Downloads, 26 MB/s
+  [java] picture arrived, a JPEG of 113 KB
+  [java] received 82 files, 186459560 bytes, 65 MB/s
+12-25 15:58:03.570  6857  6857 I BarqTest: 7.0 s, create 12085 ms, publish 19574 ms, 82 files
+OK identical: 82 files
+-- one 400 MB file, no dots
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 105 MB/s
+  [java] picture arrived, a JPEG of 7 KB
+  [java] received 1 files, 400000000 bytes, 132 MB/s
+12-25 15:58:20.399  6952  6952 I BarqTest: 3.8 s, create 40 ms, publish 46 ms, 1 files
+OK identical: 1 files
+-- one 400 MB file
+  [phone] paired with sdk_gphone64_x86_64
+  [java] accepted
+  [phone] sent; Android saved 0 to the gallery, 1 to Downloads, 125 MB/s
+  [java] picture arrived, a JPEG of 7 KB
+  [java] received 1 files, 400000000 bytes, 94 MB/s
+12-25 15:58:34.799  7044  7044 I BarqTest: 3.1 s, create 15 ms, publish 162 ms, 1 files
 OK identical: 1 files
 -- a whole library of 80 photos, there and back
   [phone] paired with sdk_gphone64_x86_64
   [java] all 80 confirmed
-  [java] moved 80 files, 64 MB/s, 100%
+  [java] moved 80 files, 96 MB/s, 100%
   [java] a move of 80 in 2 batches is over, 80 files, 0 left behind
 OK library identical: 80 files
 dates in the gallery (must be 1500000000):
@@ -116,19 +117,19 @@ dates that came back:
 OK dates kept there and back
   [phone] paired with sdk_gphone64_x86_64
   [java] all 80 confirmed
-  [java] moved 80 files, 121 MB/s, 100%
+  [java] moved 80 files, 172 MB/s, 100%
 the same 80 sent once more: 80 in the gallery
 OK nothing twice
 remembered as sent: 80
 drawing thread by thread, in % of one processor core:
- 7536 11.8 GLThread 49     com.mustafanabil.barq
- 7512  7.8 stafanabil.barq com.mustafanabil.barq
- 7531  3.9 RenderThread    com.mustafanabil.barq
- 7557  0.0 binder:7512_5   com.mustafanabil.barq
- 7552  0.0 binder:7512_4   com.mustafanabil.barq
- 7550  0.0 binder:7512_3   com.mustafanabil.barq
+ 7436 27.5 GLThread 49     com.mustafanabil.barq
+ 7412  7.5 stafanabil.barq com.mustafanabil.barq
+ 7431  5.0 RenderThread    com.mustafanabil.barq
+ 7444  0.0 binder:7412_5   com.mustafanabil.barq
+ 7442  0.0 binder:7412_2   com.mustafanabil.barq
+ 7440  0.0 hwuiTask1       com.mustafanabil.barq
 -- plain adb, for comparison
-/tmp/tmp.f3LerX5iQI/video/big.bin: 1 file pushed, 0 skipped. 85.9 MB/s (400000000 bytes in 4.439s)
+/tmp/tmp.vnFWBcD173/video/big.bin: 1 file pushed, 0 skipped. 54.3 MB/s (400000000 bytes in 7.025s)
 == real start (the emulator has no Wi-Fi Direct at 5 GHz, so any clean screen is fine)
 == screenshots
 ANDROID PASSED

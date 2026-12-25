@@ -56,6 +56,11 @@ $JAVA Peer pushmove 47817 "$W/many"; sleep 2; cat "$W/proxy9.log"; grep -v PORT 
 same "$W/many" "$W/s9/Received"
 [ "$(stat -f %m "$W/s9/Received/IMG_7.heic")" = 1500000000 ] && echo "  OK dates kept"
 
+echo "== the same library once more: nothing may be there twice"
+"$W/harness" receive "$W/s9" > "$W/recv9b.log" & sleep 1
+$JAVA Peer pushmove "$(awk '/PORT/{print $2}' "$W/recv9b.log")" "$W/many"; sleep 2; grep -v PORT "$W/recv9b.log" | tail -2
+same "$W/many" "$W/s9/Received"
+
 echo "== iPhone -> iPhone"
 "$W/harness" self "$W/big" "$W/s5"
 same "$W/big" "$W/s5/Received"

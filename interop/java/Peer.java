@@ -87,7 +87,7 @@ public final class Peer {
                         public String name() { return s.name(); }
                         public long size() { return s.size(); }
                         public FileChannel open() throws IOException { return s.open(); }
-                        public Map<String, Object> info() { Map<String, Object> m = new HashMap<>(); m.put("date", 1_500_000_000.25); m.put("role", "photo"); return m; }
+                        public Map<String, Object> info() { Map<String, Object> m = new HashMap<>(); m.put("date", 1_500_000_000.25); m.put("role", "photo"); m.put("id", s.name()); return m; }
                     });
                 }
                 return new MoveSender.Batch(dated, ids, part.size(), size);
@@ -181,6 +181,7 @@ public final class Peer {
             InetSocketAddress android = new InetSocketAddress("127.0.0.1", Integer.parseInt(a[1]));
             System.out.println("  [phone] paired with " + PhoneClient.pair(android, TOKEN, "Test iPhone", mine));
             push(android, Paths.get(a[2]));
+            if (a.length > 5) { Thread.sleep(1500); System.exit(0); }     // nothing new comes back
             Object e = events.poll(120, TimeUnit.SECONDS);
             if (!"received".equals(e)) throw new IllegalStateException("nothing came back: " + e);
             Thread.sleep(1000);

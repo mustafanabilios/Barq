@@ -322,7 +322,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
             oldPhone = true
             return
         }
-        lastChoice = Triple(photos, videos, onlyNew)
+        lastChoice = Triple(photos, videos, true) // trying again means going on
         viewModelScope.launch(Dispatchers.IO) {
             val ledger = Ledger(getApplication(), to.id)
             val wanted = all.filter { (if (it.video) videos else photos) && !(onlyNew && ledger.has(it.id)) }
@@ -330,8 +330,10 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                 main { nothingNew = true }
                 return@launch
             }
+            if (!onlyNew) ledger.forget(wanted.map { it.id })
             val source = LibrarySource(getApplication(), wanted, ledger)
             val sender = MoveSender(to.address, source, id, name, token)
+            sender.again = !onlyNew
             withContext(Dispatchers.Main) {
                 mover = sender
                 sending = null
@@ -457,7 +459,9 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
             return
         }
         if (step != null) {
-            val moving = MoveIn(step.id, session.senderId, MediaSink(getApplication()))
+            val ledger = Ledger.received(getApplication(), session.senderId)
+            if (step.again) io { ledger.forget() }
+            val moving = MoveIn(step.id, session.senderId, MediaSink(getApplication(), ledger))
             moveIn = moving
             receiving = null
             sending = null

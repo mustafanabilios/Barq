@@ -37,6 +37,8 @@ final class MoveSender {
 
     let id = UUID().uuidString
     let source: MoveSource
+    /// Also what is already there.
+    var again = false
     var onStatus: ((SendSession.Status) -> Void)?
     /// These have been saved on the other phone.
     var onSaved: (([String]) -> Void)?
@@ -97,7 +99,7 @@ final class MoveSender {
             func tag(_ batch: MoveBatch? = nil, last: Bool = false) -> MoveTag {
                 defer { step += 1 }
                 return MoveTag(id: id, step: step, items: source.items, before: before, here: batch?.items ?? 0, units: source.units,
-                               unitsBefore: unitsBefore, unitsHere: batch?.units ?? 0, last: last, left: last ? source.left : nil)
+                               unitsBefore: unitsBefore, unitsHere: batch?.units ?? 0, last: last, left: last ? source.left : nil, again: again ? true : nil)
             }
             // The question comes first, and photos are being read while the other person thinks about it.
             try await transfer([], tag())

@@ -262,9 +262,12 @@ enum MediaSaver {
 actor Saver {
     private var waiting: [[Arrived]] = []
     private var running = false
+    private let ledger: MoveLedger?
     private let onSaved: (FileStore.FinalizeResult) async -> Void
 
-    init(onSaved: @escaping (FileStore.FinalizeResult) async -> Void) {
+    /// With a ledger nothing is saved twice.
+    init(ledger: MoveLedger? = nil, onSaved: @escaping (FileStore.FinalizeResult) async -> Void) {
+        self.ledger = ledger
         self.onSaved = onSaved
     }
 
@@ -275,7 +278,7 @@ actor Saver {
         while !waiting.isEmpty {
             let batch = Array(waiting.prefix(25))
             waiting.removeFirst(batch.count)
-            await onSaved(await FileStore.finalize(batch))
+            if let ledger { await onSaved(await ledger.save(batch)) } else { await onSaved(await FileStore.finalize(batch)) }
         }
         running = false
     }

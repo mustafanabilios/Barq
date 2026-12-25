@@ -214,7 +214,7 @@ final class TransferCenter: ObservableObject {
     }
 
     /// Moves a whole photo library. The ledger remembers what has arrived, so stopping never loses anything.
-    func move(_ source: MoveSource, to target: MoveTarget, ledger: MoveLedger) {
+    func move(_ source: MoveSource, to target: MoveTarget, ledger: MoveLedger, again: Bool) {
         guard !isBusy else { return }
         let sender: MoveSender
         let name: String
@@ -229,6 +229,7 @@ final class TransferCenter: ObservableObject {
                                 senderID: AppSettings.shared.deviceID, senderName: AppSettings.shared.displayName)
             name = AndroidLink.shared.name
         }
+        sender.again = again
         ConnectionLog.add("move: \(source.items) photos, about \(source.units / 1_000_000) MB")
         mover = sender
         sendSession = nil

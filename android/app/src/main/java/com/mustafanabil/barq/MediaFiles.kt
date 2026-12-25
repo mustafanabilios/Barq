@@ -22,7 +22,7 @@ import java.util.Collections
 import java.util.concurrent.atomic.AtomicLong
 
 /** Saves incoming files where people look for them: photos in the gallery, the rest in Downloads. */
-class MediaSink(context: Context) : ReceiveSession.Sink {
+class MediaSink(context: Context, private val ledger: Ledger? = null) : ReceiveSession.Sink {
     private val resolver: ContentResolver = context.contentResolver
     val saved: MutableList<Uri> = Collections.synchronizedList(mutableListOf())
     /** Time spent in Android's media database, for the speed test. */
@@ -47,15 +47,16 @@ class MediaSink(context: Context) : ReceiveSession.Sink {
         }
         val isMedia = collection != downloads
         return try {
-            timed(createTime) { open(collection, folder, name, mime, isMedia, item.date) }
+            timed(createTime) { open(collection, folder, name, mime, isMedia, item) }
         } catch (e: Exception) {
             // The gallery doesn't take every format. Downloads does.
             if (!isMedia) throw IOException("$name: ${e.message}", e)
-            open(downloads, "Download/Barq", name, mime, false, item.date)
+            open(downloads, "Download/Barq", name, mime, false, item)
         }
     }
 
-    private fun open(collection: Uri, folder: String, name: String, mime: String, isMedia: Boolean, date: Long): ReceiveSession.Target {
+    private fun open(collection: Uri, folder: String, name: String, mime: String, isMedia: Boolean, item: ReceiveSession.Item): ReceiveSession.Target {
+        val date = item.date
         val uri = resolver.insert(collection, ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
             put(MediaStore.MediaColumns.MIME_TYPE, mime)
@@ -74,11 +75,17 @@ class MediaSink(context: Context) : ReceiveSession.Sink {
             override fun channel(): FileChannel = channel
 
             override fun commit(): Boolean {
+                // Saved during a move that was broken off before the iPhone heard about it.
+                if (ledger != null && item.id.isNotEmpty() && ledger.has(item.id)) {
+                    abort()
+                    return isMedia
+                }
                 channel.close()
                 pfd.close()
                 if (date > 0) keepDate(uri, date)
                 timed(commitTime) { resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null) }
                 saved.add(uri)
+                if (item.id.isNotEmpty()) ledger?.add(listOf(item.id))
                 return isMedia
             }
 

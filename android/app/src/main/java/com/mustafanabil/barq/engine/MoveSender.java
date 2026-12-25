@@ -46,6 +46,8 @@ public final class MoveSender {
     private final String senderId, senderName, token;
     private final List<SendSession> open = Collections.synchronizedList(new ArrayList<>());
     private final AtomicReference<BarqException> failure = new AtomicReference<>();
+    /** Also what is already there. */
+    public volatile boolean again;
     private volatile boolean cancelled;
     private volatile boolean welcome;
     private volatile SendSession current;
@@ -98,11 +100,11 @@ public final class MoveSender {
         long unitsBefore = 0;
         Thread saving = null;
         try {
-            transfer(Collections.emptyList(), new MoveTag(id, step++, source.items(), 0, 0, source.units(), 0, 0, false, 0), listener, null);
+            transfer(Collections.emptyList(), new MoveTag(id, step++, source.items(), 0, 0, source.units(), 0, 0, false, 0, again), listener, null);
             welcome = true;
             Batch batch;
             while ((batch = source.next()) != null) {
-                MoveTag tag = new MoveTag(id, step++, source.items(), before, batch.items, source.units(), unitsBefore, batch.units, false, 0);
+                MoveTag tag = new MoveTag(id, step++, source.items(), before, batch.items, source.units(), unitsBefore, batch.units, false, 0, again);
                 before += batch.items;
                 unitsBefore += batch.units;
                 if (batch.files.isEmpty()) continue;
@@ -128,7 +130,7 @@ public final class MoveSender {
             }
             if (saving != null) saving.join();
             check();
-            transfer(Collections.emptyList(), new MoveTag(id, step, source.items(), before, 0, source.units(), unitsBefore, 0, true, source.left()), listener, null);
+            transfer(Collections.emptyList(), new MoveTag(id, step, source.items(), before, 0, source.units(), unitsBefore, 0, true, source.left(), again), listener, null);
             synchronized (this) {
                 fraction = 1;
                 items = source.items() - source.left();

@@ -99,6 +99,7 @@ final class MovePlan: ObservableObject {
         }
         starting = true
         self.target = target
+        defer { self.onlyNew = true }
         let (assets, wantsPhotos, wantsVideos, onlyNew, fromCloud) = (assets, wantsPhotos, wantsVideos, onlyNew, fromCloud)
         Task {
             let (source, ledger) = await Task.detached(priority: .userInitiated) { () -> (LibrarySource, MoveLedger) in
@@ -106,13 +107,15 @@ final class MovePlan: ObservableObject {
                 let wanted = assets.filter {
                     ($0.mediaType == .video ? wantsVideos : wantsPhotos) && !(onlyNew && ledger.has($0.localIdentifier))
                 }
+                // From here on they count as not moved, so that an interruption can go on where it stopped.
+                if !onlyNew { ledger.forget(wanted.map(\.localIdentifier)) }
                 return (LibrarySource(wanted, forAndroid: target == .android, fromCloud: fromCloud), ledger)
             }.value
             starting = false
             if source.items == 0 {
                 notice = .nothingNew
             } else {
-                TransferCenter.shared.move(source, to: target, ledger: ledger)
+                TransferCenter.shared.move(source, to: target, ledger: ledger, again: !onlyNew)
             }
         }
     }
@@ -126,7 +129,6 @@ final class MovePlan: ObservableObject {
     func startOver() {
         onlyNew = false
         startAgain()
-        onlyNew = true
     }
 
     #if DEBUG

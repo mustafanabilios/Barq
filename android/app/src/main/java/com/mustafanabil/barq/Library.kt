@@ -100,6 +100,7 @@ class LibrarySource(private val context: Context, private val shots: List<Shot>,
         val facts = HashMap<String, Any>()
         if (shot.date > 0) facts["date"] = shot.date / 1000.0
         if (shot.favorite) facts["fav"] = true
+        facts["id"] = shot.id
         facts["role"] = if (shot.video) "video" else "photo"
         return object : SendSession.Source {
             override fun name() = shot.name
@@ -115,9 +116,12 @@ class LibrarySource(private val context: Context, private val shots: List<Shot>,
     } catch (_: Exception) { -1 }
 }
 
-/** Which photos have already gone to which iPhone. Kept on this phone only. */
-class Ledger(context: Context, phone: String) {
-    private val file = File(context.filesDir, "moved-" + phone.filter { it.isLetterOrDigit() || it == '-' }.take(80) + ".txt")
+/**
+ * Which photos have already gone to which iPhone, and which ones have been saved here from which iPhone.
+ * The second kind matters when a move is broken off: the last photos may be here without the iPhone knowing. Kept on this phone only.
+ */
+class Ledger(context: Context, phone: String, name: String = "moved") {
+    private val file = File(context.filesDir, "$name-" + phone.filter { it.isLetterOrDigit() || it == '-' }.take(80) + ".txt")
     private val known: MutableSet<String> = HashSet(if (file.exists()) file.readLines() else emptyList())
 
     @Synchronized fun has(id: String) = id in known
@@ -127,7 +131,21 @@ class Ledger(context: Context, phone: String) {
         if (fresh.isNotEmpty()) file.appendText(fresh.joinToString("\n", postfix = "\n"))
     }
 
+    /** Everything is wanted once more. */
+    @Synchronized fun forget() {
+        known.clear()
+        file.delete()
+    }
+
+    @Synchronized fun forget(ids: List<String>) {
+        if (known.removeAll(ids.toSet())) file.writeText(known.joinToString("") { it + "\n" })
+    }
+
     companion object {
+        private val received = HashMap<String, Ledger>()
+
+        @Synchronized fun received(context: Context, phone: String) = received.getOrPut(phone) { Ledger(context, phone, "got") }
+
         fun any(context: Context) = context.filesDir.list().orEmpty().any { it.startsWith("moved-") }
     }
 }

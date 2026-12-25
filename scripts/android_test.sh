@@ -67,6 +67,9 @@ diff -r "$W/lib" "$W/back-lib" > /dev/null && echo "OK library identical: $(ls "
 echo "dates in the gallery (must be 1500000000):"; adb shell content query --uri content://media/external/images/media --projection date_modified:datetaken:_display_name | grep photo_ | sed 's/.*date_modified=\([0-9]*\).*/\1/' | sort | uniq -c | head -4
 echo "dates that came back:"; stat -c %Y "$W"/back-lib/* | sort | uniq -c | sort -rn | head -4
 [ "$(stat -c %Y "$W"/back-lib/* | sort -u)" = 1500000000 ] && echo "OK dates kept there and back"
+timeout 200 $JAVA Peer phonemove 47811 "$W/lib" "$W/back-lib2" 47900 once | grep -v accepted
+N=$(adb shell content query --uri content://media/external/images/media --projection _display_name | grep -c photo_ || true)
+echo "the same 80 sent once more: $N in the gallery"; [ "$N" = 80 ] && echo "OK nothing twice"
 echo "remembered as sent: $(adb shell "run-as $APP sh -c 'cat files/moved-* | wc -l'")"
 # What the drawing costs while a picture is moving.
 adb shell am force-stop $APP

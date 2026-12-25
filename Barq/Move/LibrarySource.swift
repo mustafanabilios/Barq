@@ -116,7 +116,7 @@ final class LibrarySource: MoveSource {
         for (resource, role) in parts {
             let info = PhotoInfo(date: asset.creationDate?.timeIntervalSince1970, lat: asset.location?.coordinate.latitude,
                                  lon: asset.location?.coordinate.longitude, fav: asset.isFavorite ? true : nil,
-                                 group: parts.count > 1 ? number : nil, role: role)
+                                 group: parts.count > 1 ? number : nil, role: role, id: asset.localIdentifier)
             var ext = (resource.originalFilename as NSString).pathExtension
             if ext.isEmpty { ext = UTType(resource.uniformTypeIdentifier)?.preferredFilenameExtension ?? "jpg" }
             let name = FileStore.sanitize(base + "." + ext)

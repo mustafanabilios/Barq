@@ -50,6 +50,8 @@ struct PhotoInfo: Codable, Hashable {
     var group: Int?
     /// "photo", "video", "paired" (the moving half of a Live Photo) or "raw".
     var role: String?
+    /// The old phone's own name for this item, so that the new one never saves it twice.
+    var id: String?
 }
 
 /// Moving everything means many transfers in a row that belong together. Each one says which move it is
@@ -70,6 +72,8 @@ struct MoveTag: Codable, Equatable {
     var last: Bool
     /// Stayed on the old phone, for example because they are only in iCloud. Said at the end.
     var left: Int?
+    /// The person wants everything once more, also what is already there.
+    var again: Bool?
 
     /// How much of the whole move is done when this step is `part` done.
     func fraction(_ part: Double) -> Double {

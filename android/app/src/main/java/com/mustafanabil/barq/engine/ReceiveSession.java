@@ -22,11 +22,14 @@ public final class ReceiveSession {
         public final long size;
         /** Milliseconds since 1970 when the photo was taken, or 0. Only sent when a whole library moves. */
         public final long date;
+        /** The iPhone's own name for the photo, or "". Only sent when a whole library moves. */
+        public final String id;
 
-        Item(String name, long size, long date) {
+        Item(String name, long size, long date, String id) {
             this.name = name;
             this.size = size;
             this.date = date;
+            this.id = id;
         }
     }
 
@@ -105,7 +108,7 @@ public final class ReceiveSession {
             @SuppressWarnings("unchecked") Map<String, Object> m = (Map<String, Object>) o;
             long size = Json.number(m, "size", -1);
             if (size < 0) throw new BarqException(BarqException.Kind.PROTOCOL, "offer size");
-            list.add(new Item(cleanName(Json.string(m, "name", "File")), size, takenAt(m.get("info"))));
+            list.add(new Item(cleanName(Json.string(m, "name", "File")), size, takenAt(m.get("info")), idIn(m.get("info"))));
             sum += size;
         }
         items = Collections.unmodifiableList(list);
@@ -116,6 +119,11 @@ public final class ReceiveSession {
             slots[i].left = items.get(i).size;
         }
         filesLeft = slots.length;
+    }
+
+    private static String idIn(Object info) {
+        Object id = info instanceof Map ? ((Map<?, ?>) info).get("id") : null;
+        return id instanceof String ? (String) id : "";
     }
 
     private static long takenAt(Object info) {

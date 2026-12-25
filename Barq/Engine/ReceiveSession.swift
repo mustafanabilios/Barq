@@ -48,7 +48,7 @@ final class ReceiveSession {
         groups = Dictionary(grouping: offer.files.indices.filter { offer.files[$0].info?.group != nil }) { offer.files[$0].info!.group! }
         filesLeft = offer.files.count
         folder = FileStore.newFolder(in: FileStore.incomingRoot)
-        saver = Saver { [weak self] result in await self?.saved(result) }
+        saver = Saver(ledger: offer.move == nil ? nil : .received(from: offer.senderID)) { [weak self] result in await self?.saved(result) }
         SessionRegistry.shared.register(self)
     }
 
@@ -63,6 +63,7 @@ final class ReceiveSession {
             return true
         }
         guard ok else { return }
+        if let move = offer.move, move.step == 0, move.again == true { MoveLedger.received(from: offer.senderID).forget() }
         // Empty files never get a segment, so they are created here.
         for (index, file) in offer.files.enumerated() where file.size == 0 {
             if (try? prepare(index)) != nil { await completed(index) }

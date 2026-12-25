@@ -1,6 +1,6 @@
-commit: 3a8b463fa7240467d2625b40d1d4d5c2de8ebeda
-status: failure
+commit: bf9e9f5dbd58cf4291865f91462a472729b1e92e
+status: success
 -- warnings
 /Users/runner/work/Barq/Barq/Barq/Core/NetworkKit.swift:133:20: warning: capture of 'once' with non-Sendable type 'OnceFlag' in a '@Sendable' closure
-/Users/runner/work/Barq/Barq/Barq/Engine/ReceiveSession.swift:296:43: warning: capture of 'self' with non-Sendable type 'ReceiveSession' in a '@Sendable' closure
+/Users/runner/work/Barq/Barq/Barq/Engine/ReceiveSession.swift:297:43: warning: capture of 'self' with non-Sendable type 'ReceiveSession' in a '@Sendable' closure
 /Users/runner/work/Barq/Barq/Barq/UI/Pickers.swift:163:28: warning: capture of 'provider' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure

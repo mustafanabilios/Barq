@@ -56,6 +56,7 @@ struct TransferView: View {
                         .monospacedDigit()
                         .lineLimit(1)
                         .minimumScaleFactor(0.4)
+                    if let move = transfer.move { MoveWords(transfer: transfer, move: move).foregroundStyle(Theme.ink).lineLimit(1).minimumScaleFactor(0.5) }
                     Text(Format.speed(transfer.speed))
                         .font(.system(size: 20, weight: .bold))
                         .monospacedDigit()
@@ -82,6 +83,8 @@ struct TransferView: View {
             if transfer.suggestLeavingWiFi {
                 Hint(symbol: "wifi", text: Text("Want it faster? Swipe down from the top corner and tap the blue Wi‑Fi button."))
                     .transition(.opacity)
+            } else if transfer.move != nil {
+                Hint(symbol: "powerplug", text: Text("Plug in both phones, and keep Barq open until it’s done."))
             }
         case .done:
             Image(systemName: "checkmark")
@@ -90,8 +93,9 @@ struct TransferView: View {
                 .frame(width: Theme.size(190), height: Theme.size(190))
                 .background(Theme.ink, in: Circle())
             Text("Done!").font(.system(size: Theme.size(44), weight: .heavy))
-            Pill(text: Format.summary(count: transfer.fileCount, bytes: transfer.totalBytes, allMedia: false)
+            Pill(text: Format.summary(count: transfer.fileCount, bytes: transfer.totalBytes, allMedia: transfer.move != nil)
                  + " · " + Format.speed(transfer.averageSpeed))
+            if let move = transfer.move { MoveWords(transfer: transfer, move: move) }
         case .failed(let message):
             Image(systemName: "exclamationmark")
                 .font(.system(size: 80, weight: .heavy))
@@ -101,6 +105,7 @@ struct TransferView: View {
                 .font(.system(size: 24, weight: .bold))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            if let move = transfer.move { MoveWords(transfer: transfer, move: move) }
         }
     }
 
@@ -119,6 +124,12 @@ struct TransferView: View {
                 }
                 if transfer.savedToFiles > 0 {
                     BigButton(title: "See the files", symbol: "folder", filled: false) { openReceivedFolder() }
+                }
+            } else if let move = transfer.move, move.inCloud > 0 {
+                BigButton(title: "Get those from iCloud too", symbol: "icloud.and.arrow.down", filled: false) {
+                    MovePlan.shared.fromCloud = true
+                    center.dismissActive()
+                    MovePlan.shared.startAgain()
                 }
             }
             BigButton(title: "OK") {
@@ -143,6 +154,7 @@ struct TransferView: View {
 
     /// Back to the Android if it is still connected, otherwise home.
     private func leave(_ transfer: ActiveTransfer) {
+        if transfer.direction == .sent { MovePlan.shared.reset() }
         if transfer.isAndroid, android.state == .linked || android.state == .lost {
             flow.go(.linked)
         } else if transfer.isAndroid || flow.screen != .receive {
@@ -151,6 +163,11 @@ struct TransferView: View {
     }
 
     private func tryAgain(_ transfer: ActiveTransfer) {
+        if transfer.move != nil {
+            center.dismissActive()
+            if transfer.isAndroid, android.state != .linked { flow.go(.android) } else { MovePlan.shared.startAgain() }
+            return
+        }
         let files = center.reclaimFiles()
         if transfer.isAndroid, android.state == .linked {
             center.sendToAndroid(files)

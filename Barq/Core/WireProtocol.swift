@@ -35,6 +35,50 @@ enum DataRecord {
 struct OfferFile: Codable, Hashable {
     var name: String
     var size: Int64
+    /// Only when somebody moves a whole photo library. Older versions don't read it.
+    var info: PhotoInfo?
+}
+
+/// What the Photos app knows about a picture and the file alone doesn't say.
+struct PhotoInfo: Codable, Hashable {
+    /// Seconds since 1970.
+    var date: Double?
+    var lat: Double?
+    var lon: Double?
+    var fav: Bool?
+    /// Files with the same number are one item in Photos, for example the two halves of a Live Photo.
+    var group: Int?
+    /// "photo", "video", "paired" (the moving half of a Live Photo) or "raw".
+    var role: String?
+}
+
+/// Moving everything means many transfers in a row that belong together. Each one says which move it is
+/// part of and how far the whole thing is. The first has no files: it is only the question. The last has none either.
+struct MoveTag: Codable, Equatable {
+    var id: String
+    /// 0 is the question.
+    var step: Int
+    /// Photos and videos in the whole move, and how many came before this step.
+    var items: Int
+    var before: Int
+    /// In this step.
+    var here: Int
+    /// The same three, in estimated bytes. Real sizes are only known once a photo has been read.
+    var units: Int64
+    var unitsBefore: Int64
+    var unitsHere: Int64
+    var last: Bool
+    /// Stayed on the old phone, for example because they are only in iCloud. Said at the end.
+    var left: Int?
+
+    /// How much of the whole move is done when this step is `part` done.
+    func fraction(_ part: Double) -> Double {
+        if last { return 1 }
+        guard units > 0 else { return 0 }
+        return min(1, max(0, (Double(unitsBefore) + Double(unitsHere) * part) / Double(units)))
+    }
+
+    func itemsDone(_ part: Double) -> Int { min(items, before + Int((Double(here) * part).rounded(.down))) }
 }
 
 struct OfferMessage: Codable {
@@ -47,6 +91,7 @@ struct OfferMessage: Codable {
     var token: String?
     /// A small JPEG of the first photo in base64, for the screen only. Barq 1.1 neither sends nor reads it.
     var picture: String?
+    var move: MoveTag?
 
     var totalBytes: Int64 { files.reduce(0) { $0 + $1.size } }
 }
@@ -76,12 +121,15 @@ struct HelloMessage: Codable {
     var id: String
     var name: String
     var port: Int
+    /// 1 when this version can move a whole library.
+    var move: Int?
 }
 
 struct HelloReply: Codable {
     var id: String
     var name: String
     var version: Int
+    var move: Int?
 }
 
 struct EmptyMessage: Codable {}

@@ -80,8 +80,12 @@ final class BackgroundActivity {
         continuedTask = task
         task.progress.totalUnitCount = 1000
         task.progress.completedUnitCount = Int64(fraction * 1000)
+        // iOS wants an answer when it takes the time back, or it closes the app.
         task.expirationHandler = {
-            Task { @MainActor in BackgroundActivity.shared.continuedTask = nil }
+            Task { @MainActor in
+                BackgroundActivity.shared.continuedTask = nil
+                task.setTaskCompleted(success: false)
+            }
         }
     }
 

@@ -61,6 +61,7 @@ final class PeerService: ObservableObject {
             txt["n"] = String(AppSettings.shared.displayName.prefix(60))
             txt["i"] = AppSettings.shared.deviceID
             txt["v"] = String(NetConfig.protocolVersion)
+            txt["m"] = "1"
             let now = Int(Date().timeIntervalSince1970)
             txt["s"] = String(now)
             // A new name every time. Under the old name the other iPhone would answer itself from memory,
@@ -140,7 +141,7 @@ final class PeerService: ObservableObject {
                 let direct = result.interfaces.first { NetConfig.isDirect($0) }
                 let since = txt["s"].flatMap { Int($0) } ?? 0
                 if let known = found[id], known.since > since || (known.since == since && direct == nil) { continue }
-                found[id] = PeerDevice(id: id, name: name, endpoint: NWEndpointBox(endpoint: result.endpoint), direct: direct, since: since)
+                found[id] = PeerDevice(id: id, name: name, endpoint: NWEndpointBox(endpoint: result.endpoint), direct: direct, canMove: txt["m"] != nil, since: since)
             }
             let sorted = found.values.sorted { $0.name.localizedCaseInsensitiveCompare($1.name) == .orderedAscending }
             Task { @MainActor in

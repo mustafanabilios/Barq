@@ -1,5 +1,7 @@
 #if DEBUG
+import CryptoKit
 import Network
+import Photos
 import SwiftUI
 
 /// Plays one side of real transfers between two simulated iPhones: `-auto receive` or `-auto send`.
@@ -7,6 +9,11 @@ import SwiftUI
 @MainActor
 enum AutoTest {
     static var role: String? { UserDefaults.standard.string(forKey: "auto") }
+    /// Small batches make a move last long enough to disturb it.
+    nonisolated static var batchSize: Int? {
+        let n = UserDefaults.standard.integer(forKey: "moveBatch")
+        return n > 0 ? n : nil
+    }
     private static var running = false
     private static let start = Date()
 
@@ -15,10 +22,15 @@ enum AutoTest {
         running = true
         AppSettings.shared.onboarded = true
         AppSettings.shared.sawIntro = true
-        AppSettings.shared.saveMediaToPhotos = false
-        AppSettings.shared.deviceName = role == "send" ? "Sender" : "Receiver"
+        AppSettings.shared.seenVersion = WhatsNewView.version
+        AppSettings.shared.saveMediaToPhotos = UserDefaults.standard.bool(forKey: "photos")
+        AppSettings.shared.deviceName = role == "receive" ? "Receiver" : "Sender"
         Task {
-            if role == "send" { await send(flow) } else { await receive(flow) }
+            switch role {
+            case "send": await send(flow)
+            case "move": await move(flow)
+            default: await receive(flow)
+            }
         }
     }
 
@@ -50,6 +62,7 @@ enum AutoTest {
         let center = TransferCenter.shared
         flow.go(.receive)
         _ = await wait(10, until: { PeerService.shared.isVisible })
+        if AppSettings.shared.saveMediaToPhotos { await listLibrary() }
         log("ready, visible: \(PeerService.shared.isVisible), denied: \(PeerService.shared.localNetworkDenied)")
         NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
             Task { @MainActor in
@@ -61,7 +74,7 @@ enum AutoTest {
         var reported: Date?
         while true {
             if let request = center.incoming {
-                log("asked \(request.files.count) files")
+                log(request.move.map { "asked for a move of \($0.items)" } ?? "asked \(request.files.count) files")
                 DotPipeline.isOff = request.files.first?.name.contains("plain") == true
                 // A person can only say yes to a question that is on the screen.
                 if await wait(5, until: { center.shownQuestion == request.id }) { log("the question is on the screen") } else { log("the question DID NOT APPEAR") }
@@ -71,8 +84,85 @@ enum AutoTest {
             if let active = center.active, active.isFinal, let at = active.finishedAt, at != reported {
                 reported = at
                 log(active.phase == .done ? "done \(active.fileCount)" : "failed \(active.phase)")
+                if active.move != nil { await listLibrary() }
             }
             await pause(0.05)
+        }
+    }
+
+    /// Everything in Photos, one line each, so that both phones can be compared: what Photos says about it, and
+    /// a fingerprint of every file it is made of.
+    private static func listLibrary() async {
+        var lines: [String] = []
+        let result = PHAsset.fetchAssets(with: nil)
+        for index in 0..<result.count {
+            let asset = result.object(at: index)
+            var parts: [String] = []
+            for resource in PHAssetResource.assetResources(for: asset) {
+                var hash = SHA256()
+                let options = PHAssetResourceRequestOptions()
+                await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+                    PHAssetResourceManager.default().requestData(for: resource, options: options, dataReceivedHandler: { hash.update(data: $0) }) { _ in cont.resume() }
+                }
+                parts.append("\(resource.type.rawValue):\(resource.originalFilename):" + hash.finalize().prefix(6).map { String(format: "%02x", $0) }.joined())
+            }
+            let place = asset.location.map { String(format: "%.3f,%.3f", $0.coordinate.latitude, $0.coordinate.longitude) } ?? "-"
+            lines.append("\(asset.mediaType.rawValue) \(Int(asset.creationDate?.timeIntervalSince1970 ?? 0)) \(asset.isFavorite ? "fav" : "-") "
+                         + "\(asset.mediaSubtypes.contains(.photoLive) ? "live" : "-") \(place) " + parts.sorted().joined(separator: "|"))
+        }
+        let url = FileStore.documents.appendingPathComponent("library.txt")
+        try? lines.sorted().joined(separator: "\n").write(to: url, atomically: true, encoding: .utf8)
+        log("library listed, \(lines.count) items")
+    }
+
+    /// Moves the whole library each time the script asks for it.
+    private static func move(_ flow: Flow) async {
+        let center = TransferCenter.shared
+        let plan = MovePlan.shared
+        let before = (try? String(contentsOf: FileStore.documents.appendingPathComponent("auto.log"), encoding: .utf8)) ?? ""
+        let first = before.split(separator: "\n").filter { $0.contains(" move ") && $0.contains("starts") }.count + 1
+        await plan.load()
+        log("ready: \(plan.photos) photos and \(plan.videos) videos, access \(plan.access)")
+        for round in first... {
+            let go = FileStore.documents.appendingPathComponent("go\(round)")
+            while !FileManager.default.fileExists(atPath: go.path) { await pause(0.1) }
+            if round == 1 {
+                // The three newest get a heart.
+                let options = PHFetchOptions()
+                options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
+                options.fetchLimit = 3
+                let newest = PHAsset.fetchAssets(with: options)
+                try? await PHPhotoLibrary.shared().performChanges {
+                    newest.enumerateObjects { asset, _, _ in PHAssetChangeRequest(for: asset).isFavorite = true }
+                }
+            }
+            await plan.load()
+            await listLibrary()
+            log("move \(round) starts, \(plan.count) in the library")
+            plan.isChosen = true
+            flow.go(.sendWho)
+            guard await wait(20, until: { !PeerService.shared.peers.isEmpty }), let peer = PeerService.shared.peers.first else {
+                log("move \(round) FAILED, nobody found")
+                flow.goHome()
+                continue
+            }
+            let began = Date()
+            plan.start(to: .iphone(peer))
+            _ = await wait(5, until: { center.active != nil || plan.notice != nil })
+            if plan.notice != nil {
+                log("move \(round) nothing new")
+                plan.notice = nil
+                flow.goHome()
+                continue
+            }
+            _ = await wait(150, until: { center.active?.isFinal ?? true })
+            let active = center.active
+            log("move \(round) " + (active?.phase == .done ? "OK" : "FAILED \(String(describing: active?.phase))")
+                + String(format: " %.1f s, %d moved, %d left, %.0f MB, %.0f MB/s", Date().timeIntervalSince(began), active?.move?.done ?? 0,
+                         active?.move?.left ?? 0, Double(active?.transferred ?? 0) / 1e6, (active?.averageSpeed ?? 0) / 1e6))
+            if active?.phase != .done { log("connection log:\n" + ConnectionLog.text.suffix(2500)) }
+            if active?.isFinal == true { center.dismissActive() } else { center.cancelActive() }
+            flow.goHome()
         }
     }
 

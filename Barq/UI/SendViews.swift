@@ -9,6 +9,7 @@ struct SendWhatView: View {
         VStack(spacing: 20) {
             ScreenHeader(title: Text("What do you want to send?")) { flow.goHome() }
             PickTiles(selection: selection) { flow.go(.sendWho) }
+            if selection.preparing == nil { MovePill { flow.go(.move) } }
         }
         .padding(20)
     }
@@ -53,12 +54,17 @@ struct SendWhoView: View {
     @EnvironmentObject private var flow: Flow
     @ObservedObject var selection: SendSelection
     @ObservedObject private var peers = PeerService.shared
+    @ObservedObject private var plan = MovePlan.shared
 
     var body: some View {
         VStack(spacing: 18) {
-            ScreenHeader(title: Text("Who gets it?")) { flow.go(.sendWhat) }
+            ScreenHeader(title: Text("Who gets it?")) { flow.go(plan.isChosen ? .move : .sendWhat) }
             HStack {
-                Pill(text: selection.summary, symbol: "paperclip")
+                if plan.isChosen {
+                    Pill(text: String(format: String(localized: "%d photos and videos"), plan.count), symbol: "photo.stack")
+                } else {
+                    Pill(text: selection.summary, symbol: "paperclip")
+                }
                 Spacer()
             }
             if peers.localNetworkDenied {
@@ -79,7 +85,7 @@ struct SendWhoView: View {
                         ForEach(peers.peers) { peer in
                             Button {
                                 Haptics.tap()
-                                TransferCenter.shared.send(selection.take(), to: peer)
+                                if plan.isChosen { plan.start(to: .iphone(peer)) } else { TransferCenter.shared.send(selection.take(), to: peer) }
                             } label: {
                                 VStack(spacing: 12) {
                                     Avatar(name: peer.name, size: 120)
@@ -140,9 +146,18 @@ struct IncomingView: View {
             Spacer()
             Avatar(name: request.senderName, size: Theme.size(150))
             Text(request.senderName).font(.system(size: 34, weight: .heavy)).lineLimit(1).minimumScaleFactor(0.6)
-            Text("wants to send you").font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.muted)
-            Pill(text: Format.summary(count: request.files.count, bytes: request.totalBytes,
-                                      allMedia: request.files.allSatisfy { FileKind.of(name: $0.name).isMedia }))
+            if let move = request.move {
+                Text("wants to move all photos to this iPhone").font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.muted)
+                    .multilineTextAlignment(.center)
+                Pill(text: Format.summary(count: move.items, bytes: move.units, allMedia: true), symbol: "photo.stack")
+                if request.isTight {
+                    Hint(symbol: "exclamationmark", text: Text("This iPhone may not have room for all of them."))
+                }
+            } else {
+                Text("wants to send you").font(.system(size: 22, weight: .semibold)).foregroundStyle(Theme.muted)
+                Pill(text: Format.summary(count: request.files.count, bytes: request.totalBytes,
+                                          allMedia: request.files.allSatisfy { FileKind.of(name: $0.name).isMedia }))
+            }
             Spacer()
             BigButton(title: "Yes, get it", symbol: "checkmark") { center.answer(accept: true) }
             BigButton(title: "No", filled: false) { center.answer(accept: false) }

@@ -1,3 +1,4 @@
+import CoreLocation
 import Foundation
 import Photos
 import UniformTypeIdentifiers
@@ -138,31 +139,46 @@ enum FileStore {
     /// Moves finished files to their destination: photos and videos to the Photos library
     /// (when the user allows it), everything else to Documents/Received.
     static func finalize(_ items: [(url: URL, name: String)]) async -> FinalizeResult {
+        await finalize(items.map { [Arrived(url: $0.url, name: $0.name)] })
+    }
+
+    /// Each group is one item in Photos: a photo, a video, or a Live Photo with its two halves.
+    static func finalize(_ groups: [[Arrived]]) async -> FinalizeResult {
         var result = FinalizeResult()
         let wantsPhotos = AppSettings.saveMediaToPhotos
-        let media = items.filter { FileKind.of(name: $0.name).isMedia }
+        let media = groups.filter { $0.allSatisfy { FileKind.of(name: $0.name).isMedia } }
         var photosAllowed = false
         if wantsPhotos && !media.isEmpty {
             photosAllowed = await MediaSaver.ensureAuthorization()
         }
 
-        var rest: [(url: URL, name: String)] = items.filter { !FileKind.of(name: $0.name).isMedia }
+        var rest = groups.filter { !$0.allSatisfy { FileKind.of(name: $0.name).isMedia } }.flatMap { $0 }
         if photosAllowed {
             // Photos is much faster with one change for many items than with one change each.
             if await MediaSaver.save(media) {
-                result.photos += media.count
+                result.photos += media.reduce(0) { $0 + $1.count }
             } else {
-                for item in media {
-                    if await MediaSaver.save([item]) { result.photos += 1 } else { rest.append(item) }
+                for group in media {
+                    if await MediaSaver.save([group]) {
+                        result.photos += group.count
+                        continue
+                    }
+                    // Halves that Photos won't take together may be fine on their own.
+                    for item in group {
+                        if group.count > 1, await MediaSaver.save([[item.alone]]) { result.photos += 1 } else { rest.append(item) }
+                    }
                 }
             }
         } else {
-            rest += media
+            rest += media.flatMap { $0 }
         }
         // The person may have deleted this folder in the Files app.
         try? fm.createDirectory(at: receivedFolder, withIntermediateDirectories: true)
         for item in rest {
             let dest = uniqueURL(in: receivedFolder, name: item.name)
+            if let date = item.info?.date {
+                try? fm.setAttributes([.modificationDate: Date(timeIntervalSince1970: date)], ofItemAtPath: item.url.path)
+            }
             do {
                 try fm.moveItem(at: item.url, to: dest)
                 result.files += 1
@@ -171,6 +187,20 @@ enum FileStore {
             }
         }
         return result
+    }
+}
+
+/// A file that has arrived completely and waits to be put in its place.
+struct Arrived {
+    let url: URL
+    let name: String
+    var info: PhotoInfo?
+
+    var alone: Arrived {
+        var info = info
+        info?.role = nil
+        info?.group = nil
+        return Arrived(url: url, name: name, info: info)
     }
 }
 
@@ -190,23 +220,39 @@ enum MediaSaver {
 
     /// Moves files into the Photos library, all or nothing. Returns false if Photos can't take
     /// them (unsupported format), in which case they are left where they were.
-    static func save(_ items: [(url: URL, name: String)]) async -> Bool {
-        guard !items.isEmpty else { return true }
+    static func save(_ groups: [[Arrived]]) async -> Bool {
+        guard !groups.isEmpty else { return true }
+        let single = groups.count == 1 && groups[0].count == 1
         do {
             try await PHPhotoLibrary.shared().performChanges {
-                for item in items {
+                for group in groups {
                     let request = PHAssetCreationRequest.forAsset()
-                    let options = PHAssetResourceCreationOptions()
-                    options.originalFilename = item.name
-                    options.shouldMoveFile = items.count == 1
-                    let kind: PHAssetResourceType = FileKind.of(name: item.name) == .video ? .video : .photo
-                    request.addResource(with: kind, fileURL: item.url, options: options)
+                    // The place among the other photos, not today.
+                    if let info = group.first?.info {
+                        if let date = info.date { request.creationDate = Date(timeIntervalSince1970: date) }
+                        if let lat = info.lat, let lon = info.lon { request.location = CLLocation(latitude: lat, longitude: lon) }
+                        if info.fav == true { request.isFavorite = true }
+                    }
+                    for item in group {
+                        let options = PHAssetResourceCreationOptions()
+                        options.originalFilename = item.name
+                        options.shouldMoveFile = single
+                        request.addResource(with: kind(of: item), fileURL: item.url, options: options)
+                    }
                 }
             }
-            if items.count > 1 { items.forEach { try? FileManager.default.removeItem(at: $0.url) } }
+            if !single { groups.joined().forEach { try? FileManager.default.removeItem(at: $0.url) } }
             return true
         } catch {
             return false
+        }
+    }
+
+    private static func kind(of item: Arrived) -> PHAssetResourceType {
+        switch item.info?.role {
+        case "paired": return .pairedVideo
+        case "raw": return .alternatePhoto
+        default: return FileKind.of(name: item.name) == .video ? .video : .photo
         }
     }
 }
@@ -214,7 +260,7 @@ enum MediaSaver {
 /// Saves finished files while the rest of the transfer is still running, a few at a time,
 /// so there is no long wait at 100%.
 actor Saver {
-    private var waiting: [(url: URL, name: String)] = []
+    private var waiting: [[Arrived]] = []
     private var running = false
     private let onSaved: (FileStore.FinalizeResult) async -> Void
 
@@ -222,8 +268,8 @@ actor Saver {
         self.onSaved = onSaved
     }
 
-    func add(_ url: URL, name: String) async {
-        waiting.append((url, name))
+    func add(_ group: [Arrived]) async {
+        waiting.append(group)
         guard !running else { return }
         running = true
         while !waiting.isEmpty {

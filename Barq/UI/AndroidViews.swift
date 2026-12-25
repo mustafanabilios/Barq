@@ -26,7 +26,7 @@ struct AndroidView: View {
     @ViewBuilder
     private var scanner: some View {
         ScreenHeader(title: Text("Point at the Android’s screen")) {
-            if flow.selection.files.isEmpty { flow.goHome() } else { flow.go(.sendWho) }
+            if flow.selection.files.isEmpty, !MovePlan.shared.isChosen { flow.goHome() } else { flow.go(.sendWho) }
         }
         if cameraDenied {
             Spacer()
@@ -56,7 +56,10 @@ struct AndroidView: View {
             Hint(symbol: "qrcode", text: wrongCode ? Text("That’s a different code. Open Barq on the Android to see the right one.")
                                                    : Text("Open Barq on the Android. It shows a code."))
         }
-        BigButton(title: "No app? Use the browser", symbol: "globe", filled: false) { flow.go(.web) }
+        // A whole library needs the app on the other side: a browser can't remember where it stopped.
+        if !MovePlan.shared.isChosen {
+            BigButton(title: "No app? Use the browser", symbol: "globe", filled: false) { flow.go(.web) }
+        }
     }
 
     @ViewBuilder
@@ -108,9 +111,12 @@ struct LinkedView: View {
                 Spacer()
                 RoundButton(symbol: "xmark", label: "Disconnect") { flow.goHome() }
             }
-            PickTiles(selection: selection) { TransferCenter.shared.sendToAndroid(selection.take()) }
-                .disabled(link.state != .linked)
-                .opacity(link.state == .linked ? 1 : 0.4)
+            Group {
+                PickTiles(selection: selection) { TransferCenter.shared.sendToAndroid(selection.take()) }
+                if selection.preparing == nil { MovePill { flow.go(.move) } }
+            }
+            .disabled(link.state != .linked)
+            .opacity(link.state == .linked ? 1 : 0.4)
             Hint(symbol: "arrow.down", text: Text("To receive, pick files on the Android."))
         }
         .padding(20)

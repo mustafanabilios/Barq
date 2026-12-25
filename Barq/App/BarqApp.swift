@@ -31,7 +31,7 @@ enum AppLinks {
 /// Which screen is showing. One screen at a time, always one tap from home.
 @MainActor
 final class Flow: ObservableObject {
-    enum Screen: Equatable { case home, sendWhat, sendWho, receive, android, linked, web }
+    enum Screen: Equatable { case home, sendWhat, move, sendWho, receive, android, linked, web }
 
     @Published private(set) var screen = Screen.home
     let selection = SendSelection()
@@ -61,6 +61,7 @@ final class Flow: ObservableObject {
         AndroidLink.shared.disconnect()
         WebShareCenter.shared.stop()
         selection.clear()
+        MovePlan.shared.reset()
         go(.home)
     }
 }
@@ -70,9 +71,11 @@ struct RootView: View {
     @ObservedObject private var settings = AppSettings.shared
     @ObservedObject private var center = TransferCenter.shared
     @ObservedObject private var android = AndroidLink.shared
+    @ObservedObject private var plan = MovePlan.shared
     @Environment(\.scenePhase) private var scenePhase
     @State private var wasAway = false
     @State private var splashing = RootView.startsWithSplash
+    @State private var news = false
 
     var body: some View {
         ZStack {
@@ -97,7 +100,11 @@ struct RootView: View {
                 }
             }
             if splashing {
-                SplashView { splashing = false }.zIndex(3)
+                SplashView {
+                    splashing = false
+                    tellNews()
+                }
+                .zIndex(3)
             }
         }
         .environmentObject(flow)
@@ -112,6 +119,7 @@ struct RootView: View {
         .onChange(of: center.active == nil) { _, _ in updateRadio() }
         .onChange(of: center.active?.isFinal) { _, _ in updateRadio() }
         .onChange(of: center.active?.delivered) { _, _ in updateRadio() }
+        .onChange(of: center.active?.reconnecting) { _, _ in updateRadio() }
         .onChange(of: scenePhase) { _, phase in
             updateRadio()
             if phase == .background { wasAway = true }
@@ -127,10 +135,17 @@ struct RootView: View {
             updateRadio()
             #if DEBUG
             Demo.apply(to: flow)
+            if Demo.name == "news" { news = true }
             AutoTest.run(flow)
             #endif
         }
         .onOpenURL(perform: open)
+        .sheet(isPresented: $news) { WhatsNewView() }
+        .alert(plan.notice == .needsUpdate ? Text("Update Barq on both phones, then try again.") : Text("Everything is already there"),
+               isPresented: Binding(get: { plan.notice != nil }, set: { if !$0 { plan.notice = nil } })) {
+            if plan.notice == .nothingNew { Button("Send it all again") { plan.startOver() } }
+            Button("OK", role: .cancel) {}
+        }
         .alert(Text("This iPhone is full"),
                isPresented: Binding(get: { center.notice != nil }, set: { if !$0 { center.notice = nil } })) {
             Button("OK", role: .cancel) { center.notice = nil }
@@ -146,6 +161,7 @@ struct RootView: View {
             switch now {
             case .home: HomeView()
             case .sendWhat: SendWhatView(selection: flow.selection)
+            case .move: MoveView()
             case .sendWho: SendWhoView(selection: flow.selection)
             case .receive: ReceiveView()
             case .android: AndroidView()
@@ -170,8 +186,10 @@ struct RootView: View {
         let peers = PeerService.shared
         if let active = center.active, !active.isAndroid, !active.isFinal || active.direction == .sent {
             // A receiver must stay reachable so the sender can come back after a drop. A sender keeps looking
-            // until the other iPhone has answered, because the address it knows may be an old one.
-            peers.set(active.direction == .received ? .receive : active.phase == .waiting && !active.delivered ? .send : .off)
+            // until the other iPhone has answered, because the address it knows may be an old one. The same when the
+            // link is lost: an iPhone whose app was away for a moment comes back under a new address.
+            let looking = active.phase == .waiting ? !active.delivered : active.reconnecting
+            peers.set(active.direction == .received ? .receive : looking ? .send : .off)
         } else if scenePhase == .background || android.isActive {
             peers.set(.off)
         } else {
@@ -189,13 +207,25 @@ struct RootView: View {
         case .linked where flow.screen == .android:
             flow.go(.linked)
             let files = flow.selection.take()
-            if !files.isEmpty { center.sendToAndroid(files) }
+            if !files.isEmpty { center.sendToAndroid(files) } else if plan.isChosen { plan.start(to: .android) }
         case .failed where flow.screen == .linked, .blocked where flow.screen == .linked:
             flow.go(.android)
         case .idle where flow.screen == .linked && center.active == nil:
             flow.go(.home)
         default:
             break
+        }
+    }
+
+    /// The first time after an update, once the splash is over and nobody is in a hurry.
+    private func tellNews() {
+        let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+        guard settings.onboarded, settings.seenVersion != version else { return }
+        settings.seenVersion = version
+        guard version == WhatsNewView.version, flow.screen == .home, center.active == nil, center.incoming == nil else { return }
+        Task {
+            try? await Task.sleep(nanoseconds: 350_000_000)
+            if flow.screen == .home, center.active == nil { news = true }
         }
     }
 

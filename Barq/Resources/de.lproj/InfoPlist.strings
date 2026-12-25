@@ -2,3 +2,4 @@
 "NSLocalNetworkUsageDescription" = "Barq nutzt das lokale Netzwerk, um Handys in der Nähe zu finden und ihnen Dateien direkt zu senden.";
 "NSPhotoLibraryAddUsageDescription" = "Barq sichert empfangene Fotos und Videos in deiner Mediathek.";
 "NSCameraUsageDescription" = "Barq nutzt die Kamera, um den Code auf dem Android-Bildschirm zu lesen.";
+"NSPhotoLibraryUsageDescription" = "Barq liest deine Fotos nur, wenn du alle auf ein anderes Handy übertragen möchtest. Sie gehen direkt dorthin und nirgendwo sonst hin.";

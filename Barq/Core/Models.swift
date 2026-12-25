@@ -9,10 +9,12 @@ struct OutgoingFile: Identifiable, Hashable {
     let url: URL
     let name: String
     let size: Int64
+    let info: PhotoInfo?
 
-    init(url: URL, name: String? = nil) {
+    init(url: URL, name: String? = nil, info: PhotoInfo? = nil) {
         self.id = UUID()
         self.url = url
+        self.info = info
         self.name = name ?? url.lastPathComponent
         let attrs = try? FileManager.default.attributesOfItem(atPath: url.path)
         self.size = (attrs?[.size] as? NSNumber)?.int64Value ?? 0
@@ -26,6 +28,7 @@ struct OutgoingFile: Identifiable, Hashable {
         url = URL(fileURLWithPath: "/dev/null")
         self.name = name
         self.size = size
+        info = nil
     }
     #endif
 }
@@ -37,6 +40,8 @@ struct PeerDevice: Identifiable, Hashable {
     let endpoint: NWEndpointBox
     /// The direct (router-free) interface this phone was seen on, if any.
     var direct: NWInterface?
+    /// Barq over there is new enough to take a whole photo library.
+    var canMove = false
     /// When that phone started listening, by its own clock. iPhones remember old addresses of a phone for
     /// a long time, so the same phone can show up several times: only the latest is real.
     var since = 0
@@ -128,6 +133,17 @@ enum Format {
         return what + " · " + self.bytes(bytes)
     }
 
+    /// "18 min", in the language of the app.
+    static func minutes(_ seconds: Double) -> String {
+        let formatter = DateComponentsFormatter()
+        var calendar = Calendar.current
+        calendar.locale = Locale.current
+        formatter.calendar = calendar
+        formatter.unitsStyle = .short
+        formatter.allowedUnits = [.hour, .minute]
+        return formatter.string(from: max(60, (seconds / 60).rounded(.up) * 60)) ?? ""
+    }
+
     /// Time left in words a child can follow.
     static func timeLeft(_ seconds: Double) -> String {
         if seconds < 5 { return String(localized: "Almost done") }
@@ -146,6 +162,8 @@ enum BarqError: LocalizedError {
     case declined
     case busy
     case notEnoughSpace
+    /// On this phone.
+    case fullHere
     case needsUpdate
     case sessionGone
     case fileProblem(String)
@@ -166,6 +184,7 @@ enum BarqError: LocalizedError {
         case .cancelled, .remoteCancelled: return String(localized: "The other phone stopped the transfer.")
         case .declined: return String(localized: "The other phone said no.")
         case .busy: return String(localized: "The other phone is busy. Try again in a moment.")
+        case .fullHere: return String(localized: "This iPhone is full")
         case .notEnoughSpace: return String(localized: "The other phone is full.")
         case .needsUpdate: return String(localized: "Update Barq on both phones, then try again.")
         case .fileProblem(let name): return String(localized: "Couldn’t read or save a file.") + " " + name

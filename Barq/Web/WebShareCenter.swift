@@ -78,7 +78,6 @@ final class WebShareCenter: ObservableObject {
         uploads = []
         receiveSpeed = 0
         sendSpeed = 0
-        UIApplication.shared.isIdleTimerDisabled = false
         let folders = Set(offered.map { $0.url.deletingLastPathComponent() })
         for folder in folders where folder.path.hasPrefix(FileStore.outgoingRoot.path) {
             try? FileManager.default.removeItem(at: folder)
@@ -161,8 +160,6 @@ final class WebShareCenter: ObservableObject {
         receiveSpeed = moving || receiveSpeed > 0 ? upMeter.bytesPerSecond : 0
         sendSpeed = moving || sendSpeed > 0 ? downMeter.bytesPerSecond : 0
         if moving { activeSince = activeSince ?? Date() }
-        // Keep the screen on while data is moving, so the phone doesn't lock mid-transfer.
-        UIApplication.shared.isIdleTimerDisabled = moving
         // Wi-Fi may change while the sheet is open (e.g. the user turns on the hotspot).
         tickCount += 1
         if tickCount % 5 == 0 { refreshAddress() }

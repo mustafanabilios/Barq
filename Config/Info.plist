@@ -78,6 +78,10 @@
 			</array>
 		</dict>
 	</array>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Barq reads your photos only when you choose to move all of them to another phone. They go straight there and nowhere else.</string>
+	<key>PHPhotoLibraryPreventAutomaticLimitedAccessAlert</key>
+	<true/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Barq saves the photos and videos you receive to your library.</string>
 	<key>UIFileSharingEnabled</key>

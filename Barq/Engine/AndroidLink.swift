@@ -49,6 +49,10 @@ final class AndroidLink: ObservableObject {
 
     /// Where to send files while linked.
     private(set) var address: (host: String, port: UInt16, token: String)?
+    /// Stays the same for the same phone.
+    private(set) var peerID: String?
+    /// Barq over there is new enough to take a whole photo library.
+    private(set) var canMove = false
 
     private var code: AndroidCode?
     private var listener: NWListener?
@@ -209,10 +213,13 @@ final class AndroidLink: ObservableObject {
                     try await connection.startAndWait(queue: DispatchQueue(label: "barq.link"), timeout: 2)
                     let link = ControlLink(connection)
                     try await link.send(.hello, HelloMessage(version: NetConfig.protocolVersion, token: code.token, id: AppSettings.shared.deviceID,
-                                                             name: AppSettings.shared.displayName, port: port))
+                                                             name: AppSettings.shared.displayName, port: port, move: 1))
                     let (type, body) = try await link.read()
                     if type == .helloOK {
-                        name = (try? Wire.decode(HelloReply.self, body).name) ?? code.name
+                        let reply = try? Wire.decode(HelloReply.self, body)
+                        name = reply?.name ?? code.name
+                        peerID = reply?.id
+                        canMove = reply?.move != nil
                         address = (host, code.port, code.token)
                         return link
                     }

@@ -75,6 +75,13 @@ final class SendSession {
     /// Where the other iPhone is right now, while it is still being looked for. The address known at the
     /// moment of the tap may be an old one.
     var lookAgain: (() async -> PeerDevice?)?
+    /// Called once, when every byte is on the other phone's disk. Saving to its photo library may still take a moment.
+    var onDelivered: (() -> Void)?
+    /// Where the other phone answered last time. A name has to be looked up and may be out of date; this is tried first.
+    var lastAddress: (endpoint: NWEndpoint, interface: NWInterface?)? {
+        get { lock.withLock { address } }
+        set { lock.withLock { address = newValue } }
+    }
     var totalBytes: Int64 { files.reduce(0) { $0 + $1.size } }
 
     private var target: Target                // changes only until connected, behind the lock
@@ -94,10 +101,14 @@ final class SendSession {
     private var workers: [Task<Void, Never>] = []
     private var picture: String?
     private var pictureReady = true
+    private var address: (endpoint: NWEndpoint, interface: NWInterface?)?
+    private let move: MoveTag?
+    private let delivered = OnceFlag()
 
     /// `picture` is shown on the other phone while files arrive. The question waits for it a moment, never longer.
-    init(files: [OutgoingFile], to target: Target, senderID: String, senderName: String, picture: (() async -> String?)? = nil) {
+    init(files: [OutgoingFile], to target: Target, senderID: String, senderName: String, move: MoveTag? = nil, picture: (() async -> String?)? = nil) {
         self.files = files
+        self.move = move
         self.target = target
         self.senderID = senderID
         self.senderName = senderName
@@ -219,8 +230,8 @@ final class SendSession {
         var token: String?
         if case .android(_, _, let t) = currentTarget { token = t }
         return OfferMessage(version: NetConfig.protocolVersion, sessionID: sessionID, senderID: senderID, senderName: senderName,
-                            files: files.map { OfferFile(name: $0.name, size: $0.size) }, streams: NetConfig.dataStreams, token: token,
-                            picture: lock.withLock { picture })
+                            files: files.map { OfferFile(name: $0.name, size: $0.size, info: $0.info) }, streams: NetConfig.dataStreams, token: token,
+                            picture: lock.withLock { picture }, move: move)
     }
 
     private static func error(for reason: DeclineMessage.Reason) -> BarqError {
@@ -238,6 +249,9 @@ final class SendSession {
         while !isCancelled, Date() < deadline {
             if let connection = await connectOnce() {
                 let link = ControlLink(connection)
+                if isPeer, let path = connection.currentPath, let remote = path.remoteEndpoint {
+                    lastAddress = (remote, path.availableInterfaces.first)
+                }
                 // Stopped while connecting: the other phone must never see this offer.
                 let wanted = lock.withLock { () -> Bool in
                     if userCancelled { return false }
@@ -262,7 +276,12 @@ final class SendSession {
         let race = Race()
         let winner = await withTaskGroup(of: (NWConnection?, watcher: Bool).self) { group in
             var running = 1
-            group.addTask { (await self.attempt(interface: nil, after: 0, race, "first choice"), false) }
+            let known = self.isPeer ? self.lastAddress : nil
+            if let known {
+                running += 1
+                group.addTask { (await self.attempt(interface: known.interface, to: known.endpoint, after: 0, race, "last address"), false) }
+            }
+            group.addTask { (await self.attempt(interface: nil, after: known == nil ? 0 : 0.5, race, "first choice"), false) }
             if case .iphone(let peer) = currentTarget {
                 if let direct = peer.direct {
                     running += 1
@@ -319,10 +338,10 @@ final class SendSession {
         }
     }
 
-    private func attempt(interface: NWInterface?, after delay: TimeInterval, _ race: Race, _ name: String) async -> NWConnection? {
+    private func attempt(interface: NWInterface?, to endpoint: NWEndpoint? = nil, after delay: TimeInterval, _ race: Race, _ name: String) async -> NWConnection? {
         if delay > 0 { try? await Task.sleep(nanoseconds: UInt64(delay * 1e9)) }
         guard !Task.isCancelled else { return nil }
-        let connection = makeConnection(interface: interface)
+        let connection = makeConnection(interface: interface, to: endpoint)
         guard race.join(connection) else { return nil }
         do {
             try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.control"), timeout: 5)
@@ -411,6 +430,7 @@ final class SendSession {
     }
 
     private func worker(_ index: Int) async {
+        defer { if queue.isDone, delivered.fire() { onDelivered?() } }
         while !isStopping, !queue.isDone {
             guard lock.withLock({ linkUp }) else {
                 try? await Task.sleep(nanoseconds: 50_000_000)

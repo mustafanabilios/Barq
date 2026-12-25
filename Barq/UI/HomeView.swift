@@ -99,6 +99,8 @@ struct WelcomeView: View {
         guard !trimmed.isEmpty else { return }
         focused = false
         settings.deviceName = trimmed
+        // Everything is new to somebody who has just arrived, so no news.
+        settings.seenVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
         settings.onboarded = true
     }
 }
@@ -155,6 +157,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @ObservedObject private var settings = AppSettings.shared
     @State private var name = ""
+    @State private var news = false
 
     var body: some View {
         NavigationStack {
@@ -167,6 +170,7 @@ struct SettingsView: View {
                     Button("Open received files") { openReceivedFolder() }
                 }
                 Section {
+                    Button("What’s New") { news = true }
                     Link("Help", destination: AppLinks.help)
                     Link("Privacy Policy", destination: AppLinks.privacy)
                     LabeledContent("Version", value: Self.version)
@@ -180,6 +184,7 @@ struct SettingsView: View {
                     Text("No account, no servers. Files go straight from one phone to the other.")
                 }
             }
+            .sheet(isPresented: $news) { WhatsNewView() }
             .navigationTitle("Settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {

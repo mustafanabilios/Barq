@@ -394,6 +394,11 @@ final class WebServer {
         }
         if shouldFinalize {
             let result = await FileStore.finalize([(url: upload.url, name: upload.name)])
+            if result.failed != nil {
+                lock.withLock { upload.finalizing = false }
+                try await http.respondJSON(["error": "save"], status: 500)
+                return true
+            }
             lock.withLock {
                 upload.done = true
                 upload.savedToPhotos = result.photos > 0

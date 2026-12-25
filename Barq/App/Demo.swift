@@ -84,6 +84,26 @@ enum Demo {
             transfer.finishedAt = Date()
             transfer.savedToPhotos = 12
             show(transfer)
+        case "move", "movesome": MovePlan.shared.showDemo(access: name == "move" ? .all : .some); flow.go(.move)
+        case "moveask":
+            flow.go(.receive)
+            TransferCenter.shared.incoming = IncomingRequest(id: "1", senderName: friend, files: [], totalBytes: 0,
+                move: MoveTag(id: "1", step: 0, items: 8526, before: 0, here: 0, units: 63_700_000_000, unitsBefore: 0, unitsHere: 0, last: false))
+        case "moving", "moved", "movestopped":
+            transfer.totalBytes = 63_700_000_000
+            transfer.transferred = 40_100_000_000
+            transfer.speed = 74_600_000
+            transfer.fileCount = 8526
+            transfer.move = ActiveTransfer.Move(items: 8526, done: 5371, fraction: 0.63)
+            transfer.startedAt = Date().addingTimeInterval(-859)
+            transfer.phase = name == "moving" ? .transferring : name == "moved" ? .done : .failed(BarqError.connectionClosed.errorDescription ?? "")
+            if name == "moved" {
+                transfer.finishedAt = Date()
+                transfer.move?.left = 126
+                transfer.move?.inCloud = 126
+                transfer.fileCount = 8400
+            }
+            TransferCenter.shared.active = transfer
         case "failed":
             transfer.phase = .failed(BarqError.connectionClosed.errorDescription ?? "")
             TransferCenter.shared.active = transfer

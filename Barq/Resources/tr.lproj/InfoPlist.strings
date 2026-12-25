@@ -2,3 +2,4 @@
 "NSLocalNetworkUsageDescription" = "Barq, yakındaki telefonları bulmak ve onlara doğrudan dosya göndermek için yerel ağı kullanır.";
 "NSPhotoLibraryAddUsageDescription" = "Barq, aldığın fotoğraf ve videoları arşivine kaydeder.";
 "NSCameraUsageDescription" = "Barq, Android ekranındaki kodu okumak için kamerayı kullanır.";
+"NSPhotoLibraryUsageDescription" = "Barq fotoğraflarını yalnızca hepsini başka bir telefona taşımayı seçtiğinde okur. Doğrudan oraya giderler, başka hiçbir yere değil.";

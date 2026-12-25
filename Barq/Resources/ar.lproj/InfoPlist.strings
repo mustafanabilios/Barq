@@ -2,3 +2,4 @@
 "NSLocalNetworkUsageDescription" = "يستخدم برق الشبكة المحلية ليجد الهواتف القريبة ويرسل إليها الملفات مباشرة.";
 "NSPhotoLibraryAddUsageDescription" = "يحفظ برق الصور والفيديو التي تستلمها في مكتبتك.";
 "NSCameraUsageDescription" = "يستخدم برق الكاميرا ليقرأ الرمز الظاهر على شاشة الأندرويد.";
+"NSPhotoLibraryUsageDescription" = "يقرأ برق صورك فقط عندما تختار نقلها كلها إلى هاتف آخر. تذهب إليه مباشرة ولا تذهب إلى أي مكان آخر.";

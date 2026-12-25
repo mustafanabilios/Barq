@@ -11,6 +11,7 @@ final class AppSettings: ObservableObject {
         static let saveMedia = "saveMediaToPhotos"
         static let onboarded = "onboarded"
         static let sawIntro = "sawIntro"
+        static let seenVersion = "seenVersion"
     }
 
     private let defaults = UserDefaults.standard
@@ -30,6 +31,12 @@ final class AppSettings: ObservableObject {
     /// The pages that explain Barq the first time.
     @Published var sawIntro: Bool {
         didSet { defaults.set(sawIntro, forKey: Key.sawIntro) }
+    }
+
+    /// The version whose news this person has seen.
+    var seenVersion: String? {
+        get { defaults.string(forKey: Key.seenVersion) }
+        set { defaults.set(newValue, forKey: Key.seenVersion) }
     }
 
     let deviceID: String

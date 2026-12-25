@@ -2,3 +2,4 @@
 "NSLocalNetworkUsageDescription" = "Barq 使用本地网络查找附近的手机，并直接向其发送文件。";
 "NSPhotoLibraryAddUsageDescription" = "Barq 会将收到的照片和视频存储到你的图库。";
 "NSCameraUsageDescription" = "Barq 使用相机读取安卓手机屏幕上的二维码。";
+"NSPhotoLibraryUsageDescription" = "只有当你选择把全部照片搬到另一部手机时，Barq 才会读取照片。照片直接传到那部手机，不会去别的地方。";

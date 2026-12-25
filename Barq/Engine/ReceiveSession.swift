@@ -17,6 +17,8 @@ final class ReceiveSession {
         var left: Int64
         var url: URL?
         var complete = false
+        /// Complete, closed and waiting to be saved.
+        var arrived = false
         init(size: Int64) { left = size }
     }
 
@@ -30,6 +32,8 @@ final class ReceiveSession {
     private var dataConnections: [ObjectIdentifier: NWConnection] = [:]
     private var state = State.pending
     private var slots: [Slot]
+    /// Files that are saved together, by group number.
+    private let groups: [Int: [Int]]
     private var filesLeft: Int
     private var photos = 0
     private var files = 0
@@ -41,6 +45,7 @@ final class ReceiveSession {
         self.offer = offer
         self.control = control
         slots = offer.files.map { Slot(size: $0.size) }
+        groups = Dictionary(grouping: offer.files.indices.filter { offer.files[$0].info?.group != nil }) { offer.files[$0].info!.group! }
         filesLeft = offer.files.count
         folder = FileStore.newFolder(in: FileStore.incomingRoot)
         saver = Saver { [weak self] result in await self?.saved(result) }
@@ -249,8 +254,16 @@ final class ReceiveSession {
     }
 
     private func completed(_ index: Int) async {
-        guard let url = lock.withLock({ () -> URL? in slots[index].complete = true; return slots[index].url }) else { return }
-        await saver.add(url, name: offer.files[index].name)
+        let ready = lock.withLock { () -> [Arrived] in
+            guard !slots[index].arrived else { return [] }
+            slots[index].complete = true
+            slots[index].arrived = true
+            // Both halves of a Live Photo go to Photos together, so the first one waits for the other.
+            let together = offer.files[index].info?.group.flatMap { groups[$0] } ?? [index]
+            guard together.allSatisfy({ slots[$0].arrived }) else { return [] }
+            return together.compactMap { n in slots[n].url.map { Arrived(url: $0, name: offer.files[n].name, info: offer.files[n].info) } }
+        }
+        if !ready.isEmpty { await saver.add(ready) }
     }
 
     private func saved(_ result: FileStore.FinalizeResult) async {

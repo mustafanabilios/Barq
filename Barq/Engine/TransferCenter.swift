@@ -33,18 +33,35 @@ struct ActiveTransfer: Equatable {
     var withDots = false
     /// Slow because this iPhone sits on a Wi-Fi network: worth telling the person.
     var suggestLeavingWiFi = false
+    /// Set when a whole photo library moves.
+    var move: Move?
+
+    struct Move: Equatable {
+        var items: Int
+        var done = 0
+        var fraction = 0.0
+        /// Stayed on the old phone, and how many of those only because they are in iCloud.
+        var left = 0
+        var inCloud = 0
+    }
 
     var fraction: Double {
         if phase == .done { return 1 }
+        if let move { return move.fraction }
         guard totalBytes > 0 else { return 0 }
         return min(1, max(0, Double(transferred) / Double(totalBytes)))
     }
 
     /// Everything has arrived; the last photos are being saved.
-    var isSaving: Bool { phase == .transferring && totalBytes > 0 && transferred >= totalBytes }
+    var isSaving: Bool { move == nil && phase == .transferring && totalBytes > 0 && transferred >= totalBytes }
 
     var eta: Double? {
         guard speed > 50_000, phase == .transferring, !reconnecting else { return nil }
+        if let move {
+            // What is left is an estimate. How far off it was until now says how far off the rest will be.
+            guard move.fraction > 0.004, transferred > 0 else { return nil }
+            return Double(transferred) / move.fraction * (1 - move.fraction) / speed
+        }
         return Double(max(0, totalBytes - transferred)) / speed
     }
 
@@ -67,6 +84,36 @@ struct IncomingRequest: Identifiable, Equatable {
     let senderName: String
     let files: [OfferFile]
     let totalBytes: Int64
+    var move: MoveTag?
+    /// Not everything will fit on this iPhone.
+    var isTight = false
+}
+
+/// The receiving end of a move: many transfers, one after the other, that this phone said yes to once.
+@MainActor
+final class MoveIn {
+    let id: String
+    let senderID: String
+    var sessions: [ReceiveSession] = []
+    var tags: [ObjectIdentifier: MoveTag] = [:]
+    var photos = 0
+    var files = 0
+    var finishedBytes: Int64 = 0
+    var heardAt = Date()
+
+    init(id: String, senderID: String) {
+        self.id = id
+        self.senderID = senderID
+    }
+
+    var bytes: Int64 { finishedBytes + sessions.reduce(0) { $0 + max(0, $1.progress.value) } }
+
+    func part(_ session: ReceiveSession) -> Double {
+        session.totalBytes > 0 ? Double(max(0, session.progress.value)) / Double(session.totalBytes) : 0
+    }
+
+    var fraction: Double { sessions.map { tags[ObjectIdentifier($0)]?.fraction(part($0)) ?? 0 }.max() ?? 0 }
+    var items: Int { sessions.map { tags[ObjectIdentifier($0)]?.itemsDone(part($0)) ?? 0 }.max() ?? 0 }
 }
 
 /// Owns the current transfer and the "someone wants to send you files" question.
@@ -83,6 +130,8 @@ final class TransferCenter: ObservableObject {
 
     private var sendSession: SendSession?
     private var receiveSession: ReceiveSession?
+    private var mover: MoveSender?
+    private var moveIn: MoveIn?
     private var pendingSession: ReceiveSession?
     private var decisionTimeout: DispatchWorkItem?
     private var ticker: Timer?
@@ -130,6 +179,8 @@ final class TransferCenter: ObservableObject {
         }
         sendSession = session
         receiveSession = nil
+        mover = nil
+        moveIn = nil
         active = ActiveTransfer(direction: .sent, peerName: name, isAndroid: isAndroid, fileCount: files.count,
                                 totalBytes: session.totalBytes, phase: .waiting)
         session.onStatus = { [weak self, weak session] status in
@@ -155,11 +206,154 @@ final class TransferCenter: ObservableObject {
         }
     }
 
+    // MARK: Moving everything
+
+    enum MoveTarget: Equatable {
+        case iphone(PeerDevice)
+        case android
+    }
+
+    /// Moves a whole photo library. The ledger remembers what has arrived, so stopping never loses anything.
+    func move(_ source: MoveSource, to target: MoveTarget, ledger: MoveLedger) {
+        guard !isBusy else { return }
+        let sender: MoveSender
+        let name: String
+        switch target {
+        case .iphone(let peer):
+            sender = MoveSender(source, to: .iphone(peer), senderID: AppSettings.shared.deviceID, senderName: AppSettings.shared.displayName)
+            sender.lookAgain = { await MainActor.run { PeerService.shared.peers.first { $0.id == peer.id } } }
+            name = peer.name
+        case .android:
+            guard let address = AndroidLink.shared.address else { return }
+            sender = MoveSender(source, to: .android(host: address.host, port: address.port, token: address.token),
+                                senderID: AppSettings.shared.deviceID, senderName: AppSettings.shared.displayName)
+            name = AndroidLink.shared.name
+        }
+        ConnectionLog.add("move: \(source.items) photos, about \(source.units / 1_000_000) MB")
+        mover = sender
+        sendSession = nil
+        receiveSession = nil
+        moveIn = nil
+        poster = nil
+        var transfer = ActiveTransfer(direction: .sent, peerName: name, isAndroid: target == .android, fileCount: source.items,
+                                      totalBytes: source.units, phase: .waiting)
+        transfer.move = ActiveTransfer.Move(items: source.items)
+        active = transfer
+        sender.onSaved = { ledger.add($0) }
+        sender.onStatus = { [weak self, weak sender] status in
+            Task { @MainActor in
+                guard let self, let sender, self.mover === sender else { return }
+                switch status {
+                case .delivered: self.active?.delivered = true
+                case .accepted: if self.active?.phase == .waiting { self.started() }
+                case .reconnecting(let on): self.active?.reconnecting = on
+                case .route(let direct): self.active?.viaRouter = !direct
+                }
+            }
+        }
+        Task {
+            do {
+                let left = try await sender.run()
+                guard self.mover === sender else { return }
+                self.updateMove()
+                self.active?.move?.left = left
+                self.active?.move?.inCloud = (source as? LibrarySource)?.inCloud ?? 0
+                self.finishMove(photos: source.items - left, files: 0)
+            } catch {
+                guard self.mover === sender else { return }
+                self.updateMove()
+                self.fail(error)
+            }
+        }
+    }
+
+    private func updateMove() {
+        if let mover {
+            let now = mover.snapshot
+            active?.move?.fraction = now.fraction
+            active?.move?.done = now.items
+            active?.transferred = now.bytes
+        } else if let moveIn {
+            active?.move?.fraction = max(active?.move?.fraction ?? 0, moveIn.fraction)
+            active?.move?.done = max(active?.move?.done ?? 0, moveIn.items)
+            active?.transferred = max(active?.transferred ?? 0, moveIn.bytes)
+        }
+    }
+
+    private func finishMove(photos: Int, files: Int) {
+        guard var current = active, let move = current.move else { return }
+        current.fileCount = max(0, move.items - move.left)
+        current.move?.done = current.fileCount
+        current.move?.fraction = 1
+        // The estimate has done its work. This is what really came across.
+        current.totalBytes = current.transferred
+        active = current
+        succeed(photos: photos, files: files)
+    }
+
+    /// The next step of a move that this phone has said yes to.
+    private func takeStep(_ session: ReceiveSession, _ tag: MoveTag, of moving: MoveIn) {
+        moving.heardAt = Date()
+        if session.offer.totalBytes + 100 * 1024 * 1024 > FileStore.availableSpace() {
+            session.decline(.space)
+            endMove(moving)
+            fail(BarqError.fullHere)
+            return
+        }
+        session.onEvent = { [weak self, weak session, weak moving] event in
+            Task { @MainActor in
+                guard let self, let session, let moving, self.moveIn === moving else { return }
+                self.handle(event, from: session, of: moving)
+            }
+        }
+        moving.sessions.append(session)
+        moving.tags[ObjectIdentifier(session)] = tag
+        Task.detached(priority: .userInitiated) { await session.accept() }
+    }
+
+    private func handle(_ event: ReceiveSession.Event, from session: ReceiveSession, of moving: MoveIn) {
+        moving.heardAt = Date()
+        switch event {
+        case .reconnecting(let on): active?.reconnecting = on
+        case .finished(let photos, let files):
+            updateMove()
+            let tag = moving.tags.removeValue(forKey: ObjectIdentifier(session))
+            moving.sessions.removeAll { $0 === session }
+            moving.finishedBytes += session.totalBytes
+            moving.photos += photos
+            moving.files += files
+            guard let tag, tag.last else { return }
+            active?.move?.left = tag.left ?? 0
+            finishMove(photos: moving.photos, files: moving.files)
+        case .failed(let error):
+            updateMove()
+            endMove(moving)
+            fail(error)
+        }
+    }
+
+    private func endMove(_ moving: MoveIn) {
+        guard moveIn === moving else { return }
+        moveIn = nil
+        active?.savedToPhotos = moving.photos
+        active?.savedToFiles = moving.files
+        moving.sessions.forEach { $0.cancel() }
+    }
+
     // MARK: Receiving
 
     func handleOffer(_ session: ReceiveSession) {
         let offer = session.offer
-        ConnectionLog.add("receive: asked, \(offer.files.count) files")
+        if let tag = offer.move, let moving = moveIn, moving.id == tag.id, moving.senderID == offer.senderID {
+            takeStep(session, tag, of: moving)
+            return
+        }
+        ConnectionLog.add("receive: asked, \(offer.move.map { "a move of \($0.items) photos, step \($0.step)" } ?? "\(offer.files.count) files")")
+        if let tag = offer.move, tag.step > 0 {
+            // A move that was stopped here. The other phone hasn't noticed yet.
+            session.decline(.declined)
+            return
+        }
         dropOlder(from: offer.senderID)
         if isBusy {
             ConnectionLog.add("receive: busy, so no")
@@ -184,7 +378,8 @@ final class TransferCenter: ObservableObject {
             return
         }
         pendingSession = session
-        let request = IncomingRequest(id: offer.sessionID, senderName: offer.senderName, files: offer.files, totalBytes: offer.totalBytes)
+        var request = IncomingRequest(id: offer.sessionID, senderName: offer.senderName, files: offer.files, totalBytes: offer.totalBytes, move: offer.move)
+        if let move = offer.move { request.isTight = move.units + 500_000_000 > FileStore.availableSpace() }
         incoming = request
         makeSureItShows(request)
         UINotificationFeedbackGenerator().notificationOccurred(.warning)
@@ -223,6 +418,13 @@ final class TransferCenter: ObservableObject {
             incoming = nil
             old.supersede()
         }
+        if let old = moveIn, old.senderID == senderID, let active, !active.isFinal {
+            stopTicker()
+            BackgroundActivity.shared.end(success: false)
+            moveIn = nil
+            old.sessions.forEach { $0.supersede() }
+            self.active = nil
+        }
         if let old = receiveSession, old.offer.senderID == senderID, let active, !active.isFinal {
             receiveSession = nil
             stopTicker()
@@ -245,9 +447,23 @@ final class TransferCenter: ObservableObject {
     }
 
     private func receive(_ session: ReceiveSession, isAndroid: Bool) {
-        receiveSession = session
         sendSession = nil
+        mover = nil
+        moveIn = nil
         poster = nil
+        if let tag = session.offer.move {
+            receiveSession = nil
+            let moving = MoveIn(id: tag.id, senderID: session.offer.senderID)
+            moveIn = moving
+            var transfer = ActiveTransfer(direction: .received, peerName: session.offer.senderName, isAndroid: isAndroid,
+                                          fileCount: tag.items, totalBytes: tag.units, phase: .transferring)
+            transfer.move = ActiveTransfer.Move(items: tag.items)
+            active = transfer
+            started()
+            takeStep(session, tag, of: moving)
+            return
+        }
+        receiveSession = session
         let (picture, name) = (session.offer.picture, session.offer.files.first?.name ?? "")
         Task {
             let made = await Task.detached(priority: .userInitiated) { Poster.received(picture, firstFile: name) }.value
@@ -291,14 +507,18 @@ final class TransferCenter: ObservableObject {
 
     /// Stops the transfer and goes straight back: the person asked for it, so no error screen.
     func cancelActive() {
-        let (sending, receiving) = (sendSession, receiveSession)
+        let (sending, receiving, moving, arriving) = (sendSession, receiveSession, mover, moveIn)
         sendSession = nil
         receiveSession = nil
+        mover = nil
+        moveIn = nil
         stopTicker()
         BackgroundActivity.shared.end(success: false)
         active = nil
         sending?.cancel()
         receiving?.cancel()
+        moving?.cancel()
+        arriving?.sessions.forEach { $0.cancel() }
         clean(sending)
     }
 
@@ -308,6 +528,8 @@ final class TransferCenter: ObservableObject {
         active = nil
         sendSession = nil
         receiveSession = nil
+        mover = nil
+        moveIn = nil
     }
 
     /// Takes back the files of a send that failed, so they can be sent again without picking them again.
@@ -323,7 +545,8 @@ final class TransferCenter: ObservableObject {
     private func started() {
         guard var current = active else { return }
         current.phase = .transferring
-        current.withDots = DotPipeline.isReady
+        // A move can take an hour. The phone stays cooler, and so faster, with a quiet screen.
+        current.withDots = DotPipeline.isReady && current.move == nil
         current.startedAt = Date()
         active = current
         meter.reset()
@@ -338,9 +561,15 @@ final class TransferCenter: ObservableObject {
     }
 
     private func tick() {
+        updateMove()
+        if let moveIn, moveIn.sessions.isEmpty, Date().timeIntervalSince(moveIn.heardAt) > 75 {
+            endMove(moveIn)
+            fail(BarqError.connectionClosed)
+            return
+        }
         guard var current = active, current.phase == .transferring else { return }
         let raw = sendSession?.progress.value ?? receiveSession?.progress.value ?? 0
-        let bytes = min(max(0, raw), current.totalBytes)
+        let bytes = current.move == nil ? min(max(0, raw), current.totalBytes) : current.transferred
         meter.sample(bytes: bytes)
         current.transferred = max(current.transferred, bytes)
         current.speed = max(0, meter.bytesPerSecond)
@@ -350,7 +579,7 @@ final class TransferCenter: ObservableObject {
         let slow = !current.isAndroid && !current.reconnecting && WiFiMonitor.shared.isOnWiFi && current.speed < 45_000_000
         if slow {
             slowSince = slowSince ?? Date()
-            let left = Double(current.totalBytes - current.transferred) / max(current.speed, 100_000)
+            let left = current.eta ?? Double(current.totalBytes - current.transferred) / max(current.speed, 100_000)
             if Date().timeIntervalSince(slowSince!) > 5, left > 20 { current.suggestLeavingWiFi = true }
         } else {
             slowSince = nil
@@ -358,7 +587,8 @@ final class TransferCenter: ObservableObject {
         }
         active = current
         BackgroundActivity.shared.update(fraction: current.fraction,
-                                         subtitle: "\(Format.bytes(current.transferred)) / \(Format.bytes(current.totalBytes)) · \(Format.speed(current.speed))")
+                                         subtitle: (current.move.map { "\($0.done) / \($0.items)" } ?? "\(Format.bytes(current.transferred)) / \(Format.bytes(current.totalBytes))")
+                                             + " · \(Format.speed(current.speed))")
     }
 
     private func stopTicker() {
@@ -396,6 +626,7 @@ final class TransferCenter: ObservableObject {
         current.finishedAt = Date()
         active = current
         UINotificationFeedbackGenerator().notificationOccurred(.error)
+        if let move = current.move { current.fileCount = move.done }
         if current.transferred > 0 { record(current, succeeded: false) }
     }
 

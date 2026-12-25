@@ -1,3 +1,96 @@
-commit: 99b8123a30cd100eebd4c5b1dbb7f14ef9f20caa
-status: failure
-/Users/runner/work/Barq/Barq/Barq/App/AutoTest.swift:89:95: error: pattern cannot match values of type '(offset: Int, element: Int)'
+commit: dc9c76b686c8d79b66e005c526a3d79a0d0cc6fb
+status: success
+== script
+receive, try 1: com.mustafanabil.barq: 8461
+send, try 1: com.mustafanabil.barq: 9005
+round 1: receiver process 8461 listens on 47810
+sockets of 8461 taken away: yes
+round 2: receiver process 8461 listens on 47810
+round 2: both apps closed and opened again
+receive, try 1: com.mustafanabil.barq: 10303
+send, try 1: com.mustafanabil.barq: 10457
+round 3: receiver process 10303 listens on 47810
+sockets of 10303 taken away: yes
+round 4: receiver process 10303 listens on 47810
+round 4: both apps closed and opened again
+receive, try 1: com.mustafanabil.barq: 12276
+send, try 1: com.mustafanabil.barq: 12294
+round 5: receiver process 12276 listens on 47810
+round 5: the receiver is closed
+receive, try 1: com.mustafanabil.barq: 12584
+sockets of 12276 taken away: No such process
+round 6: receiver process 12584 listens on 47810
+round 7: receiver process 12584 listens on 47810
+round 8: receiver process 12584 listens on 47810
+round 9: receiver process 12584 listens on 47810
+round 10: receiver process 12584 listens on 47810
+round 11: receiver process 12584 listens on 47810
+round 12: receiver process 12584 listens on 47810
+round 13: receiver process 12584 listens on 47810
+== sender
+  -0.00 ready
+   4.09 round 1 OK 1.6 s
+  26.85 round 2 OK 1.3 s
+  -0.00 ready
+   5.42 round 3 OK 1.6 s
+  45.18 round 4 OK 1.2 s
+  -0.00 ready
+  10.80 not discovered (denied: false), using the address
+  11.85 round 5 OK 1.0 s
+  45.45 round 6 OK 2.8 s, 600 MB without dots
+  60.57 round 7 OK 3.4 s, 600 MB with dots
+  66.97 round 8 OK 3.1 s, 600 MB without dots
+  82.44 round 9 OK 3.1 s, 600 MB with dots
+  96.66 round 10 OK 3.5 s, 600 MB without dots
+ 103.19 round 11 OK 3.7 s, 600 MB with dots
+ 110.72 round 12 OK 2.9 s, 600 MB without dots
+ 117.48 round 13 OK 3.4 s, 600 MB with dots
+== receiver
+  -0.00 ready, visible: true, denied: false
+  35.12 asked 4 files
+  35.12 the question is on the screen
+  35.99 done 4
+  50.43 opened again
+  57.63 asked 4 files
+  57.63 the question is on the screen
+  58.76 done 4
+  -0.00 ready, visible: true, denied: false
+  11.07 asked 4 files
+  11.07 the question is on the screen
+  11.94 done 4
+  48.02 opened again
+  50.83 asked 4 files
+  50.83 the question is on the screen
+  51.83 done 4
+  -0.00 ready, visible: true, denied: false
+  -0.00 ready, visible: true, denied: false
+   0.73 asked 4 files
+   0.73 the question is on the screen
+   1.51 done 4
+  22.56 opened again
+  33.06 asked 1 files
+  33.06 the question is on the screen
+  35.14 done 1
+  47.42 asked 1 files
+  47.42 the question is on the screen
+  50.21 done 1
+  54.06 asked 1 files
+  54.06 the question is on the screen
+  56.73 done 1
+  69.59 asked 1 files
+  69.59 the question is on the screen
+  72.17 done 1
+  83.57 asked 1 files
+  83.57 the question is on the screen
+  86.38 done 1
+  89.75 asked 1 files
+  89.75 the question is on the screen
+  92.91 done 1
+  98.13 asked 1 files
+  98.13 the question is on the screen
+ 100.46 done 1
+ 104.28 asked 1 files
+ 104.28 the question is on the screen
+ 107.22 done 1
+13 questions seen, 0 not
+13 of 13 sends arrived

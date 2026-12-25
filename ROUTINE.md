@@ -31,6 +31,7 @@ Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervi
 - Title: What's New, with the version number. One row for each thing people will notice, in plain words.
 - Small fixes share one row: "Polishing up the app to the perfect experience".
 - Rewritten for every version, in all 12 languages. Can be opened again from Settings.
+- iPhone: `Barq/UI/WhatsNewView.swift`. Android: `NewsPage` in `Ui.kt` and the `news_…` texts. `scripts/strings.py` stops the build when their version is not the version of the app.
 
 ## Never
 
@@ -43,4 +44,4 @@ Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervi
 |---|---|---|
 | 1.1 | Dec 2026 | First version on the App Store |
 | 1.2 | 25 Dec 2026 | Travelling dots, lightning splash, first pages, speed notes; second send and lost files fixed. Sent to review |
-| 1.3 | open | Round 1 |
+| 1.3 | 25 Dec 2026 | Round 1. "All my photos": the whole library to a new phone, both ways with Android, resumes, nothing twice; What's New after an update; lost connections come back faster; an iPhone that starts over is no longer told "busy" by the Android |

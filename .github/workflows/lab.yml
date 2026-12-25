@@ -37,6 +37,7 @@ jobs:
           grep -E "error:" "$RUNNER_TEMP/build.log" | sort -u | head -50 || true
           grep -q "BUILD SUCCEEDED" "$RUNNER_TEMP/build.log"
       - name: Test
+        timeout-minutes: 48
         run: |
           APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app"; R="$RUNNER_TEMP/report"; mkdir -p "$R"
           CODE=0

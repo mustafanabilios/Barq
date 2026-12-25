@@ -12,6 +12,8 @@ cd "$(dirname "$0")/.."
 mkdir -p "$OUT"; L="$OUT/move.txt"; : > "$L"
 say() { echo "[$((SECONDS / 60)):$(printf %02d $((SECONDS % 60)))] $*" | tee -a "$L"; }
 W="$(mktemp -d)"
+# The simulator's own tool sometimes never comes back.
+sim() { perl -e 'alarm shift; exec @ARGV' "${LIMIT:-90}" xcrun simctl "$@" || say "simctl $1 $2: $?"; }
 swiftc -O -swift-version 5 -suppress-warnings -o "$W/make" scripts/make_library.swift 2>&1 | grep error: | tee -a "$L"
 clang -o "$W/reclaim" interop/c/reclaim.c 2>&1 | grep error: | tee -a "$L"
 "$W/make" "$W/a" 1 60 videos | tee -a "$L"
@@ -19,25 +21,24 @@ clang -o "$W/reclaim" interop/c/reclaim.c 2>&1 | grep error: | tee -a "$L"
 IDS=($(xcrun simctl list devices available | grep -E "iPhone" | grep -oE "[0-9A-F-]{36}" | head -2))
 R="${IDS[0]}"; S="${IDS[1]}"
 for d in "$R" "$S"; do
-  xcrun simctl boot "$d" 2>/dev/null
-  xcrun simctl bootstatus "$d" -b > /dev/null
-  xcrun simctl install "$d" "$APP"
+  LIMIT=600 sim bootstatus "$d" -b > /dev/null
+  LIMIT=300 sim install "$d" "$APP"
   say "a phone is ready"
-  xcrun simctl privacy "$d" grant photos $ID; xcrun simctl privacy "$d" grant photos-add $ID
+  sim privacy "$d" grant photos $ID; sim privacy "$d" grant photos-add $ID
 done
-xcrun simctl addmedia "$S" "$W"/a/* 2>&1 | tee -a "$L"
-sleep 5
+LIMIT=240 sim addmedia "$S" "$W"/a/* 2>&1 | tee -a "$L"
+sleep 5; say "60 photos and videos are in the library"
 DATA() { xcrun simctl get_app_container "$1" $ID data; }
 RD="$(DATA "$R")/Documents"; SDATA="$(DATA "$S")"; SD="$SDATA/Documents"
 start() { # device, documents folder, options
   local d="$1" docs="$2" before; shift 2
   before=$(grep -c "ready" "$docs/auto.log" 2>/dev/null)
   for _ in 1 2 3; do
-    xcrun simctl terminate "$d" $ID > /dev/null 2>&1
-    xcrun simctl launch "$d" $ID "$@" > /dev/null 2>&1
+    sim terminate "$d" $ID > /dev/null 2>&1
+    sim launch "$d" $ID "$@" > /dev/null 2>&1
     for _ in $(seq 60); do [ "$(grep -c "ready" "$docs/auto.log" 2>/dev/null)" -gt "${before:-0}" ] 2>/dev/null && return; sleep 1; done
   done
-  say "$* never started"
+  say "$* never started"; cat "$docs/auto.log" 2>/dev/null | tail -5
 }
 moved() { cat "$SDATA"/Library/Application\ Support/moved-*.txt 2>/dev/null | wc -l | tr -d ' '; }
 await() { for _ in $(seq "$2"); do grep -qE "$1" "$SD/auto.log" && return 0; sleep 1; done; say "waited too long for: $1"; return 1; }
@@ -63,7 +64,7 @@ say "== 2. the same again"
 touch "$SD/go2"; await " move 2 (OK|FAILED|nothing)" 60
 
 say "== 3. 40 new photos, and the sender's app is closed half way"
-xcrun simctl addmedia "$S" "$W"/b/* 2>&1 | tee -a "$L"; sleep 4
+LIMIT=240 sim addmedia "$S" "$W"/b/* 2>&1 | tee -a "$L"; sleep 4
 B=$(moved); touch "$SD/go3"
 for _ in $(seq 400); do [ "$(moved)" -ge $((B + 12)) ] && break; sleep 0.2; done
 xcrun simctl terminate "$S" $ID; say "closed after $(( $(moved) - B )) of them"

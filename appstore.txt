@@ -1,30 +1,30 @@
-commit: 8368df648e008a47ac8bd23510f9e74a74eb01be
+commit: 76ba902cc92de86a8cf01104ed79a9d11456a11a
 status: success
-Listing is valid: 12 languages, version 1.1
+Listing is valid: 12 languages, version 1.2
 App: Barq: Fast File Transfer
 en-US
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
 ar-SA
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
 es-ES
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
 fr-FR
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
 de-DE
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
 pt-BR
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
 tr
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 7 screenshots
+  APP_IPHONE_61: 7 screenshots
 ru
-  APP_IPHONE_67: already up to date
+  APP_IPHONE_67: 7 screenshots
   APP_IPHONE_61: 7 screenshots
 ja
   APP_IPHONE_67: 7 screenshots
@@ -38,6 +38,155 @@ zh-Hans
 hi
   APP_IPHONE_67: 7 screenshots
   APP_IPHONE_61: 7 screenshots
-Build: 3
+Build: 6
 
-First version 1.1 is filled in. It has not been submitted.
+Update 1.2 is filled in. It has not been submitted.
+---- header and search pictures
+es-ES PRODUCT_PAGE_HEADER_ASSET: already there
+es-ES APP_STORE_SEARCH_RESULTS_ASSET: already there
+hi PRODUCT_PAGE_HEADER_ASSET: already there
+hi APP_STORE_SEARCH_RESULTS_ASSET: already there
+de-DE PRODUCT_PAGE_HEADER_ASSET: already there
+de-DE APP_STORE_SEARCH_RESULTS_ASSET: already there
+fr-FR PRODUCT_PAGE_HEADER_ASSET: already there
+fr-FR APP_STORE_SEARCH_RESULTS_ASSET: already there
+tr PRODUCT_PAGE_HEADER_ASSET: already there
+tr APP_STORE_SEARCH_RESULTS_ASSET: already there
+ar-SA PRODUCT_PAGE_HEADER_ASSET: already there
+ar-SA APP_STORE_SEARCH_RESULTS_ASSET: already there
+ru PRODUCT_PAGE_HEADER_ASSET: already there
+ru APP_STORE_SEARCH_RESULTS_ASSET: already there
+pt-BR PRODUCT_PAGE_HEADER_ASSET: already there
+pt-BR APP_STORE_SEARCH_RESULTS_ASSET: already there
+en-US PRODUCT_PAGE_HEADER_ASSET: already there
+en-US APP_STORE_SEARCH_RESULTS_ASSET: already there
+zh-Hans PRODUCT_PAGE_HEADER_ASSET: already there
+zh-Hans APP_STORE_SEARCH_RESULTS_ASSET: already there
+ko PRODUCT_PAGE_HEADER_ASSET: already there
+ko APP_STORE_SEARCH_RESULTS_ASSET: already there
+ja PRODUCT_PAGE_HEADER_ASSET: already there
+ja APP_STORE_SEARCH_RESULTS_ASSET: already there
+ok       es-ES: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       es-ES: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       hi: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       hi: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       de-DE: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       de-DE: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       fr-FR: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       fr-FR: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       tr: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       tr: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ar-SA: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ar-SA: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ru: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ru: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       pt-BR: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       pt-BR: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       en-US: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       en-US: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       zh-Hans: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       zh-Hans: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ko: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ko: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ja: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ja: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+---- what Apple has now
+On the App Store page: 1.2, PREPARE_FOR_SUBMISSION, build 6
+On the App Store page: 1.1, READY_FOR_DISTRIBUTION, build 3
+Uploaded: build 6, VALID, 2026-12-24T14:45:59-08:00
+Uploaded: build 5, VALID, 2026-12-24T10:10:22-08:00
+Uploaded: build 4, VALID, 2026-12-23T07:34:55-08:00
+Uploaded: build 3, VALID, 2026-12-22T11:16:28-08:00
+Barq: Fast File Transfer 1.2: PREPARE_FOR_SUBMISSION, release: AFTER_APPROVAL
+ok       version can be submitted
+ok       copyright
+ok       content rights (App Information > Content Rights)
+ok       build chosen
+         build 6, VALID, uses non-exempt encryption: False
+ok       build is processed
+ok       export compliance answered
+ok       app information
+ok       category
+ok       en-US: name, subtitle, privacy link
+ok       ar-SA: name, subtitle, privacy link
+ok       es-ES: name, subtitle, privacy link
+ok       fr-FR: name, subtitle, privacy link
+ok       de-DE: name, subtitle, privacy link
+ok       pt-BR: name, subtitle, privacy link
+ok       tr: name, subtitle, privacy link
+ok       ru: name, subtitle, privacy link
+ok       ja: name, subtitle, privacy link
+ok       ko: name, subtitle, privacy link
+ok       zh-Hans: name, subtitle, privacy link
+ok       hi: name, subtitle, privacy link
+ok       age rating answered (App Information > Age Ratings), empty: []
+ok       es-ES: description, keywords, support link
+ok       es-ES: APP_IPHONE_61, 7 screenshots 
+ok       es-ES: APP_IPHONE_67, 7 screenshots 
+ok       hi: description, keywords, support link
+ok       hi: APP_IPHONE_67, 7 screenshots 
+ok       hi: APP_IPHONE_61, 7 screenshots 
+ok       de-DE: description, keywords, support link
+ok       de-DE: APP_IPHONE_67, 7 screenshots 
+ok       de-DE: APP_IPHONE_61, 7 screenshots 
+ok       fr-FR: description, keywords, support link
+ok       fr-FR: APP_IPHONE_67, 7 screenshots 
+ok       fr-FR: APP_IPHONE_61, 7 screenshots 
+ok       tr: description, keywords, support link
+ok       tr: APP_IPHONE_61, 7 screenshots 
+ok       tr: APP_IPHONE_67, 7 screenshots 
+ok       ar-SA: description, keywords, support link
+ok       ar-SA: APP_IPHONE_67, 7 screenshots 
+ok       ar-SA: APP_IPHONE_61, 7 screenshots 
+ok       ru: description, keywords, support link
+ok       ru: APP_IPHONE_67, 7 screenshots 
+ok       ru: APP_IPHONE_61, 7 screenshots 
+ok       pt-BR: description, keywords, support link
+ok       pt-BR: APP_IPHONE_67, 7 screenshots 
+ok       pt-BR: APP_IPHONE_61, 7 screenshots 
+ok       en-US: description, keywords, support link
+ok       en-US: APP_IPHONE_67, 7 screenshots 
+ok       en-US: APP_IPHONE_61, 7 screenshots 
+ok       zh-Hans: description, keywords, support link
+ok       zh-Hans: APP_IPHONE_61, 7 screenshots 
+ok       zh-Hans: APP_IPHONE_67, 7 screenshots 
+ok       ko: description, keywords, support link
+ok       ko: APP_IPHONE_61, 7 screenshots 
+ok       ko: APP_IPHONE_67, 7 screenshots 
+ok       ja: description, keywords, support link
+ok       ja: APP_IPHONE_61, 7 screenshots 
+ok       ja: APP_IPHONE_67, 7 screenshots 
+ok       review contact: first name
+ok       review contact: last name
+ok       review contact: phone
+ok       review contact: email
+ok       review notes
+ok       price: 0.0
+ok       availability (countries)
+         open submissions: []
+
+Nothing is missing that the API can see. App Privacy can't be read here; submitting checks it.
+ok       es-ES: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       es-ES: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       hi: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       hi: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       de-DE: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       de-DE: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       fr-FR: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       fr-FR: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       tr: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       tr: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ar-SA: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ar-SA: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ru: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ru: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       pt-BR: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       pt-BR: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       en-US: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       en-US: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       zh-Hans: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       zh-Hans: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ko: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ko: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ja: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ja: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']

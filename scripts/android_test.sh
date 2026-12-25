@@ -64,9 +64,10 @@ mkdir -p "$W/lib"; cp "$W"/send/*.png "$W/lib/"
 adb shell am start -W -n $APP/.MainActivity --ez test true > /dev/null; sleep 4
 timeout 200 $JAVA Peer phonemove 47811 "$W/lib" "$W/back-lib" 47900 | grep -v accepted
 diff -r "$W/lib" "$W/back-lib" > /dev/null && echo "OK library identical: $(ls "$W/back-lib" | wc -l) files"
-echo "dates in the gallery (must be 1500000000):"; adb shell content query --uri content://media/external/images/media --projection date_modified:datetaken:_display_name | grep Barq -m1 || adb shell content query --uri content://media/external/images/media --projection date_modified:datetaken:_display_name | grep photo_ | head -3
-[ "$(stat -c %Y "$W/back-lib/photo_7.png")" = 1500000000 ] && echo "OK dates kept there and back"
-adb shell run-as $APP sh -c 'wc -l files/moved-*' | tail -1
+echo "dates in the gallery (must be 1500000000):"; adb shell content query --uri content://media/external/images/media --projection date_modified:datetaken:_display_name | grep photo_ | sed 's/.*date_modified=\([0-9]*\).*/\1/' | sort | uniq -c | head -4
+echo "dates that came back:"; stat -c %Y "$W"/back-lib/* | sort | uniq -c | sort -rn | head -4
+[ "$(stat -c %Y "$W"/back-lib/* | sort -u)" = 1500000000 ] && echo "OK dates kept there and back"
+echo "remembered as sent: $(adb shell "run-as $APP sh -c 'cat files/moved-* | wc -l'")"
 # What the drawing costs while a picture is moving.
 adb shell am force-stop $APP
 adb shell am start -W -n $APP/.MainActivity --es demo slowly > /dev/null

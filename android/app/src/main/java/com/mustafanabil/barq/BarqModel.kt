@@ -395,6 +395,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                             if (testMode) {
                                 transfer = null
                                 viewModelScope.launch {
+                                    kotlinx.coroutines.delay(4000) // the gallery looks at new files on its own time
                                     library = withContext(Dispatchers.IO) { Library.read(getApplication()) }
                                     moveAll(photos = true, videos = true, onlyNew = true)
                                 }

@@ -1,16 +1,60 @@
-made 60 photos, two videos and a Live Photo in /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.offAioPRtE/a
-made 40 photos in /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.offAioPRtE/b
-[5:05] a phone is ready
-[15:12] simctl bootstatus 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
-[20:12] simctl install 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
-[20:12] a phone is ready
-[22:18] simctl privacy 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
-[27:39] simctl privacy 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
-scripts/move_test.sh: line 16: 49962 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "${LIMIT:-90}" xcrun simctl "$@"
-[32:52] simctl addmedia 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
-[32:52] simctl addmedia 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
-[32:57] 60 photos and videos are in the library
-[35:45] simctl terminate F745E27E-1E61-4B8F-AD2F-9FCBF8AE6D18: 3
-[38:49] simctl terminate 707D1699-9C03-4134-BE07-F6F8F9BCA031: 3
-[43:37] simctl terminate 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
-[47:03] simctl launch 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
+made 60 photos, two videos and a Live Photo in /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.0aKCQ7gWE5/a
+made 40 photos in /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.0aKCQ7gWE5/b
+[0:42] 104 files made
+[5:53] a phone is ready
+kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 [16:16] simctl bootstatus 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
+[21:17] simctl install 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
+[21:17] a phone is ready
+[25:17] simctl privacy 707D1699-9C03-4134-BE07-F6F8F9BCA031: 142
+kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 [29:30] 60 photos and videos are in the library
+[29:37] simctl terminate F745E27E-1E61-4B8F-AD2F-9FCBF8AE6D18: 3
+[30:28] simctl terminate 707D1699-9C03-4134-BE07-F6F8F9BCA031: 3
+[30:36] == 1. everything, and the receiver leaves for a moment
+[33:10] after 0 photos the receiver opens another app
+sockets of 49125 taken away: yes
+[35:10] the receiver did not list its library
+[35:10] == 2. the same again
+[35:33] == 3. 40 new photos, and the sender's app is closed half way
+[38:03] closed after 0 of them
+[38:04] simctl terminate 707D1699-9C03-4134-BE07-F6F8F9BCA031: 3
+[38:09] == 4. started again
+[39:43] the receiver did not list its library
+== sender
+  -0.00 opened, access to photos 3, to add 3
+   3.18 ready: 67 photos and 2 videos, access all
+   6.20 library listed, 69 items
+   6.20 move 1 starts, 69 in the library
+  26.28 move 1 FAILED, nobody found
+ 281.25 library listed, 69 items
+ 281.25 move 2 starts, 69 in the library
+ 301.27 move 2 FAILED, nobody found
+ 321.67 library listed, 109 items
+ 321.67 move 3 starts, 109 in the library
+ 341.68 move 3 FAILED, nobody found
+  -0.00 opened, access to photos 3, to add 3
+   1.60 ready: 107 photos and 2 videos, access all
+   6.83 library listed, 109 items
+   6.84 move 4 starts, 109 in the library
+  26.85 move 4 FAILED, nobody found
+
+== receiver
+  -0.00 opened, access to photos 3, to add 3
+  16.16 library listed, 6 items
+  16.16 ready, visible: true, denied: false
+ 218.05 opened again
+
+first move: 69 photos and videos on the sender (1 live, 3 with a heart), 69 missing or different, 0 too many
+  missing 1 1255122560 - - - 1:IMG_0002.JPG:de54fee9832f
+  missing 1 1299975445 - - 38.037,-122.803 1:IMG_0001.JPG:a7f1d7c31aa8
+  missing 1 1344451931 - - 65.683,-17.549 1:IMG_0003.JPG:85f9341bffbf
+  missing 1 1344461389 - - 64.753,-14.539 1:IMG_0004.JPG:5864d328a5b0
+  missing 1 1344462930 - - 63.531,-19.511 1:IMG_0005.JPG:02361b650636
+  missing 1 1452345678 - - - 1:IMG_0001.JPG:51f3a27c2f12
+in the end: 109 photos and videos on the sender (1 live, 3 with a heart), 109 missing or different, 0 too many
+  missing 1 1255122560 - - - 1:IMG_0002.JPG:de54fee9832f
+  missing 1 1299975445 - - 38.037,-122.803 1:IMG_0001.JPG:a7f1d7c31aa8
+  missing 1 1344451931 - - 65.683,-17.549 1:IMG_0003.JPG:85f9341bffbf
+  missing 1 1344461389 - - 64.753,-14.539 1:IMG_0004.JPG:5864d328a5b0
+  missing 1 1344462930 - - 63.531,-19.511 1:IMG_0005.JPG:02361b650636
+  missing 1 1452345678 - - - 1:IMG_0001.JPG:51f3a27c2f12
+MOVE FAILED

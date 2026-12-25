@@ -1,89 +1,70 @@
 IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
-made 60 photos, two videos and a Live Photo in /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.iSlDmp90bH/a
-made 40 photos in /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.iSlDmp90bH/b
-[0:29] 104 files made
-[3:35] a phone is ready
-kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 [7:59] a phone is ready
-kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 [8:22] 60 photos and videos are in the library
-[8:25] simctl terminate E532DC3C-15C7-4959-93EC-4FB8FC0D4585: 3
-[12:56] simctl terminate FE35E0E6-E9D0-43D9-B622-8DC82794E7D8: 142
-[16:00] == 1. everything, and the receiver leaves for a moment
-[20:18] after 0 photos the receiver opens another app
-sockets of 10670 taken away: yes
-[21:31] == 2. the same again
-[22:42] waited too long for:  move 2 (OK|FAILED|nothing)
-[22:43] == 3. 40 new photos, and the sender's app is closed half way
-[24:29] closed after 48 of them
-[24:32] simctl terminate FE35E0E6-E9D0-43D9-B622-8DC82794E7D8: 3
-[24:35] == 4. started again
+made 60 photos, two videos and a Live Photo in /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.uRGTNBHTMB/a
+made 40 photos in /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.uRGTNBHTMB/b
+[0:25] 104 files made
+[3:24] a phone is ready
+kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 
+[7:38] a phone is ready
+kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 
+[8:47] 60 photos and videos are in the library
+[12:50] simctl terminate E532DC3C-15C7-4959-93EC-4FB8FC0D4585: 142
+[16:50] simctl terminate FE35E0E6-E9D0-43D9-B622-8DC82794E7D8: 3
+[17:03] == 1. everything, and the receiver leaves for a moment
+[19:23] after 0 photos the receiver opens another app
+sockets of 31558 taken away: yes
+[19:55] == 2. the same again
+[20:37] == 3. 40 new photos, and the sender's app is closed half way
+[21:02] closed after 40 of them
+[21:04] simctl terminate FE35E0E6-E9D0-43D9-B622-8DC82794E7D8: 3
+[21:06] == 4. started again
 == sender
   -0.00 opened, access to photos 3, to add 3
-   1.16 ready: 67 photos and 2 videos, access all
-   3.82 library listed, 69 items
-   3.83 move 1 starts, 69 in the library
- 154.77 move 1 FAILED Optional(Barq.ActiveTransfer.Phase.transferring) 150.1 s, 24 moved, 0 left, 21 MB, 2 MB/s
- 154.77 connection log:
-12-25 12:17:10.244 screen: home
-12-25 12:17:14.122 screen: sendWho
-12-25 12:17:14.413 look: 2F06 since 606 in 1 answers
-12-25 12:17:14.475 move: 69 photos, about 250 MB
-12-25 12:17:14.933 send: connected after 0.4 s
-12-25 12:17:15.068 send: the other phone answered
-12-25 12:17:16.231 send: connected after 0.6 s
-12-25 12:17:16.240 send: the other phone answered
-12-25 12:17:22.246 send: connected after 0.6 s
-12-25 12:17:22.250 send: the other phone answered
- 334.53 library listed, 69 items
- 334.53 move 2 starts, 69 in the library
- 485.07 move 2 FAILED Optional(Barq.ActiveTransfer.Phase.transferring) 150.2 s, 24 moved, 0 left, 21 MB, 2 MB/s
- 485.07 connection log:
-12-25 12:17:10.244 screen: home
-12-25 12:17:14.122 screen: sendWho
-12-25 12:17:14.413 look: 2F06 since 606 in 1 answers
-12-25 12:17:14.475 move: 69 photos, about 250 MB
-12-25 12:17:14.933 send: connected after 0.4 s
-12-25 12:17:15.068 send: the other phone answered
-12-25 12:17:16.231 send: connected after 0.6 s
-12-25 12:17:16.240 send: the other phone answered
-12-25 12:17:22.246 send: connected after 0.6 s
-12-25 12:17:22.250 send: the other phone answered
-12-25 12:19:45.466 screen: home
-12-25 12:22:44.433 screen: sendWho
-12-25 12:22:44.611 look: 2F06 since 1349 in 1 answers
-12-25 12:22:44.669 move: 69 photos, about 250 MB
-12-25 12:22:45.093 send: connected after 0.2 s
-12-25 12:22:45.125 send: the other phone answered
-12-25 12:22:45.789 send: connected after 0.1 s
-12-25 12:22:45.802 send: the other phone answered
-12-25 12:22:45.897 send: connected after 0.0 s
-12-25 12:22:45.902 send: the other phone answered
- 495.98 library listed, 109 items
- 495.99 move 3 starts, 109 in the library
+   0.77 ready: 67 photos and 2 videos, access all
+   4.39 library listed, 69 items
+   4.39 move 1 starts, 69 in the library
+ 154.93 move 1 FAILED Optional(Barq.ActiveTransfer.Phase.transferring) 150.1 s, 24 moved, 0 left, 21 MB, 2 MB/s
+ 154.93 connection log:
+12-25 13:23:27.150 screen: home
+12-25 13:23:31.536 screen: sendWho
+12-25 13:23:31.657 look: 336E since 4964 in 1 answers
+12-25 13:23:31.720 move: 69 photos, about 250 MB
+12-25 13:23:31.889 send: connected after 0.1 s
+12-25 13:23:31.951 send: the other phone answered
+12-25 13:23:33.074 send: connected after 0.6 s
+12-25 13:23:33.080 send: the other phone answered
+12-25 13:23:38.812 send: connected after 0.6 s
+12-25 13:23:38.815 send: the other phone answered
+ 175.77 library listed, 69 items
+ 175.77 move 2 starts, 69 in the library
+ 216.00 move 2 OK 40.0 s, 69 moved, 0 left, 64 MB, 2 MB/s
+   0.00 opened, access to photos 3, to add 3
+   0.30 ready: 107 photos and 2 videos, access all
+   2.63 library listed, 109 items
+   2.63 move 3 starts, 109 in the library
+   9.43 move 3 OK 6.5 s, 40 moved, 0 left, 34 MB, 6 MB/s
   -0.00 opened, access to photos 3, to add 3
-   0.26 ready: 107 photos and 2 videos, access all
-   2.28 library listed, 109 items
-   2.29 move 4 starts, 109 in the library
-  13.07 move 4 OK 10.3 s, 61 moved, 0 left, 57 MB, 6 MB/s
+   0.21 ready: 107 photos and 2 videos, access all
+   1.77 library listed, 109 items
+   1.77 move 4 starts, 109 in the library
+   2.02 move 4 nothing new
 
 == receiver
   -0.00 opened, access to photos 3, to add 3
-   0.91 library listed, 6 items
-   0.91 ready, visible: true, denied: false
- 429.04 asked for a move of 69
- 429.04 the question is on the screen
- 579.08 failed failed("The other phone stopped the transfer.")
- 579.58 library listed, 6 items
- 743.87 opened again
- 759.14 asked for a move of 69
- 759.14 the question is on the screen
- 909.07 failed failed("The other phone stopped the transfer.")
- 909.33 library listed, 6 items
- 920.41 asked for a move of 109
- 920.42 the question is on the screen
- 943.90 asked for a move of 61
- 943.90 the question is on the screen
- 953.92 done 61
- 956.82 library listed, 139 items
+   1.46 library listed, 6 items
+   1.46 ready, visible: true, denied: false
+  48.14 asked for a move of 69
+  48.14 the question is on the screen
+ 198.22 failed failed("The other phone stopped the transfer.")
+ 198.56 library listed, 6 items
+ 211.15 opened again
+ 219.45 asked for a move of 69
+ 219.46 the question is on the screen
+ 259.02 done 69
+ 259.97 library listed, 75 items
+ 277.44 asked for a move of 40
+ 277.44 the question is on the screen
+ 283.82 done 40
+ 285.17 library listed, 115 items
 
 first move: 69 photos and videos on the sender (1 live, 3 with a heart), 69 missing or different, 0 too many
   missing 1 1255122560 - - - 1:IMG_0002.JPG:de54fee9832f
@@ -91,12 +72,6 @@ first move: 69 photos and videos on the sender (1 live, 3 with a heart), 69 miss
   missing 1 1344451931 - - 65.683,-17.549 1:IMG_0003.JPG:85f9341bffbf
   missing 1 1344461389 - - 64.753,-14.539 1:IMG_0004.JPG:5864d328a5b0
   missing 1 1344462930 - - 63.531,-19.511 1:IMG_0005.JPG:02361b650636
-  missing 1 1452345678 - - - 1:IMG_0001.JPG:330f184c4d7a
-in the end: 109 photos and videos on the sender (1 live, 3 with a heart), 0 missing or different, 24 too many
-  extra   1 1529753052 - - - 1:IMG_0034.JPG:2bd1f5e9b149
-  extra   1 1532087930 - - 31.375,34.300 1:IMG_0035.JPG:0d296679eafb
-  extra   1 1534444408 - - - 1:IMG_0036.JPG:9c4e5ea579af
-  extra   1 1536790086 - - - 1:IMG_0037.JPG:33dfc50673d3
-  extra   1 1539135764 - - - 1:IMG_0038.JPG:98410710170b
-  extra   1 1541481442 - - - 1:IMG_0039.JPG:7eba98756968
+  missing 1 1452345678 - - - 1:IMG_0001.JPG:ecbd41157078
+in the end: 109 photos and videos on the sender (1 live, 3 with a heart), 0 missing or different, 0 too many
 MOVE FAILED

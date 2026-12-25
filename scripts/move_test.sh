@@ -13,7 +13,7 @@ mkdir -p "$OUT"; L="$OUT/move.txt"; : > "$L"
 say() { echo "[$((SECONDS / 60)):$(printf %02d $((SECONDS % 60)))] $*" | tee -a "$L"; }
 W="$(mktemp -d)"
 # The simulator's own tool sometimes never comes back.
-sim() { perl -e 'alarm shift; exec @ARGV' "${LIMIT:-90}" xcrun simctl "$@" || say "simctl $1 $2: $?"; }
+sim() { perl -e 'alarm shift; exec @ARGV' "${LIMIT:-240}" xcrun simctl "$@" || say "simctl $1 $2: $?"; }
 swiftc -O -swift-version 5 -suppress-warnings -o "$W/make" scripts/make_library.swift 2>&1 | grep error: | tee -a "$L"
 clang -o "$W/reclaim" interop/c/reclaim.c 2>&1 | grep error: | tee -a "$L"
 within() { perl -e 'alarm shift; exec @ARGV' "$@"; }
@@ -26,10 +26,15 @@ for d in "$R" "$S"; do
   LIMIT=600 sim bootstatus "$d" -b > /dev/null
   LIMIT=300 sim install "$d" "$APP"
   say "a phone is ready"
-  sim privacy "$d" grant photos $ID; sim privacy "$d" grant photos-add $ID
+  sim privacy "$d" grant photos-add $ID; sim privacy "$d" grant photos $ID
+  # simctl writes the old kind of permission, which PhotoKit takes for "not asked yet". Version 2 means all photos.
+  TCC="$HOME/Library/Developer/CoreSimulator/Devices/$d/data/Library/TCC/TCC.db"
+  sqlite3 "$TCC" "DELETE FROM access WHERE service='kTCCServicePhotos' AND client='$ID'; INSERT INTO access (service, client, client_type, auth_value, auth_reason, auth_version, flags) VALUES ('kTCCServicePhotos', '$ID', 0, 2, 2, 2, 0);" 2>&1 | tee -a "$L"
+  sqlite3 "$TCC" "SELECT service, auth_value, auth_version FROM access WHERE client='$ID'" 2>&1 | tr '\n' ' ' | tee -a "$L"
 done
 LIMIT=240 sim addmedia "$S" "$W"/a/* 2>&1 | tee -a "$L"
 sleep 5; say "60 photos and videos are in the library"
+look() { sim io "$1" screenshot --type=jpeg "$OUT/$2.jpg" > /dev/null 2>&1; sips -Z 700 "$OUT/$2.jpg" > /dev/null 2>&1; }
 DATA() { xcrun simctl get_app_container "$1" $ID data; }
 RD="$(DATA "$R")/Documents"; SDATA="$(DATA "$S")"; SD="$SDATA/Documents"
 start() { # device, documents folder, options
@@ -40,7 +45,7 @@ start() { # device, documents folder, options
     sim launch "$d" $ID "$@" > /dev/null 2>&1
     for _ in $(seq 60); do [ "$(grep -c "ready" "$docs/auto.log" 2>/dev/null)" -gt "${before:-0}" ] 2>/dev/null && return; sleep 1; done
   done
-  say "$* never started"; cat "$docs/auto.log" 2>/dev/null | tail -5
+  say "$* never started"; tail -5 "$docs/auto.log" 2>/dev/null; look "$d" never
 }
 moved() { cat "$SDATA"/Library/Application\ Support/moved-*.txt 2>/dev/null | wc -l | tr -d ' '; }
 await() { for _ in $(seq "$2"); do grep -qE "$1" "$SD/auto.log" && return 0; sleep 1; done; say "waited too long for: $1"; return 1; }
@@ -59,6 +64,7 @@ RP=$(xcrun simctl spawn "$R" launchctl list 2>/dev/null | awk '/UIKitApplication
 xcrun simctl launch "$R" com.apple.Preferences > /dev/null; sleep 1
 [ -n "$RP" ] && sudo -n "$W/reclaim" "$RP" 2>&1 | tee -a "$L"
 sleep 6; xcrun simctl launch "$R" $ID > /dev/null
+sleep 4; look "$S" sending; look "$R" receiving
 await " move 1 (OK|FAILED|nothing)" 200
 listed 2; cp "$RD/library.txt" "$W/r1.txt"; cp "$SD/library.txt" "$W/s1.txt"
 

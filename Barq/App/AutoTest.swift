@@ -25,6 +25,9 @@ enum AutoTest {
         AppSettings.shared.seenVersion = WhatsNewView.version
         AppSettings.shared.saveMediaToPhotos = UserDefaults.standard.bool(forKey: "photos")
         AppSettings.shared.deviceName = role == "receive" ? "Receiver" : "Sender"
+        if role == "move" || AppSettings.shared.saveMediaToPhotos {
+            log("opened, access to photos \(PHPhotoLibrary.authorizationStatus(for: .readWrite).rawValue), to add \(PHPhotoLibrary.authorizationStatus(for: .addOnly).rawValue)")
+        }
         Task {
             switch role {
             case "send": await send(flow)

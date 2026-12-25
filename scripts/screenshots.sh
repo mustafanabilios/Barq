@@ -23,7 +23,7 @@ shoot() { # device, language, screen, name
 }
 
 boot() {
-  xcrun simctl boot "$1"
+  xcrun simctl boot "$1" || true
   xcrun simctl bootstatus "$1" -b > /dev/null
   xcrun simctl install "$1" "$APP"
   xcrun simctl privacy "$1" grant camera $ID || true

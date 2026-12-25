@@ -182,6 +182,8 @@ def upload_shots(localization, locale):
 
 def only_from_main():
     """Other branches hold the next version. Their number and texts must not land on the page that is with Apple now."""
+    if os.environ.get("SAME_AS_MAIN") == "yes":   # the workflow has compared this commit with main
+        return
     if os.environ.get("GITHUB_REF", "refs/heads/main") != "refs/heads/main":
         sys.exit("::error::Run this from main. This branch holds the next version.")
 

@@ -1,8 +1,11 @@
 name: appstore
 
-# Fills in the App Store page. Run it by hand, after `testflight`. It never submits the app.
+# Fills in the App Store page, after `testflight`. It never submits the app.
+# Run workflow here, or push what is on main to the branch called appstore.
 on:
   workflow_dispatch:
+  push:
+    branches: [appstore]
 
 permissions:
   contents: write
@@ -16,6 +19,16 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
+      # Only what is on main may reach the page. Other branches hold the next version.
+      - name: This is what main holds
+        run: |
+          git fetch -q --depth 1 origin main
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
+            echo "::error::This commit is not the one on main"
+            exit 1
+          fi
+          echo "SAME_AS_MAIN=yes" >> "$GITHUB_ENV"
 
       - name: Privacy and help pages are online
         run: |
@@ -37,6 +50,10 @@ jobs:
           set -o pipefail
           pip install --quiet "pyjwt[crypto]"
           python3 -u scripts/appstore.py 2>&1 | tee "$RUNNER_TEMP/page.log"
+          echo "---- header and search pictures" >> "$RUNNER_TEMP/page.log"
+          python3 -u scripts/review.py images 2>&1 | tee -a "$RUNNER_TEMP/page.log"
+          echo "---- what Apple has now" >> "$RUNNER_TEMP/page.log"
+          python3 -u scripts/review.py status 2>&1 | tee -a "$RUNNER_TEMP/page.log"
 
       - name: Report
         if: always()
@@ -45,5 +62,5 @@ jobs:
           STATUS: ${{ job.status }}
         run: |
           R="$RUNNER_TEMP/report"; mkdir -p "$R"; touch "$RUNNER_TEMP/page.log"
-          { echo "commit: $GITHUB_SHA"; echo "status: $STATUS"; tail -150 "$RUNNER_TEMP/page.log"; } > "$R/appstore.txt"
+          { echo "commit: $GITHUB_SHA"; echo "status: $STATUS"; tail -250 "$RUNNER_TEMP/page.log"; } > "$R/appstore.txt"
           scripts/publish_log.sh "$R" "appstore ${GITHUB_SHA::7}: $STATUS"

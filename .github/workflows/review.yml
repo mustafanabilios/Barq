@@ -1,8 +1,14 @@
 name: review
 
-# SENDS THE APP TO APP REVIEW. Only ever run by hand. Stops without sending if anything is missing.
+# SENDS THE APP TO APP REVIEW. Only when the owner has said so. Stops without sending if anything is missing.
+# Run workflow here, or push what is on main to the branch called review.
 on:
   workflow_dispatch:
+  push:
+    branches: [review]
+
+concurrency:
+  group: review
 
 permissions:
   contents: write
@@ -13,6 +19,15 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
+      # Only what is on main may reach the page. Other branches hold the next version.
+      - name: This is what main holds
+        run: |
+          git fetch -q --depth 1 origin main
+          if [ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]; then
+            echo "::error::This commit is not the one on main"
+            exit 1
+          fi
+          echo "SAME_AS_MAIN=yes" >> "$GITHUB_ENV"
       - name: Check everything and send to App Review
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}

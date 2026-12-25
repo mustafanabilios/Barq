@@ -1,0 +1,23 @@
+== busiest
+PID    COMMAND          %CPU TIME     STATE   
+3400   diagnosticd      52.4 04:45.68 sleeping
+5139   diagnosticd      35.0 02:53.66 sleeping
+3395   diagnosticd      30.4 03:14.54 sleeping
+3411   apsd             17.7 01:34.51 sleeping
+5193   apsd             12.3 01:21.80 sleeping
+0      kernel_task      12.3 02:00.87 running 
+5234   StatusKitAgent   9.7  00:01.47 running 
+31657  Barq             6.8  00:07.10 sleeping
+9080   Barq             6.3  00:30.82 sleeping
+3235   backboardd       4.1  00:35.13 sleeping
+5114   backboardd       4.0  00:07.44 sleeping
+193    storagekitd      3.7  00:25.57 running 
+33782  top              2.6  00:00.40 running 
+292    mds_stores       2.4  01:14.74 running 
+9080	0	UIKitApplication:com.mustafanabil.barq[52aa][rb-legacy]
+-	0	com.apple.mediaanalysisd.service
+3223	0	com.apple.accessibility.axassetsd
+4226	0	com.apple.assetsd
+4635	0	com.apple.photoanalysisd
+-	0	com.apple.mediaanalysisd
+-	0	com.apple.assetsd.nebulad

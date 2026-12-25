@@ -1,0 +1,40 @@
+Analysis of sampling photoanalysisd (pid 4635) every 1 millisecond
+Process:         photoanalysisd [4635]
+Path:            /Volumes/VOLUME/*/PhotoAnalysis.framework/Support/photoanalysisd
+Load Address:    0x102f34000
+Identifier:      photoanalysisd
+Version:         ???
+Code Type:       ARM64
+Platform:        iOS Simulator
+Parent Process:  launchd_sim [3207]
+Target Type:     live task
+
+Date/Time:       2026-12-25 15:40:44.870 +0000
+Launch Time:     2026-12-25 15:28:16.320 +0000
+OS Version:      macOS 15.8.3 (24H241)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         12.8M
+Physical footprint (peak):  12.9M
+Idle exit:                  clean
+----
+
+Call graph:
+    1172 Thread_17725: Main Thread   DispatchQueue_<multiple>
+    + 1172 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x10309998c]
+    +   1172 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x10309abd4]
+    +     1172 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x10311a680]
+    1172 Thread_17726
+      1172 _dispatch_sig_thread  (in libdispatch.dylib) + 52  [0x180191680]
+        1172 _dispatch_sigsuspend  (in libdispatch.dylib) + 44  [0x1801916ac]
+          1172 __sigsuspend_nocancel  (in libsystem_kernel.dylib) + 8  [0x10311f8b4]
+
+Total number in stack (recursive counted multiple, when >=5):
+
+Sort by top of stack, same collapsed (when >= 5):
+        __sigsuspend_nocancel  (in libsystem_kernel.dylib)        1172
+        __workq_kernreturn  (in libsystem_kernel.dylib)        1172
+
+Binary images description not available
+

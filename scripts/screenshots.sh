@@ -13,6 +13,13 @@ shoot() { # device, language, screen, name
   sleep "${WAIT:-2.5}"
   xcrun simctl io "$1" screenshot --type=png "$RAW/$4.png" > /dev/null 2>&1
   sips -Z 1000 -s format jpeg -s formatOptions 70 "$RAW/$4.png" --out "$OUT/$4.jpg" > /dev/null
+  # A slow Mac is still opening the app: look again.
+  for _ in 1 2 3 4 5; do
+    [ "$(stat -f %z "$OUT/$4.jpg")" -gt 20000 ] && break
+    sleep 4
+    xcrun simctl io "$1" screenshot --type=png "$RAW/$4.png" > /dev/null 2>&1
+    sips -Z 1000 -s format jpeg -s formatOptions 70 "$RAW/$4.png" --out "$OUT/$4.jpg" > /dev/null
+  done
 }
 
 boot() {

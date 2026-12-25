@@ -58,4 +58,18 @@
     <string name="tip_close">Telefonları yan yana koy</string>
     <string name="tip_close_text">Bitene kadar Barq ikisinde de açık kalsın.</string>
     <string name="tip_location_text">Bunu Android ister. Barq nerede olduğuna asla bakmaz.</string>
+    <string name="all_photos">Tüm fotoğraflarım</string>
+    <string name="videos">Videolar</string>
+    <string name="send">Gönder</string>
+    <string name="photos_permission">Hepsini taşımak için Barq’ın fotoğraflarını görmesi gerekir. İzin ver’e dokun, sonra “Tümüne izin ver”i seç.</string>
+    <string name="looking">Fotoğraflarına bakılıyor…</string>
+    <string name="nothing_new">Hepsi zaten orada</string>
+    <string name="send_again">Hepsini yeniden gönder</string>
+    <string name="plug_in">İki telefonu da şarja tak ve bitene kadar Barq’ı açık tut.</string>
+    <string name="only_new">Yalnızca o telefonda henüz olmayanlar</string>
+    <string name="x_of_y">%1$s / %2$s</string>
+    <string name="n_photos">%1$s fotoğraf ve video</string>
+    <string name="already_there">%1$s öğe zaten orada. Bir dahaki sefere yalnızca kalanlar gider.</string>
+    <string name="not_read">%1$s öğe okunamadı, bu yüzden kaldı.</string>
+    <string name="stayed">%1$s öğe diğer telefonda kaldı.</string>
 </resources>

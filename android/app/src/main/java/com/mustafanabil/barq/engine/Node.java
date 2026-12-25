@@ -16,11 +16,14 @@ public final class Node {
         public final String id;
         public final String name;
         public final InetSocketAddress address;
+        /** Barq over there is new enough to take a whole photo library. */
+        public final boolean canMove;
 
-        Peer(String id, String name, InetSocketAddress address) {
+        Peer(String id, String name, InetSocketAddress address, boolean canMove) {
             this.id = id;
             this.name = name;
             this.address = address;
+            this.canMove = canMove;
         }
     }
 
@@ -161,11 +164,11 @@ public final class Node {
         }
         InetAddress remote = ((InetSocketAddress) conn.ch.getRemoteAddress()).getAddress();
         Peer peer = new Peer(Json.string(body, "id", ""), Json.string(body, "name", "iPhone"),
-                new InetSocketAddress(remote, (int) Json.number(body, "port", 0)));
+                new InetSocketAddress(remote, (int) Json.number(body, "port", 0)), Json.number(body, "move", 0) > 0);
         Wire.Link old = link;
         link = conn;
         if (old != null) old.close();
-        conn.send(Wire.HELLO_OK, Json.map("id", id, "name", name, "version", Wire.VERSION));
+        conn.send(Wire.HELLO_OK, Json.map("id", id, "name", name, "version", Wire.VERSION, "move", 1));
         conn.startHeartbeat();
         handler.onLinked(peer);
         boolean goodbye = false;

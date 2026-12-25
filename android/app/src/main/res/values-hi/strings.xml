@@ -58,4 +58,18 @@
     <string name="tip_close">दोनों फ़ोन पास-पास रखें</string>
     <string name="tip_close_text">काम पूरा होने तक दोनों पर Barq खुला रखें।</string>
     <string name="tip_location_text">यह Android की शर्त है। Barq कभी नहीं देखता कि आप कहाँ हैं।</string>
+    <string name="all_photos">मेरी सारी फ़ोटो</string>
+    <string name="videos">वीडियो</string>
+    <string name="send">भेजें</string>
+    <string name="photos_permission">सब कुछ ले जाने के लिए Barq को आपकी फ़ोटो देखनी होंगी। ‘अनुमति दें’ दबाएँ, फिर ‘सभी को अनुमति दें’ चुनें।</string>
+    <string name="looking">आपकी फ़ोटो देखी जा रही हैं…</string>
+    <string name="nothing_new">सब कुछ वहाँ पहले से है</string>
+    <string name="send_again">सब फिर से भेजें</string>
+    <string name="plug_in">दोनों फ़ोन चार्ज पर लगाएँ और पूरा होने तक Barq खुला रखें।</string>
+    <string name="only_new">सिर्फ़ वही जो उस फ़ोन में अभी नहीं है</string>
+    <string name="x_of_y">%1$s / %2$s</string>
+    <string name="n_photos">%1$s फ़ोटो और वीडियो</string>
+    <string name="already_there">%1$s पहले ही पहुँच चुकी हैं। अगली बार सिर्फ़ बाकी जाएँगी।</string>
+    <string name="not_read">%1$s पढ़ी नहीं जा सकीं, इसलिए रह गईं।</string>
+    <string name="stayed">%1$s दूसरे फ़ोन पर रह गईं।</string>
 </resources>

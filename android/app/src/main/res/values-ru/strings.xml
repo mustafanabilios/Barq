@@ -58,4 +58,18 @@
     <string name="tip_close">Положите телефоны рядом</string>
     <string name="tip_close_text">Держите Barq открытым на обоих до конца.</string>
     <string name="tip_location_text">Этого требует Android. Barq никогда не смотрит, где вы.</string>
+    <string name="all_photos">Все мои фото</string>
+    <string name="videos">Видео</string>
+    <string name="send">Отправить</string>
+    <string name="photos_permission">Чтобы перенести все фото, Barq должен их видеть. Нажмите «Разрешить», затем «Разрешить все».</string>
+    <string name="looking">Смотрим ваши фото…</string>
+    <string name="nothing_new">Там уже всё есть</string>
+    <string name="send_again">Отправить всё заново</string>
+    <string name="plug_in">Поставьте оба телефона на зарядку и не закрывайте Barq до конца.</string>
+    <string name="only_new">Только то, чего там ещё нет</string>
+    <string name="x_of_y">%1$s из %2$s</string>
+    <string name="n_photos">Фото и видео: %1$s</string>
+    <string name="already_there">%1$s уже там. В следующий раз перейдёт только остальное.</string>
+    <string name="not_read">%1$s не удалось прочитать, поэтому они остались.</string>
+    <string name="stayed">%1$s остались на другом телефоне.</string>
 </resources>

@@ -20,10 +20,13 @@ public final class ReceiveSession {
     public static final class Item {
         public final String name;
         public final long size;
+        /** Milliseconds since 1970 when the photo was taken, or 0. Only sent when a whole library moves. */
+        public final long date;
 
-        Item(String name, long size) {
+        Item(String name, long size, long date) {
             this.name = name;
             this.size = size;
+            this.date = date;
         }
     }
 
@@ -36,7 +39,7 @@ public final class ReceiveSession {
     }
 
     public interface Sink {
-        Target create(int index, String name, long size) throws IOException;
+        Target create(int index, Item item) throws IOException;
     }
 
     public interface Listener {
@@ -61,6 +64,8 @@ public final class ReceiveSession {
     /** See SendSession.picture. Empty when the other phone runs Barq 1.1. */
     public final String picture;
     public final List<Item> items;
+    /** Set when this is one step of moving a whole photo library. */
+    public final MoveTag move;
     private final long total;
     private final AtomicLong received = new AtomicLong();
     private final Slot[] slots;
@@ -90,6 +95,7 @@ public final class ReceiveSession {
         senderName = Json.string(offer, "senderName", "iPhone");
         token = Json.string(offer, "token", "");
         picture = Json.string(offer, "picture", "");
+        move = MoveTag.from(offer.get("move"));
         Object raw = offer.get("files");
         if (sessionId.isEmpty() || !(raw instanceof List)) throw new BarqException(BarqException.Kind.PROTOCOL, "offer");
         List<Item> list = new ArrayList<>();
@@ -99,7 +105,7 @@ public final class ReceiveSession {
             @SuppressWarnings("unchecked") Map<String, Object> m = (Map<String, Object>) o;
             long size = Json.number(m, "size", -1);
             if (size < 0) throw new BarqException(BarqException.Kind.PROTOCOL, "offer size");
-            list.add(new Item(cleanName(Json.string(m, "name", "File")), size));
+            list.add(new Item(cleanName(Json.string(m, "name", "File")), size, takenAt(m.get("info"))));
             sum += size;
         }
         items = Collections.unmodifiableList(list);
@@ -110,6 +116,12 @@ public final class ReceiveSession {
             slots[i].left = items.get(i).size;
         }
         filesLeft = slots.length;
+    }
+
+    private static long takenAt(Object info) {
+        if (!(info instanceof Map)) return 0;
+        Object date = ((Map<?, ?>) info).get("date");
+        return date instanceof Number ? (long) (((Number) date).doubleValue() * 1000) : 0;
     }
 
     /** File names come from another device: keep only a plain name. */
@@ -155,6 +167,9 @@ public final class ReceiveSession {
         c.closeSoon();
         onClosed.run();
     }
+
+    /** The same phone started over, so this one is never coming back. */
+    public void supersede() { end(new BarqException(BarqException.Kind.REMOTE_CANCELLED)); }
 
     public void cancel() {
         Wire.Link c = control;
@@ -294,7 +309,7 @@ public final class ReceiveSession {
         synchronized (slot) {
             if (slot.committed || slot.done.contains(offset)) return null;
             try {
-                if (slot.target == null) slot.target = sink.create(file, items.get(file).name, items.get(file).size);
+                if (slot.target == null) slot.target = sink.create(file, items.get(file));
                 return slot.target.channel();
             } catch (IOException | RuntimeException e) {
                 throw new BarqException(BarqException.Kind.FILE, String.valueOf(e.getMessage()));
@@ -330,7 +345,7 @@ public final class ReceiveSession {
     private void completeFile(int file) throws IOException {
         Slot slot = slots[file];
         slot.committed = true;
-        slot.target = sink.create(file, items.get(file).name, 0);
+        slot.target = sink.create(file, items.get(file));
         slot.target.channel();
         fileSaved(slot.target.commit());
     }

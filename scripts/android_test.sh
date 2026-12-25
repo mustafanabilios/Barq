@@ -56,6 +56,17 @@ for i in 1 2 3; do
   echo "-- one 400 MB file, no dots"; round video "--ez nodots true"
   echo "-- one 400 MB file"; round video
 done
+echo "-- a whole library of 80 photos, there and back"
+adb shell pm grant $APP android.permission.READ_MEDIA_IMAGES; adb shell pm grant $APP android.permission.READ_MEDIA_VIDEO; adb shell pm grant $APP android.permission.ACCESS_MEDIA_LOCATION
+adb shell rm -rf /sdcard/Pictures/Barq /sdcard/Movies/Barq /sdcard/Download/Barq
+adb shell am force-stop $APP
+mkdir -p "$W/lib"; cp "$W"/send/*.png "$W/lib/"
+adb shell am start -W -n $APP/.MainActivity --ez test true > /dev/null; sleep 4
+timeout 200 $JAVA Peer phonemove 47811 "$W/lib" "$W/back-lib" 47900 | grep -v accepted
+diff -r "$W/lib" "$W/back-lib" > /dev/null && echo "OK library identical: $(ls "$W/back-lib" | wc -l) files"
+echo "dates in the gallery (must be 1500000000):"; adb shell content query --uri content://media/external/images/media --projection date_modified:datetaken:_display_name | grep Barq -m1 || adb shell content query --uri content://media/external/images/media --projection date_modified:datetaken:_display_name | grep photo_ | head -3
+[ "$(stat -c %Y "$W/back-lib/photo_7.png")" = 1500000000 ] && echo "OK dates kept there and back"
+adb shell run-as $APP sh -c 'wc -l files/moved-*' | tail -1
 # What the drawing costs while a picture is moving.
 adb shell am force-stop $APP
 adb shell am start -W -n $APP/.MainActivity --es demo slowly > /dev/null
@@ -71,8 +82,8 @@ sleep 25; shoot real-start
 echo "== screenshots"
 for lang in ar en; do
   adb shell cmd locale set-app-locales $APP --user 0 --locales $lang
-  for s in permission code slow linked strike sending progress reveal tip done sent failed tips torn; do
-    [ $lang = en ] && [ $s != code ] && [ $s != linked ] && continue
+  for s in permission code slow linked strike sending progress reveal tip done sent failed tips torn library moving moved movestopped; do
+    [ $lang = en ] && [ $s != code ] && [ $s != linked ] && [ $s != library ] && [ $s != moving ] && continue
     adb shell am force-stop $APP
     adb shell am start -W -n $APP/.MainActivity --es demo $s > /dev/null
     sleep 4; shoot "$lang-$s"

@@ -58,4 +58,18 @@
     <string name="tip_close">Leg die Handys nebeneinander</string>
     <string name="tip_close_text">Lass Barq auf beiden offen, bis es fertig ist.</string>
     <string name="tip_location_text">Android verlangt das. Barq schaut nie, wo du bist.</string>
+    <string name="all_photos">Alle meine Fotos</string>
+    <string name="videos">Videos</string>
+    <string name="send">Senden</string>
+    <string name="photos_permission">Um alle zu übertragen, muss Barq deine Fotos sehen. Tippe auf Erlauben und dann auf „Alle zulassen“.</string>
+    <string name="looking">Wir sehen deine Fotos durch…</string>
+    <string name="nothing_new">Es ist schon alles dort</string>
+    <string name="send_again">Alles noch einmal senden</string>
+    <string name="plug_in">Schließ beide Handys an den Strom an und lass Barq offen, bis es fertig ist.</string>
+    <string name="only_new">Nur was das andere Handy noch nicht hat</string>
+    <string name="x_of_y">%1$s von %2$s</string>
+    <string name="n_photos">%1$s Fotos und Videos</string>
+    <string name="already_there">%1$s sind schon dort. Beim nächsten Mal kommt nur der Rest.</string>
+    <string name="not_read">%1$s ließen sich nicht lesen und blieben hier.</string>
+    <string name="stayed">%1$s blieben auf dem anderen Handy.</string>
 </resources>

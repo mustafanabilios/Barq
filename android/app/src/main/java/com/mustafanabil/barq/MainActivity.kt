@@ -39,6 +39,8 @@ class MainActivity : ComponentActivity() {
         else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
 
     private val askPermission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { proceed() }
+    private var askedLibrary = false
+    private val askLibrary = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { if (Library.allowed(this)) model.readLibrary() }
     private val pickPhotos = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { model.share(it) }
     private val pickFiles = registerForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { model.share(it) }
 
@@ -65,11 +67,15 @@ class MainActivity : ComponentActivity() {
             openLocation = { open(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) },
             pickPhotos = { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
             pickFiles = { pickFiles.launch(arrayOf("*/*")) },
+            askLibrary = {
+                // The second time Android may not show its question any more, or only offers a few photos again.
+                if (askedLibrary) openAppSettings() else { askedLibrary = true; askLibrary.launch(Library.permissions) }
+            },
             seePhotos = { t -> t.lastPhoto?.let { open(Intent(Intent.ACTION_VIEW, it).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)) } },
             seeFiles = { open(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS)) },
         )
         setContent {
-            BackHandler(enabled = model.transfer != null || model.screen is Screen.Linked) {
+            BackHandler(enabled = model.transfer != null || (model.screen is Screen.Linked && !model.showLibrary)) {
                 val t = model.transfer
                 if (t != null) { if (t.finished) model.dismiss() } else model.disconnect()
             }
@@ -138,6 +144,13 @@ private object Demo {
         when (name) {
             "code", "tips", "splash", "splashlive" -> model.demo(code, null)
             "torn" -> model.demo(linked, null, tornApart = true)
+            "library" -> {
+                model.demo(linked, null)
+                model.demoLibrary(List(9120) { Shot(Uri.EMPTY, "", if (it % 27 == 0) 96_000_000 else 3_400_000, 0, false, it % 27 == 0) })
+            }
+            "moving", "moved", "movestopped" -> model.demo(linked, Transfer(sending = name != "moved", peer = "Mustafa", count = 9120, total = 62_300_000_000, moved = 39_200_000_000,
+                speed = 41_300_000.0, done = name == "moved", error = if (name == "movestopped") R.string.err_lost else null, average = 40_700_000.0, photos = 9120,
+                move = Transfer.Move(9120, if (name == "moved") 9120 else 5745, 0.63, if (name == "moved") 14 else 0)))
             "slow" -> model.demo(code.copy(fast = false), null)
             "linked" -> model.demo(linked, null)
             "progress" -> moving(model, linked, moving, 3.62)

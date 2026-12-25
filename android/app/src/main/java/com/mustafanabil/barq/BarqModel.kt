@@ -16,6 +16,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.mustafanabil.barq.engine.BarqException
+import com.mustafanabil.barq.engine.MoveSender
 import com.mustafanabil.barq.engine.Node
 import com.mustafanabil.barq.engine.ReceiveSession
 import com.mustafanabil.barq.engine.SendSession
@@ -53,10 +54,23 @@ data class Transfer(
     val lastPhoto: Uri? = null,
     /** Slow because this phone is also on a Wi-Fi network, so its radio is shared: say how to fix it. */
     val tip: Boolean = false,
+    /** Set when a whole photo library moves. */
+    val move: Move? = null,
     val id: Long = System.nanoTime(),
 ) {
-    val fraction: Float get() = if (done) 1f else if (total <= 0) 0f else (moved.toDouble() / total).toFloat().coerceIn(0f, 1f)
-    val saving: Boolean get() = !done && total > 0 && moved >= total
+    /** `left` stayed on the old phone. */
+    data class Move(val items: Int, val done: Int = 0, val fraction: Double = 0.0, val left: Int = 0)
+
+    /** Seconds left, or null when it is too early to say. */
+    val eta: Double? get() = when {
+        speed < 50_000 -> null
+        move == null -> (total - moved) / speed
+        move.fraction < 0.004 || moved <= 0 -> null
+        else -> moved / move.fraction * (1 - move.fraction) / speed
+    }
+
+    val fraction: Float get() = if (done) 1f else if (move != null) move.fraction.toFloat() else if (total <= 0) 0f else (moved.toDouble() / total).toFloat().coerceIn(0f, 1f)
+    val saving: Boolean get() = !done && move == null && total > 0 && moved >= total
     val finished: Boolean get() = done || error != null
 }
 
@@ -92,6 +106,19 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     private var sending: SendSession? = null
     private var receiving: ReceiveSession? = null
     private var lastUris: List<Uri> = emptyList()
+    private var mover: MoveSender? = null
+    private var moveIn: MoveIn? = null
+    /** The last send was the whole gallery, so "try again" means that. */
+    private var movedLast = false
+
+    /** The gallery, once the person has asked to move it. */
+    var library by mutableStateOf<List<Shot>?>(null)
+        private set
+    var showLibrary by mutableStateOf(false)
+    /** Everything is on the other phone already. */
+    var nothingNew by mutableStateOf(false)
+    var oldPhone by mutableStateOf(false)
+    val hasMovedBefore: Boolean get() = Ledger.any(getApplication())
     private val lock = app.getSystemService(WifiManager::class.java)
         .createWifiLock(@Suppress("DEPRECATION") WifiManager.WIFI_MODE_FULL_HIGH_PERF, "barq").apply { setReferenceCounted(false) }
 
@@ -165,6 +192,8 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         node?.stop()
         sending?.cancel()
         receiving?.cancel()
+        mover?.cancel()
+        moveIn?.sessions?.forEach { it.cancel() }
         // The scope is gone, so ask Android directly to drop the network.
         kotlinx.coroutines.CoroutineScope(Dispatchers.Main).launch { network.stop() }
     }
@@ -227,6 +256,9 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         val to = peer ?: return
         if (uris.isEmpty() || transfer?.finished == false) return
         lastUris = uris
+        movedLast = false
+        mover = null
+        moveIn = null
         transfer = Transfer(sending = true, peer = to.name, count = uris.size, total = 0, waiting = true)
         poster = null
         viewModelScope.launch(Dispatchers.IO) {
@@ -265,12 +297,151 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     fun retry() {
         val uris = lastUris
         transfer = null
-        send(uris)
+        if (movedLast) moveAll(lastChoice.first, lastChoice.second, lastChoice.third) else send(uris)
+    }
+
+    // Moving everything
+
+    private var lastChoice = Triple(true, true, true)
+
+    fun readLibrary() {
+        viewModelScope.launch {
+            val all = withContext(Dispatchers.IO) { try { Library.read(getApplication()) } catch (_: RuntimeException) { emptyList() } }
+            library = all
+        }
+    }
+
+    fun moveAll(photos: Boolean, videos: Boolean, onlyNew: Boolean) {
+        val to = peer ?: return
+        val all = library ?: return
+        if (transfer?.finished == false) return
+        if (!to.canMove) {
+            oldPhone = true
+            return
+        }
+        lastChoice = Triple(photos, videos, onlyNew)
+        viewModelScope.launch(Dispatchers.IO) {
+            val ledger = Ledger(getApplication(), to.id)
+            val wanted = all.filter { (if (it.video) videos else photos) && !(onlyNew && ledger.has(it.id)) }
+            if (wanted.isEmpty()) {
+                main { nothingNew = true }
+                return@launch
+            }
+            val source = LibrarySource(getApplication(), wanted, ledger)
+            val sender = MoveSender(to.address, source, id, name, token)
+            withContext(Dispatchers.Main) {
+                mover = sender
+                sending = null
+                receiving = null
+                moveIn = null
+                movedLast = true
+                poster = null
+                showLibrary = false
+                transfer = Transfer(sending = true, peer = to.name, count = wanted.size, total = source.units(), waiting = true, move = Transfer.Move(wanted.size))
+                start { sender.bytes() }
+            }
+            val began = System.nanoTime()
+            try {
+                val left = sender.run(object : SendSession.Listener {
+                    override fun onAccepted() = main { if (mover === sender) transfer = transfer?.copy(waiting = false) }
+                    override fun onReconnecting(reconnecting: Boolean) = main { if (mover === sender) transfer = transfer?.copy(reconnecting = reconnecting) }
+                })
+                main { if (mover === sender) finishMove(sender.bytes(), began, wanted.size - left, 0, left, null) }
+            } catch (e: BarqException) {
+                main { if (mover === sender) fail(e) }
+            }
+        }
+    }
+
+    /** The receiving end of a move: many transfers, one after the other. */
+    private class MoveIn(val id: String, val senderId: String, val sink: MediaSink) {
+        val sessions = java.util.concurrent.CopyOnWriteArrayList<ReceiveSession>()
+        val began = System.nanoTime()
+        var photos = 0
+        var files = 0
+        @Volatile var finishedBytes = 0L
+        @Volatile var heardAt = System.nanoTime()
+
+        fun bytes() = finishedBytes + sessions.sumOf { it.transferred() }
+        private fun part(s: ReceiveSession) = if (s.total() > 0) s.transferred().toDouble() / s.total() else 0.0
+        fun fraction() = sessions.maxOfOrNull { it.move.fraction(part(it)) } ?: 0.0
+        fun items() = sessions.maxOfOrNull { it.move.itemsDone(part(it)) } ?: 0
+    }
+
+    private fun takeStep(session: ReceiveSession, moving: MoveIn) {
+        moving.heardAt = System.nanoTime()
+        val free = StatFs(Environment.getExternalStorageDirectory().path).availableBytes
+        if (session.total() + 100_000_000L > free) {
+            io { session.decline("space") }
+            endMove(moving)
+            stopProgress()
+            transfer = transfer?.copy(error = R.string.full, reconnecting = false)
+            return
+        }
+        moving.sessions += session
+        io {
+            try {
+                session.accept(moving.sink, object : ReceiveSession.Listener {
+                    override fun onReconnecting(reconnecting: Boolean) = main { if (moveIn === moving) transfer = transfer?.copy(reconnecting = reconnecting) }
+                    override fun onFinished(photos: Int, files: Int) = main {
+                        if (moveIn !== moving) return@main
+                        moving.heardAt = System.nanoTime()
+                        moving.finishedBytes += session.total()
+                        moving.sessions -= session
+                        moving.photos += photos
+                        moving.files += files
+                        if (session.move.last) {
+                            finishMove(moving.bytes(), moving.began, moving.photos, moving.files, session.move.left, moving.sink.saved.lastOrNull())
+                            if (testMode) {
+                                transfer = null
+                                viewModelScope.launch {
+                                    library = withContext(Dispatchers.IO) { Library.read(getApplication()) }
+                                    moveAll(photos = true, videos = true, onlyNew = true)
+                                }
+                            }
+                        }
+                    }
+                    override fun onFailed(error: BarqException) = main {
+                        if (moveIn !== moving) return@main
+                        endMove(moving)
+                        fail(error)
+                    }
+                })
+            } catch (e: java.io.IOException) {
+                session.cancel()
+                main { if (moveIn === moving) { endMove(moving); fail(BarqException(BarqException.Kind.FILE)) } }
+            }
+        }
+    }
+
+    private fun endMove(moving: MoveIn) {
+        if (moveIn === moving) moveIn = null
+        io { moving.sessions.forEach { it.cancel() } }
+    }
+
+    private fun finishMove(bytes: Long, began: Long, photos: Int, files: Int, left: Int, lastPhoto: Uri?) {
+        val items = transfer?.move?.items ?: return
+        transfer = transfer?.copy(count = items - left, total = bytes, move = Transfer.Move(items, items - left, 1.0, left))
+        finish(bytes, began, photos, files, lastPhoto)
     }
 
     // Receiving
 
     private fun receive(session: ReceiveSession) {
+        val step = session.move
+        moveIn?.let { if (step != null && it.id == step.id && it.senderId == session.senderId) return takeStep(session, it) }
+        // A move that was stopped here. The iPhone hasn't noticed yet.
+        if (step != null && step.step > 0) return io { session.decline("declined") }
+        // The same iPhone starts over, for example after its app was closed: what it was sending is never coming back.
+        val old = receiving
+        val oldMove = moveIn
+        if (transfer?.finished == false && (old?.senderId == session.senderId || oldMove?.senderId == session.senderId)) {
+            receiving = null
+            moveIn = null
+            stopProgress()
+            transfer = null
+            io { old?.supersede(); oldMove?.sessions?.forEach { it.supersede() } }
+        }
         if (transfer?.finished == false) {
             io { session.decline("busy") }
             return
@@ -281,7 +452,20 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
             transfer = Transfer(sending = false, peer = session.senderName, count = session.items.size, total = session.total(), error = R.string.full)
             return
         }
+        if (step != null) {
+            val moving = MoveIn(step.id, session.senderId, MediaSink(getApplication()))
+            moveIn = moving
+            receiving = null
+            sending = null
+            mover = null
+            poster = null
+            transfer = Transfer(sending = false, peer = session.senderName, count = step.items, total = step.units, move = Transfer.Move(step.items))
+            start { moving.bytes() }
+            return takeStep(session, moving)
+        }
         receiving = session
+        moveIn = null
+        mover = null
         sending = null
         transfer = Transfer(sending = false, peer = session.senderName, count = session.items.size, total = session.total())
         poster = null
@@ -345,10 +529,21 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                 last = bytes
                 at = now
                 transfer = transfer?.let { if (it.finished) it else it.copy(moved = maxOf(it.moved, bytes), speed = maxOf(0.0, speed)) }
+                val (out, into) = mover to moveIn
+                transfer?.let { t ->
+                    val m = t.move ?: return@let
+                    if (!t.finished) transfer = t.copy(move = m.copy(
+                        done = maxOf(m.done, out?.itemsDone() ?: into?.items() ?: 0),
+                        fraction = maxOf(m.fraction, out?.fraction() ?: into?.fraction() ?: 0.0)))
+                }
+                if (into != null && into.sessions.isEmpty() && now - into.heardAt > 75_000_000_000L) {
+                    endMove(into)
+                    fail(BarqException(BarqException.Kind.LOST))
+                }
                 val t = transfer ?: continue
                 slowTicks = if (!t.waiting && !t.reconnecting && !t.finished && t.moved > 0 && speed < 50e6) slowTicks + 1 else 0
                 if (slowTicks >= 20) {
-                    val left = (t.total - t.moved) / maxOf(speed, 1e5)
+                    val left = t.eta ?: ((t.total - t.moved) / maxOf(speed, 1e5))
                     val shared = onWifiNetwork()
                     if (shared != t.tip && (left > 15 || !shared)) transfer = t.copy(tip = shared)
                 }
@@ -397,8 +592,13 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
 
     fun stop() {
         val (s, r) = sending to receiving
+        val (out, into) = mover to moveIn
         sending = null
         receiving = null
+        mover = null
+        moveIn = null
+        out?.let { io { it.cancel() } }
+        into?.let { io { it.sessions.forEach { s -> s.cancel() } } }
         stopProgress()
         transfer = null
         s?.cancel()
@@ -410,6 +610,13 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         transfer = null
         sending = null
         receiving = null
+        mover = null
+        moveIn = null
+    }
+
+    fun demoLibrary(shots: List<Shot>) {
+        library = shots
+        showLibrary = true
     }
 
     fun demo(screen: Screen, transfer: Transfer?, waiting: List<Uri> = emptyList(), poster: Poster? = null, tornApart: Boolean = false) {

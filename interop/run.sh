@@ -9,7 +9,7 @@ JAVA="java -Dsun.jnu.encoding=UTF-8 -Dfile.encoding=UTF-8 -cp $W/classes"
 echo "== build"
 mkdir -p "$W/classes"
 javac -d "$W/classes" android/app/src/main/java/com/mustafanabil/barq/engine/*.java $(find interop/java -name "*.java")
-swiftc -O -swift-version 5 -suppress-warnings -o "$W/harness" Barq/Core/*.swift Barq/Engine/SendSession.swift Barq/Engine/ReceiveSession.swift Barq/Web/HTTP.swift Barq/Web/WebServer.swift interop/swift/main.swift
+swiftc -O -swift-version 5 -suppress-warnings -o "$W/harness" Barq/Core/*.swift Barq/Engine/SendSession.swift Barq/Engine/ReceiveSession.swift Barq/Move/MoveSender.swift Barq/Move/MoveLedger.swift Barq/Web/HTTP.swift Barq/Web/WebServer.swift interop/swift/main.swift
 
 echo "== test files"
 mkdir -p "$W/big" "$W/many"
@@ -41,6 +41,20 @@ PORT=$(awk '/PORT/{print $2}' "$W/recv.log")
 $JAVA ChaosProxy 47815 127.0.0.1 "$PORT" 900 1150 2600 > "$W/proxy2.log" & sleep 1
 $JAVA Peer push 47815 "$W/big"; sleep 2; cat "$W/proxy2.log"; grep -v PORT "$W/recv.log"
 same "$W/big" "$W/s4/Received"
+
+echo "== a whole library, iPhone -> Android"
+$JAVA Peer serve 47816 "$W/j8" & sleep 1
+"$W/harness" move 47816 "$W/many" "$W/s8"
+same "$W/many" "$W/j8"
+[ "$(stat -f %m "$W/j8/IMG_7.heic")" = 1500000000 ] && echo "  OK dates kept"
+
+echo "== a whole library, Android -> iPhone while the link is cut twice"
+"$W/harness" receive "$W/s9" > "$W/recv9.log" & sleep 1
+PORT=$(awk '/PORT/{print $2}' "$W/recv9.log")
+$JAVA ChaosProxy 47817 127.0.0.1 "$PORT" 300 900 1600 > "$W/proxy9.log" & sleep 1
+$JAVA Peer pushmove 47817 "$W/many"; sleep 2; cat "$W/proxy9.log"; grep -v PORT "$W/recv9.log" | tail -4
+same "$W/many" "$W/s9/Received"
+[ "$(stat -f %m "$W/s9/Received/IMG_7.heic")" = 1500000000 ] && echo "  OK dates kept"
 
 echo "== iPhone -> iPhone"
 "$W/harness" self "$W/big" "$W/s5"

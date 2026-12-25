@@ -1,6 +1,7 @@
 // Runs the iPhone's real transfer engine on a Mac against the Android's real engine.
 //   harness full <javaPort> <sendDir> <root>   pair, send a folder, then receive one back
 //   harness send <port> <sendDir> <root>       send only (through a proxy that cuts the link)
+//   harness move <port> <sendDir> <root>       send a folder the way a whole photo library goes
 //   harness self <sendDir> <root>              iPhone engine to iPhone engine
 //   harness awkward <root>                   a sleeping receiver, a lost question, stopping while connecting
 //   harness web <root>                         the browser server; prints its URL
@@ -36,6 +37,39 @@ func send(_ dir: String, port: UInt16) async throws {
     say("sent \(result.savedToFiles + result.savedToPhotos) files, \(rate(session.totalBytes, since: start))")
 }
 
+/// Forty files at a time, as if they came out of a photo library.
+final class FolderSource: MoveSource {
+    private let all: [OutgoingFile]
+    private var index = 0
+    init(_ all: [OutgoingFile]) { self.all = all }
+    var items: Int { all.count }
+    var units: Int64 { all.reduce(0) { $0 + $1.size } }
+    var left: Int { 0 }
+    func next() async -> MoveBatch? {
+        guard index < all.count else { return nil }
+        let part = Array(all[index..<min(all.count, index + 40)])
+        index += part.count
+        try? await Task.sleep(nanoseconds: 30_000_000)
+        return MoveBatch(files: part.map { OutgoingFile(url: $0.url, info: PhotoInfo(date: 1_500_000_000.5, role: "photo")) }, ids: part.map(\.name),
+                         items: part.count, units: part.reduce(0) { $0 + $1.size }, folder: nil)
+    }
+}
+
+func move(_ dir: String, port: UInt16) async throws {
+    let ledger = MoveLedger(phone: "java")
+    let source = FolderSource(try files(in: dir))
+    let sender = MoveSender(source, to: .android(host: "127.0.0.1", port: port, token: token), senderID: "swift", senderName: "Swift Phone")
+    sender.onSaved = { ledger.add($0) }
+    let start = Date()
+    let left = try await sender.run()
+    let end = sender.snapshot
+    let known = MoveLedger(phone: "java")
+    guard left == 0, end.fraction == 1, end.items == source.items, end.bytes == source.units, (try files(in: dir)).allSatisfy({ known.has($0.name) }) else {
+        throw BarqError.protocolError("move ended with \(end)")
+    }
+    say("moved \(end.items) files, \(rate(end.bytes, since: start)), all remembered")
+}
+
 actor Waiter {
     private var result: Result<Int, Error>?
     func set(_ r: Result<Int, Error>) { result = result ?? r }
@@ -57,6 +91,7 @@ func startReceiver(_ waiter: Waiter) async throws -> UInt16 {
             session.onEvent = { event in
                 switch event {
                 case .reconnecting(let on): say("receiver reconnecting=\(on)")
+                case .finished where session.offer.move?.last == false: break
                 case .finished(_, let count):
                     say("received \(count) files, \(rate(session.totalBytes, since: start))")
                     Task { await waiter.set(.success(count)) }
@@ -180,6 +215,8 @@ func run() async throws {
         try await Task.sleep(nanoseconds: 500_000_000)
     case "send":
         try await send(args[3], port: UInt16(args[2])!)
+    case "move":
+        try await move(args[3], port: UInt16(args[2])!)
     case "self":
         let waiter = Waiter()
         let port = try await startReceiver(waiter)

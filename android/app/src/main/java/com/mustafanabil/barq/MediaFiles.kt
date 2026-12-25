@@ -35,7 +35,8 @@ class MediaSink(context: Context) : ReceiveSession.Sink {
         try { return block() } finally { total.addAndGet(System.nanoTime() - start) }
     }
 
-    override fun create(index: Int, name: String, size: Long): ReceiveSession.Target {
+    override fun create(index: Int, item: ReceiveSession.Item): ReceiveSession.Target {
+        val name = item.name
         val ext = name.substringAfterLast('.', "").lowercase()
         val mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "application/octet-stream"
         val downloads = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
@@ -46,20 +47,21 @@ class MediaSink(context: Context) : ReceiveSession.Sink {
         }
         val isMedia = collection != downloads
         return try {
-            timed(createTime) { open(collection, folder, name, mime, isMedia) }
+            timed(createTime) { open(collection, folder, name, mime, isMedia, item.date) }
         } catch (e: Exception) {
             // The gallery doesn't take every format. Downloads does.
             if (!isMedia) throw IOException("$name: ${e.message}", e)
-            open(downloads, "Download/Barq", name, mime, false)
+            open(downloads, "Download/Barq", name, mime, false, item.date)
         }
     }
 
-    private fun open(collection: Uri, folder: String, name: String, mime: String, isMedia: Boolean): ReceiveSession.Target {
+    private fun open(collection: Uri, folder: String, name: String, mime: String, isMedia: Boolean, date: Long): ReceiveSession.Target {
         val uri = resolver.insert(collection, ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
             put(MediaStore.MediaColumns.MIME_TYPE, mime)
             put(MediaStore.MediaColumns.RELATIVE_PATH, folder)
             put(MediaStore.MediaColumns.IS_PENDING, 1)
+            if (date > 0 && isMedia) put(MediaStore.MediaColumns.DATE_TAKEN, date)
         }) ?: throw IOException("insert $name")
         val pfd = try {
             resolver.openFileDescriptor(uri, "rw") ?: throw IOException("open $name")
@@ -74,9 +76,19 @@ class MediaSink(context: Context) : ReceiveSession.Sink {
             override fun commit(): Boolean {
                 channel.close()
                 pfd.close()
+                if (date > 0) keepDate(uri, date)
                 timed(commitTime) { resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null) }
                 saved.add(uri)
                 return isMedia
+            }
+
+            /** Without this the gallery would show old photos as taken today. */
+            private fun keepDate(uri: Uri, date: Long) {
+                try {
+                    resolver.query(uri, arrayOf(MediaStore.MediaColumns.DATA), null, null, null)?.use { c ->
+                        if (c.moveToFirst()) c.getString(0)?.let { File(it).setLastModified(date) }
+                    }
+                } catch (_: RuntimeException) { }
             }
 
             override fun abort() {

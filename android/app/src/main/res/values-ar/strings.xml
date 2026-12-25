@@ -58,4 +58,18 @@
     <string name="tip_close">ضع الهاتفين بجانب بعضهما</string>
     <string name="tip_close_text">أبقِ برق مفتوحًا على الهاتفين حتى ينتهي.</string>
     <string name="tip_location_text">أندرويد يطلبه، وبرق لا ينظر إلى مكانك أبدًا.</string>
+    <string name="all_photos">كل صوري</string>
+    <string name="videos">الفيديو</string>
+    <string name="send">إرسال</string>
+    <string name="photos_permission">لنقل كل الصور، يحتاج برق أن يراها. اضغط «سماح» ثم اختر «السماح للكل».</string>
+    <string name="looking">ننظر في صورك…</string>
+    <string name="nothing_new">كل شيء موجود هناك</string>
+    <string name="send_again">أرسل الكل من جديد</string>
+    <string name="plug_in">ضع الهاتفين على الشاحن، وأبقِ برق مفتوحًا حتى ينتهي.</string>
+    <string name="only_new">فقط ما ليس على ذلك الهاتف بعد</string>
+    <string name="x_of_y">%1$s من %2$s</string>
+    <string name="n_photos">%1$s من الصور والفيديو</string>
+    <string name="already_there">%1$s وصلت بالفعل. في المرة القادمة ينتقل الباقي فقط.</string>
+    <string name="not_read">%1$s لم نستطع قراءتها، فبقيت هنا.</string>
+    <string name="stayed">%1$s بقيت على الهاتف الآخر.</string>
 </resources>

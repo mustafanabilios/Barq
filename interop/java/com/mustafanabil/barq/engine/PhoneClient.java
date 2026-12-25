@@ -9,7 +9,7 @@ public final class PhoneClient {
 
     public static String pair(InetSocketAddress android, String token, String name, int myPort) throws IOException {
         Wire.Link link = new Wire.Link(Wire.connect(android, 3000));
-        link.send(Wire.HELLO, Json.map("version", Wire.VERSION, "token", token, "id", "test-phone", "name", name, "port", myPort));
+        link.send(Wire.HELLO, Json.map("version", Wire.VERSION, "token", token, "id", "test-phone", "name", name, "port", myPort, "move", 1));
         Wire.Frame reply = link.read();
         if (reply.type != Wire.HELLO_OK) throw new IOException("not paired: " + reply.type + " " + reply.body);
         link.startHeartbeat();

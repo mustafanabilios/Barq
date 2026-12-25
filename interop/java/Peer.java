@@ -10,6 +10,7 @@ import java.util.concurrent.*;
  * Command-line stand-in for the Android app, built on the exact same engine.
  *   Peer serve <port> <outDir> [sendBackDir]   accept a pairing, take files, then send a folder back
  *   Peer push <port> <dir>                     send a folder
+ *   Peer pushmove <port> <dir>                 send a folder the way a whole photo library goes
  *   Peer phone <port> <sendDir> <recvDir> <myPort>  play the iPhone against the Android app
  *   Peer selftest                              Java to Java, clean and with cut connections
  */
@@ -20,13 +21,14 @@ public final class Peer {
     static final class DirSink implements ReceiveSession.Sink {
         final Path dir;
         DirSink(Path dir) { this.dir = dir; }
-        public ReceiveSession.Target create(int index, String name, long size) throws IOException {
+        public ReceiveSession.Target create(int index, ReceiveSession.Item item) throws IOException {
+            String name = item.name;
             Files.createDirectories(dir);
-            Path tmp = dir.resolve(".part-" + index);
+            Path tmp = dir.resolve(".part-" + index + "-" + System.nanoTime());
             FileChannel ch = FileChannel.open(tmp, StandardOpenOption.CREATE, StandardOpenOption.WRITE, StandardOpenOption.TRUNCATE_EXISTING);
             return new ReceiveSession.Target() {
                 public FileChannel channel() { return ch; }
-                public boolean commit() throws IOException { ch.close(); Files.move(tmp, dir.resolve(name), StandardCopyOption.REPLACE_EXISTING); return false; }
+                public boolean commit() throws IOException { ch.close(); Files.move(tmp, dir.resolve(name), StandardCopyOption.REPLACE_EXISTING); if (item.date > 0) Files.setLastModifiedTime(dir.resolve(name), java.nio.file.attribute.FileTime.fromMillis(item.date)); return false; }
                 public void abort() { try { ch.close(); Files.deleteIfExists(tmp); } catch (IOException ignored) { } }
             };
         }
@@ -57,6 +59,49 @@ public final class Peer {
         };
     }
 
+    static volatile int moved;
+
+    /** Forty files at a time, as if they came out of a photo library. */
+    static MoveSender.Source library(Path dir) throws IOException {
+        List<SendSession.Source> all = sources(dir);
+        long units = 0;
+        for (SendSession.Source s : all) units += s.size();
+        final long total = units;
+        return new MoveSender.Source() {
+            int next = 0, saved = 0;
+            public int items() { return all.size(); }
+            public long units() { return total; }
+            public int left() { return 0; }
+            public void saved(List<String> ids) { saved += ids.size(); if (saved == all.size()) System.out.println("  [java] all " + saved + " confirmed"); }
+            public MoveSender.Batch next() {
+                if (next >= all.size()) return null;
+                List<SendSession.Source> part = all.subList(next, Math.min(all.size(), next + 40));
+                next += part.size();
+                List<String> ids = new ArrayList<>();
+                List<SendSession.Source> dated = new ArrayList<>();
+                long size = 0;
+                for (SendSession.Source s : part) {
+                    ids.add(s.name());
+                    size += s.size();
+                    dated.add(new SendSession.Source() {
+                        public String name() { return s.name(); }
+                        public long size() { return s.size(); }
+                        public FileChannel open() throws IOException { return s.open(); }
+                        public Map<String, Object> info() { Map<String, Object> m = new HashMap<>(); m.put("date", 1_500_000_000.25); m.put("role", "photo"); return m; }
+                    });
+                }
+                return new MoveSender.Batch(dated, ids, part.size(), size);
+            }
+        };
+    }
+
+    static void push(InetSocketAddress to, Path dir) throws Exception {
+        MoveSender m = new MoveSender(to, library(dir), "java-peer", "Java Phone", TOKEN);
+        long t0 = System.nanoTime();
+        m.run(quiet());
+        System.out.println("  [java] moved " + m.itemsDone() + " files, " + mbps(m.bytes(), System.nanoTime() - t0) + String.format(Locale.US, ", %.0f%%", m.fraction() * 100));
+    }
+
     static Node node(Path out, BlockingQueue<Object> events) {
         return new Node(TOKEN, "java-peer", "Java Phone", new Node.Handler() {
             public void onLinked(Node.Peer p) { System.out.println("  [java] linked to " + p.name + " at " + p.address); events.add(p); }
@@ -68,6 +113,14 @@ public final class Peer {
                     s.accept(new DirSink(out), new ReceiveSession.Listener() {
                         public void onReconnecting(boolean r) { System.out.println("  [java] receiver reconnecting=" + r); }
                         public void onFinished(int photos, int files) {
+                            if (s.move != null) {
+                                moved += files;
+                                if (!s.move.last) return;
+                                System.out.println("  [java] a move of " + s.move.items + " in " + (s.move.step - 1) + " batches is over, " + moved + " files, " + s.move.left + " left behind");
+                                moved = 0;
+                                events.add("received");
+                                return;
+                            }
                             System.out.println("  [java] received " + files + " files, " + s.total() + " bytes, " + mbps(s.total(), System.nanoTime() - t0));
                             events.add("received");
                         }
@@ -115,6 +168,20 @@ public final class Peer {
             SendSession.Result r = s.run(quiet());
             System.out.println("  [phone] sent; Android saved " + r.photos + " to the gallery, " + r.files + " to Downloads, " + mbps(s.total(), System.nanoTime() - t0));
             Object e = events.poll(90, TimeUnit.SECONDS);
+            if (!"received".equals(e)) throw new IllegalStateException("nothing came back: " + e);
+            Thread.sleep(1000);
+            System.exit(0);
+        } else if (a[0].equals("pushmove")) {
+            push(new InetSocketAddress("127.0.0.1", Integer.parseInt(a[1])), Paths.get(a[2]));
+            System.exit(0);
+        } else if (a[0].equals("phonemove")) {
+            // Plays an iPhone that moves its whole library to the Android app, and then takes the Android's.
+            BlockingQueue<Object> events = new LinkedBlockingQueue<>();
+            int mine = node(Paths.get(a[3]), events).start(Integer.parseInt(a[4]));
+            InetSocketAddress android = new InetSocketAddress("127.0.0.1", Integer.parseInt(a[1]));
+            System.out.println("  [phone] paired with " + PhoneClient.pair(android, TOKEN, "Test iPhone", mine));
+            push(android, Paths.get(a[2]));
+            Object e = events.poll(120, TimeUnit.SECONDS);
             if (!"received".equals(e)) throw new IllegalStateException("nothing came back: " + e);
             Thread.sleep(1000);
             System.exit(0);
@@ -168,6 +235,8 @@ public final class Peer {
         run("600 small files", many, base.resolve("out2"), new long[0]);
         run("link cut 3 times", src, base.resolve("out3"), new long[]{250, 2200, 4300});
         run("small files, link cut twice", many, base.resolve("out4"), new long[]{120, 1900});
+        move("a whole library", many, base.resolve("out6"), new long[0]);
+        move("a whole library, link cut twice", many, base.resolve("out7"), new long[]{60, 1500});
         cancelTest(src, base.resolve("out5"));
         System.out.println("ALL OK");
     }
@@ -183,6 +252,19 @@ public final class Peer {
         long t0 = System.nanoTime();
         SendSession.Result r = s.run(quiet());
         System.out.println("  sender done: " + r.files + " files, " + mbps(s.total(), System.nanoTime() - t0));
+        same(src, out);
+        node.stop();
+    }
+
+    static void move(String title, Path src, Path out, long[] cuts) throws Exception {
+        System.out.println(title);
+        BlockingQueue<Object> events = new LinkedBlockingQueue<>();
+        Node node = node(out, events);
+        int port = node.start(0);
+        ChaosProxy proxy = cuts.length > 0 ? new ChaosProxy(0, new InetSocketAddress("127.0.0.1", port), cuts, 700) : null;
+        push(new InetSocketAddress("127.0.0.1", proxy == null ? port : proxy.server.getLocalPort()), src);
+        Object e = events.poll(5, TimeUnit.SECONDS);
+        if (!"received".equals(e)) throw new IllegalStateException("the end never came: " + e);
         same(src, out);
         node.stop();
     }

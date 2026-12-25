@@ -58,4 +58,18 @@
     <string name="tip_close">スマホを並べて置く</string>
     <string name="tip_close_text">終わるまで両方でBarqを開いたままに。</string>
     <string name="tip_location_text">Androidの決まりです。Barqが居場所を見ることはありません。</string>
+    <string name="all_photos">写真をまるごと</string>
+    <string name="videos">ビデオ</string>
+    <string name="send">送る</string>
+    <string name="photos_permission">すべて移すには、Barqが写真を見られる必要があります。「許可」をタップして、「すべて許可」を選んでください。</string>
+    <string name="looking">写真を確認しています…</string>
+    <string name="nothing_new">もうすべて届いています</string>
+    <string name="send_again">もう一度すべて送る</string>
+    <string name="plug_in">両方のスマホを充電しながら、終わるまでBarqを開いておいてください。</string>
+    <string name="only_new">相手のスマホにまだないものだけ</string>
+    <string name="x_of_y">%1$s / %2$s</string>
+    <string name="n_photos">写真とビデオ %1$s件</string>
+    <string name="already_there">%1$s件はもう届いています。次回は残りだけを送ります。</string>
+    <string name="not_read">%1$s件は読み込めなかったため、残りました。</string>
+    <string name="stayed">%1$s件は相手のスマホに残りました。</string>
 </resources>

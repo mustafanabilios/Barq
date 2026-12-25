@@ -58,4 +58,18 @@
     <string name="tip_close">把两部手机放在一起</string>
     <string name="tip_close_text">传完之前，两边都不要关闭 Barq。</string>
     <string name="tip_location_text">这是安卓的要求。Barq 从不查看你的位置。</string>
+    <string name="all_photos">我的全部照片</string>
+    <string name="videos">视频</string>
+    <string name="send">发送</string>
+    <string name="photos_permission">要全部搬过去，Barq 需要能看到你的照片。请点“允许”，再选择“全部允许”。</string>
+    <string name="looking">正在查看你的照片…</string>
+    <string name="nothing_new">那边已经全都有了</string>
+    <string name="send_again">全部重新发送</string>
+    <string name="plug_in">给两部手机都接上电源，完成前不要关闭 Barq。</string>
+    <string name="only_new">只传那部手机还没有的</string>
+    <string name="x_of_y">%1$s / %2$s</string>
+    <string name="n_photos">%1$s 张照片和视频</string>
+    <string name="already_there">已有 %1$s 项传过去了。下次只传剩下的。</string>
+    <string name="not_read">有 %1$s 项无法读取，所以没有传。</string>
+    <string name="stayed">有 %1$s 项留在了另一部手机上。</string>
 </resources>

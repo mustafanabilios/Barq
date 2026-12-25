@@ -19,11 +19,15 @@ public final class SendSession {
         String name();
         long size();
         FileChannel open() throws IOException;
+        /** What the gallery knows about it: see PhotoInfo in WireProtocol.swift. Null for ordinary files. */
+        default java.util.Map<String, Object> info() { return null; }
     }
 
     public interface Listener {
         void onAccepted();
         void onReconnecting(boolean reconnecting);
+        /** Every byte is on the other phone's disk. Saving to its library may still take a moment. */
+        default void onDelivered() { }
     }
 
     public static final class Result {
@@ -108,6 +112,10 @@ public final class SendSession {
 
     /** A small JPEG of the first photo in base64, shown on the other phone while files arrive. Set before run(). */
     public volatile String picture = "";
+    /** Set before run() when this is one step of moving a whole library. */
+    public volatile MoveTag move;
+    private final AtomicBoolean delivered = new AtomicBoolean();
+    private volatile Listener listener;
 
     private volatile Wire.Link control;
     private volatile boolean linkUp;
@@ -143,18 +151,26 @@ public final class SendSession {
     public Result run(Listener listener) throws BarqException {
         boolean started = false;
         long lostAt = 0;
+        this.listener = listener;
         try {
             Wire.Link link = open(20_000);
             if (link == null) throw new BarqException(BarqException.Kind.NO_ROUTE);
             List<Object> list = new ArrayList<>();
-            for (Source f : files) list.add(Json.map("name", f.name(), "size", f.size()));
+            for (Source f : files) {
+                java.util.Map<String, Object> file = Json.map("name", f.name(), "size", f.size());
+                java.util.Map<String, Object> info = f.info();
+                if (info != null) file.put("info", info);
+                list.add(file);
+            }
             // Until the other phone has answered, it may never have seen the offer, so it is sent again.
             boolean delivered = false;
             while (true) {
                 try {
                     if (!delivered) {
-                        link.send(Wire.OFFER, Json.map("version", Wire.VERSION, "sessionID", sessionId, "senderID", senderId,
-                                "senderName", senderName, "files", list, "streams", Wire.STREAMS, "token", token, "picture", picture));
+                        java.util.Map<String, Object> offer = Json.map("version", Wire.VERSION, "sessionID", sessionId, "senderID", senderId,
+                                "senderName", senderName, "files", list, "streams", Wire.STREAMS, "token", token, "picture", picture);
+                        if (move != null) offer.put("move", move.toMap());
+                        link.send(Wire.OFFER, offer);
                     } else {
                         link.send(Wire.RESUME, Json.map("sessionID", sessionId));
                     }
@@ -283,6 +299,11 @@ public final class SendSession {
     }
 
     private void worker(int index) {
+        work(index);
+        if (queue.done() && delivered.compareAndSet(false, true)) listener.onDelivered();
+    }
+
+    private void work(int index) {
         while (!stopping && !queue.done()) {
             if (!linkUp) { sleep(50); continue; }
             SocketChannel ch = null;

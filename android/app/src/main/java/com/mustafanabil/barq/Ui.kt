@@ -103,6 +103,11 @@ object Icons {
     val Wifi = icon("M1,9l2,2c4.97,-4.97 13.03,-4.97 18,0l2,-2C16.93,2.93 7.08,2.93 1,9zM9,17l3,3 3,-3c-1.65,-1.66 -4.34,-1.66 -6,0zM5,13l2,2c2.76,-2.76 7.24,-2.76 10,0l2,-2C15.14,9.14 8.87,9.14 5,13z")
     val Hotspot = icon("M12,11c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM18,13c0,-3.31 -2.69,-6 -6,-6s-6,2.69 -6,6c0,2.22 1.21,4.15 3,5.19l1,-1.74c-1.19,-0.7 -2,-1.97 -2,-3.45 0,-2.21 1.79,-4 4,-4s4,1.79 4,4c0,1.48 -0.81,2.75 -2,3.45l1,1.74c1.79,-1.04 3,-2.97 3,-5.19zM12,3C6.48,3 2,7.48 2,13c0,3.7 2.01,6.92 4.99,8.65l1,-1.73C5.61,18.53 4,15.96 4,13c0,-4.42 3.58,-8 8,-8s8,3.58 8,8c0,2.96 -1.61,5.53 -4,6.92l1,1.73c2.99,-1.73 5,-4.95 5,-8.65 0,-5.52 -4.48,-10 -10,-10z")
     val Place = icon("M12,2C8.13,2 5,5.13 5,9c0,5.25 7,13 7,13s7,-7.75 7,-13c0,-3.87 -3.13,-7 -7,-7zM12,11.5c-1.38,0 -2.5,-1.12 -2.5,-2.5s1.12,-2.5 2.5,-2.5 2.5,1.12 2.5,2.5 -1.12,2.5 -2.5,2.5z")
+    val Stack = icon("M3,6L1,6v14c0,1.1 0.9,2 2,2h14v-2L3,20L3,6zM21,2L7,2c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2L23,4c0,-1.1 -0.9,-2 -2,-2zM8.5,14l2.8,-3.6 2,2.4 2.9,-3.8L20,14z")
+    val Video = icon("M17,10.5V7c0,-0.6 -0.4,-1 -1,-1H4c-0.6,0 -1,0.4 -1,1v10c0,0.6 0.4,1 1,1h12c0.6,0 1,-0.4 1,-1v-3.5l4,4v-11l-4,4z")
+    val Plug = icon("M16,7V3h-2v4h-4V3H8v4C6.9,7 6,7.9 6,9v5.5L9.5,18v3h5v-3l3.5,-3.5V9c0,-1.1 -0.9,-2 -2,-2z")
+    val On = icon("M12,2C6.5,2 2,6.5 2,12s4.5,10 10,10 10,-4.5 10,-10S17.5,2 12,2zM10,17l-5,-5 1.9,-1.9 3.1,3.1 7.1,-7.1L19,8l-9,9z")
+    val Off = icon("M12,2C6.5,2 2,6.5 2,12s4.5,10 10,10 10,-4.5 10,-10S17.5,2 12,2zM12,19.6c-4.2,0 -7.6,-3.4 -7.6,-7.6S7.8,4.4 12,4.4s7.6,3.4 7.6,7.6 -3.4,7.6 -7.6,7.6z")
     val Phone = icon("M16,1H8C6.3,1 5,2.3 5,4v16c0,1.7 1.3,3 3,3h8c1.7,0 3,-1.3 3,-3V4c0,-1.7 -1.3,-3 -3,-3zM12,21.5c-0.8,0 -1.4,-0.6 -1.4,-1.4s0.6,-1.4 1.4,-1.4 1.4,0.6 1.4,1.4 -0.6,1.4 -1.4,1.4zM17,17H7V4h10v13z")
 }
 
@@ -215,7 +220,12 @@ fun BarqScreens(model: BarqModel, dark: Boolean, actions: Actions, startWithTips
     CompositionLocalProvider(LocalColors provides if (dark) DarkColors else LightColors) {
         val transfer = model.transfer
         var tips by rememberSaveable { mutableStateOf(startWithTips) }
-        if (transfer != null) TransferPage(transfer, model, actions) else if (tips) {
+        if (transfer != null) {
+            if (transfer.move != null) MovePage(transfer, transfer.move, model, actions) else TransferPage(transfer, model, actions)
+        } else if (model.showLibrary && model.screen is Screen.Linked) {
+            BackHandler { model.showLibrary = false }
+            LibraryPage(model, actions)
+        } else if (tips) {
             BackHandler { tips = false }
             TipsPage(actions) { tips = false }
         } else when (val s = model.screen) {
@@ -243,6 +253,7 @@ class Actions(
     val openLocation: () -> Unit,
     val pickPhotos: () -> Unit,
     val pickFiles: () -> Unit,
+    val askLibrary: () -> Unit,
     val seePhotos: (Transfer) -> Unit,
     val seeFiles: () -> Unit,
 )
@@ -266,14 +277,154 @@ private fun CodePage(screen: Screen.Code, model: BarqModel, actions: Actions, sh
     Spacer(Modifier.weight(1f))
     if (!screen.fast || model.tornApart) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
     Hint(Icons.Phone, stringResource(R.string.show_code_hint))
+    SmallPill(R.string.top_speed, Icons.Bolt, onClick = showTips)
+}
+
+@Composable
+private fun SmallPill(@StringRes title: Int, icon: ImageVector, enabled: Boolean = true, onClick: () -> Unit) {
     val c = LocalColors.current
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 52.dp).clip(CircleShape).background(c.card).clickable(role = Role.Button, onClick = showTips).padding(horizontal = 20.dp),
+        Modifier.fillMaxWidth().heightIn(min = 52.dp).alpha(if (enabled) 1f else 0.4f).clip(CircleShape).background(c.card)
+            .clickable(enabled, role = Role.Button, onClick = onClick).padding(horizontal = 20.dp),
         Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally), Alignment.CenterVertically,
     ) {
-        Icon(Icons.Bolt, null, Modifier.size(22.dp), tint = c.ink)
-        Words(stringResource(R.string.top_speed), 18.sp, lines = 1)
+        Icon(icon, null, Modifier.size(22.dp), tint = c.ink)
+        Words(stringResource(title), 18.sp, lines = 1)
     }
+}
+
+@Composable
+private fun Head(@StringRes title: Int, close: () -> Unit) {
+    val c = LocalColors.current
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
+        Text(stringResource(title), Modifier.weight(1f), color = c.ink, fontSize = 32.sp, fontWeight = FontWeight.Black, lineHeight = 38.sp)
+        val label = stringResource(R.string.close)
+        Box(Modifier.size(50.dp).clip(CircleShape).background(c.card).clickable(role = Role.Button, onClick = close).semantics { contentDescription = label }, Alignment.Center) {
+            Icon(Icons.Close, null, Modifier.size(24.dp), tint = c.ink)
+        }
+    }
+}
+
+/** Everything in the gallery, with two switches and one button. */
+@Composable
+private fun LibraryPage(model: BarqModel, actions: Actions) = Page {
+    val context = LocalContext.current
+    var allowed by remember { mutableStateOf(model.library != null || Library.allowed(context)) }
+    // Again every time the person comes back from Android's question or the settings.
+    LifecycleResumeEffect(Unit) {
+        if (Library.allowed(context)) { allowed = true; model.readLibrary() }
+        onPauseOrDispose { }
+    }
+    var photos by rememberSaveable { mutableStateOf(true) }
+    var videos by rememberSaveable { mutableStateOf(true) }
+    var onlyNew by rememberSaveable { mutableStateOf(true) }
+    Head(R.string.all_photos) { model.showLibrary = false }
+    val all = model.library
+    when {
+        !allowed -> {
+            Spacer(Modifier.weight(1f))
+            Hint(Icons.Stack, stringResource(R.string.photos_permission))
+            Spacer(Modifier.weight(1f))
+            BigButton(R.string.allow, onClick = actions.askLibrary)
+        }
+        all == null -> {
+            Spacer(Modifier.weight(1f))
+            Pulse(250.dp) { Icon(Icons.Stack, null, Modifier.size(80.dp), tint = LocalColors.current.ink) }
+            Words(stringResource(R.string.looking), 24.sp)
+            Spacer(Modifier.weight(1f))
+        }
+        model.nothingNew || model.oldPhone -> {
+            Spacer(Modifier.weight(1f))
+            Hint(if (model.oldPhone) Icons.Alert else Icons.Check, stringResource(if (model.oldPhone) R.string.err_update else R.string.nothing_new))
+            Spacer(Modifier.weight(1f))
+            if (model.nothingNew) BigButton(R.string.send_again, filled = false) { model.nothingNew = false; model.moveAll(photos, videos, onlyNew = false) }
+            BigButton(R.string.ok) { model.nothingNew = false; model.oldPhone = false; model.showLibrary = false }
+        }
+        else -> {
+            val counts = remember(all) { all.count { !it.video } to all.count { it.video } }
+            val units = remember(all, photos, videos) { all.sumOf { if (if (it.video) videos else photos) it.size else 0L } }
+            CountTile(counts.first, R.string.photos, Icons.Photo, photos, Modifier.weight(1f)) { photos = !photos }
+            CountTile(counts.second, R.string.videos, Icons.Video, videos, Modifier.weight(1f)) { videos = !videos }
+            if (units > 0) Words("≈ " + Formatter.formatShortFileSize(context, units) + " · ≈ " + minutes(units / 38e6), 18.sp, FontWeight.SemiBold)
+            Hint(Icons.Plug, stringResource(R.string.plug_in))
+            if (model.hasMovedBefore) Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).clickable(role = Role.Checkbox) { onlyNew = !onlyNew }.padding(8.dp),
+                Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
+            ) {
+                Icon(if (onlyNew) Icons.On else Icons.Off, null, Modifier.size(28.dp), tint = LocalColors.current.ink)
+                Text(stringResource(R.string.only_new), color = LocalColors.current.ink, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            }
+            if (units > 0) BigButton(R.string.send) { model.moveAll(photos, videos, onlyNew) }
+        }
+    }
+}
+
+@Composable
+private fun CountTile(count: Int, @StringRes title: Int, icon: ImageVector, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    val c = LocalColors.current
+    val shape = RoundedCornerShape(36.dp)
+    Row(
+        modifier.fillMaxWidth().alpha(if (on) 1f else 0.35f).clip(shape).border(3.dp, c.ink, shape).clickable(role = Role.Checkbox, onClick = onClick).padding(horizontal = 22.dp),
+        Arrangement.spacedBy(16.dp), Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, Modifier.size(52.dp), tint = c.ink)
+        Column(Modifier.weight(1f)) {
+            Text(number(count), color = c.ink, fontSize = 42.sp, fontWeight = FontWeight.Black, maxLines = 1)
+            Text(stringResource(title), color = c.muted, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+        }
+        Icon(if (on) Icons.On else Icons.Off, null, Modifier.size(36.dp), tint = c.ink)
+    }
+}
+
+/** "18 min", in the language of the app. */
+private fun minutes(seconds: Double): String =
+    android.icu.text.MeasureFormat.getInstance(Locale.getDefault(), android.icu.text.MeasureFormat.FormatWidth.SHORT)
+        .format(android.icu.util.Measure(maxOf(1, ceil(seconds / 60).toInt()), android.icu.util.MeasureUnit.MINUTE))
+
+private fun number(n: Int): String = java.text.NumberFormat.getIntegerInstance().format(n)
+
+/** A move can take an hour, so its screen is quiet: a ring, how many, how long. The phone stays cooler, and so faster. */
+@Composable
+private fun MovePage(t: Transfer, move: Transfer.Move, model: BarqModel, actions: Actions) = Page {
+    val c = LocalColors.current
+    Avatar(t.peer, 58.dp)
+    Words(t.peer, 17.sp, FontWeight.SemiBold, lines = 1)
+    Spacer(Modifier.weight(1f))
+    when {
+        t.error != null -> {
+            Box(Modifier.size(150.dp).border(6.dp, c.ink, CircleShape), Alignment.Center) { Icon(Icons.Alert, null, Modifier.size(80.dp), tint = c.ink) }
+            Words(stringResource(t.error), 24.sp)
+            if (move.done > 0) Hint(Icons.Check, stringResource(R.string.already_there, number(move.done)))
+        }
+        t.done -> {
+            Box(Modifier.size(170.dp).background(c.ink, CircleShape), Alignment.Center) { Icon(Icons.Check, null, Modifier.size(100.dp), tint = c.page) }
+            Words(stringResource(if (t.sending) R.string.done else R.string.its_here), 42.sp, FontWeight.Black, lines = 1)
+            Words(stringResource(R.string.n_photos, number(t.count)) + " · " + Formatter.formatShortFileSize(LocalContext.current, t.total) + " · " + speed(t.average), 18.sp, FontWeight.SemiBold)
+            if (move.left > 0) Hint(Icons.Alert, stringResource(if (t.sending) R.string.not_read else R.string.stayed, number(move.left)))
+        }
+        else -> {
+            Box(Modifier.size(270.dp).alpha(if (t.reconnecting) 0.35f else 1f), Alignment.Center) {
+                Canvas(Modifier.fillMaxSize().padding(12.dp)) {
+                    drawArc(c.card, 0f, 360f, false, style = Stroke(24.dp.toPx()))
+                    drawArc(c.ink, -90f, 360f * maxOf(0.004f, t.fraction), false, style = Stroke(24.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round))
+                }
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Words("${(t.fraction * 100).toInt()}%", 60.sp, FontWeight.Black, lines = 1)
+                    Words(stringResource(R.string.x_of_y, number(move.done), number(move.items)), 18.sp, lines = 1)
+                    if (!t.reconnecting) Words(speed(t.speed), 18.sp, color = c.muted, lines = 1)
+                }
+            }
+            val eta = t.eta
+            Words(when {
+                t.reconnecting -> stringResource(R.string.hold_on)
+                eta == null -> stringResource(R.string.starting)
+                else -> timeLeft(eta)
+            }, 26.sp, FontWeight.Black)
+            if (t.tip) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi) else Hint(Icons.Plug, stringResource(R.string.plug_in))
+        }
+    }
+    Spacer(Modifier.weight(1f))
+    TransferButtons(t, model, actions)
 }
 
 /** What to switch on and off for the best speed. Whatever Barq can see for itself gets a check mark. */
@@ -286,13 +437,7 @@ private fun TipsPage(actions: Actions, close: () -> Unit) = Page {
     LifecycleResumeEffect(Unit) { looked++; onPauseOrDispose { } }
     val on = remember(looked) { context.getSystemService(WifiManager::class.java).isWifiEnabled }
     val joined = remember(looked) { onRouter(context) }
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
-        Text(stringResource(R.string.top_speed), Modifier.weight(1f), color = c.ink, fontSize = 32.sp, fontWeight = FontWeight.Black, lineHeight = 38.sp)
-        val label = stringResource(R.string.close)
-        Box(Modifier.size(50.dp).clip(CircleShape).background(c.card).clickable(role = Role.Button, onClick = close).semantics { contentDescription = label }, Alignment.Center) {
-            Icon(Icons.Close, null, Modifier.size(24.dp), tint = c.ink)
-        }
-    }
+    Head(R.string.top_speed, close)
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
         Tip(Icons.Wifi, R.string.turn_on_wifi, R.string.tip_wifi, on, actions.openWifi.takeIf { !on })
         Tip(Icons.Bolt, R.string.tip_leave, R.string.tip_leave_text, !joined, actions.openWifi.takeIf { joined })
@@ -344,6 +489,7 @@ private fun LinkedPage(screen: Screen.Linked, model: BarqModel, actions: Actions
     }
     BigTile(R.string.photos, Icons.Photo, true, !screen.lost, Modifier.weight(1f), actions.pickPhotos)
     BigTile(R.string.files, Icons.Folder, false, !screen.lost, Modifier.weight(1f), actions.pickFiles)
+    SmallPill(R.string.all_photos, Icons.Stack, !screen.lost) { model.showLibrary = true }
     if (model.tornApart) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
     else Hint(Icons.Down, stringResource(R.string.receive_hint))
 }

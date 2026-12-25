@@ -58,4 +58,18 @@
     <string name="tip_close">Coloque os celulares lado a lado</string>
     <string name="tip_close_text">Deixe o Barq aberto nos dois até terminar.</string>
     <string name="tip_location_text">O Android exige isso. O Barq nunca vê onde você está.</string>
+    <string name="all_photos">Todas as minhas fotos</string>
+    <string name="videos">Vídeos</string>
+    <string name="send">Enviar</string>
+    <string name="photos_permission">Para levar todas, o Barq precisa ver suas fotos. Toque em Permitir e escolha “Permitir tudo”.</string>
+    <string name="looking">Olhando suas fotos…</string>
+    <string name="nothing_new">Já está tudo lá</string>
+    <string name="send_again">Enviar tudo de novo</string>
+    <string name="plug_in">Coloque os dois celulares para carregar e deixe o Barq aberto até terminar.</string>
+    <string name="only_new">Só o que aquele celular ainda não tem</string>
+    <string name="x_of_y">%1$s de %2$s</string>
+    <string name="n_photos">%1$s fotos e vídeos</string>
+    <string name="already_there">%1$s já estão lá. Da próxima vez só vai o resto.</string>
+    <string name="not_read">%1$s não puderam ser lidas, então ficaram.</string>
+    <string name="stayed">%1$s ficaram no outro celular.</string>
 </resources>

@@ -58,4 +58,18 @@
     <string name="tip_close">Pose les téléphones côte à côte</string>
     <string name="tip_close_text">Garde Barq ouvert sur les deux jusqu’à la fin.</string>
     <string name="tip_location_text">Android l’exige. Barq ne regarde jamais où tu es.</string>
+    <string name="all_photos">Toutes mes photos</string>
+    <string name="videos">Vidéos</string>
+    <string name="send">Envoyer</string>
+    <string name="photos_permission">Pour toutes les transférer, Barq doit voir tes photos. Touche Autoriser, puis « Tout autoriser ».</string>
+    <string name="looking">On regarde tes photos…</string>
+    <string name="nothing_new">Tout est déjà là-bas</string>
+    <string name="send_again">Tout renvoyer</string>
+    <string name="plug_in">Branche les deux téléphones et garde Barq ouvert jusqu’à la fin.</string>
+    <string name="only_new">Seulement ce que ce téléphone n’a pas encore</string>
+    <string name="x_of_y">%1$s sur %2$s</string>
+    <string name="n_photos">%1$s photos et vidéos</string>
+    <string name="already_there">%1$s sont déjà là-bas. La prochaine fois, seul le reste partira.</string>
+    <string name="not_read">%1$s n’ont pas pu être lues, elles sont donc restées.</string>
+    <string name="stayed">%1$s sont restées sur l’autre téléphone.</string>
 </resources>

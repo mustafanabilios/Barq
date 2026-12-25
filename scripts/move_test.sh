@@ -10,7 +10,7 @@ set -uo pipefail
 APP="$1"; OUT="$2"; ID=com.mustafanabil.barq
 cd "$(dirname "$0")/.."
 mkdir -p "$OUT"; L="$OUT/move.txt"; : > "$L"
-say() { echo "$*" | tee -a "$L"; }
+say() { echo "[$((SECONDS / 60)):$(printf %02d $((SECONDS % 60)))] $*" | tee -a "$L"; }
 W="$(mktemp -d)"
 swiftc -O -swift-version 5 -suppress-warnings -o "$W/make" scripts/make_library.swift 2>&1 | grep error: | tee -a "$L"
 clang -o "$W/reclaim" interop/c/reclaim.c 2>&1 | grep error: | tee -a "$L"
@@ -22,6 +22,7 @@ for d in "$R" "$S"; do
   xcrun simctl boot "$d" 2>/dev/null
   xcrun simctl bootstatus "$d" -b > /dev/null
   xcrun simctl install "$d" "$APP"
+  say "a phone is ready"
   xcrun simctl privacy "$d" grant photos $ID; xcrun simctl privacy "$d" grant photos-add $ID
 done
 xcrun simctl addmedia "$S" "$W"/a/* 2>&1 | tee -a "$L"

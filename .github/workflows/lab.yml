@@ -1,7 +1,7 @@
 name: lab
 
 # One test at a time, quicker than the whole iphone workflow: push to branch `lab` with [move], [phones], [pick],
-# [new] (screens of the newest version) or nothing (only builds) in the commit message.
+# [new] (screens of the newest version), [store] (the changed App Store screens in 12 languages) or nothing (only builds) in the commit message.
 on:
   push:
     branches: [lab, lab2]
@@ -43,6 +43,7 @@ jobs:
           case "$SAID" in *"[move]"*) scripts/move_test.sh "$APP" "$R/move" || CODE=1;; esac
           case "$SAID" in *"[phones]"*) scripts/two_phones.sh "$APP" "$R/phones" || CODE=1;; esac
           case "$SAID" in *"[pick]"*) scripts/pick_test.sh "$R/pick.txt" || CODE=1;; esac
+          case "$SAID" in *"[store]"*) SCREENS="move moving linked" scripts/store_shots.sh "$APP" "$R/store" || CODE=1;; esac
           case "$SAID" in *"[new]"*) SET=new scripts/screenshots.sh "$APP" "$R/shots" || CODE=1;; esac
           exit $CODE
       - name: Report

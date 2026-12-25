@@ -1,96 +1,96 @@
-commit: 15a4951e3edda8a480103a85d8b98a899ea1029a
+commit: afef17bba492a1dc57e86cfdfd6fe89e1b2adece
 status: success
 == script
-receive, try 1: com.mustafanabil.barq: 12259
-send, try 1: com.mustafanabil.barq: 12391
-round 1: receiver process 12259 listens on 47810
-sockets of 12259 taken away: yes
-round 2: receiver process 12259 listens on 47810
+receive, try 1: com.mustafanabil.barq: 8380
+send, try 1: com.mustafanabil.barq: 29510
+round 1: receiver process 8380 listens on 47810
+sockets of 8380 taken away: yes
+round 2: receiver process 8380 listens on 47810
 round 2: both apps closed and opened again
-receive, try 1: com.mustafanabil.barq: 13650
-send, try 1: com.mustafanabil.barq: 13832
-round 3: receiver process 13650 listens on 47810
-sockets of 13650 taken away: yes
-round 4: receiver process 13650 listens on 47810
+receive, try 1: com.mustafanabil.barq: 33451
+send, try 1: com.mustafanabil.barq: 33671
+round 3: receiver process 33451 listens on 47810
+sockets of 33451 taken away: yes
+round 4: receiver process 33451 listens on 47810
 round 4: both apps closed and opened again
-receive, try 1: com.mustafanabil.barq: 15117
-send, try 1: com.mustafanabil.barq: 15282
-round 5: receiver process 15117 listens on 47810
+receive, try 1: com.mustafanabil.barq: 35169
+send, try 1: com.mustafanabil.barq: 35485
+round 5: receiver process 35169 listens on 47810
 round 5: the receiver is closed
-receive, try 1: com.mustafanabil.barq: 16004
-round 5: open again after 7 s
-sockets of 15117 taken away: No such process
-round 6: receiver process 16004 listens on 47810
-round 7: receiver process 16004 listens on 47810
-round 8: receiver process 16004 listens on 47810
-round 9: receiver process 16004 listens on 47810
-round 10: receiver process 16004 listens on 47810
-round 11: receiver process 16004 listens on 47810
-round 12: receiver process 16004 listens on 47810
-round 13: receiver process 16004 listens on 47810
+receive, try 1: com.mustafanabil.barq: 36425
+round 5: open again after 8 s
+sockets of 35169 taken away: No such process
+round 6: receiver process 36425 listens on 47810
+round 7: receiver process 36425 listens on 47810
+round 8: receiver process 36425 listens on 47810
+round 9: receiver process 36425 listens on 47810
+round 10: receiver process 36425 listens on 47810
+round 11: receiver process 36425 listens on 47810
+round 12: receiver process 36425 listens on 47810
+round 13: receiver process 36425 listens on 47810
 == sender
   -0.00 ready
-   5.98 round 1 OK 2.0 s
-  35.35 round 2 OK 1.4 s
+   7.73 round 1 OK 1.7 s
+  85.88 round 2 OK 2.1 s
+  -0.00 ready
+   4.26 round 3 OK 1.5 s
+  95.85 round 4 OK 1.7 s
    0.00 ready
-   5.55 round 3 OK 1.9 s
-  29.47 round 4 OK 1.1 s
-   0.00 ready
-  10.70 round 5 OK 1.3 s
-  30.30 round 6 OK 3.7 s, 600 MB without dots
-  39.51 round 7 OK 3.6 s, 600 MB with dots
-  68.63 round 8 OK 3.5 s, 600 MB without dots
-  78.51 round 9 OK 3.3 s, 600 MB with dots
-  88.44 round 10 OK 3.3 s, 600 MB without dots
-  96.54 round 11 OK 4.7 s, 600 MB with dots
- 103.31 round 12 OK 3.1 s, 600 MB without dots
- 147.21 round 13 OK 3.9 s, 600 MB with dots
+  11.29 round 5 OK 1.1 s
+  29.74 round 6 OK 3.6 s, 600 MB without dots
+  49.40 round 7 OK 4.5 s, 600 MB with dots
+  70.90 round 8 OK 3.6 s, 600 MB without dots
+ 151.86 round 9 OK 4.3 s, 600 MB with dots
+ 159.52 round 10 OK 3.4 s, 600 MB without dots
+ 166.09 round 11 OK 3.5 s, 600 MB with dots
+ 172.63 round 12 OK 2.9 s, 600 MB without dots
+ 179.96 round 13 OK 4.1 s, 600 MB with dots
 == receiver
    0.00 ready, visible: true, denied: false
-   9.37 asked 4 files
-   9.37 the question is on the screen
-  10.40 done 4
-  33.01 opened again
-  38.75 asked 4 files
-  38.75 the question is on the screen
-  40.12 done 4
+ 477.44 asked 4 files
+ 477.44 the question is on the screen
+ 478.40 done 4
+ 523.35 opened again
+ 554.97 asked 4 files
+ 554.97 the question is on the screen
+ 556.52 done 4
   -0.00 ready, visible: true, denied: false
-   6.57 asked 4 files
-   6.57 the question is on the screen
-   7.92 done 4
-  27.81 opened again
-  30.94 asked 4 files
-  30.94 the question is on the screen
-  31.86 done 4
+   7.62 asked 4 files
+   7.62 the question is on the screen
+   8.56 done 4
+  48.96 opened again
+  98.76 asked 4 files
+  98.78 the question is on the screen
+  99.94 done 4
    0.00 ready, visible: true, denied: false
-  -0.00 ready, visible: true, denied: false
-   1.17 asked 4 files
-   1.17 the question is on the screen
-   2.25 done 4
-  13.53 opened again
-  18.98 asked 1 files
-  18.99 the question is on the screen
-  21.81 done 1
-  27.92 asked 1 files
-  27.92 the question is on the screen
-  31.05 done 1
-  57.39 asked 1 files
-  57.40 the question is on the screen
-  60.18 done 1
-  67.47 asked 1 files
-  67.47 the question is on the screen
-  70.06 done 1
-  77.38 asked 1 files
-  77.38 the question is on the screen
-  80.01 done 1
-  83.93 asked 1 files
-  83.93 the question is on the screen
-  88.03 done 1
-  92.40 asked 1 files
-  92.40 the question is on the screen
-  94.87 done 1
- 135.59 asked 1 files
- 135.60 the question is on the screen
- 138.77 done 1
+   0.00 ready, visible: true, denied: false
+   1.18 asked 4 files
+   1.18 the question is on the screen
+   1.98 done 4
+  13.96 opened again
+  17.50 asked 1 files
+  17.50 the question is on the screen
+  20.41 done 1
+  36.40 asked 1 files
+  36.40 the question is on the screen
+  40.13 done 1
+  58.67 asked 1 files
+  58.67 the question is on the screen
+  61.63 done 1
+ 138.90 asked 1 files
+ 138.90 the question is on the screen
+ 142.59 done 1
+ 147.42 asked 1 files
+ 147.42 the question is on the screen
+ 150.22 done 1
+ 153.86 asked 1 files
+ 153.86 the question is on the screen
+ 156.82 done 1
+ 161.00 asked 1 files
+ 161.00 the question is on the screen
+ 163.38 done 1
+ 167.13 asked 1 files
+ 167.13 the question is on the screen
+ 170.69 done 1
 13 questions seen, 0 not
 13 of 13 sends arrived

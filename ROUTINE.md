@@ -17,7 +17,7 @@ Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervi
 4. **Make what exists better:** speed, fewer taps, clearer words, smoother motion.
 5. **One big feature.** Brainstorm widely, look at the best apps of this kind and at what their users complain about, and pick the one that solves a real problem. No small features dressed up as big ones. It must not add a third big button, a server or a monthly cost.
 6. **What's New sheet** in the app (see below).
-7. **Test.** `iphone`, `android`, `two-phones` and `pick` must pass. Look at every changed screen, in Arabic too.
+7. **Test.** `iphone`, `android`, `two-phones` and `pick` must pass. Single tests run faster on branches `lab` and `lab2` (tags in `lab.yml`): `[move]` moves a whole library between two iPhones and must say MOVE PASSED. When it hangs, `stuck.txt` and the samples next to it show who is waiting for whom: read them before blaming the simulator. Look at every changed screen, in Arabic too.
 8. **TestFlight.** `git push -f origin HEAD:testflight`, then ask Apple that the build is VALID (`check`).
 9. **App Store page.** `whatsNew` in `store/listing.json` in 12 languages, other texts if the feature needs it, a new screenshot if the feature deserves one, `store/review_notes.txt`.
 10. **48 hours** for Mustafa to try it on real phones. Simulators have no radio, so this step finds what tests can't. Real problems are fixed first.
@@ -44,4 +44,4 @@ Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervi
 |---|---|---|
 | 1.1 | Dec 2026 | First version on the App Store |
 | 1.2 | 25 Dec 2026 | Travelling dots, lightning splash, first pages, speed notes; second send and lost files fixed. Sent to review |
-| 1.3 | 25 Dec 2026 | Round 1. "All my photos": the whole library to a new phone, both ways with Android, resumes, nothing twice; What's New after an update; lost connections come back faster; an iPhone that starts over is no longer told "busy" by the Android |
+| 1.3 | 25 Dec 2026 | Round 1. "All my photos": the whole library to a new phone, both ways with Android, resumes, nothing twice; What's New after an update; lost connections come back faster; an iPhone that starts over is no longer told "busy" by the Android; "Saving" instead of wrong Wi-Fi advice while the photo library is busy. TestFlight build 8, Android 109 |

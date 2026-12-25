@@ -40,7 +40,7 @@ func save(_ image: CGImage, _ name: String, _ type: UTType, date: Date?, place: 
     guard CGImageDestinationFinalize(target) else { fatalError("could not write \(name)") }
 }
 
-func video(_ name: String, width: Int, height: Int, seconds: Int, date: Date, live: String? = nil) async throws {
+func video(_ name: String, width: Int, height: Int, seconds: Int, date: Date, live: String? = nil, marked: Bool = true) async throws {
     let url = out.appendingPathComponent(name)
     try? FileManager.default.removeItem(at: url)
     let writer = try AVAssetWriter(outputURL: url, fileType: .mov)
@@ -57,7 +57,7 @@ func video(_ name: String, width: Int, height: Int, seconds: Int, date: Date, li
         kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: width, kCVPixelBufferHeightKey as String: height])
     writer.add(input)
     var still: AVAssetWriterInputMetadataAdaptor?
-    if live != nil {
+    if live != nil, marked {
         let spec: [String: Any] = [kCMMetadataFormatDescriptionMetadataSpecificationKey_Identifier as String: "mdta/com.apple.quicktime.still-image-time",
                                    kCMMetadataFormatDescriptionMetadataSpecificationKey_DataType as String: kCMMetadataBaseDataType_SInt8 as String]
         var format: CMFormatDescription?
@@ -78,7 +78,13 @@ func video(_ name: String, width: Int, height: Int, seconds: Int, date: Date, li
     }
     let rate = seconds > 10 ? 2 : 10
     for n in 0..<(seconds * rate) {
-        while !input.isReadyForMoreMediaData { try await Task.sleep(nanoseconds: 2_000_000) }
+        // After a failure the input is never ready again.
+        let patience = Date().addingTimeInterval(30)
+        while !input.isReadyForMoreMediaData {
+            if writer.status == .failed { throw writer.error! }
+            if Date() > patience { throw NSError(domain: "\(name) stopped at frame \(n)", code: writer.status.rawValue) }
+            try await Task.sleep(nanoseconds: 2_000_000)
+        }
         var buffer: CVPixelBuffer?
         CVPixelBufferPoolCreatePixelBuffer(nil, frames.pixelBufferPool!, &buffer)
         CVPixelBufferLockBaseAddress(buffer!, [])
@@ -107,7 +113,10 @@ Task {
             try await video("IMG_7002.MOV", width: 3840, height: 2160, seconds: 60, date: day(33))
             let id = UUID().uuidString
             save(picture(1, 1200, 900), "IMG_7003.JPG", .jpeg, date: day(41), live: id)
-            try await video("IMG_7003.MOV", width: 1200, height: 900, seconds: 2, date: day(41), live: id)
+            do { try await video("IMG_7003.MOV", width: 1200, height: 900, seconds: 2, date: day(41), live: id) } catch {
+                print("the Live Photo needs a second try: \(error)")
+                try await video("IMG_7003.MOV", width: 1200, height: 900, seconds: 2, date: day(41), live: id, marked: false)
+            }
         }
         print("made \(count) photos\(withVideos ? ", two videos and a Live Photo" : "") in \(out.path)")
         exit(0)

@@ -16,8 +16,10 @@ W="$(mktemp -d)"
 sim() { perl -e 'alarm shift; exec @ARGV' "${LIMIT:-90}" xcrun simctl "$@" || say "simctl $1 $2: $?"; }
 swiftc -O -swift-version 5 -suppress-warnings -o "$W/make" scripts/make_library.swift 2>&1 | grep error: | tee -a "$L"
 clang -o "$W/reclaim" interop/c/reclaim.c 2>&1 | grep error: | tee -a "$L"
-"$W/make" "$W/a" 1 60 videos | tee -a "$L"
-"$W/make" "$W/b" 100 40 | tee -a "$L"
+within() { perl -e 'alarm shift; exec @ARGV' "$@"; }
+within 200 "$W/make" "$W/a" 1 60 videos 2>&1 | tee -a "$L"
+within 60 "$W/make" "$W/b" 100 40 2>&1 | tee -a "$L"
+say "$(ls "$W/a" "$W/b" | grep -c IMG) files made"
 IDS=($(xcrun simctl list devices available | grep -E "iPhone" | grep -oE "[0-9A-F-]{36}" | head -2))
 R="${IDS[0]}"; S="${IDS[1]}"
 for d in "$R" "$S"; do

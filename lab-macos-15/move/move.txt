@@ -1,24 +1,52 @@
-made 60 photos, two videos and a Live Photo in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.ldocpMrgXO/a
-made 40 photos in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.ldocpMrgXO/b
-[3:19] a phone is ready
-[6:54] a phone is ready
-[9:21] 60 photos and videos are in the library
-[9:48] simctl terminate 30C6870E-AA68-44A7-B12E-03E531DF4DD1: 3
-[10:12] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
-[11:42] simctl launch AB3D0BD7-4F97-49BB-9179-48D677108F9A: 142
-[17:41] -auto move -moveBatch 12 never started
-[17:41] == 1. everything, and the receiver leaves for a moment
-[20:13] after 0 photos the receiver opens another app
-sockets of 11005 taken away: yes
-[24:57] waited too long for:  move 1 (OK|FAILED|nothing)
-[26:05] the receiver did not list its library
-[26:05] == 2. the same again
-[27:15] waited too long for:  move 2 (OK|FAILED|nothing)
-[27:15] == 3. 40 new photos, and the sender's app is closed half way
-scripts/move_test.sh: line 16: 58488 Alarm clock: 14         perl -e 'alarm shift; exec @ARGV' "${LIMIT:-90}" xcrun simctl "$@"
-[31:16] simctl addmedia AB3D0BD7-4F97-49BB-9179-48D677108F9A: 142
-[31:16] simctl addmedia AB3D0BD7-4F97-49BB-9179-48D677108F9A: 142
-[36:49] closed after 0 of them
-[36:56] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
-[40:45] -auto move -moveBatch 12 never started
-[40:45] == 4. started again
+IOServiceMatchingfailed for: AppleM2ScalerParavirtDriver
+made 60 photos, two videos and a Live Photo in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.VZJ9P5GGdM/a
+made 40 photos in /var/folders/q5/xlpmsm3s0x30clpb_kxky0lr0000gn/T/tmp.VZJ9P5GGdM/b
+[0:29] 104 files made
+[2:58] a phone is ready
+kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 [7:07] a phone is ready
+kTCCServicePhotosAdd|2|1 kTCCServicePhotos|2|2 [8:30] 60 photos and videos are in the library
+[8:42] simctl terminate 30C6870E-AA68-44A7-B12E-03E531DF4DD1: 3
+[9:03] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
+[9:22] == 1. everything, and the receiver leaves for a moment
+[9:30] after 12 photos the receiver opens another app
+sockets of 10133 taken away: yes
+[11:04] == 2. the same again
+[11:05] == 3. 40 new photos, and the sender's app is closed half way
+[11:26] closed after 40 of them
+[11:29] simctl terminate AB3D0BD7-4F97-49BB-9179-48D677108F9A: 3
+[11:33] == 4. started again
+== sender
+  -0.00 opened, access to photos 3, to add 3
+   0.94 ready: 67 photos and 2 videos, access all
+   4.09 library listed, 69 items
+   4.09 move 1 starts, 69 in the library
+  19.97 move 1 OK 15.4 s, 69 moved, 0 left, 64 MB, 4 MB/s
+ 104.57 library listed, 69 items
+ 104.57 move 2 starts, 69 in the library
+ 105.08 move 2 nothing new
+ 115.76 library listed, 109 items
+ 115.76 move 3 starts, 109 in the library
+ 119.59 move 3 OK 3.7 s, 40 moved, 0 left, 34 MB, 14 MB/s
+  -0.00 opened, access to photos 3, to add 3
+   0.24 ready: 107 photos and 2 videos, access all
+   2.25 library listed, 109 items
+   2.25 move 4 starts, 109 in the library
+   2.70 move 4 nothing new
+
+== receiver
+  -0.00 opened, access to photos 3, to add 3
+   1.03 library listed, 6 items
+   1.03 ready, visible: true, denied: false
+  25.60 asked for a move of 69
+  25.60 the question is on the screen
+  40.64 done 69
+  41.48 library listed, 75 items
+ 106.97 opened again
+ 136.68 asked for a move of 40
+ 136.68 the question is on the screen
+ 140.25 done 40
+ 141.34 library listed, 115 items
+
+first move: 69 photos and videos on the sender (1 live, 3 with a heart), 0 missing or different, 0 too many
+in the end: 109 photos and videos on the sender (1 live, 3 with a heart), 0 missing or different, 0 too many
+MOVE PASSED

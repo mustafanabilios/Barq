@@ -69,8 +69,10 @@ touch "$SD/go2"; await " move 2 (OK|FAILED|nothing)" 60
 
 say "== 3. 40 new photos, and the sender's app is closed half way"
 LIMIT=240 sim addmedia "$S" "$W"/b/* 2>&1 | tee -a "$L"; sleep 4
+# Tiny batches, so that there is time to close it.
+start "$S" "$SD" -auto move -moveBatch 1
 B=$(moved); touch "$SD/go3"
-for _ in $(seq 400); do [ "$(moved)" -ge $((B + 12)) ] && break; sleep 0.2; done
+for _ in $(seq 400); do [ "$(moved)" -ge $((B + 5)) ] && break; sleep 0.1; done
 xcrun simctl terminate "$S" $ID; say "closed after $(( $(moved) - B )) of them"
 start "$S" "$SD" -auto move -moveBatch 12
 

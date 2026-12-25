@@ -61,7 +61,7 @@ struct SendWhoView: View {
             ScreenHeader(title: Text("Who gets it?")) { flow.go(plan.isChosen ? .move : .sendWhat) }
             HStack {
                 if plan.isChosen {
-                    Pill(text: String(format: String(localized: "%d photos and videos"), plan.count), symbol: "photo.stack")
+                    Pill(text: String(localized: "%d photos and videos").replacingOccurrences(of: "%d", with: plan.count.formatted(.number.grouping(.automatic))), symbol: "photo.stack")
                 } else {
                     Pill(text: selection.summary, symbol: "paperclip")
                 }

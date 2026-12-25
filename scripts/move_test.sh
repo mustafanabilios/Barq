@@ -28,6 +28,8 @@ for d in "$R" "$S"; do
   say "a phone is ready"
   bash scripts/photo_access.sh "$d" 2>&1 | tee -a "$L"
 done
+# The very first picture takes a fresh simulator minutes to file away. That is not what is being measured.
+"$W/make" "$W/c" 900 1; LIMIT=600 sim addmedia "$R" "$W"/c/* 2>&1 | tee -a "$L"
 LIMIT=240 sim addmedia "$S" "$W"/a/* 2>&1 | tee -a "$L"
 sleep 5; say "60 photos and videos are in the library"
 look() { sim io "$1" screenshot --type=jpeg "$OUT/$2.jpg" > /dev/null 2>&1; sips -Z 700 "$OUT/$2.jpg" > /dev/null 2>&1; }
@@ -71,9 +73,11 @@ say "== 3. 40 new photos, and the sender's app is closed half way"
 LIMIT=240 sim addmedia "$S" "$W"/b/* 2>&1 | tee -a "$L"; sleep 4
 # Tiny batches, so that there is time to close it.
 start "$S" "$SD" -auto move -moveBatch 1
-B=$(moved); touch "$SD/go3"
+B=$(moved)
+SP=$(xcrun simctl spawn "$S" launchctl list 2>/dev/null | awk '/UIKitApplication:com.mustafanabil.barq/{print $1; exit}')
+touch "$SD/go3"
 for _ in $(seq 400); do [ "$(moved)" -ge $((B + 5)) ] && break; sleep 0.1; done
-xcrun simctl terminate "$S" $ID; say "closed after $(( $(moved) - B )) of them"
+kill -9 "$SP"; sleep 1; say "closed after $(( $(moved) - B )) of them"
 start "$S" "$SD" -auto move -moveBatch 12
 
 say "== 4. started again"

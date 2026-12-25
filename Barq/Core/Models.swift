@@ -126,7 +126,7 @@ enum Format {
     static func summary(count: Int, bytes: Int64, allMedia: Bool) -> String {
         let what: String
         if allMedia {
-            what = count == 1 ? String(localized: "1 photo or video") : String(format: String(localized: "%d photos and videos"), count)
+            what = count == 1 ? String(localized: "1 photo or video") : String(localized: "%d photos and videos").replacingOccurrences(of: "%d", with: count.formatted(.number.grouping(.automatic)))
         } else {
             what = count == 1 ? String(localized: "1 file") : String(format: String(localized: "%d files"), count)
         }

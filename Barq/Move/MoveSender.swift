@@ -78,6 +78,14 @@ final class MoveSender {
         }
     }
 
+    /// Everything sent so far is on the other phone, but not in its photo library yet.
+    var isSaving: Bool {
+        lock.withLock {
+            let full = open.filter { $0.totalBytes > 0 }
+            return !full.isEmpty && full.allSatisfy { $0.progress.value >= $0.totalBytes }
+        }
+    }
+
     func cancel() {
         let sessions = lock.withLock { () -> [SendSession] in
             cancelled = true

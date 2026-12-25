@@ -29,6 +29,17 @@ enum AutoTest {
             log("opened, access to photos \(PHPhotoLibrary.authorizationStatus(for: .readWrite).rawValue), to add \(PHPhotoLibrary.authorizationStatus(for: .addOnly).rawValue)")
         }
         Task {
+            // What the person reads while the other phone's photo library is busy.
+            var said = false
+            while role == "move" || role == "receive" {
+                let saving = TransferCenter.shared.active?.move != nil && TransferCenter.shared.active?.isSaving == true
+                if saving, !said { log("the screen says Saving, advice about Wi-Fi: \(TransferCenter.shared.active?.suggestLeavingWiFi == true)") }
+                if said, !saving, TransferCenter.shared.active?.isFinal == false { log("photos are moving again") }
+                said = saving
+                await pause(0.25)
+            }
+        }
+        Task {
             switch role {
             case "send": await send(flow)
             case "move": await move(flow)
@@ -66,7 +77,14 @@ enum AutoTest {
         let center = TransferCenter.shared
         flow.go(.receive)
         _ = await wait(10, until: { PeerService.shared.isVisible })
-        if AppSettings.shared.saveMediaToPhotos { await listLibrary() }
+        if AppSettings.shared.saveMediaToPhotos {
+            // The simulator rebuilds the thumbnails of its sample photos first, without the video chip it wants for that.
+            // Until it is done nobody can save a photo.
+            let asked = Date()
+            await heart(0)
+            log(String(format: "the photo library was busy for %.0f s", Date().timeIntervalSince(asked)))
+            await listLibrary()
+        }
         log("ready, visible: \(PeerService.shared.isVisible), denied: \(PeerService.shared.localNetworkDenied)")
         NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { _ in
             Task { @MainActor in
@@ -158,13 +176,14 @@ enum AutoTest {
         log("copy \(now == wanted && !before.isEmpty ? "PASSED" : "FAILED"): \(before.count) photos and videos, \(live) live, \(hearts) with a heart")
     }
 
+    /// Hearts for the newest photos. With 0 the newest keeps what it has: a change that changes nothing.
     private static func heart(_ count: Int) async {
         let options = PHFetchOptions()
         options.sortDescriptors = [NSSortDescriptor(key: "creationDate", ascending: false)]
-        options.fetchLimit = count
+        options.fetchLimit = max(1, count)
         let newest = PHAsset.fetchAssets(with: options)
         try? await PHPhotoLibrary.shared().performChanges {
-            newest.enumerateObjects { asset, _, _ in PHAssetChangeRequest(for: asset).isFavorite = true }
+            newest.enumerateObjects { asset, _, _ in PHAssetChangeRequest(for: asset).isFavorite = count > 0 || asset.isFavorite }
         }
     }
 

@@ -452,10 +452,11 @@ private fun MovePage(t: Transfer, move: Transfer.Move, model: BarqModel, actions
             val eta = t.eta
             Words(when {
                 t.reconnecting -> stringResource(R.string.hold_on)
+                t.saving -> stringResource(R.string.saving)
                 eta == null -> stringResource(R.string.starting)
                 else -> timeLeft(eta)
             }, 26.sp, FontWeight.Black)
-            if (t.tip) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi) else Hint(Icons.Plug, stringResource(R.string.plug_in))
+            if (t.tip && !t.saving) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi) else Hint(Icons.Plug, stringResource(R.string.plug_in))
         }
     }
     Spacer(Modifier.weight(1f))

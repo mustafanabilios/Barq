@@ -41,7 +41,7 @@ start() { # device, documents folder, options
   for _ in 1 2 3; do
     sim terminate "$d" $ID > /dev/null 2>&1
     sim launch "$d" $ID "$@" > /dev/null 2>&1
-    for _ in $(seq 60); do [ "$(grep -c "ready" "$docs/auto.log" 2>/dev/null)" -gt "${before:-0}" ] 2>/dev/null && return; sleep 1; done
+    for _ in $(seq "${PATIENCE:-60}"); do [ "$(grep -c "ready" "$docs/auto.log" 2>/dev/null)" -gt "${before:-0}" ] 2>/dev/null && return; sleep 1; done
   done
   say "$* never started"; tail -5 "$docs/auto.log" 2>/dev/null; look "$d" never
 }
@@ -63,12 +63,16 @@ stuck() {
   done < "$W/pids"
   say "looked inside"
 }
-start "$R" "$RD" -auto receive -photos YES
+PATIENCE=900 start "$R" "$RD" -auto receive -photos YES -busyLibrary 25
+say "$(grep "was busy" "$RD/auto.log" | tail -1)"
 listed 1; cp "$RD/library.txt" "$W/r0.txt"
 start "$S" "$SD" -auto move -moveBatch 12
 
 say "== 1. everything, and the receiver leaves for a moment"
 touch "$SD/go1"; stuck &
+# The receiver's library is busy for the first 25 seconds. Both screens have to say so.
+for _ in $(seq 100); do grep -q "says Saving" "$SD/auto.log" && break; sleep 0.3; done
+look "$S" saving-sender; look "$R" saving-receiver
 for _ in $(seq 400); do [ "$(moved)" -ge 12 ] && break; sleep 0.2; done
 say "after $(moved) photos the receiver opens another app"
 RP=$(xcrun simctl spawn "$R" launchctl list 2>/dev/null | awk '/UIKitApplication:com.mustafanabil.barq/{print $1; exit}')
@@ -114,4 +118,5 @@ for name, sent, had, now in (("first move", "s1", "r0", "r1"), ("in the end", "s
     good &= not missing and not extra
 print("MOVE PASSED" if good else "MOVE FAILED")
 PY
+for log in "$SD" "$RD"; do grep -q "says Saving, advice about Wi-Fi: false" "$log/auto.log" || { say "$log never said Saving"; exit 1; }; done
 grep -q "MOVE PASSED" "$L" && grep -q "move 2 nothing new" "$L" && grep -q " move 4 OK" "$L"

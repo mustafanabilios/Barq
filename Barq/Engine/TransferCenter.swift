@@ -35,6 +35,8 @@ struct ActiveTransfer: Equatable {
     var suggestLeavingWiFi = false
     /// Set when a whole photo library moves.
     var move: Move?
+    /// Nothing moves, because the receiving photo library is still busy. A new iPhone that is being set up can take minutes.
+    var libraryIsBusy = false
 
     struct Move: Equatable {
         var items: Int
@@ -53,7 +55,7 @@ struct ActiveTransfer: Equatable {
     }
 
     /// Everything has arrived; the last photos are being saved.
-    var isSaving: Bool { move == nil && phase == .transferring && totalBytes > 0 && transferred >= totalBytes }
+    var isSaving: Bool { phase == .transferring && (move == nil ? totalBytes > 0 && transferred >= totalBytes : libraryIsBusy) }
 
     var eta: Double? {
         guard speed > 50_000, phase == .transferring, !reconnecting else { return nil }
@@ -106,6 +108,12 @@ final class MoveIn {
         self.senderID = senderID
     }
 
+    /// Everything sent so far is here, but not in Photos yet.
+    var isSaving: Bool {
+        let full = sessions.filter { $0.totalBytes > 0 }
+        return !full.isEmpty && full.allSatisfy { $0.progress.value >= $0.totalBytes }
+    }
+
     var bytes: Int64 { finishedBytes + sessions.reduce(0) { $0 + max(0, $1.progress.value) } }
 
     func part(_ session: ReceiveSession) -> Double {
@@ -137,6 +145,8 @@ final class TransferCenter: ObservableObject {
     private var ticker: Timer?
     private var meter = SpeedMeter()
     private var slowSince: Date?
+    private var movedAt = Date()
+    private var movedBytes: Int64 = 0
 
     private static let maxHistory = 100
 
@@ -552,6 +562,7 @@ final class TransferCenter: ObservableObject {
         active = current
         meter.reset()
         slowSince = nil
+        (movedAt, movedBytes) = (Date(), 0)
         ticker?.invalidate()
         ticker = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
@@ -574,17 +585,21 @@ final class TransferCenter: ObservableObject {
         meter.sample(bytes: bytes)
         current.transferred = max(current.transferred, bytes)
         current.speed = max(0, meter.bytesPerSecond)
+        if current.transferred != movedBytes { (movedAt, movedBytes) = (Date(), current.transferred) }
+        let still = Date().timeIntervalSince(movedAt) > 4
+        current.libraryIsBusy = current.move != nil && still && (mover?.isSaving ?? moveIn?.isSaving ?? false)
 
         // Between iPhones, a joined Wi-Fi network steals radio time. If it is actually slow and
         // there is a lot left, show how to leave it. The transfer carries on either way.
-        let slow = !current.isAndroid && !current.reconnecting && WiFiMonitor.shared.isOnWiFi && current.speed < 45_000_000
+        let slow = !current.isAndroid && !current.reconnecting && !still && !current.isSaving && WiFiMonitor.shared.isOnWiFi && current.speed < 45_000_000
         if slow {
             slowSince = slowSince ?? Date()
             let left = current.eta ?? Double(current.totalBytes - current.transferred) / max(current.speed, 100_000)
             if Date().timeIntervalSince(slowSince!) > 5, left > 20 { current.suggestLeavingWiFi = true }
         } else {
             slowSince = nil
-            if !WiFiMonitor.shared.isOnWiFi { current.suggestLeavingWiFi = false }
+            // Wi-Fi is not what it is waiting for.
+            if !WiFiMonitor.shared.isOnWiFi || current.isSaving { current.suggestLeavingWiFi = false }
         }
         active = current
         BackgroundActivity.shared.update(fraction: current.fraction,

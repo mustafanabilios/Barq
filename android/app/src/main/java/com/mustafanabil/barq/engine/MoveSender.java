@@ -83,6 +83,19 @@ public final class MoveSender {
     public synchronized int itemsDone() { look(); return items; }
     public synchronized long bytes() { look(); return bytes; }
 
+    /** Everything sent so far is on the other phone, but not in its photo library yet. */
+    public boolean saving() {
+        boolean any = false;
+        synchronized (open) {
+            for (SendSession s : open) {
+                if (s.total() == 0) continue;
+                if (s.transferred() < s.total()) return false;
+                any = true;
+            }
+        }
+        return any;
+    }
+
     public void cancel() {
         cancelled = true;
         cancelOpen();

@@ -56,6 +56,8 @@ data class Transfer(
     val tip: Boolean = false,
     /** Set when a whole photo library moves. */
     val move: Move? = null,
+    /** Nothing moves, because the receiving photo library is still busy. */
+    val busy: Boolean = false,
     val id: Long = System.nanoTime(),
 ) {
     /** `left` stayed on the old phone. */
@@ -70,7 +72,7 @@ data class Transfer(
     }
 
     val fraction: Float get() = if (done) 1f else if (move != null) move.fraction.toFloat() else if (total <= 0) 0f else (moved.toDouble() / total).toFloat().coerceIn(0f, 1f)
-    val saving: Boolean get() = !done && move == null && total > 0 && moved >= total
+    val saving: Boolean get() = !done && if (move == null) total > 0 && moved >= total else busy
     val finished: Boolean get() = done || error != null
 }
 
@@ -370,6 +372,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         fun bytes() = finishedBytes + sessions.sumOf { it.transferred() }
         private fun part(s: ReceiveSession) = if (s.total() > 0) s.transferred().toDouble() / s.total() else 0.0
         fun fraction() = sessions.maxOfOrNull { it.move.fraction(part(it)) } ?: 0.0
+        fun saving() = sessions.any { it.total() > 0 } && sessions.all { it.transferred() >= it.total() }
         fun items() = sessions.maxOfOrNull { it.move.itemsDone(part(it)) } ?: 0
     }
 
@@ -528,19 +531,21 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
             var at = System.nanoTime()
             var speed = 0.0
             var slowTicks = 0
+            var stillTicks = 0
             while (true) {
                 delay(250)
                 val now = System.nanoTime()
                 val bytes = moved()
                 val instant = (bytes - last) / ((now - at) / 1e9)
                 speed = if (speed == 0.0) instant else speed * 0.7 + instant * 0.3
+                stillTicks = if (bytes > last) 0 else stillTicks + 1
                 last = bytes
                 at = now
                 transfer = transfer?.let { if (it.finished) it else it.copy(moved = maxOf(it.moved, bytes), speed = maxOf(0.0, speed)) }
                 val (out, into) = mover to moveIn
                 transfer?.let { t ->
                     val m = t.move ?: return@let
-                    if (!t.finished) transfer = t.copy(move = m.copy(
+                    if (!t.finished) transfer = t.copy(busy = stillTicks >= 16 && (out?.saving() ?: into?.saving() ?: false), move = m.copy(
                         done = maxOf(m.done, out?.itemsDone() ?: into?.items() ?: 0),
                         fraction = maxOf(m.fraction, out?.fraction() ?: into?.fraction() ?: 0.0)))
                 }
@@ -549,7 +554,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                     fail(BarqException(BarqException.Kind.LOST))
                 }
                 val t = transfer ?: continue
-                slowTicks = if (!t.waiting && !t.reconnecting && !t.finished && t.moved > 0 && speed < 50e6) slowTicks + 1 else 0
+                slowTicks = if (!t.waiting && !t.reconnecting && !t.finished && !t.saving && stillTicks < 16 && t.moved > 0 && speed < 50e6) slowTicks + 1 else 0
                 if (slowTicks >= 20) {
                     val left = t.eta ?: ((t.total - t.moved) / maxOf(speed, 1e5))
                     val shared = onWifiNetwork()

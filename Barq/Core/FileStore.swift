@@ -205,6 +205,11 @@ struct Arrived {
 }
 
 enum MediaSaver {
+    #if DEBUG
+    /// Plays a photo library that is busy with something else when the first photos arrive.
+    private static var busy = UserDefaults.standard.double(forKey: "busyLibrary")
+    #endif
+
     static func ensureAuthorization() async -> Bool {
         let status = PHPhotoLibrary.authorizationStatus(for: .addOnly)
         switch status {
@@ -227,6 +232,13 @@ enum MediaSaver {
         func after() -> String { String(format: "%.1f s", Date().timeIntervalSince(began)) }
         // Written down when it starts too: a save that never ends would otherwise leave no trace.
         ConnectionLog.add("photos: saving \(groups.count)")
+        #if DEBUG
+        if busy > 0 {
+            let seconds = busy
+            busy = 0
+            try? await Task.sleep(nanoseconds: UInt64(seconds * 1e9))
+        }
+        #endif
         do {
             try await PHPhotoLibrary.shared().performChanges {
                 ConnectionLog.add("photos: library is listening after \(after())")

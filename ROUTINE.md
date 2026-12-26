@@ -38,6 +38,10 @@ Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervi
 - Secrets, keys or contact details in the repo or in the `ci-logs` branch. Both are public.
 - Data collection, ads, accounts, or anything that costs money every month, without asking Mustafa.
 
+## Next
+
+- **1.4 (round 2, 4 Jan 2027): Barq on a computer.** Mustafa asked for it on 26 Dec 2026, so it is the big feature of that round. Plan and measurements: `plans/1.4-computer.md`.
+
 ## Log
 
 | Version | Date | What |

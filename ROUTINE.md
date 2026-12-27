@@ -48,4 +48,4 @@ Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervi
 |---|---|---|
 | 1.1 | Dec 2026 | First version on the App Store |
 | 1.2 | 25 Dec 2026 | Travelling dots, lightning splash, first pages, speed notes; second send and lost files fixed. Sent to review |
-| 1.3 | 25 Dec 2026 | Round 1. "All my photos": the whole library to a new phone, both ways with Android, resumes, nothing twice; What's New after an update; lost connections come back faster; an iPhone that starts over is no longer told "busy" by the Android; "Saving" instead of wrong Wi-Fi advice while the photo library is busy. TestFlight build 8, Android 109 |
+| 1.3 | 25 Dec 2026 | Round 1. "All my photos": the whole library to a new phone, both ways with Android, resumes, nothing twice; What's New after an update; lost connections come back faster; an iPhone that starts over is no longer told "busy" by the Android; "Saving" instead of wrong Wi-Fi advice while the photo library is busy. TestFlight build 8, Android 109. Sent to review 27 Dec |

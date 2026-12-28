@@ -8,15 +8,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/25-awards/barq-25-ar.mp4"><img src="barq-25-ar-cover.jpg" width="240" alt="جائزة الشهرة"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/25-awards/barq-25-en.mp4"><img src="barq-25-en-cover.jpg" width="240" alt="The Fame Awards"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/25-awards/barq-25-ar.mp4"><img src="barq-25-ar-cover.jpg" width="47%" alt="جائزة الشهرة"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/25-awards/barq-25-en.mp4"><img src="barq-25-en-cover.jpg" width="47%" alt="The Fame Awards"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 المركز الأول: SHAREit.
@@ -33,11 +31,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 برق لم يحضر حفل الجوائز.
@@ -46,6 +40,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -74,7 +70,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

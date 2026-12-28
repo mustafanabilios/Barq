@@ -10,15 +10,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/08-42-80/barq-08-ar.png"><img src="barq-08-ar.png" width="240" alt="42 و80"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/08-42-80/barq-08-en.png"><img src="barq-08-en.png" width="240" alt="42 and 80"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/08-42-80/barq-08-ar.png"><img src="barq-08-ar.png" width="47%" alt="42 و80"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/08-42-80/barq-08-en.png"><img src="barq-08-en.png" width="47%" alt="42 and 80"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 لا نحب التباهي. هذه مجرد أرقام.
@@ -35,11 +33,7 @@ SHAREit يكتب على صفحته: حتى 42.
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 SHAREit، كما يقول عن نفسه: حتى 42.
@@ -49,6 +43,8 @@ SHAREit، كما يقول عن نفسه: حتى 42.
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -77,7 +73,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

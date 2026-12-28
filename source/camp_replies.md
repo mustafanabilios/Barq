@@ -8,9 +8,13 @@
 
 ### «LocalSend مجاني ومفتوح المصدر!» · “LocalSend is free and open source!”
 
+<div dir="rtl">
+
 ```
 صحيح، وهو تطبيق محترم. الفرق أنه يحتاج إلى شبكة تجمع الجهازين. بين جهازي آيفون، برق يعمل بلا شبكة.
 ```
+
+</div>
 
 ```
 True, and it’s a good app. The difference: it needs a network both devices share. Between two iPhones, Barq doesn’t.
@@ -18,9 +22,13 @@ True, and it’s a good app. The difference: it needs a network both devices sha
 
 ### «الآيفون فيه هذا أصلًا» · “iPhones can already do this”
 
+<div dir="rtl">
+
 ```
 بين أجهزة آيفون، نعم. برق للحظة التي يخرج فيها أحدهم هاتف أندرويد من جيبه.
 ```
+
+</div>
 
 ```
 Between iPhones, yes. Barq is for the moment someone in the room pulls out an Android.
@@ -38,9 +46,13 @@ HD is better, but it still compresses. Sending as a document keeps the original,
 
 ### «من أين جئتم برقم 42؟» · “Where does 42 come from?”
 
+<div dir="rtl">
+
 ```
 من صفحة SHAREit نفسها على App Store: حتى 42M/s. ورقم 80 من قياسنا بين جهازي آيفون.
 ```
+
+</div>
 
 ```
 From SHAREit’s own App Store page: up to 42M/s. The 80 is our own test between two iPhones.
@@ -48,9 +60,13 @@ From SHAREit’s own App Store page: up to 42M/s. The 80 is our own test between
 
 ### «عندي أبطأ من 80» · “I’m not getting 80”
 
+<div dir="rtl">
+
 ```
 أخرج الآيفون من شبكة الواي فاي، وأبقِ الواي فاي نفسه مفعّلًا، وقرّب الهاتفين. ومع الأندرويد نصل عادة إلى ما بين 35 و45. ما نوع هاتفيك؟
 ```
+
+</div>
 
 ```
 Take the iPhone off its Wi‑Fi network, leave Wi‑Fi on, and bring the phones closer. With an Android we usually see 35 to 45. Which phones are you using?
@@ -58,9 +74,13 @@ Take the iPhone off its Wi‑Fi network, leave Wi‑Fi on, and bring the phones 
 
 ### «هل النقل مشفّر؟» · “Is it encrypted?”
 
+<div dir="rtl">
+
 ```
 برق لا يضيف تشفيرًا خاصًا به. ملفاتك تنتقل من هاتف إلى هاتف مباشرة ولا تمرّ بأي خادم. وإذا استخدمت خيار المتصفح، فاستخدم شبكة تثق بها.
 ```
+
+</div>
 
 ```
 Barq doesn’t add encryption of its own. Files go straight from phone to phone and never touch a server. If you use the browser option, use a network you trust.
@@ -68,9 +88,13 @@ Barq doesn’t add encryption of its own. Files go straight from phone to phone 
 
 ### «هل يعمل مع الأندرويد؟» · “Does it work with Android?”
 
+<div dir="rtl">
+
 ```
 نعم، في الاتجاهين، من أندرويد 10 وما بعده: https://mustafanabilios.github.io/Barq/android.html
 ```
+
+</div>
 
 ```
 Yes, both ways, on Android 10 or newer: https://mustafanabilios.github.io/Barq/android.html
@@ -78,9 +102,13 @@ Yes, both ways, on Android 10 or newer: https://mustafanabilios.github.io/Barq/a
 
 ### «والكمبيوتر؟» · “What about my computer?”
 
+<div dir="rtl">
+
 ```
 ضع الجهازين على نفس شبكة الواي فاي، وافتح في المتصفح العنوان الذي يعرضه برق.
 ```
+
+</div>
 
 ```
 Put both on the same Wi‑Fi and open the address Barq shows you in any browser.
@@ -88,9 +116,13 @@ Put both on the same Wi‑Fi and open the address Barq shows you in any browser.
 
 ### «بحثت عن برق ووجدت تطبيقًا آخر» · “I searched Barq and found something else”
 
+<div dir="rtl">
+
 ```
 الاسم مشهور! اكتب: برق نقل ملفات. الأيقونة سوداء وعليها برق أبيض.
 ```
+
+</div>
 
 ```
 Popular name! Search for: Barq file transfer. The icon is black with a white bolt.
@@ -98,9 +130,13 @@ Popular name! Search for: Barq file transfer. The icon is black with a white bol
 
 ### «كل صوري» وiCloud · All my photos and iCloud (1.3)
 
+<div dir="rtl">
+
 ```
 الصور الموجودة في iCloud فقط تبقى هناك، ثم يعرض عليك برق في النهاية أن يحضرها أيضًا.
 ```
+
+</div>
 
 ```
 Photos that are only in iCloud stay there at first. At the end, Barq offers to get those too.
@@ -108,9 +144,13 @@ Photos that are only in iCloud stay there at first. At the end, Barq offers to g
 
 ### تعليق غاضب · An angry comment
 
+<div dir="rtl">
+
 ```
 معك حق أن تجرّب بنفسك. جرّب الكل، وإذا سبقنا أحد، فاكتب لنا هنا. نحب أن نعرف.
 ```
+
+</div>
 
 ```
 Fair enough. Try them all, and if someone beats us, tell us here. We’d like to know.

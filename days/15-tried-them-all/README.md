@@ -10,15 +10,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/15-tried-them-all/barq-15-ar.mp4"><img src="barq-15-ar-cover.jpg" width="240" alt="جرّبنا الكل"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/15-tried-them-all/barq-15-en.mp4"><img src="barq-15-en-cover.jpg" width="240" alt="We tried them all"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/15-tried-them-all/barq-15-ar.mp4"><img src="barq-15-ar-cover.jpg" width="47%" alt="جرّبنا الكل"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/15-tried-them-all/barq-15-en.mp4"><img src="barq-15-en-cover.jpg" width="47%" alt="We tried them all"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 جرّبنا كل تطبيقات النقل، واحدًا واحدًا.
@@ -31,11 +29,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 جرّبنا الكل.
@@ -43,6 +37,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -67,7 +63,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

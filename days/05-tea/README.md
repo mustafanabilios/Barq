@@ -8,15 +8,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/05-tea/barq-05-ar-1.jpg"><img src="barq-05-ar-1.jpg" width="240" alt="قبل أن يبرد الشاي"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/05-tea/barq-05-en-1.jpg"><img src="barq-05-en-1.jpg" width="240" alt="Before your tea gets cold"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/05-tea/barq-05-ar-1.jpg"><img src="barq-05-ar-1.jpg" width="47%" alt="قبل أن يبرد الشاي"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/05-tea/barq-05-en-1.jpg"><img src="barq-05-en-1.jpg" width="47%" alt="Before your tea gets cold"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 12 صورة وفيديو. 2.4 غيغابايت. والشاي ما زال ساخنًا.
@@ -32,11 +30,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 2.4 غيغابايت قبل أن يبرد الشاي.
@@ -45,6 +39,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -72,7 +68,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

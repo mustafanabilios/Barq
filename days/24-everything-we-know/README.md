@@ -8,15 +8,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/24-everything-we-know/barq-24-ar-1.jpg"><img src="barq-24-ar-1.jpg" width="240" alt="كل ما يعرفه برق عنك"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/24-everything-we-know/barq-24-en-1.jpg"><img src="barq-24-en-1.jpg" width="240" alt="Everything Barq knows about you"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/24-everything-we-know/barq-24-ar-1.jpg"><img src="barq-24-ar-1.jpg" width="47%" alt="كل ما يعرفه برق عنك"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/24-everything-we-know/barq-24-en-1.jpg"><img src="barq-24-en-1.jpg" width="47%" alt="Everything Barq knows about you"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 جمعنا لك في هذا المنشور كل ما يعرفه برق عنك.
@@ -32,11 +30,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 كل ما يعرفه برق عنك:
@@ -48,6 +42,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -75,7 +71,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

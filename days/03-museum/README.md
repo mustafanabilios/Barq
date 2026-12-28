@@ -10,15 +10,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/03-museum/barq-03-ar.png"><img src="barq-03-ar.png" width="240" alt="اترك الكابل في 2026"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/03-museum/barq-03-en.png"><img src="barq-03-en.png" width="240" alt="Leave the cable in 2026"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/03-museum/barq-03-ar.png"><img src="barq-03-ar.png" width="47%" alt="اترك الكابل في 2026"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/03-museum/barq-03-en.png"><img src="barq-03-en.png" width="47%" alt="Leave the cable in 2026"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 قريبًا في المتحف: كابل، نحو عام 2026.
@@ -31,11 +29,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 قائمة ما نتركه في 2026:
@@ -45,6 +39,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -69,7 +65,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

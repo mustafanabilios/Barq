@@ -4,21 +4,19 @@
 
 الأربعاء 13 يناير · سؤال
 
-> **انتبه:** على X وThreads انشره استطلاع رأي بنفس الخيارات الثلاثة، بدون صورة. وردّ على كل تعليق في هذا اليوم.
+> **انتبه:** على إكس وثريدز انشره استطلاع رأي بنفس الخيارات الثلاثة، بدون صورة. وردّ على كل تعليق في هذا اليوم.
 
 **[⬇️ نزّل الصورة](https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/16-confess/barq-16-ar.png)** · [مقاس الستوري](https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/16-confess/barq-16-ar-story.png)
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/16-confess/barq-16-ar.png"><img src="barq-16-ar.png" width="240" alt="اعترف"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/16-confess/barq-16-en.png"><img src="barq-16-en.png" width="240" alt="Confess"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/16-confess/barq-16-ar.png"><img src="barq-16-ar.png" width="47%" alt="اعترف"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/16-confess/barq-16-en.png"><img src="barq-16-en.png" width="47%" alt="Confess"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 اعترف. لن نخبر أحدًا.
@@ -36,17 +34,15 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 كم مرة أرسلت ملفًا إلى نفسك لتنقله من جهاز إلى جهاز؟
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -76,7 +72,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

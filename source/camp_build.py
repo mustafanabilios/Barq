@@ -33,8 +33,8 @@ if __name__=='__main__':
         nav=' · '.join(([f'[→ اليوم {d[0]-1}](../{D[d[0]-2][0]:02d}-{D[d[0]-2][1]}/)'] if d[0]>1 else [])+['[التقويم](../../README.md)']+([f'[اليوم {d[0]+1} ←](../{D[d[0]][0]:02d}-{D[d[0]][1]}/)'] if d[0]<30 else []))
         md=f'<div dir="rtl">\n\n# اليوم {d[0]}: {d[5]}\n\n{nice(date(d))} · {KIND[d[2]]}\n\n'
         if d[11]: md+=f'> **انتبه:** {d[11]}\n\n'
-        md+=f'{links(A)}\n\n</div>\n\n<a href="{u(A[0])}"><img src="{cov(A)}" width="240" alt="{d[5]}"></a> <a href="{u(E[0])}"><img src="{cov(E)}" width="240" alt="{d[6]}"></a>\n\n<div dir="rtl">\n\n## النص العربي\n\nإنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:\n\n</div>\n\n{box(full(d,"ar"))}\n<div dir="rtl">\n\nX وThreads:\n\n</div>\n\n{box(short(d,"ar"))}\n'
-        md+=f'<div dir="rtl">\n\n## النسخة الإنجليزية\n\n{links(E)}\n\nإنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:\n\n</div>\n\n{box(full(d,"en"))}\n<div dir="rtl">\n\nX وThreads:\n\n</div>\n\n{box(short(d,"en"))}\n<div dir="rtl">\n\n{nav}\n\n</div>\n'
+        md+=f'{links(A)}\n\n</div>\n\n<a href="{u(A[0])}"><img src="{cov(A)}" width="47%" alt="{d[5]}"></a> <a href="{u(E[0])}"><img src="{cov(E)}" width="47%" alt="{d[6]}"></a>\n\n<div dir="rtl">\n\n## النص العربي\n\nإنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:\n\n{box(full(d,"ar"))}\nإكس وثريدز:\n\n{box(short(d,"ar"))}\n</div>\n\n'
+        md+=f'<div dir="rtl">\n\n## النسخة الإنجليزية\n\n{links(E)}\n\nإنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:\n\n</div>\n\n{box(full(d,"en"))}\n<div dir="rtl">\n\nإكس وثريدز:\n\n</div>\n\n{box(short(d,"en"))}\n<div dir="rtl">\n\n{nav}\n\n</div>\n'
         open(p+'/README.md','w').write(md)
         rows.append([d[0],date(d).isoformat(),{V:'video',P:'image',C:'carousel',Q:'image'}[d[2]],d[5],d[6],full(d,'ar'),full(d,'en'),short(d,'ar'),short(d,'en'),' '.join(u(f) for f in (A[:1] if d[2]!=C else A)),' '.join(u(f) for f in (E[:1] if d[2]!=C else E)),d[11]])
         for l,F in (('ar',A),('en',E)): th.append((l,d[0],f'{p}/{cov(F)}'))

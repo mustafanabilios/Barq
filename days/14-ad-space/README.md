@@ -8,15 +8,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/14-ad-space/barq-14-ar.png"><img src="barq-14-ar.png" width="240" alt="مساحة إعلانية"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/14-ad-space/barq-14-en.png"><img src="barq-14-en.png" width="240" alt="Ad space"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/14-ad-space/barq-14-ar.png"><img src="barq-14-ar.png" width="47%" alt="مساحة إعلانية"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/14-ad-space/barq-14-en.png"><img src="barq-14-en.png" width="47%" alt="Ad space"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 مساحة إعلانية. ستبقى فارغة.
@@ -29,11 +27,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 مساحة إعلانية داخل برق:
@@ -46,6 +40,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -70,7 +66,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

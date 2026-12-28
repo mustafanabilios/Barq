@@ -10,15 +10,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/07-sunset/barq-07-ar.mp4"><img src="barq-07-ar-cover.jpg" width="240" alt="كان هنا غروب"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/07-sunset/barq-07-en.mp4"><img src="barq-07-en-cover.jpg" width="240" alt="This was a sunset"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/07-sunset/barq-07-ar.mp4"><img src="barq-07-ar-cover.jpg" width="47%" alt="كان هنا غروب"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/07-sunset/barq-07-en.mp4"><img src="barq-07-en-cover.jpg" width="47%" alt="This was a sunset"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 صورة جميلة.
@@ -35,11 +33,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 كان هنا غروب.
@@ -48,6 +42,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -76,7 +72,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

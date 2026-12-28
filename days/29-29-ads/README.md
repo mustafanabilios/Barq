@@ -10,15 +10,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/29-29-ads/barq-29-ar.png"><img src="barq-29-ar.png" width="240" alt="29 إعلانًا"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/29-29-ads/barq-29-en.png"><img src="barq-29-en.png" width="240" alt="29 ads"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/29-29-ads/barq-29-ar.png"><img src="barq-29-ar.png" width="47%" alt="29 إعلانًا"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/29-29-ads/barq-29-en.png"><img src="barq-29-en.png" width="47%" alt="29 ads"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 29 يومًا. 29 منشورًا. كابل، وشجرة، وحلزون، وشوكة.
@@ -32,11 +30,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 29 إعلانًا.
@@ -46,6 +40,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -71,7 +67,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

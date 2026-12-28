@@ -10,15 +10,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/22-wifi-dropped/barq-22-ar.mp4"><img src="barq-22-ar-cover.jpg" width="240" alt="سقطت الشبكة"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/22-wifi-dropped/barq-22-en.mp4"><img src="barq-22-en-cover.jpg" width="240" alt="The Wi‑Fi dropped"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/22-wifi-dropped/barq-22-ar.mp4"><img src="barq-22-ar-cover.jpg" width="47%" alt="سقطت الشبكة"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/22-wifi-dropped/barq-22-en.mp4"><img src="barq-22-en-cover.jpg" width="47%" alt="The Wi‑Fi dropped"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 LocalSend تطبيق محترم. لكنه يحتاج إلى شبكة تجمع الجهازين.
@@ -32,11 +30,7 @@ LocalSend تطبيق محترم. لكنه يحتاج إلى شبكة تجمع ا
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 سقطت الشبكة.
@@ -44,6 +38,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -69,7 +65,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

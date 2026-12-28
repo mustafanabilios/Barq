@@ -8,15 +8,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/18-five-cm/barq-18-ar.mp4"><img src="barq-18-ar-cover.jpg" width="240" alt="صعود، انتظار، نزول"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/18-five-cm/barq-18-en.mp4"><img src="barq-18-en-cover.jpg" width="240" alt="Up, wait, down"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/18-five-cm/barq-18-ar.mp4"><img src="barq-18-ar-cover.jpg" width="47%" alt="صعود، انتظار، نزول"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/18-five-cm/barq-18-en.mp4"><img src="barq-18-en-cover.jpg" width="47%" alt="Up, wait, down"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 صديقك على بُعد 5 سم.
@@ -30,11 +28,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 صديقك على بُعد 5 سم.
@@ -42,6 +36,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -67,7 +63,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

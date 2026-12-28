@@ -10,15 +10,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/12-guest-list/barq-12-ar.mp4"><img src="barq-12-ar-cover.jpg" width="240" alt="قائمة الضيوف"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/12-guest-list/barq-12-en.mp4"><img src="barq-12-en-cover.jpg" width="240" alt="The guest list"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/12-guest-list/barq-12-ar.mp4"><img src="barq-12-ar-cover.jpg" width="47%" alt="قائمة الضيوف"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/12-guest-list/barq-12-en.mp4"><img src="barq-12-en-cover.jpg" width="47%" alt="The guest list"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 Quick Share فتح بابه للآيفون. خبر جميل.
@@ -32,11 +30,7 @@ Quick Share فتح بابه للآيفون. خبر جميل.
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 Quick Share عنده قائمة ضيوف.
@@ -44,6 +38,8 @@ Quick Share عنده قائمة ضيوف.
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -69,7 +65,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

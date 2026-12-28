@@ -8,15 +8,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/13-tree/barq-13-ar.mp4"><img src="barq-13-ar-cover.jpg" width="240" alt="والآن عندك شجرة"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/13-tree/barq-13-en.mp4"><img src="barq-13-en-cover.jpg" width="240" alt="Now you have a tree"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/13-tree/barq-13-ar.mp4"><img src="barq-13-ar-cover.jpg" width="47%" alt="والآن عندك شجرة"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/13-tree/barq-13-en.mp4"><img src="barq-13-en-cover.jpg" width="47%" alt="Now you have a tree"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 بدأت إرسال 1 غيغابايت بالبلوتوث.
@@ -33,11 +31,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 أرسلت 1 غيغابايت بالبلوتوث.
@@ -46,6 +40,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -74,7 +70,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

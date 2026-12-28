@@ -8,15 +8,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/10-and/barq-10-ar.mp4"><img src="barq-10-ar-cover.jpg" width="240" alt="ضد، ثم و"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/10-and/barq-10-en.mp4"><img src="barq-10-en-cover.jpg" width="240" alt="vs, then &"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/10-and/barq-10-ar.mp4"><img src="barq-10-ar-cover.jpg" width="47%" alt="ضد، ثم و"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/10-and/barq-10-en.mp4"><img src="barq-10-en-cover.jpg" width="47%" alt="vs, then &"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 سنوات من الشجار: آيفون ضد أندرويد.
@@ -30,11 +28,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 آيفون ضد أندرويد.
@@ -44,6 +38,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -69,7 +65,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

@@ -68,7 +68,7 @@ D=[
 (16,'confess',Q,'16-post',0,'اعترف','Confess',
 'اعترف. لن نخبر أحدًا.\n\nكم مرة أرسلت ملفًا إلى نفسك، فقط لتنقله من جهاز إلى جهاز؟\n\n1. مرة أو مرتين\n2. كل أسبوع\n3. عندي محادثة كاملة مع نفسي\n\nاكتب الرقم في التعليقات.',
 'Confess. We won’t tell.\n\nHow many times have you sent a file to yourself, just to move it from one device to another?\n\n1. Once or twice\n2. Every week\n3. I’m in a group chat with me\n\nLeave your number in the comments.',
-'كم مرة أرسلت ملفًا إلى نفسك لتنقله من جهاز إلى جهاز؟','How often do you email yourself a file, just to get it onto your other device?','على X وThreads انشره استطلاع رأي بنفس الخيارات الثلاثة، بدون صورة. وردّ على كل تعليق في هذا اليوم.'),
+'كم مرة أرسلت ملفًا إلى نفسك لتنقله من جهاز إلى جهاز؟','How often do you email yourself a file, just to get it onto your other device?','على إكس وثريدز انشره استطلاع رأي بنفس الخيارات الثلاثة، بدون صورة. وردّ على كل تعليق في هذا اليوم.'),
 (17,'dont-blink',V,'blink',3.0,'لا ترمش','Don’t blink',
 'لا ترمش.\n\n…رمشت.\n\nفاتك 25 ميغابايت. هذا أكبر مرفق يقبله Gmail في رسالة واحدة.\n\nبرق نقله في رمشة: 0.3 ثانية بسرعة 80 ميغابايت في الثانية.',
 'Don’t blink.\n\n…You blinked.\n\nYou missed 25 MB. That’s the biggest attachment Gmail will take in one email.\n\nBarq moved it in a blink: 0.3 seconds at 80 MB/s.',

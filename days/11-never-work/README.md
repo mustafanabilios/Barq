@@ -10,15 +10,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/11-never-work/barq-11-ar-1.jpg"><img src="barq-11-ar-1.jpg" width="240" alt="«لن ينجح هذا أبدًا»"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/11-never-work/barq-11-en-1.jpg"><img src="barq-11-en-1.jpg" width="240" alt="“This will never work”"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/11-never-work/barq-11-ar-1.jpg"><img src="barq-11-ar-1.jpg" width="47%" alt="«لن ينجح هذا أبدًا»"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/11-never-work/barq-11-en-1.jpg"><img src="barq-11-en-1.jpg" width="47%" alt="“This will never work”"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 آيفون وأندرويد في صورة واحدة، والكل يبتسم.
@@ -35,11 +33,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 «آيفون وأندرويد؟ لن ينجح هذا أبدًا.»
@@ -47,6 +41,8 @@ X وThreads:
 نجح. برق للأندرويد مجاني هنا:
 https://mustafanabilios.github.io/Barq/android.html
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -75,7 +71,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

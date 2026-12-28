@@ -8,15 +8,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/19-snail/barq-19-ar-1.jpg"><img src="barq-19-ar-1.jpg" width="240" alt="ودّع الحلزون"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/19-snail/barq-19-en-1.jpg"><img src="barq-19-en-1.jpg" width="240" alt="Goodbye, snail"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/19-snail/barq-19-ar-1.jpg"><img src="barq-19-ar-1.jpg" width="47%" alt="ودّع الحلزون"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/19-snail/barq-19-en-1.jpg"><img src="barq-19-en-1.jpg" width="47%" alt="Goodbye, snail"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 النقل بطيء؟ ثلاث حركات:
@@ -32,11 +30,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 النقل بطيء؟
@@ -47,6 +41,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -74,7 +70,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

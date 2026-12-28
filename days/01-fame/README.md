@@ -8,15 +8,13 @@
 
 </div>
 
-<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/01-fame/barq-01-ar.mp4"><img src="barq-01-ar-cover.jpg" width="240" alt="الشهرة لا تنقل الملفات"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/01-fame/barq-01-en.mp4"><img src="barq-01-en-cover.jpg" width="240" alt="Fame doesn’t move files"></a>
+<a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/01-fame/barq-01-ar.mp4"><img src="barq-01-ar-cover.jpg" width="47%" alt="الشهرة لا تنقل الملفات"></a> <a href="https://raw.githubusercontent.com/mustafanabilios/Barq/campaign/days/01-fame/barq-01-en.mp4"><img src="barq-01-en-cover.jpg" width="47%" alt="Fame doesn’t move files"></a>
 
 <div dir="rtl">
 
 ## النص العربي
 
 إنستغرام، تيك توك، فيسبوك، يوتيوب شورتس:
-
-</div>
 
 ```text
 هم مشهورون. ونحن لا بأس بنا.
@@ -31,11 +29,7 @@
 #برق #آيفون #أندرويد #نقل_ملفات
 ```
 
-<div dir="rtl">
-
-X وThreads:
-
-</div>
+إكس وثريدز:
 
 ```text
 هم مشهورون. نحن سريعون.
@@ -44,6 +38,8 @@ X وThreads:
 
 ابحث في App Store عن: برق نقل ملفات
 ```
+
+</div>
 
 <div dir="rtl">
 
@@ -70,7 +66,7 @@ Search the App Store for: Barq file transfer
 
 <div dir="rtl">
 
-X وThreads:
+إكس وثريدز:
 
 </div>
 

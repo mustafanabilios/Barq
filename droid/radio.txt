@@ -1,9 +1,9 @@
 -- adb -s emulator-5554
 WifiP2pService:
- total records=42
+ total records=165
 curState=GroupCreatedState
 mWifiP2pInfo groupFormed: true isGroupOwner: true groupOwnerIpAddress: 192.168.49.1
-mGroup network: DIRECT-n9-Barq
+mGroup network: DIRECT-yx-Barq
  isGO: true
  GO: Device: 
  deviceAddress: 02:15:b2:00:00:00
@@ -18,7 +18,7 @@ mGroup network: DIRECT-n9-Barq
  wfdInfo: null
  vendorElements: null
  vendorData: []
- Client: Device: Android_Lx2D
+ Client: Device: Android_esCO
  deviceAddress: 02:15:b4:00:00:00
  interfaceMacAddress: 06:15:b4:00:00:00
  ipAddress: none
@@ -39,72 +39,72 @@ mGroup network: DIRECT-n9-Barq
  networkId: -1
  frequency: 2437
  vendorData: []
-12-29 21:13:20.579 I/Tethering( 1020): WifiP2pAction: P2pInfo: groupFormed: true isGroupOwner: true groupOwnerIpAddress: none Group: network: DIRECT-n9-Barq
-12-29 21:13:20.579 I/Tethering( 1020):  interface: p2p-wlan0-0
-12-29 21:13:20.582 I/netd    (  358): interfaceSetCfg(InterfaceConfigurationParcel{ifName: p2p-wlan0-0, hwAddr: , ipv4Addr: 192.168.49.1, prefixLength: 24, flags: []}) <2.32ms>
-12-29 21:13:21.120 I/l2c_csm ( 1066): system/stack/l2cap/l2c_csm.cc:146 l2c_csm_execute: Enter CSM, chnl_state:CST_OPEN [6], event:PEER_DISCONNECT_REQ [17]
-12-29 21:13:21.120 I/l2c_csm ( 1066): system/stack/l2cap/l2c_csm.cc:146 l2c_csm_execute: Enter CSM, chnl_state:CST_W4_L2CA_DISCONNECT_RSP [8], event:UPPER_LAYER_DISCONNECT_REQ [27]
-12-29 21:13:21.120 W/bt_l2cap( 1066): system/stack/l2cap/l2c_api.cc:291 L2CA_FreeLePSM: PSM=128 was not allocated!
-12-29 21:13:21.120 I/bluetooth( 1066): system/btif/src/btif_sock_l2cap.cc:632 on_l2cap_close: Disconnecting from L2CAP connection for device: xx:xx:xx:xx:42:62, channel: 128, app_uid: 10209, id: 4, is_le: true
-12-29 21:13:21.120 I/bluetooth( 1066): system/btif/src/btif_sock_l2cap.cc:380 send_app_err_code: Sending l2cap failure reason socket_id:4 reason code:0
-12-29 21:13:21.120 I/bluetooth( 1066): system/btif/src/btif_sock_l2cap.cc:230 btsock_l2cap_free_l: Disconnected L2CAP connection for device: xx:xx:xx:xx:42:62, channel: 128, app_uid: 10209, id: 4, is_le: true
-12-29 21:13:21.120 I/bluetooth( 1066): system/btif/src/btif_sock_l2cap.cc:251 btsock_l2cap_free_l: Application has already closed l2cap socket socket_id:4
-12-29 21:13:21.120 W/bt_l2cap( 1066): system/stack/l2cap/l2c_api.cc:471 L2CA_DeregisterLECoc: PSM: 0x0080 not found for deregistration
-12-29 21:13:21.120 W/l2c_csm ( 1066): system/stack/l2cap/l2c_csm.cc:139 l2c_csm_execute: CCB not in use, event (28) cannot be processed
-12-29 21:13:21.845 I/netd    (  358): tetherInterfaceAdd(p2p-wlan0-0) <169.02ms>
-12-29 21:13:21.917 I/netd    (  358): networkAddInterface(99, p2p-wlan0-0) <64.81ms>
-12-29 21:13:21.990 I/netd    (  358): networkAddRoute(99, p2p-wlan0-0, 192.168.49.0/24, ) <11.83ms>
-12-29 21:13:22.021 I/netd    (  358): networkAddRoute(99, p2p-wlan0-0, fe80::/64, ) <30.50ms>
-12-29 21:13:22.128 W/l2c_link( 1066): system/stack/l2cap/l2c_link.cc:464 l2c_link_timeout: TODO: Remove this callback into bcm_sec_disconnect
-12-29 21:13:22.128 I/btm_acl ( 1066): system/stack/acl/btm_acl.cc:202 disconnect_acl: Disconnecting peer:xx:xx:xx:xx:42:62 reason:HCI_ERR_PEER_USER comment:stack::l2cap::l2c_link::l2c_link_timeout All channels closed
-12-29 21:13:22.255 I/HalDevMgr(  560): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA, name=p2p-dev-wlan0 type=P2P]
-12-29 21:13:22.256 D/WifiP2pService(  560): WifiP2pService Tethering localOnlyInterfacesChanged callback for ifaceList: [p2p-wlan0-0]
-12-29 21:13:22.256 D/WifiP2pService(  560): tether p2p-wlan0-0 ready
-12-29 21:13:22.256 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendThisDeviceChangedBroadcast:5779 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.updateThisDevice:6929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$mupdateThisDevice:0 
-12-29 21:13:22.256 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendThisDeviceChangedBroadcast:5779 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.updateThisDevice:6929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$mupdateThisDevice:0 
-12-29 21:13:22.260 D/WifiP2pService(  560): Group owner address: 192.168.49.1 at p2p-wlan0-0
-12-29 21:13:22.260 I/WifiP2pService(  560): sending p2p connection changed broadcast with permission [android.permission.MAINLINE_NETWORK_STACK]
-12-29 21:13:22.261 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1282 android.content.Context.sendBroadcastWithMultiplePermissions:2550 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithMainlineNetworkStackPermissionPostU:5929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5807 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 
-12-29 21:13:22.261 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.enterImpl:5019 
-12-29 21:13:22.261 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.enterImpl:5019 
-12-29 21:13:22.261 D/WifiP2pMetrics(  560): End connection event, curConnectionType:FAST, curGroupRole:OWNER, curUid:10209, attributionTag:, curConnectivityLevelFailureCode:UNKNOWN, endConnectivityLevelFailureCode:NONE
-12-29 21:13:22.652 I/bt_btif_dm( 1066): system/btif/src/btif_dm.cc:920 btif_dm_get_connection_state: Acl is not connected to peer:xx:xx:xx:xx:42:62
-12-29 21:13:22.652 I/bt_btif_dm( 1066): system/btif/src/btif_dm.cc:920 btif_dm_get_connection_state: Acl is not connected to peer:xx:xx:xx:xx:42:62
-12-29 21:13:22.807 I/Tethering( 1020): WifiP2pAction: P2pInfo: groupFormed: true isGroupOwner: true groupOwnerIpAddress: 192.168.49.1 Group: network: DIRECT-n9-Barq
-12-29 21:13:22.807 I/Tethering( 1020):  interface: p2p-wlan0-0
-12-29 21:13:22.823 I/netd    (  358): networkAddInterface(99, p2p-wlan0-0) <0.01ms>
-12-29 21:13:22.828 I/netd    (  358): networkAddRoute(99, p2p-wlan0-0, fd79:204:4f87::/64, ) <0.12ms>
-12-29 21:13:22.828 E/netd    (  358): Error adding route fe80::/64 -> (null) p2p-wlan0-0 to table 97: File exists
-12-29 21:13:22.828 I/netd    (  358): networkAddRoute(99, p2p-wlan0-0, fe80::/64, ) <0.35ms>
-12-29 21:13:22.832 I/netd    (  358): interfaceAddAddress(p2p-wlan0-0, fd79:204:4f87::2a, 64) <0.34ms>
-12-29 21:13:23.308 D/RouterAdvertisementDaemon( 1020): RA sendto ff02::1%p2p-wlan0-0
-12-29 21:13:24.263 I/wpa_supplicant( 1579): P2P-DEVICE-FOUND 06:15:b4:00:00:00 p2p_dev_addr=02:15:b4:00:00:00 pri_dev_type=10-0050F204-5 name='Android_Lx2D' config_methods=0x188 dev_capab=0x25 group_capab=0x0 new=1
-12-29 21:13:24.415 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$P2pEnabledState.processMessageImpl:3296 
-12-29 21:13:24.416 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$P2pEnabledState.processMessageImpl:3296 
-12-29 21:13:24.886 I/wpa_supplicant( 1579): p2p-wlan0-0: AP-STA-CONNECTED 06:15:b4:00:00:00 p2p_dev_addr=02:15:b4:00:00:00
-12-29 21:13:24.886 I/wpa_supplicant( 1579): AP-STA-CONNECTED 06:15:b4:00:00:00 p2p_dev_addr=02:15:b4:00:00:00
-12-29 21:13:24.887 I/wpa_supplicant( 1579): p2p-wlan0-0: EAPOL-4WAY-HS-COMPLETED 06:15:b4:00:00:00
-12-29 21:13:24.919 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5058 
-12-29 21:13:24.995 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5058 
-12-29 21:13:24.996 I/WifiP2pService(  560): sending p2p connection changed broadcast with permission [android.permission.MAINLINE_NETWORK_STACK]
-12-29 21:13:25.037 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1282 android.content.Context.sendBroadcastWithMultiplePermissions:2550 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithMainlineNetworkStackPermissionPostU:5929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5807 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 
-12-29 21:13:25.038 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5065 
-12-29 21:13:25.038 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5065 
-12-29 21:13:25.119 I/Tethering( 1020): WifiP2pAction: P2pInfo: groupFormed: true isGroupOwner: true groupOwnerIpAddress: 192.168.49.1 Group: network: DIRECT-n9-Barq
-12-29 21:13:25.119 I/Tethering( 1020):  interface: p2p-wlan0-0
-12-29 21:13:26.312 D/RouterAdvertisementDaemon( 1020): RA sendto ff02::1%p2p-wlan0-0
-12-29 21:13:29.356 D/RouterAdvertisementDaemon( 1020): RA sendto ff02::1%p2p-wlan0-0
-12-29 21:13:32.515 D/RouterAdvertisementDaemon( 1020): RA sendto ff02::1%p2p-wlan0-0
-12-29 21:13:35.578 D/RouterAdvertisementDaemon( 1020): RA sendto ff02::1%p2p-wlan0-0
-12-29 21:13:44.748 I/HalDevMgr(  560): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA, name=p2p-dev-wlan0 type=P2P]
-12-29 21:13:51.085 I/HalDevMgr(  560): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA, name=p2p-dev-wlan0 type=P2P]
-12-29 21:13:56.832 I/HalDevMgr(  560): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA, name=p2p-dev-wlan0 type=P2P]
+12-29 21:24:23.474 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendThisDeviceChangedBroadcast:5779 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.updateThisDevice:6929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$mupdateThisDevice:0 
+12-29 21:24:23.476 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendThisDeviceChangedBroadcast:5779 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.updateThisDevice:6929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$mupdateThisDevice:0 
+12-29 21:24:23.542 I/netd    (  355): networkAddInterface(99, p2p-wlan0-0) <0.01ms>
+12-29 21:24:23.542 I/netd    (  355): networkAddRoute(99, p2p-wlan0-0, fd1d:2ad2:e8d2::/64, ) <0.08ms>
+12-29 21:24:23.543 E/netd    (  355): Error adding route fe80::/64 -> (null) p2p-wlan0-0 to table 97: File exists
+12-29 21:24:23.543 I/netd    (  355): networkAddRoute(99, p2p-wlan0-0, fe80::/64, ) <0.07ms>
+12-29 21:24:23.555 I/netd    (  355): interfaceAddAddress(p2p-wlan0-0, fd1d:2ad2:e8d2::c7, 64) <0.53ms>
+12-29 21:24:23.566 D/RouterAdvertisementDaemon( 1028): RA sendto ff02::1%p2p-wlan0-0
+12-29 21:24:23.578 D/WifiP2pService(  561): Group owner address: 192.168.49.1 at p2p-wlan0-0
+12-29 21:24:23.578 I/WifiP2pService(  561): sending p2p connection changed broadcast with permission [android.permission.MAINLINE_NETWORK_STACK]
+12-29 21:24:23.578 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1282 android.content.Context.sendBroadcastWithMultiplePermissions:2550 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithMainlineNetworkStackPermissionPostU:5929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5807 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 
+12-29 21:24:23.581 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.enterImpl:5019 
+12-29 21:24:23.587 I/Tethering( 1028): WifiP2pAction: P2pInfo: groupFormed: true isGroupOwner: true groupOwnerIpAddress: 192.168.49.1 Group: network: DIRECT-yx-Barq
+12-29 21:24:23.587 I/Tethering( 1028):  interface: p2p-wlan0-0
+12-29 21:24:23.587 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.enterImpl:5019 
+12-29 21:24:23.594 D/WifiP2pMetrics(  561): End connection event, curConnectionType:FAST, curGroupRole:OWNER, curUid:10209, attributionTag:, curConnectivityLevelFailureCode:UNKNOWN, endConnectivityLevelFailureCode:NONE
+12-29 21:24:24.317 W/l2c_link( 1097): system/stack/l2cap/l2c_link.cc:464 l2c_link_timeout: TODO: Remove this callback into bcm_sec_disconnect
+12-29 21:24:24.318 I/btm_acl ( 1097): system/stack/acl/btm_acl.cc:202 disconnect_acl: Disconnecting peer:xx:xx:xx:xx:0a:0f reason:HCI_ERR_PEER_USER comment:stack::l2cap::l2c_link::l2c_link_timeout All channels closed
+12-29 21:24:24.346 I/bt_btif_dm( 1097): system/btif/src/btif_dm.cc:920 btif_dm_get_connection_state: Acl is not connected to peer:xx:xx:xx:xx:0a:0f
+12-29 21:24:24.346 I/bt_btif_dm( 1097): system/btif/src/btif_dm.cc:920 btif_dm_get_connection_state: Acl is not connected to peer:xx:xx:xx:xx:0a:0f
+12-29 21:24:26.344 I/wpa_supplicant( 1716): P2P-DEVICE-FOUND 06:15:b4:00:00:00 p2p_dev_addr=02:15:b4:00:00:00 pri_dev_type=10-0050F204-5 name='Android_esCO' config_methods=0x188 dev_capab=0x25 group_capab=0x0 new=1
+12-29 21:24:26.360 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$P2pEnabledState.processMessageImpl:3296 
+12-29 21:24:26.433 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$P2pEnabledState.processMessageImpl:3296 
+12-29 21:24:26.437 I/wpa_supplicant( 1716): p2p-wlan0-0: AP-STA-CONNECTED 06:15:b4:00:00:00 p2p_dev_addr=02:15:b4:00:00:00
+12-29 21:24:26.437 I/wpa_supplicant( 1716): AP-STA-CONNECTED 06:15:b4:00:00:00 p2p_dev_addr=02:15:b4:00:00:00
+12-29 21:24:26.437 I/wpa_supplicant( 1716): p2p-wlan0-0: EAPOL-4WAY-HS-COMPLETED 06:15:b4:00:00:00
+12-29 21:24:26.453 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5058 
+12-29 21:24:26.453 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5058 
+12-29 21:24:26.453 I/WifiP2pService(  561): sending p2p connection changed broadcast with permission [android.permission.MAINLINE_NETWORK_STACK]
+12-29 21:24:26.453 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1282 android.content.Context.sendBroadcastWithMultiplePermissions:2550 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithMainlineNetworkStackPermissionPostU:5929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5807 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 
+12-29 21:24:26.582 D/RouterAdvertisementDaemon( 1028): RA sendto ff02::1%p2p-wlan0-0
+12-29 21:24:26.587 I/Tethering( 1028): WifiP2pAction: P2pInfo: groupFormed: true isGroupOwner: true groupOwnerIpAddress: 192.168.49.1 Group: network: DIRECT-yx-Barq
+12-29 21:24:26.587 I/Tethering( 1028):  interface: p2p-wlan0-0
+12-29 21:24:26.734 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5065 
+12-29 21:24:26.735 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5065 
+12-29 21:24:29.590 D/RouterAdvertisementDaemon( 1028): RA sendto ff02::1%p2p-wlan0-0
+12-29 21:24:32.596 D/RouterAdvertisementDaemon( 1028): RA sendto ff02::1%p2p-wlan0-0
+12-29 21:24:35.922 D/RouterAdvertisementDaemon( 1028): RA sendto ff02::1%p2p-wlan0-0
+12-29 21:24:43.039 I/wpa_supplicant( 1716): p2p-wlan0-0: AP-STA-DISCONNECTED 06:15:b4:00:00:00 p2p_dev_addr=02:15:b4:00:00:00
+12-29 21:24:43.039 I/wpa_supplicant( 1716): AP-STA-DISCONNECTED 06:15:b4:00:00:00 p2p_dev_addr=02:15:b4:00:00:00
+12-29 21:24:43.296 I/WifiP2pService(  561): sending p2p connection changed broadcast with permission [android.permission.MAINLINE_NETWORK_STACK]
+12-29 21:24:43.296 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1282 android.content.Context.sendBroadcastWithMultiplePermissions:2550 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithMainlineNetworkStackPermissionPostU:5929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5807 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 
+12-29 21:24:43.302 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5090 
+12-29 21:24:43.426 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5090 
+12-29 21:24:43.432 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5103 
+12-29 21:24:43.432 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5103 
+12-29 21:24:43.433 I/Tethering( 1028): WifiP2pAction: P2pInfo: groupFormed: true isGroupOwner: true groupOwnerIpAddress: 192.168.49.1 Group: network: DIRECT-yx-Barq
+12-29 21:24:43.433 I/Tethering( 1028):  interface: p2p-wlan0-0
+12-29 21:25:00.029 I/wpa_supplicant( 1716): p2p-wlan0-0: AP-STA-CONNECTED 06:15:b4:00:00:00 p2p_dev_addr=02:15:b4:00:00:00
+12-29 21:25:00.029 I/wpa_supplicant( 1716): AP-STA-CONNECTED 06:15:b4:00:00:00 p2p_dev_addr=02:15:b4:00:00:00
+12-29 21:25:00.029 I/wpa_supplicant( 1716): p2p-wlan0-0: EAPOL-4WAY-HS-COMPLETED 06:15:b4:00:00:00
+12-29 21:25:00.057 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5058 
+12-29 21:25:00.057 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5058 
+12-29 21:25:00.057 I/WifiP2pService(  561): sending p2p connection changed broadcast with permission [android.permission.MAINLINE_NETWORK_STACK]
+12-29 21:25:00.058 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1282 android.content.Context.sendBroadcastWithMultiplePermissions:2550 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithMainlineNetworkStackPermissionPostU:5929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5807 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 
+12-29 21:25:00.058 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5065 
+12-29 21:25:00.058 W/ContextImpl(  561): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5065 
+12-29 21:25:00.298 I/Tethering( 1028): WifiP2pAction: P2pInfo: groupFormed: true isGroupOwner: true groupOwnerIpAddress: 192.168.49.1 Group: network: DIRECT-yx-Barq
+12-29 21:25:00.298 I/Tethering( 1028):  interface: p2p-wlan0-0
+12-29 21:26:29.295 I/HalDevMgr(  561): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA, name=p2p-dev-wlan0 type=P2P]
 -- adb -s emulator-5556
 WifiP2pService:
- total records=68
+ total records=396
 curState=GroupCreatedState
 mWifiP2pInfo groupFormed: true isGroupOwner: false groupOwnerIpAddress: fe80::415:b2ff:fe00:0%p2p-wlan0-0
-mGroup network: DIRECT-n9-Barq
+mGroup network: DIRECT-yx-Barq
  isGO: false
  GO: Device: 
  deviceAddress: 02:15:b2:00:00:00
@@ -131,7 +131,7 @@ mSavedPeerConfig
 
  groupOwnerIntent: -1
  persist: -1
- networkName: DIRECT-n9-Barq
+ networkName: DIRECT-yx-Barq
  passphrase: <non-empty>
  groupOwnerBand: 2437
  groupClientIpProvisioningMode: 1
@@ -140,63 +140,63 @@ mSavedPeerConfig
 mGroups 
 
 WifiP2pMetrics:
-12-29 21:13:25.519 I/wpa_supplicant( 1640): p2p-wlan0-0: CTRL-EVENT-CONNECTED - Connection to 06:15:b2:00:00:00 completed [id=0 id_str=]
-12-29 21:13:25.520 I/wpa_supplicant( 1640): P2P-GROUP-STARTED p2p-wlan0-0 client ssid="DIRECT-n9-Barq" freq=2437 go_dev_addr=02:15:b2:00:00:00
-12-29 21:13:25.520 I/wpa_supplicant( 1640): assoc key_mgmt 0x2 network key_mgmt 0x2
-12-29 21:13:25.893 D/WifiP2pService(  560): start Ip client with provisioning mode: 1
-12-29 21:13:25.893 D/WifiP2pService(  560): Add group owner into mPeers: Device: 
-12-29 21:13:25.893 D/WifiP2pService(  560):  deviceAddress: 02:15:b2:00:00:00
-12-29 21:13:25.893 D/WifiP2pService(  560):  interfaceMacAddress: none
-12-29 21:13:25.893 D/WifiP2pService(  560):  ipAddress: none
-12-29 21:13:25.893 D/WifiP2pService(  560):  primary type: null
-12-29 21:13:25.893 D/WifiP2pService(  560):  secondary type: null
-12-29 21:13:25.893 D/WifiP2pService(  560):  wps: 0
-12-29 21:13:25.893 D/WifiP2pService(  560):  grpcapab: 0
-12-29 21:13:25.893 D/WifiP2pService(  560):  devcapab: 0
-12-29 21:13:25.893 D/WifiP2pService(  560):  status: 4
-12-29 21:13:25.893 D/WifiP2pService(  560):  wfdInfo: null
-12-29 21:13:25.893 D/WifiP2pService(  560):  vendorElements: null
-12-29 21:13:25.893 D/WifiP2pService(  560):  vendorData: []
-12-29 21:13:25.894 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupNegotiationState.processMessageImpl:4670 
-12-29 21:13:25.894 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendPeersChangedBroadcast:5789 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendPeersChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupNegotiationState.processMessageImpl:4670 
-12-29 21:13:25.894 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendThisDeviceChangedBroadcast:5779 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.updateThisDevice:6929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$mupdateThisDevice:0 
-12-29 21:13:25.894 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendThisDeviceChangedBroadcast:5779 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.updateThisDevice:6929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$mupdateThisDevice:0 
-12-29 21:13:25.894 D/WifiP2pMetrics(  560): End connection event, curConnectionType:FAST, curGroupRole:CLIENT, curUid:10209, attributionTag:, curConnectivityLevelFailureCode:UNKNOWN, endConnectivityLevelFailureCode:NONE
-12-29 21:13:26.042 I/netd    (  364): interfaceSetEnableIPv6(p2p-wlan0-0, false) <42.30ms>
-12-29 21:13:26.071 I/netd    (  364): interfaceClearAddrs(p2p-wlan0-0) <8.46ms>
-12-29 21:13:26.091 I/netd    (  364): setProcSysNet(6, 1, p2p-wlan0-0, accept_ra, 2) <0.08ms>
-12-29 21:13:26.091 I/netd    (  364): setProcSysNet(6, 1, p2p-wlan0-0, accept_ra_defrtr, 1) <0.02ms>
-12-29 21:13:26.092 I/netd    (  364): setProcSysNet(6, 1, p2p-wlan0-0, accept_ra_min_lft, 0) <0.01ms>
-12-29 21:13:26.183 I/netd    (  364): setProcSysNet(6, 1, p2p-wlan0-0, accept_ra_min_lft, 180) <0.04ms>
-12-29 21:13:26.183 I/netd    (  364): getProcSysNet(6, 1, p2p-wlan0-0, accept_ra_min_lft) -> {180} <0.02ms>
-12-29 21:13:26.204 I/netd    (  364): setProcSysNet(6, 1, p2p-wlan0-0, accept_ra, 0) <0.05ms>
-12-29 21:13:26.204 I/netd    (  364): setProcSysNet(6, 1, p2p-wlan0-0, accept_ra_defrtr, 1) <0.01ms>
-12-29 21:13:26.204 I/netd    (  364): getProcSysNet(6, 1, p2p-wlan0-0, dad_transmits) -> {1} <0.06ms>
-12-29 21:13:26.204 I/netd    (  364): setProcSysNet(6, 1, p2p-wlan0-0, dad_transmits, 0) <0.01ms>
-12-29 21:13:26.204 I/netd    (  364): interfaceSetIPv6PrivacyExtensions(p2p-wlan0-0, true) <0.02ms>
-12-29 21:13:26.204 I/netd    (  364): setIPv6AddrGenMode(p2p-wlan0-0, 0) <0.01ms>
-12-29 21:13:26.204 I/netd    (  364): interfaceSetEnableIPv6(p2p-wlan0-0, true) <0.06ms>
-12-29 21:13:26.205 I/netd    (  364): setProcSysNet(4, 2, p2p-wlan0-0, retrans_time_ms, 750) <0.04ms>
-12-29 21:13:26.205 I/netd    (  364): setProcSysNet(4, 2, p2p-wlan0-0, ucast_solicit, 5) <0.03ms>
-12-29 21:13:26.205 I/netd    (  364): setProcSysNet(4, 2, p2p-wlan0-0, mcast_resolicit, 3) <0.01ms>
-12-29 21:13:26.206 I/netd    (  364): setProcSysNet(6, 2, p2p-wlan0-0, retrans_time_ms, 750) <0.02ms>
-12-29 21:13:26.206 I/netd    (  364): setProcSysNet(6, 2, p2p-wlan0-0, ucast_solicit, 5) <0.01ms>
-12-29 21:13:26.206 I/netd    (  364): setProcSysNet(6, 2, p2p-wlan0-0, mcast_resolicit, 3) <0.01ms>
-12-29 21:13:26.206 I/netd    (  364): setProcSysNet(4, 2, p2p-wlan0-0, retrans_time_ms, 750) <0.01ms>
-12-29 21:13:26.206 I/netd    (  364): setProcSysNet(4, 2, p2p-wlan0-0, ucast_solicit, 10) <0.00ms>
-12-29 21:13:26.206 I/netd    (  364): setProcSysNet(6, 2, p2p-wlan0-0, retrans_time_ms, 750) <0.01ms>
-12-29 21:13:26.206 I/netd    (  364): setProcSysNet(6, 2, p2p-wlan0-0, ucast_solicit, 10) <0.00ms>
-12-29 21:13:26.206 D/IpClient/p2p-wlan0-0(  994): routeUpdated: fe80::/64 -> :: p2p-wlan0-0 mtu 0
-12-29 21:13:26.206 D/IpClient/p2p-wlan0-0(  994): addressUpdated: fe80::415:b4ff:fe00:0/64 on ifindex 18 flags 0x000000C4 scope 253
-12-29 21:13:26.206 D/IpClient/p2p-wlan0-0(  994): addressUpdated: fe80::415:b4ff:fe00:0/64 on ifindex 18 flags 0x00000080 scope 253
-12-29 21:13:26.207 D/IpClient.p2p-wlan0-0(  994): set max DTIM multiplier to 1
-12-29 21:13:26.212 I/netd    (  364): networkAddInterface(99, p2p-wlan0-0) <4.20ms>
-12-29 21:13:26.215 I/netd    (  364): networkAddRoute(99, p2p-wlan0-0, fe80::/64, ) <2.90ms>
-12-29 21:13:26.217 E/netd    (  364): Error adding route fe80::/64 -> (null) p2p-wlan0-0 to table 97: File exists
-12-29 21:13:26.217 I/netd    (  364): networkAddRoute(99, p2p-wlan0-0, fe80::/64, ) <0.06ms>
-12-29 21:13:26.218 I/WifiP2pService(  560): sending p2p connection changed broadcast with permission [android.permission.MAINLINE_NETWORK_STACK]
-12-29 21:13:26.218 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1282 android.content.Context.sendBroadcastWithMultiplePermissions:2550 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithMainlineNetworkStackPermissionPostU:5929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5807 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 
-12-29 21:13:26.219 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5218 
-12-29 21:13:26.219 W/ContextImpl(  560): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5218 
-12-29 21:13:26.227 I/Tethering(  994): WifiP2pAction: P2pInfo: groupFormed: true isGroupOwner: false groupOwnerIpAddress: fe80::415:b2ff:fe00:0 Group: network: DIRECT-n9-Barq
-12-29 21:13:26.227 I/Tethering(  994):  interface: p2p-wlan0-0
+12-29 21:25:00.774 I/netd    (  357): interfaceSetEnableIPv6(p2p-wlan0-0, true) <11.57ms>
+12-29 21:25:00.780 I/netd    (  357): setProcSysNet(4, 2, p2p-wlan0-0, retrans_time_ms, 750) <0.07ms>
+12-29 21:25:00.783 I/netd    (  357): setProcSysNet(4, 2, p2p-wlan0-0, ucast_solicit, 5) <0.06ms>
+12-29 21:25:00.783 I/netd    (  357): setProcSysNet(4, 2, p2p-wlan0-0, mcast_resolicit, 3) <0.02ms>
+12-29 21:25:00.783 I/netd    (  357): setProcSysNet(6, 2, p2p-wlan0-0, retrans_time_ms, 750) <0.03ms>
+12-29 21:25:00.783 I/netd    (  357): setProcSysNet(6, 2, p2p-wlan0-0, ucast_solicit, 5) <0.02ms>
+12-29 21:25:00.784 I/netd    (  357): setProcSysNet(6, 2, p2p-wlan0-0, mcast_resolicit, 3) <0.01ms>
+12-29 21:25:00.784 I/netd    (  357): setProcSysNet(4, 2, p2p-wlan0-0, retrans_time_ms, 750) <0.01ms>
+12-29 21:25:00.784 I/netd    (  357): setProcSysNet(4, 2, p2p-wlan0-0, ucast_solicit, 10) <0.01ms>
+12-29 21:25:00.784 I/netd    (  357): setProcSysNet(6, 2, p2p-wlan0-0, retrans_time_ms, 750) <0.01ms>
+12-29 21:25:00.787 I/netd    (  357): setProcSysNet(6, 2, p2p-wlan0-0, ucast_solicit, 10) <0.03ms>
+12-29 21:25:00.798 D/IpClient/p2p-wlan0-0( 1003): routeUpdated: fe80::/64 -> :: p2p-wlan0-0 mtu 0
+12-29 21:25:00.798 D/IpClient/p2p-wlan0-0( 1003): addressUpdated: fe80::415:b4ff:fe00:0/64 on ifindex 21 flags 0x000000C4 scope 253
+12-29 21:25:00.799 D/IpClient/p2p-wlan0-0( 1003): addressUpdated: fe80::415:b4ff:fe00:0/64 on ifindex 21 flags 0x00000080 scope 253
+12-29 21:25:00.805 D/IpClient.p2p-wlan0-0( 1003): set max DTIM multiplier to 1
+12-29 21:25:00.928 I/netd    (  357): networkAddInterface(99, p2p-wlan0-0) <45.91ms>
+12-29 21:25:00.929 I/netd    (  357): networkAddRoute(99, p2p-wlan0-0, fe80::/64, ) <0.53ms>
+12-29 21:25:00.929 E/netd    (  357): Error adding route fe80::/64 -> (null) p2p-wlan0-0 to table 97: File exists
+12-29 21:25:00.929 I/netd    (  357): networkAddRoute(99, p2p-wlan0-0, fe80::/64, ) <0.13ms>
+12-29 21:25:00.930 I/WifiP2pService(  559): sending p2p connection changed broadcast with permission [android.permission.MAINLINE_NETWORK_STACK]
+12-29 21:25:00.930 W/ContextImpl(  559): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcastMultiplePermissions:1282 android.content.Context.sendBroadcastWithMultiplePermissions:2550 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithMainlineNetworkStackPermissionPostU:5929 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5807 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 
+12-29 21:25:00.930 W/ContextImpl(  559): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5745 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5218 
+12-29 21:25:00.931 W/ContextImpl(  559): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1348 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendBroadcastWithExcludedPermissions:5768 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.sendP2pConnectionChangedBroadcast:5810 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine.-$$Nest$msendP2pConnectionChangedBroadcast:0 com.android.server.wifi.p2p.WifiP2pServiceImpl$P2pStateMachine$GroupCreatedState.processMessageImpl:5218 
+12-29 21:25:00.972 I/Tethering( 1003): WifiP2pAction: P2pInfo: groupFormed: true isGroupOwner: false groupOwnerIpAddress: fe80::415:b2ff:fe00:0 Group: network: DIRECT-yx-Barq
+12-29 21:25:00.972 I/Tethering( 1003):  interface: p2p-wlan0-0
+12-29 21:25:05.924 I/HalDevMgr(  559): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA, name=p2p-dev-wlan0 type=P2P]
+12-29 21:25:06.037 D/SupplicantStaIfaceHalAidlImpl(  559): connectToNetwork "AndroidWifi"NONE, actualSsid=null
+12-29 21:25:06.060 D/SupplicantStaIfaceHalAidlImpl(  559): Selecting supplicant SSID "AndroidWifi"
+12-29 21:25:06.064 I/SupplicantStaNetworkHalAidlImpl(  559): Successfully set SSID
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559): The target security params: Security Parameters:
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  Type: 0
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  Enabled: true
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  KeyMgmt: NONE
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  Protocols: WPA RSN
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  AuthAlgorithms:
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  PairwiseCiphers:
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  GroupCiphers:
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  GroupMgmtCiphers:
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  SuiteBCiphers:
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  RequirePmf: false
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  IsAddedByAutoUpgrade: false
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  IsSaeH2eOnlyMode: false
+12-29 21:25:06.065 D/SupplicantStaNetworkHalAidlImpl(  559):  IsSaePkOnlyMode: false
+12-29 21:25:06.073 I/wpa_supplicant( 4486): wlan0: SME: Trying to authenticate with 02:15:b2:00:00:01 (SSID='AndroidWifi' freq=2437 MHz)
+12-29 21:25:06.073 I/wpa_supplicant( 4486): assoc key_mgmt 0x4 network key_mgmt 0x4
+12-29 21:25:06.100 I/wpa_supplicant( 4486): wlan0: Trying to associate with 02:15:b2:00:00:01 (SSID='AndroidWifi' freq=2437 MHz)
+12-29 21:25:06.100 I/wpa_supplicant( 4486): assoc key_mgmt 0x4 network key_mgmt 0x4
+12-29 21:25:06.248 I/wpa_supplicant( 4486): assoc key_mgmt 0x4 network key_mgmt 0x4
+12-29 21:25:06.249 I/wpa_supplicant( 4486): wlan0: Associated with 02:15:b2:00:00:01
+12-29 21:25:06.249 I/wpa_supplicant( 4486): wlan0: CTRL-EVENT-CONNECTED - Connection to 02:15:b2:00:00:01 completed [id=0 id_str=%7B%22configKey%22%3A%22%5C%22AndroidWifi%5C%22NONE%22%2C%22creatorUid%22%3A%2210171%22%7D]
+12-29 21:25:06.249 I/wpa_supplicant( 4486): assoc key_mgmt 0x4 network key_mgmt 0x4
+12-29 21:25:06.249 I/wpa_supplicant( 4486): wlan0: CTRL-EVENT-SUBNET-STATUS-UPDATE status=0
+12-29 21:25:06.443 D/ConnectivityService(  559): registerNetworkAgent NetworkAgentInfo{network{102}  handle{441492361229}  ni{WIFI CONNECTING extra: } created=2026-12-29T21:25:06.443Z Score(Policies : IS_UNMETERED ; KeepConnected : 0)   lp{{LinkAddresses: [ ] DnsAddresses: [ ] Domains: null MTU: 0 Routes: [ ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=54000Kbps LinkDnBandwidth>=54000Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="AndroidWifi", BSSID=02:15:b2:00:00:01, band=1, mMatchLocalOnlySpecifiers=false]> TransportInfo: <SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b4:00:00:00, IP: null, Security type: 0, Supplicant state: ASSOCIATED, Wi-Fi standard: legacy, RSSI: -127, Link speed: -1Mbps, Tx Link speed: -1Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 0, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> AllowedUids: <{10171}> OwnerUid: 10171 AdminUids: [10171] SSID: "AndroidWifi" UnderlyingNetworks: Null]}  factorySerialNumber=5}
+12-29 21:25:08.115 W/WifiScoreReport(  559): Cannot start external scoring netId=102 currentNetId=102 currentNetCapabilities=[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_ROAMING&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="AndroidWifi", BSSID=02:15:b2:00:00:01, band=1, mMatchLocalOnlySpecifiers=false]> TransportInfo: <SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b4:00:00:00, IP: /10.0.2.17, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 1Mbps, Tx Link speed: 1Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 AllowedUids: <{10171}> OwnerUid: 10171 AdminUids: [10171] SSID: "AndroidWifi" UnderlyingNetworks: Null] sessionId=1026
+12-29 21:25:09.443 D/ConnectivityService(  559): Switching to new default network for: uid/pid:1000/559 activeRequest: 20 callbackRequest: 20 [NetworkRequest [ TRACK_DEFAULT id=20, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED Uid: 10135 RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ], NetworkRequest [ REQUEST id=21, [ Transports: SATELLITE Capabilities: INTERNET&TRUSTED&NOT_VPN&NOT_VCN_MANAGED Uid: 10135 UnderlyingNetworks: Null] ]] callback flags: 0 order: 40 isUidTracked: false using NetworkAgentInfo{network{102}  handle{441492361229}  ni{WIFI CONNECTED extra: } created=2026-12-29T21:25:06.443Z Score(Policies : TRANSPORT_PRIMARY&EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 295816 firstValidated 297122 lastValidated 297122  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::32bf:284c:9781:d0e5/64,fec0::74a:fec1:239c:3869/64,fec0::aa64:a021:15b8:ab9d/64,10.0.2.17/24 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0,::/0 -> fe80::2 wlan0 mtu 0,fec0::/64 -> :: wlan0 mtu 0,10.0.2.0/24 -> 0.0.0.0 wlan0 mtu 0,0.0.0.0/0 -> 10.0.2.2 wlan0 mtu 0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="AndroidWifi", BSSID=02:15:b2:00:00:01, band=1, mMatchLocalOnlySpecifiers=false]> TransportInfo: <SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b4:00:00:00, IP: /10.0.2.17, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 1Mbps, Tx Link speed: 1Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 OwnerUid: 10171 AdminUids: [10171] SSID: "AndroidWifi" UnderlyingNetworks: Null]}  factorySerialNumber=5}
+12-29 21:25:09.470 D/ConnectivityService(  559): Switching to new default network for: uid/pid:1000/559 activeRequest: 1 callbackRequest: 1 [NetworkRequest [ REQUEST id=1, [ Capabilities: INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED RequestorUid: 1000 RequestorPkg: android UnderlyingNetworks: Null] ]] callback flags: 1 order: 2147483647 isUidTracked: false using NetworkAgentInfo{network{102}  handle{441492361229}  ni{WIFI CONNECTED extra: } created=2026-12-29T21:25:06.443Z Score(Policies : TRANSPORT_PRIMARY&EVER_EVALUATED&IS_UNMETERED&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 295816 firstValidated 297122 lastValidated 297122  lp{{InterfaceName: wlan0 LinkAddresses: [ fe80::32bf:284c:9781:d0e5/64,fec0::74a:fec1:239c:3869/64,fec0::aa64:a021:15b8:ab9d/64,10.0.2.17/24 ] DnsAddresses: [ /10.0.2.3 ] Domains: null MTU: 0 ServerAddress: /10.0.2.2 TcpBufferSizes: 524288,1048576,2097152,262144,524288,1048576 Routes: [ fe80::/64 -> :: wlan0 mtu 0,::/0 -> fe80::2 wlan0 mtu 0,fec0::/64 -> :: wlan0 mtu 0,10.0.2.0/24 -> 0.0.0.0 wlan0 mtu 0,0.0.0.0/0 -> 10.0.2.2 wlan0 mtu 0 ]}}  nc{[ Transports: WIFI Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&NOT_VPN&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps Specifier: <WifiNetworkAgentSpecifier [WifiConfiguration=, SSID="AndroidWifi", BSSID=02:15:b2:00:00:01, band=1, mMatchLocalOnlySpecifiers=false]> TransportInfo: <SSID: "AndroidWifi", BSSID: 02:15:b2:00:00:01, MAC: 02:15:b4:00:00:00, IP: /10.0.2.17, Security type: 0, Supplicant state: COMPLETED, Wi-Fi standard: legacy, RSSI: -50, Link speed: 1Mbps, Tx Link speed: 1Mbps, Max Supported Tx Link speed: 54Mbps, Rx Link speed: -1Mbps, Max Supported Rx Link speed: 54Mbps, Frequency: 2437MHz, Net ID: 0, Metered hint: false, score: 60, isUsable: true, CarrierMerged: false, SubscriptionId: -1, IsPrimary: 1, Trusted: true, Restricted: false, Ephemeral: false, OEM paid: false, OEM private: false, OSU AP: false, FQDN: <none>, Provider friendly name: <none>, Requesting package name: <none>"AndroidWifi"openMLO Information: , Is TID-To-Link negotiation supported by the AP: false, AP MLD Address: <none>, AP MLO Link Id: <none>, AP MLO Affiliated links: <none>, Vendor Data: <none>> SignalStrength: -50 OwnerUid: 10171 AdminUids: [10171] SSID: "AndroidWifi" UnderlyingNetworks: Null]}  factorySerialNumber=5}
+12-29 21:25:17.339 I/HalDevMgr(  559): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA, name=p2p-dev-wlan0 type=P2P]
+12-29 21:25:37.336 I/HalDevMgr(  559): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA, name=p2p-dev-wlan0 type=P2P]
+12-29 21:26:17.048 I/HalDevMgr(  559): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA, name=p2p-dev-wlan0 type=P2P]
+12-29 21:27:37.051 I/HalDevMgr(  559): bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA, name=p2p-dev-wlan0 type=P2P]

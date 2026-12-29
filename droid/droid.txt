@@ -1,4 +1,4 @@
-commit: 770cdd334b884ef7ef5f85d6d367e6650570c5d2
+commit: f005226feb5b8ab69ea88764c53878fa37b3ff5e
 status: failure
 ---- errors ----
 ---- warnings ----
@@ -13,27 +13,27 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
   OK visitor knows it was heard
   OK host walks away
 == the link, and files both ways
-  [java] linked to Guest at /127.0.0.1:39477
+  [java] linked to Guest at /127.0.0.1:46129
   OK linked
   OK both know each other
   [java] accepted
-  guest to host 2471 MB/s
-  [java] received 41 files, 373800000 bytes, 2604 MB/s
+  guest to host 1684 MB/s
+  [java] received 41 files, 373800000 bytes, 1749 MB/s
   [proxy] cutting 6 connections for 600 ms
   [java] unlinked
   OK arrived whole
-  [java] linked to Guest at /127.0.0.1:39477
+  [java] linked to Guest at /127.0.0.1:46129
   [java] accepted
-  [java] received 41 files, 373800000 bytes, 2891 MB/s
-  guest to host 422 MB/s
+  [java] received 41 files, 373800000 bytes, 1944 MB/s
+  guest to host 536 MB/s
   OK arrived whole
   [java] accepted
-  [java] received 41 files, 373800000 bytes, 4230 MB/s
-  host to guest 4165 MB/s
+  [java] received 41 files, 373800000 bytes, 2588 MB/s
+  host to guest 2558 MB/s
   [proxy] cutting 6 connections for 600 ms
   [java] unlinked
   OK arrived whole
-  [java] linked to Guest at /127.0.0.1:39477
+  [java] linked to Guest at /127.0.0.1:46129
   link: [lost, linked, lost, linked]
   OK the link came back after it was cut
   OK the host noticed too
@@ -54,39 +54,56 @@ DROIDS PASSED
 Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
-21:12:02 both are up
+21:21:05 both are up
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
-21:12:49 == round 1
--rwxrwx--- 1 u0_a203 media_rw 366483 2026-12-29 21:13 photo_5.png
--rwxrwx--- 1 u0_a203 media_rw 367684 2026-12-29 21:13 photo_6.png
--rwxrwx--- 1 u0_a203 media_rw 368885 2026-12-29 21:13 photo_7.png
--rwxrwx--- 1 u0_a203 media_rw 370086 2026-12-29 21:13 photo_8.png
--rwxrwx--- 1 u0_a203 media_rw 371287 2026-12-29 21:13 photo_9.png
-/sdcard/Pictures/Barq/./: 20 files pulled, 0 skipped. 26.6 MB/s (7437765 bytes in 0.266s)
-[ 53%] /sdcard/Download/Barq/./ملف كبير.bin: 53%
-Only in /tmp/tmp.kt3RLMIwg8/out: notes.txt
-Only in /tmp/tmp.kt3RLMIwg8/out: 'ملف كبير.bin'
+21:22:04 == round 1
+OK every file is the same: 22
 -- receiver
-- waiting for device -
 --------- beginning of main
-12-29 21:13:16.899 W/BarqNet ( 3749): refused: 0
-12-29 21:13:18.007 W/BarqNet ( 3749): refused: 0
-12-29 21:13:20.926 I/BarqNet ( 3749): made a network on 2437 MHz
-12-29 21:13:20.934 I/BarqTest( 3749): network ready after 5.8 s
-12-29 21:14:15.616 I/BarqTest( 3749): finished: 20 photos, 2 files, 67437770 bytes, 1 MB/s on 2437 MHz
+12-29 21:22:31.717 W/BarqNet ( 3701): refused: 0
+12-29 21:22:32.686 W/BarqNet ( 3701): refused: 0
+12-29 21:22:34.264 I/BarqNet ( 3701): made a network on 2437 MHz
+12-29 21:22:34.276 I/BarqTest( 3701): network ready after 3.6 s
+12-29 21:23:42.899 I/BarqTest( 3701): finished: 20 photos, 2 files, 67437768 bytes, 1 MB/s on 2437 MHz
 -- sender
 --------- beginning of main
-12-29 21:13:21.083 I/BarqTest( 3949): said yes after 8.4 s
-12-29 21:13:26.377 I/BarqNet ( 3949): joined on 2437 MHz, attempt 0, the quick way
-12-29 21:13:26.807 I/BarqTest( 3949): joined after 5.7 s
-12-29 21:14:15.806 I/BarqTest( 3949): finished: 20 photos, 2 files, 67437770 bytes, 1 MB/s on 2437 MHz
-INFO         |   androidboot.qemu.hwcodec.vpxdec=2
-INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+12-29 21:22:35.305 I/BarqTest( 3643): said yes after 8.2 s
+12-29 21:22:39.070 I/BarqNet ( 3643): joined on 2437 MHz, attempt 0, the quick way
+12-29 21:22:41.344 I/BarqTest( 3643): joined after 6.0 s
+12-29 21:23:42.944 I/BarqTest( 3643): finished: 20 photos, 2 files, 67437768 bytes, 1 MB/s on 2437 MHz
+21:23:50 == round 2
+21:24:41 Wi-Fi off
+21:24:55 Wi-Fi on
+21:28:47 did not finish
+-- receiver
+--------- beginning of main
+12-29 21:24:20.774 W/BarqNet ( 4430): refused: 0
+12-29 21:24:21.617 W/BarqNet ( 4430): refused: 0
+12-29 21:24:23.061 I/BarqNet ( 4430): made a network on 2437 MHz
+12-29 21:24:23.064 I/BarqTest( 4430): network ready after 2.6 s
+12-29 21:25:58.176 W/BarqTest( 4430): failed: com.mustafanabil.barq.engine.BarqException: LOST: LOST
+-- sender
+--------- beginning of main
+12-29 21:24:23.359 I/BarqTest( 4202): said yes after 4.3 s
+12-29 21:24:26.969 I/BarqNet ( 4202): joined on 2437 MHz, attempt 0, the quick way
+12-29 21:24:27.862 I/BarqTest( 4202): joined after 4.5 s
+12-29 21:24:47.325 W/BarqNet ( 4202): refused: 2
+12-29 21:24:47.334 W/BarqNet ( 4202): refused: 2
+12-29 21:24:49.265 W/BarqNet ( 4202): refused: 2
+12-29 21:24:49.499 W/BarqNet ( 4202): refused: 2
+12-29 21:24:51.001 W/BarqNet ( 4202): refused: 2
+12-29 21:24:51.002 W/BarqNet ( 4202): refused: 2
+12-29 21:24:52.668 W/BarqNet ( 4202): refused: 2
+12-29 21:24:52.669 W/BarqNet ( 4202): refused: 2
+12-29 21:24:54.234 W/BarqNet ( 4202): refused: 2
+12-29 21:24:54.241 W/BarqNet ( 4202): refused: 2
+12-29 21:25:00.310 I/BarqNet ( 4202): joined on 2437 MHz, attempt 0, the quick way
+12-29 21:25:43.621 W/BarqTest( 4202): failed: com.mustafanabil.barq.engine.BarqException: LOST: LOST
 INFO         |   androidboot.qemu.skin=1080x2400
 INFO         |   androidboot.qemu.virtiowifi=1
 INFO         |   androidboot.qemu.vsync=60
@@ -95,15 +112,17 @@ INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e0
 INFO         |   androidboot.vbmeta.hash_alg=sha256
 INFO         |   androidboot.vbmeta.size=6720
 INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f8ba7801000 as it is in the protected range from 0x7f8b07800000 to 0x7f8ba7a00000
+WARNING: cannnot unmap ptr 0x7f01b7201000 as it is in the protected range from 0x7f0117200000 to 0x7f01b7400000
 INFO         | Monitoring duration of emulator setup.
-INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
 INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
 INFO         | setDisplayActiveConfig: id:0, 1080x2400
 INFO         | emulatorSetupEnvironment: Environment scene is not required
 USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
-INFO         | Boot completed in 44577 ms
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
+INFO         | Boot completed in 52810 ms
 INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-21:14:24 == screens
+21:28:48 == screens
 TWO ANDROIDS FAILED

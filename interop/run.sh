@@ -9,7 +9,7 @@ JAVA="java -Dsun.jnu.encoding=UTF-8 -Dfile.encoding=UTF-8 -cp $W/classes"
 echo "== build"
 mkdir -p "$W/classes"
 javac -d "$W/classes" android/app/src/main/java/com/mustafanabil/barq/engine/*.java $(find interop/java -name "*.java")
-swiftc -O -swift-version 5 -suppress-warnings -o "$W/harness" Barq/Core/*.swift Barq/Engine/SendSession.swift Barq/Engine/ReceiveSession.swift Barq/Move/MoveSender.swift Barq/Move/MoveLedger.swift Barq/Web/HTTP.swift Barq/Web/WebServer.swift interop/swift/main.swift
+swiftc -O -swift-version 5 -suppress-warnings -o "$W/harness" Barq/Core/*.swift Barq/Engine/SendSession.swift Barq/Engine/ReceiveSession.swift Barq/Move/MoveSender.swift Barq/Move/MoveLedger.swift Barq/Web/HTTP.swift Barq/Web/ZipStream.swift Barq/Web/WebServer.swift interop/swift/main.swift
 
 echo "== test files"
 mkdir -p "$W/big" "$W/many"

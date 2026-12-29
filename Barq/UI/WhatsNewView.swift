@@ -4,7 +4,7 @@ import SwiftUI
 /// and one row for all the small things together.
 struct WhatsNewView: View {
     /// The version these rows are about. The build stops when it isn't the version of the app.
-    static let version = "1.3"
+    static let version = "1.4"
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.accessibilityReduceMotion) private var calm
@@ -26,8 +26,8 @@ struct WhatsNewView: View {
                         Pill(text: "Barq " + Self.version)
                     }
                     .padding(.bottom, 6)
-                    row(0, "photo.stack", "All your photos, in one tap", "Got a new phone? Move every photo and video to it, iPhone or Android, with their dates.")
-                    row(1, "arrow.clockwise", "It goes on where it stopped", "Stop whenever you like. Next time only what is missing goes.")
+                    row(0, "laptopcomputer", "Barq for your computer", "Type a short address in its browser. Photos and videos go both ways, by cable or Wi‑Fi.")
+                    row(1, "arrow.clockwise", "It goes on where it stopped", "Also when the computer loses the connection for a moment.")
                     row(2, "sparkles", "Polishing up the app to the perfect experience", "Lost connections come back faster, and many small fixes.")
                 }
                 .padding(.horizontal, 24)

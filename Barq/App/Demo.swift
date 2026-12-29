@@ -61,6 +61,7 @@ enum Demo {
         case "scan": flow.go(.android)
         case "joining": flow.go(.android); AndroidLink.shared.showDemo(.joining, name: names[2])
         case "web": WebShareCenter.shared.showDemo(); flow.go(.web)
+        case "computer", "computerdirect", "computersaving", "computerdone": WebShareCenter.shared.showDemo(name); flow.go(.computer)
         case "linked": flow.go(.linked); AndroidLink.shared.showDemo(.linked, name: names[2])
         case "waiting":
             clock = 1

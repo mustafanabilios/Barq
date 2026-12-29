@@ -16,6 +16,15 @@ struct WebUpload: Identifiable, Equatable {
     var savedToPhotos: Bool
 }
 
+/// What the person at the computer is saving right now.
+struct WebDelivery: Equatable {
+    var files: Int
+    var bytes: Int64
+    var sent: Int64
+    var done: Bool
+    var fraction: Double { bytes == 0 ? (done ? 1 : 0) : min(1, Double(sent) / Double(bytes)) }
+}
+
 /// A tiny HTTP/1.1 server so any phone with a browser (Android, another iPhone, a laptop)
 /// can send files to this iPhone and fetch files from it over the local network.
 ///
@@ -29,6 +38,8 @@ final class WebServer {
         var uploadedBytes: Int64
         var downloadedBytes: Int64
         var completedDownloads: Int
+        var delivery: WebDelivery?
+        var linkSpeed: Double
     }
 
     private final class Upload {
@@ -39,6 +50,7 @@ final class WebServer {
         let received = ByteCounter()
         var done = false
         var finalizing = false
+        var failed = false
         var savedToPhotos = false
 
         init(id: String, name: String, size: Int64, url: URL) {
@@ -71,6 +83,18 @@ final class WebServer {
     private let folder: URL
     private let deviceName: String
     private let page: Data
+    private var zip: ZipStream?
+    private var delivery: (files: Int, bytes: Int64, from: Int64, done: Bool)?
+    private var linkSpeed: Double = 0
+    private var isDirectLink = false
+    private var leaving: [ObjectIdentifier: NWConnection] = [:]
+    private var isCancelled = false
+    private var saving: [Upload] = []
+    private var isSaving = false
+    /// Barq's own website may ask this iPhone for files too: only a secure page is allowed to save straight into a folder.
+    /// It needs the same key and the same yes as every other browser.
+    static var trustedOrigins: Set<String> = ["https://mustafanabilios.github.io"]
+    private static let nothing = Data(count: 1024 * 1024)
 
     init(deviceName: String) {
         var bytes = [UInt8](repeating: 0, count: 12)
@@ -91,13 +115,12 @@ final class WebServer {
 
     // MARK: Lifecycle
 
-    /// Starts listening, preferring port 8080 so the address is easy to type.
+    /// Starts listening on the port browsers use by themselves, so the address stays short.
     func start() async throws -> UInt16 {
-        do {
-            return try await startListener(port: 8080)
-        } catch {
-            return try await startListener(port: nil)
+        for port in [80, 8080] as [UInt16] {
+            if let ready = try? await startListener(port: port) { return ready }
         }
+        return try await startListener(port: nil)
     }
 
     /// Starts listening again on the same address if possible, so pages that are already open keep working.
@@ -115,6 +138,7 @@ final class WebServer {
     private func startListener(port: UInt16?) async throws -> UInt16 {
         let tcp = NWProtocolTCP.Options()
         tcp.enableKeepalive = true
+        tcp.noDelay = true
         let params = NWParameters(tls: nil, tcp: tcp)
         params.allowLocalEndpointReuse = true
         let listener: NWListener
@@ -156,6 +180,7 @@ final class WebServer {
         let open = Array(connections.values)
         self.listener = nil
         connections.removeAll()
+        zip?.cancel()
         lock.unlock()
         listener?.cancel()
         open.forEach { $0.cancel() }
@@ -168,8 +193,17 @@ final class WebServer {
     // MARK: State shared with the UI
 
     func setOffered(_ files: [OutgoingFile]) {
-        lock.lock(); offered = files; lock.unlock()
+        let new = files.count > 1 ? ZipStream(files.map { .init(url: $0.url, name: $0.name, size: $0.size) }) : nil
+        lock.withLock {
+            zip?.cancel()
+            offered = files
+            zip = new
+            if delivery?.done == true { delivery = nil }
+        }
     }
+
+    /// Cable or hotspot: nothing between the iPhone and the computer.
+    func setDirectLink(_ on: Bool) { lock.withLock { isDirectLink = on } }
 
     func resolvePending(allow: Bool) {
         lock.lock()
@@ -197,7 +231,9 @@ final class WebServer {
             },
             uploadedBytes: uploadCounter.value,
             downloadedBytes: downloadCounter.value,
-            completedDownloads: completedDownloads
+            completedDownloads: completedDownloads,
+            delivery: delivery.map { WebDelivery(files: $0.files, bytes: $0.bytes, sent: $0.done ? $0.bytes : min($0.bytes, downloadCounter.value - $0.from), done: $0.done) },
+            linkSpeed: linkSpeed
         )
     }
 
@@ -238,6 +274,18 @@ final class WebServer {
     /// Returns whether the connection can stay open.
     private func route(_ request: HTTPRequest, http: HTTPConnection) async throws -> Bool {
         let path = request.path
+        http.common = []
+        if let origin = request.headers["origin"], Self.trustedOrigins.contains(origin) {
+            http.common = [("Access-Control-Allow-Origin", origin), ("Vary", "Origin"), ("Access-Control-Expose-Headers", "Content-Range, ETag")]
+        }
+        if request.method == "OPTIONS" {
+            if !http.common.isEmpty {
+                http.common += [("Access-Control-Allow-Methods", "GET, PUT, POST"), ("Access-Control-Allow-Headers", "Content-Type, Range"),
+                                ("Access-Control-Allow-Private-Network", "true"), ("Access-Control-Max-Age", "3600")]
+            }
+            try await http.respond(status: 204)
+            return true
+        }
 
         if path == "/" || path == "/index.html" {
             guard request.query["k"] == token else {
@@ -265,6 +313,18 @@ final class WebServer {
             return true
         }
 
+        // Barq's website has the four digits, but needs the real key.
+        if path == "/api/key" {
+            let right = lock.withLock { () -> Bool in
+                guard wrongCodes < 30 else { return false }
+                if request.query["code"] == code { return true }
+                wrongCodes += 1
+                return false
+            }
+            try await http.respondJSON(right ? ["k": token] : ["status": "expired"], status: right ? 200 : 403)
+            return true
+        }
+
         if path == "/favicon.ico" {
             try await http.respond(status: 204)
             return true
@@ -286,10 +346,16 @@ final class WebServer {
             case .pending:
                 try await http.respondJSON(["status": "pending", "name": deviceName])
             case .ok:
-                let files = lock.withLock {
-                    offered.map { ["id": $0.id.uuidString, "name": $0.name, "size": $0.size] as [String: Any] }
+                let body = lock.withLock { () -> [String: Any] in
+                    var body: [String: Any] = ["status": "approved", "name": deviceName, "direct": isDirectLink]
+                    body["files"] = offered.map { ["id": $0.id.uuidString, "name": $0.name, "size": $0.size] as [String: Any] }
+                    body["sent"] = delivery.map { $0.done ? $0.bytes : min($0.bytes, downloadCounter.value - $0.from) } ?? 0
+                    body["delivered"] = delivery?.done ?? false
+                    body["saving"] = saving.count
+                    body["failed"] = uploads.values.filter(\.failed).count
+                    return body
                 }
-                try await http.respondJSON(["status": "approved", "name": deviceName, "files": files])
+                try await http.respondJSON(body)
             }
             return true
         }
@@ -315,6 +381,15 @@ final class WebServer {
         }
         if request.method == "POST", parts.count == 4, parts[1] == "upload", parts[3] == "done" {
             return try await finishUpload(id: parts[2], http: http)
+        }
+        if request.method == "POST", path == "/api/begin" || path == "/api/finish" || path == "/api/link" {
+            return try await hear(path, request, http: http)
+        }
+        if path == "/api/speed" {
+            return try await speedTest(request, http: http)
+        }
+        if (request.method == "GET" || request.method == "HEAD"), parts.count == 3, parts[1] == "zip" {
+            return try await serveZip(request, http: http)
         }
         if (request.method == "GET" || request.method == "HEAD"), parts.count == 3, parts[1] == "file" {
             return try await serveFile(id: parts[2], request: request, http: http)
@@ -382,31 +457,41 @@ final class WebServer {
     }
 
     private func finishUpload(id: String, http: HTTPConnection) async throws -> Bool {
-        let (upload, shouldFinalize) = lock.withLock { () -> (Upload?, Bool) in
-            let upload = uploads[id]
-            let should = upload != nil && !(upload!.done || upload!.finalizing)
-            if should { upload!.finalizing = true }
-            return (upload, should)
+        let (known, start) = lock.withLock { () -> (Bool, Bool) in
+            guard let upload = uploads[id] else { return (false, false) }
+            if upload.done || upload.finalizing { return (true, false) }
+            upload.finalizing = true
+            upload.failed = false
+            saving.append(upload)
+            defer { isSaving = true }
+            return (true, !isSaving)
         }
-        guard let upload else {
-            try await http.respondJSON(["error": "unknown"], status: 404)
-            return true
-        }
-        if shouldFinalize {
-            let result = await FileStore.finalize([(url: upload.url, name: upload.name)])
-            if result.failed != nil {
-                lock.withLock { upload.finalizing = false }
-                try await http.respondJSON(["error": "save"], status: 500)
-                return true
-            }
-            lock.withLock {
-                upload.done = true
-                upload.savedToPhotos = result.photos > 0
-                upload.received.set(upload.size)
-            }
-        }
-        try await http.respondJSON(["ok": true, "photos": upload.savedToPhotos])
+        // Photos is much faster with one change for many items than with one change each, so they are saved behind the
+        // browser's back. It sees in the state when all of them are safe.
+        if start { Task { await self.saveUploads() } }
+        try await http.respondJSON(known ? ["ok": true] : ["error": "unknown"], status: known ? 200 : 404)
         return true
+    }
+
+    private func saveUploads() async {
+        while true {
+            let batch = lock.withLock { () -> [Upload] in
+                if saving.isEmpty { isSaving = false }
+                return Array(saving.prefix(25))
+            }
+            if batch.isEmpty { return }
+            let result = await FileStore.finalize(batch.map { (url: $0.url, name: $0.name) })
+            lock.withLock {
+                for upload in batch {
+                    upload.finalizing = false
+                    upload.failed = result.failed != nil
+                    upload.done = result.failed == nil
+                    upload.savedToPhotos = result.photos > 0 && FileKind.of(name: upload.name).isMedia
+                    if upload.done { upload.received.set(upload.size) }
+                }
+                saving.removeFirst(batch.count)
+            }
+        }
     }
 
     // MARK: Downloads (iPhone → browser)
@@ -417,43 +502,137 @@ final class WebServer {
             try await http.respond(status: 404)
             return true
         }
-        let size = file.size
-        var start: Int64 = 0
-        var end: Int64 = max(0, size - 1)
-        var status = 200
-        if request.headers["range"] != nil {
+        return try await serve(name: file.name, type: "application/octet-stream", size: file.size, tag: "\"\(file.id.uuidString)\"", request, http) { range in
+            try await self.pump(file.url, offset: range.lowerBound, count: range.upperBound - range.lowerBound + 1, http)
+        }
+    }
+
+    private func serveZip(_ request: HTTPRequest, http: HTTPConnection) async throws -> Bool {
+        guard let zip = lock.withLock({ zip }) else {
+            try await http.respond(status: 404)
+            return true
+        }
+        return try await serve(name: "Barq.zip", type: "application/zip", size: zip.size, tag: zip.tag, request, http) { range in
+            try await zip.pieces(range) { piece in
+                switch piece {
+                case .bytes(let data): try await http.connection.sendData(data)
+                case .file(let url, let offset, let count): try await self.pump(url, offset: offset, count: count, http)
+                }
+            }
+        }
+    }
+
+    /// The whole thing or a part of it: a browser asks for a part when it goes on after a lost connection.
+    private func serve(name: String, type: String, size: Int64, tag: String, _ request: HTTPRequest, _ http: HTTPConnection,
+                       send: (ClosedRange<Int64>) async throws -> Void) async throws -> Bool {
+        // The person pressed Cancel in the page: the browser's own download tries to go on for a while.
+        if request.headers["range"] != nil, request.headers["origin"] == nil, lock.withLock({ isCancelled }) {
+            try await http.respond(status: 410)
+            return true
+        }
+        var part: ClosedRange<Int64>?
+        let same = request.headers["if-range"].map { $0 == tag } ?? true
+        if request.headers["range"] != nil, same {
             guard let range = request.range(for: size) else {
                 try await http.respond(status: 416, headers: [("Content-Range", "bytes */\(size)")])
                 return true
             }
-            start = range.lowerBound
-            end = range.upperBound
-            status = 206
+            part = range
         }
-        let length = size == 0 ? 0 : end - start + 1
+        let whole = part ?? 0...max(0, size - 1)
         var headers: [(String, String)] = [
-            ("Content-Type", "application/octet-stream"),
-            ("Content-Disposition", Self.contentDisposition(file.name)),
+            ("Content-Type", type),
+            ("Content-Disposition", Self.contentDisposition(name)),
             ("Accept-Ranges", "bytes"),
-            ("Content-Length", String(length))
+            ("ETag", tag),
+            ("Content-Length", String(size == 0 ? 0 : whole.upperBound - whole.lowerBound + 1))
         ]
-        if status == 206 { headers.append(("Content-Range", "bytes \(start)-\(end)/\(size)")) }
-        try await http.respond(status: status, headers: headers, body: nil)
-        guard request.method == "GET", length > 0 else { return true }
-
-        let handle = try FileHandle(forReadingFrom: file.url)
-        defer { try? handle.close() }
-        try handle.seek(toOffset: UInt64(start))
-        var remaining = length
-        while remaining > 0 {
-            let want = Int(min(Int64(2 * 1024 * 1024), remaining))
-            guard let chunk = try handle.read(upToCount: want), !chunk.isEmpty else { return false }
-            try await http.connection.sendData(chunk)
-            remaining -= Int64(chunk.count)
-            downloadCounter.add(chunk.count)
+        if let part { headers.append(("Content-Range", "bytes \(part.lowerBound)-\(part.upperBound)/\(size)")) }
+        try await http.respond(status: part == nil ? 200 : 206, headers: headers, body: nil)
+        guard request.method == "GET" else { return true }
+        let line = ObjectIdentifier(http.connection)
+        lock.withLock { leaving[line] = http.connection }
+        defer { lock.withLock { leaving[line] = nil } }
+        if size > 0 { try await send(whole) }
+        // The last byte is out. A page that saves by itself says when it is done; an ordinary download can't.
+        if whole.upperBound >= size - 1, request.headers["origin"] == nil {
+            lock.withLock {
+                guard var now = delivery, !now.done else { return }
+                now.done = true
+                completedDownloads += now.files
+                delivery = now
+            }
         }
-        if end == size - 1 {
-            lock.withLock { completedDownloads += 1 }
+        return true
+    }
+
+    /// Streams part of a file. The next piece is read while the one before it is still leaving.
+    private func pump(_ url: URL, offset: Int64, count: Int64, _ http: HTTPConnection) async throws {
+        let handle = try FileHandle(forReadingFrom: url)
+        defer { try? handle.close() }
+        try handle.seek(toOffset: UInt64(offset))
+        var left = count, sent: Int64 = 0
+        func read() -> Task<Data?, Error> {
+            let want = Int(min(Int64(NetConfig.ioChunk), left))
+            left -= Int64(want)
+            return Task.detached { want == 0 ? nil : try handle.read(upToCount: want) }
+        }
+        var ahead = read()
+        while let chunk = try await ahead.value {
+            ahead = read()
+            do { try await http.connection.sendData(chunk) } catch {
+                _ = try? await ahead.value
+                throw error
+            }
+            downloadCounter.add(chunk.count)
+            sent += Int64(chunk.count)
+        }
+        // The file got shorter while it was being sent.
+        guard sent == count else { throw BarqError.connectionClosed }
+    }
+
+    // MARK: What the page tells the iPhone, and how fast the way between them is
+
+    private func hear(_ path: String, _ request: HTTPRequest, http: HTTPConnection) async throws -> Bool {
+        let body = try await http.readBodyData(length: request.contentLength)
+        let json = (try? JSONSerialization.jsonObject(with: body) as? [String: Any]) ?? [:]
+        lock.withLock {
+            switch path {
+            case "/api/begin":
+                isCancelled = false
+                delivery = ((json["files"] as? NSNumber)?.intValue ?? 1, max(0, (json["bytes"] as? NSNumber)?.int64Value ?? 0), downloadCounter.value, false)
+            case "/api/finish":
+                guard var now = delivery, !now.done else { return }
+                if json["ok"] as? Bool == true {
+                    now.done = true
+                    completedDownloads += now.files
+                    delivery = now
+                } else {
+                    delivery = nil
+                    isCancelled = true
+                    leaving.values.forEach { $0.cancel() }
+                }
+            default:
+                linkSpeed = max(0, (json["speed"] as? NSNumber)?.doubleValue ?? 0)
+            }
+        }
+        try await http.respondJSON(["ok": true])
+        return true
+    }
+
+    /// Bytes that mean nothing, straight from memory, or taken and thrown away.
+    private func speedTest(_ request: HTTPRequest, http: HTTPConnection) async throws -> Bool {
+        if request.method == "GET" {
+            var left = min(4_000_000_000, max(0, Int64(request.query["bytes"] ?? "") ?? 0))
+            try await http.respond(status: 200, headers: [("Content-Type", "application/octet-stream"), ("Content-Length", String(left))])
+            while left > 0 {
+                let count = Int(min(left, Int64(Self.nothing.count)))
+                try await http.connection.sendData(count == Self.nothing.count ? Self.nothing : Data(count: count))
+                left -= Int64(count)
+            }
+        } else {
+            try await http.readBody(length: request.contentLength) { _ in }
+            try await http.respondJSON(["ok": true])
         }
         return true
     }
@@ -472,8 +651,10 @@ final class WebServer {
         if userAgent.contains("Android") { return String(localized: "Android phone") }
         if userAgent.contains("iPhone") { return String(localized: "iPhone browser") }
         if userAgent.contains("iPad") { return String(localized: "iPad browser") }
-        if userAgent.contains("Macintosh") || userAgent.contains("Windows") || userAgent.contains("Linux") {
-            return String(localized: "Computer browser")
+        // "Windows · Chrome": names, the same in every language.
+        let browser = [("Edg/", "Edge"), ("OPR/", "Opera"), ("Firefox/", "Firefox"), ("Chrome/", "Chrome"), ("Safari/", "Safari")].first { userAgent.contains($0.0) }?.1
+        for (word, system) in [("Windows", "Windows"), ("Macintosh", "Mac"), ("CrOS", "Chromebook"), ("Linux", "Linux")] where userAgent.contains(word) {
+            return [system, browser].compactMap { $0 }.joined(separator: " · ")
         }
         return String(localized: "Browser")
     }

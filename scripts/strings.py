@@ -44,8 +44,9 @@ if version != news:
     bad += 1
 android = re.search(r'NEWS_VERSION = "([^"]+)"', (root / "android/app/src/main/java/com/mustafanabil/barq/Ui.kt").read_text()).group(1)
 name = re.search(r'versionName = "([^"]+)"', next((root / "android/app").glob("build.gradle*")).read_text()).group(1)
-if not android == name == version:
-    print(f"Android's What's New is about {android}, Android is {name}, the iPhone is {version}")
+# The Android app only gets a new version when something in it changes.
+if android != name:
+    print(f"Android's What's New is about {android}, but Android is {name}")
     bad += 1
 # Every Android text in every language, with the same placeholders.
 texts = lambda f: dict(re.findall(r'<string name="([a-z_0-9]+)">(.*?)</string>', f.read_text(), re.S))

@@ -31,7 +31,7 @@ enum AppLinks {
 /// Which screen is showing. One screen at a time, always one tap from home.
 @MainActor
 final class Flow: ObservableObject {
-    enum Screen: Equatable { case home, sendWhat, move, sendWho, receive, android, linked, web }
+    enum Screen: Equatable { case home, sendWhat, move, sendWho, receive, android, linked, web, computer }
 
     @Published private(set) var screen = Screen.home
     let selection = SendSelection()
@@ -167,6 +167,7 @@ struct RootView: View {
             case .android: AndroidView()
             case .linked: LinkedView(selection: flow.selection)
             case .web: WebShareView(selection: flow.selection)
+            case .computer: ComputerView(selection: flow.selection)
             }
         }
         .onAppear {

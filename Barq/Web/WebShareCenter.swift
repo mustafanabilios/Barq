@@ -18,6 +18,13 @@ final class WebShareCenter: ObservableObject {
     @Published private(set) var url: URL?
     /// Short enough to type on a computer that can't scan.
     @Published private(set) var typedAddress: String?
+    /// barq.local/1234, when this network lets the iPhone have a name.
+    @Published private(set) var typedName: String?
+    /// The computer hangs on this iPhone itself, by cable or hotspot.
+    @Published private(set) var isDirectLink = false
+    @Published private(set) var delivery: WebDelivery?
+    /// What the page measured, in bytes per second.
+    @Published private(set) var linkSpeed: Double = 0
     @Published private(set) var offered: [OutgoingFile] = []
     @Published private(set) var uploads: [WebUpload] = []
     @Published private(set) var pending: WebClient?
@@ -26,6 +33,9 @@ final class WebShareCenter: ObservableObject {
     @Published private(set) var sendSpeed: Double = 0
 
     private var server: WebServer?
+    private let localName = LocalName()
+    private var hasName = false
+    private var nameFor = ""
     private var ticker: Timer?
     private var upMeter = SpeedMeter()
     private var downMeter = SpeedMeter()
@@ -72,6 +82,12 @@ final class WebShareCenter: ObservableObject {
         status = .stopped
         url = nil
         typedAddress = nil
+        typedName = nil
+        (hasName, nameFor) = (false, "")
+        localName.stop()
+        isDirectLink = false
+        delivery = nil
+        linkSpeed = 0
         address = nil
         pending = nil
         clients = []
@@ -101,19 +117,52 @@ final class WebShareCenter: ObservableObject {
             let portPart = server.port == 80 ? "" : ":\(server.port)"
             url = URL(string: "http://\(best.address)\(portPart)/?k=\(server.token)")
             typedAddress = "\(best.address)\(portPart)/\(server.code)"
+            isDirectLink = best.interface.hasPrefix("bridge")
+            server.setDirectLink(isDirectLink)
+            if nameFor != best.address {
+                nameFor = best.address
+                hasName = false
+                localName.publish(address: best.address, interface: best.interface) { [weak self] ok in
+                    Task { @MainActor in
+                        ConnectionLog.add("computer: \(LocalName.name) \(ok ? "is ours" : "is not possible here")")
+                        self?.hasName = ok
+                        self?.refreshAddress()
+                    }
+                }
+            }
+            typedName = hasName ? "\(LocalName.name)\(portPart)/\(server.code)" : nil
         } else {
             address = nil
             url = nil
             typedAddress = nil
+            typedName = nil
+            isDirectLink = false
         }
     }
 
+    /// How much of what the computer is sending has arrived, while it is sending.
+    var uploadFraction: Double? {
+        let open = uploads.contains { !$0.done }
+        let size = uploads.reduce(Int64(0)) { $0 + $1.size }
+        guard open, size > 0 else { return nil }
+        return min(1, Double(uploads.reduce(Int64(0)) { $0 + $1.received }) / Double(size))
+    }
+
     #if DEBUG
-    func showDemo() {
+    func showDemo(_ name: String = "web") {
         status = .running
         address = "192.168.1.5"
         url = URL(string: "http://192.168.1.5:8080/?k=demo")
         typedAddress = "192.168.1.5:8080/4821"
+        guard name != "web" else { return }
+        typedAddress = "192.168.1.5/4821"
+        typedName = "barq.local/4821"
+        isDirectLink = name != "computer"
+        guard name.hasPrefix("computers") || name == "computerdone" else { return }
+        clients = [WebClient(id: "1", label: WebServer.label(from: "Windows Chrome/1"))]
+        linkSpeed = 41_800_000
+        sendSpeed = 40_300_000
+        delivery = WebDelivery(files: 12, bytes: 2_400_000_000, sent: 1_512_000_000, done: name == "computerdone")
     }
     #endif
 
@@ -152,6 +201,11 @@ final class WebShareCenter: ObservableObject {
         }
         if clients != snap.approved { clients = snap.approved }
         if uploads != snap.uploads { uploads = snap.uploads }
+        if delivery != snap.delivery { delivery = snap.delivery }
+        if linkSpeed != snap.linkSpeed {
+            linkSpeed = snap.linkSpeed
+            ConnectionLog.add("computer: the page measured \(Format.speed(linkSpeed)), \(isDirectLink ? "direct" : "through a router")")
+        }
         upMeter.sample(bytes: snap.uploadedBytes)
         downMeter.sample(bytes: snap.downloadedBytes)
         let moving = snap.uploadedBytes != lastUploadBytes || snap.downloadedBytes != lastDownloadBytes

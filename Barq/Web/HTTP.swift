@@ -65,6 +65,8 @@ struct HTTPRequest {
 /// One keep-alive HTTP/1.1 connection.
 final class HTTPConnection {
     let connection: NWConnection
+    /// Added to every answer to the current request.
+    var common: [(String, String)] = []
     private var buffer = Data()
     private static let headTerminator = Data("\r\n\r\n".utf8)
 
@@ -118,7 +120,7 @@ final class HTTPConnection {
 
     func respond(status: Int, headers: [(String, String)] = [], body: Data? = nil, keepAlive: Bool = true) async throws {
         var head = "HTTP/1.1 \(status) \(Self.reason(status))\r\n"
-        var all = headers
+        var all = headers + common
         if !all.contains(where: { $0.0.lowercased() == "content-length" }) {
             all.append(("Content-Length", String(body?.count ?? 0)))
         }

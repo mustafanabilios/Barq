@@ -103,7 +103,8 @@ struct SendWhoView: View {
                 Text("Tap the person").font(.system(size: 22, weight: .bold))
             }
             Spacer(minLength: 0)
-            BigButton(title: "It’s an Android phone", symbol: "qrcode.viewfinder", filled: false) { flow.go(.android) }
+            // A whole library needs the app on the other side: it has to remember what has already arrived.
+            OtherDevices(computer: !plan.isChosen)
         }
         .padding(20)
     }
@@ -130,7 +131,7 @@ struct ReceiveView: View {
                     .multilineTextAlignment(.center)
             }
             Spacer(minLength: 0)
-            BigButton(title: "From an Android phone", symbol: "qrcode.viewfinder", filled: false) { flow.go(.android) }
+            OtherDevices()
         }
         .padding(20)
     }

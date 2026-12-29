@@ -58,7 +58,8 @@ for round in 1 2; do
   sleep 2; shoot "$B" "who-$round"; sleep 2; shoot "$B" "asking-$round"; shoot "$A" "question-$round"
   if wait_for "$A" "finished:" 150 && wait_for "$B" "finished:" 20; then
     shoot "$A" "done-$round"
-    rm -rf "$W/in"; mkdir -p "$W/in"; $A pull /sdcard/Pictures/Barq/. "$W/in" > /dev/null 2>&1; $A pull /sdcard/Download/Barq/. "$W/in" > /dev/null 2>&1
+    rm -rf "$W/in"; mkdir -p "$W/in"; sleep 1; $A shell ls -la /sdcard/Pictures/Barq /sdcard/Download/Barq | tail -5
+    $A pull /sdcard/Pictures/Barq/. "$W/in" 2>&1 | tail -1; $A pull /sdcard/Download/Barq/. "$W/in" 2>&1 | tail -1
     diff -r "$W/out" "$W/in" > "$W/diff" && echo "OK every file is the same: $(ls "$W/in" | wc -l)" || { head -5 "$W/diff"; CODE=1; }
   else
     say "did not finish"; CODE=1; shoot "$A" "stuck-a-$round"; shoot "$B" "stuck-b-$round"

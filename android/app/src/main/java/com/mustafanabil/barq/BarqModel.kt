@@ -33,7 +33,6 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import java.net.InetSocketAddress
 import java.util.UUID
 
 sealed interface Screen {
@@ -303,12 +302,13 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                 val yes = System.nanoTime()
                 oneAtATime.withLock {
                     teardown()
-                    if (!network.join(DirectNetwork.Info(way.ssid, way.password, way.address, true, way.frequency, way.strong))) throw BarqException(BarqException.Kind.NO_ROUTE)
+                    val host = network.join(DirectNetwork.Info(way.ssid, way.password, way.address, true, way.frequency, way.strong, way.quick), way.port)
+                        ?: throw BarqException(BarqException.Kind.NO_ROUTE)
                     token = way.token
                     val fresh = Node(token, id, name, handler)
                     val port = withContext(Dispatchers.IO) { fresh.start(47800) }
                     node = fresh
-                    dialer = Dialer(InetSocketAddress(way.address, way.port), token, id, name, port, dialing).also { it.start() }
+                    dialer = Dialer(host, token, id, name, port, dialing).also { it.start() }
                 }
                 android.util.Log.i("BarqTest", "joined after %.1f s".format((System.nanoTime() - yes) / 1e9))
                 watch()
@@ -371,7 +371,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         node = fresh
         val info = network.start(DirectNetwork.Guest(ask.six, ask.router))
         android.util.Log.i("BarqTest", "network ready after %.1f s".format((System.nanoTime() - began) / 1e9))
-        return Greeting.Door(info.ssid, info.password, info.address, port, token, info.frequency, info.strong)
+        return Greeting.Door(info.ssid, info.password, info.address, info.quick, port, token, info.frequency, info.strong)
     }
 
     fun answer(yes: Boolean) {

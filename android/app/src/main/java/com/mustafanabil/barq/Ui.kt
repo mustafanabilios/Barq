@@ -66,6 +66,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -190,6 +191,10 @@ fun Hint(icon: ImageVector, text: String, onClick: (() -> Unit)? = null) {
     }
 }
 
+/** Small phones: everything gets a bit smaller, so that each screen fits without scrolling. */
+@Composable
+private fun fit(size: Dp): Dp = if (LocalConfiguration.current.screenHeightDp < 700) size * 0.7f else size
+
 @Composable
 fun Pulse(size: Dp, center: @Composable () -> Unit) {
     val ink = LocalColors.current.ink
@@ -267,7 +272,7 @@ fun BarqScreens(model: BarqModel, dark: Boolean, actions: Actions, startWithTips
             is Screen.Joining -> JoiningPage(s, model)
             Screen.Preparing -> if (!model.allowed) PermissionPage(model::back, actions) else Page(model::back) {
                 Spacer(Modifier.weight(1f))
-                Pulse(260.dp) { Avatar(model.name, 110.dp) }
+                Pulse(fit(260.dp)) { Avatar(model.name, fit(110.dp)) }
                 Words(stringResource(R.string.getting_ready), 26.sp, FontWeight.Black)
                 Spacer(Modifier.weight(1f))
             }
@@ -364,7 +369,7 @@ private fun WhoPage(model: BarqModel, actions: Actions) {
         }
         if (model.nearby.isEmpty()) {
             Spacer(Modifier.weight(1f))
-            Pulse(250.dp) { Icon(Icons.Phone, null, Modifier.size(80.dp), tint = LocalColors.current.ink) }
+            Pulse(fit(250.dp)) { Icon(Icons.Phone, null, Modifier.size(fit(80.dp)), tint = LocalColors.current.ink) }
             Words(stringResource(R.string.open_receive), 22.sp)
             Spacer(Modifier.weight(1f))
         } else {
@@ -374,7 +379,7 @@ private fun WhoPage(model: BarqModel, actions: Actions) {
                     val pressed by source.collectIsPressedAsState()
                     Column(Modifier.scale(if (pressed) 0.94f else 1f).press(source) { model.choose(phone) }.padding(vertical = 8.dp),
                         Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
-                        Avatar(phone.name, 120.dp)
+                        Avatar(phone.name, fit(120.dp))
                         Words(phone.name, 21.sp, lines = 2)
                     }
                 }
@@ -396,7 +401,7 @@ private fun ReceivePage(model: BarqModel, actions: Actions) {
             TroubleWords(trouble, actions, model::look)
         } else {
             Spacer(Modifier.weight(1f))
-            Pulse(280.dp) { Avatar(model.name, 116.dp) }
+            Pulse(fit(280.dp)) { Avatar(model.name, fit(116.dp)) }
             Words(model.name, 26.sp, FontWeight.Black, lines = 1)
             Words(stringResource(R.string.open_send), 22.sp, color = LocalColors.current.muted)
             Spacer(Modifier.weight(1f))
@@ -409,7 +414,7 @@ private fun ReceivePage(model: BarqModel, actions: Actions) {
 @Composable
 private fun JoiningPage(screen: Screen.Joining, model: BarqModel) = Page {
     Spacer(Modifier.weight(1f))
-    Pulse(280.dp) { Avatar(screen.name, 116.dp) }
+    Pulse(fit(280.dp)) { Avatar(screen.name, fit(116.dp)) }
     Words(screen.name, 28.sp, FontWeight.Black, lines = 1)
     Words(if (screen.asking) stringResource(R.string.waiting_yes, screen.name) else stringResource(R.string.connecting), 22.sp, color = LocalColors.current.muted)
     Spacer(Modifier.weight(1f))
@@ -421,7 +426,7 @@ private fun JoiningPage(screen: Screen.Joining, model: BarqModel) = Page {
 private fun QuestionPage(ask: Greeting.Ask, model: BarqModel) = Page {
     val c = LocalColors.current
     Spacer(Modifier.weight(1f))
-    Avatar(ask.name, 150.dp)
+    Avatar(ask.name, fit(150.dp))
     Words(ask.name, 34.sp, FontWeight.Black, lines = 2)
     Words(stringResource(if (ask.everything) R.string.wants_to_move else R.string.wants_to_send), 22.sp, FontWeight.SemiBold, c.muted)
     Load(ask.files, ask.bytes, ask.everything)

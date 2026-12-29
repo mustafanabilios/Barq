@@ -59,11 +59,11 @@ public final class Droids {
         Files.createDirectories(scratch);
         System.out.println("== the greeting");
         Greeting.Ask ask = new Greeting.Ask("id-1", "هاتف سارة 📱", 212, 9_876_543_210L, false, true, 5180);
-        Greeting.Door door = new Greeting.Door("DIRECT-ab-Barq", "secret-pass-1", "192.168.49.1", 47800, "token-1", 5955, true);
+        Greeting.Door door = new Greeting.Door("DIRECT-ab-Barq", "secret-pass-1", "192.168.49.1", "fe80::1", 47800, "token-1", 5955, true);
         ByteArrayOutputStream air = new ByteArrayOutputStream();
         Object r = greet(ask, door, null, air);
         check("the way in arrives", r instanceof Greeting.Door && ((Greeting.Door) r).password.equals(door.password) && ((Greeting.Door) r).token.equals(door.token)
-                && ((Greeting.Door) r).frequency == 5955 && ((Greeting.Door) r).strong && ((Greeting.Door) r).port == 47800 && ((Greeting.Door) r).address.equals(door.address) && ((Greeting.Door) r).ssid.equals(door.ssid));
+                && ((Greeting.Door) r).frequency == 5955 && ((Greeting.Door) r).strong && ((Greeting.Door) r).port == 47800 && ((Greeting.Door) r).address.equals(door.address) && ((Greeting.Door) r).quick.equals(door.quick) && ((Greeting.Door) r).ssid.equals(door.ssid));
         String heard = new String(air.toByteArray(), "UTF-8");
         check("nobody else can read it", !heard.contains("secret") && !heard.contains("token-1") && !heard.contains("DIRECT") && heard.contains("\"door\""));
         Object no = greet(ask, door, "declined", new ByteArrayOutputStream());

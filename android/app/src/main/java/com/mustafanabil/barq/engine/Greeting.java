@@ -60,14 +60,17 @@ public final class Greeting {
     /** Everything needed to join the host's network and be let in there. */
     public static final class Door {
         public final String ssid, password, address, token;
+        /** The host's own IPv6 address on that network, or "". Whoever knows it doesn't have to wait until an address is handed out. */
+        public final String quick;
         public final int port, frequency;
         /** The network only speaks WPA3. */
         public final boolean strong;
 
-        public Door(String ssid, String password, String address, int port, String token, int frequency, boolean strong) {
+        public Door(String ssid, String password, String address, String quick, int port, String token, int frequency, boolean strong) {
             this.ssid = ssid;
             this.password = password;
             this.address = address;
+            this.quick = quick;
             this.port = port;
             this.token = token;
             this.frequency = frequency;
@@ -111,7 +114,7 @@ public final class Greeting {
         } catch (GeneralSecurityException | RuntimeException e) {
             throw new BarqException(BarqException.Kind.PROTOCOL, "door");
         }
-        return new Door(Json.string(d, "s", ""), Json.string(d, "p", ""), Json.string(d, "a", ""), (int) Json.number(d, "o", 0),
+        return new Door(Json.string(d, "s", ""), Json.string(d, "p", ""), Json.string(d, "a", ""), Json.string(d, "q", ""), (int) Json.number(d, "o", 0),
                 Json.string(d, "k", ""), (int) Json.number(d, "f", 0), Boolean.TRUE.equals(d.get("w")));
     }
 
@@ -148,7 +151,7 @@ public final class Greeting {
     }
 
     public void welcome(Door d) throws IOException {
-        byte[] plain = Json.write(Json.map("s", d.ssid, "p", d.password, "a", d.address, "o", d.port, "k", d.token, "f", d.frequency, "w", d.strong))
+        byte[] plain = Json.write(Json.map("s", d.ssid, "p", d.password, "a", d.address, "q", d.quick, "o", d.port, "k", d.token, "f", d.frequency, "w", d.strong))
                 .getBytes(StandardCharsets.UTF_8);
         try {
             byte[] iv = new byte[12];

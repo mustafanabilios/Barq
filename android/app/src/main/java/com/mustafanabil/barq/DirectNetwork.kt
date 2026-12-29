@@ -16,11 +16,17 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import java.net.Inet4Address
+import java.net.Inet6Address
+import java.net.InetAddress
+import java.net.InetSocketAddress
 import java.net.NetworkInterface
+import java.net.Socket
 import java.security.SecureRandom
 import kotlin.coroutines.resume
 
@@ -33,7 +39,7 @@ import kotlin.coroutines.resume
  */
 @SuppressLint("MissingPermission")
 class DirectNetwork(private val context: Context) {
-    class Info(val ssid: String, val password: String, val address: String, val fast: Boolean, val frequency: Int = 0, val strong: Boolean = false)
+    class Info(val ssid: String, val password: String, val address: String, val fast: Boolean, val frequency: Int = 0, val strong: Boolean = false, val quick: String = "")
 
     /** What the phone that is going to join can do, and which router's channel it is on. */
     class Guest(val six: Boolean, val router: Int)
@@ -121,25 +127,54 @@ class DirectNetwork(private val context: Context) {
 
     // Joining the network of another Android
 
-    /** Without any question on the screen. Returns false when it didn't work. */
-    suspend fun join(info: Info): Boolean {
+    /** Without any question on the screen. Returns where the other phone is, or null when it didn't work. */
+    suspend fun join(info: Info, port: Int): InetSocketAddress? {
         stop()
-        if (joinGroup(info)) return true
+        if (Build.VERSION.SDK_INT >= 34 && info.quick.isNotEmpty() && joinGroup(info, quick = true)) {
+            quickAddress(info)?.let { address -> if (answers(address, port)) return InetSocketAddress(address, port) }
+            Log.w(TAG, "in, but the quick address doesn't answer")
+            joined = null
+            removeGroup()
+            delay(300)
+        }
+        if (joinGroup(info, quick = false)) return InetSocketAddress(info.address, port)
         Log.w(TAG, "joining the direct way failed, asking Android for the network instead")
-        return borrow(info)
+        return if (borrow(info)) InetSocketAddress(info.address, port) else null
     }
 
-    /** The network we joined was lost: go back in. */
-    suspend fun joinAgain(): Boolean = joined?.let { joinGroup(it) } ?: false
+    /** The network we joined was lost: go back in, the same way, because the addresses have to stay the same. */
+    suspend fun joinAgain(): Boolean = joined?.let { joinGroup(it, wasQuick) } ?: false
+
+    private var wasQuick = false
+
+    private suspend fun quickAddress(info: Info): InetAddress? {
+        val name = groupInfo()?.`interface` ?: return null
+        return try { withContext(Dispatchers.IO) { InetAddress.getByName(info.quick + "%" + name) } } catch (_: java.io.IOException) { null }
+    }
+
+    /** Its own new address needs a moment before Android lets anything out. */
+    private suspend fun answers(address: InetAddress, port: Int): Boolean = withContext(Dispatchers.IO) {
+        for (i in 0 until 12) {
+            try {
+                Socket().use { it.connect(InetSocketAddress(address, port), 700) }
+                return@withContext true
+            } catch (_: java.io.IOException) {
+                delay(150)
+            }
+        }
+        false
+    }
 
     val isGuest: Boolean get() = joined != null || borrowed != null
 
-    private suspend fun joinGroup(info: Info): Boolean {
+    private suspend fun joinGroup(info: Info, quick: Boolean): Boolean {
         val manager = p2p ?: return false
         val ch = openChannel() ?: return false
-        for (attempt in 0..2) {
+        for (attempt in 0..(if (quick) 0 else 2)) {
             val config = try {
                 WifiP2pConfig.Builder().setNetworkName(info.ssid).setPassphrase(info.password).apply {
+                    // Without waiting for an address: it takes the other phone a second or more to hand one out.
+                    if (quick && Build.VERSION.SDK_INT >= 34) setGroupClientIpProvisioningMode(WifiP2pConfig.GROUP_CLIENT_IP_PROVISIONING_MODE_IPV6_LINK_LOCAL)
                     // Looking on one channel only takes a moment. The last time everywhere, in case that was wrong.
                     if (info.frequency > 0 && attempt < 2) setGroupOperatingFrequency(info.frequency)
                     if (info.strong && Build.VERSION.SDK_INT >= 36) setPccModeConnectionType(WifiP2pConfig.PCC_MODE_CONNECTION_TYPE_R2_ONLY)
@@ -151,11 +186,12 @@ class DirectNetwork(private val context: Context) {
             if (accepted) {
                 repeat(if (attempt == 2) 75 else 45) {
                     val group = groupInfo()
-                    if (group != null && !group.isGroupOwner && group.networkName == info.ssid && addressOf(group.`interface`) != null) {
+                    if (group != null && !group.isGroupOwner && group.networkName == info.ssid && (quick || addressOf(group.`interface`) != null)) {
                         joined = info
+                        wasQuick = quick
                         groupName = info.ssid
                         groupFrequency = if (group.frequency > 0) group.frequency else info.frequency
-                        Log.i(TAG, "joined on $groupFrequency MHz, attempt $attempt")
+                        Log.i(TAG, "joined on $groupFrequency MHz, attempt $attempt" + if (quick) ", the quick way" else "")
                         return true
                     }
                     delay(200)
@@ -248,7 +284,7 @@ class DirectNetwork(private val context: Context) {
                     groupName = name
                     groupFrequency = group.frequency
                     Log.i(TAG, "made a network on $groupFrequency MHz")
-                    return Info(name, group.passphrase ?: password, address, group.frequency >= 4900, group.frequency, strong)
+                    return Info(name, group.passphrase ?: password, address, group.frequency >= 4900, group.frequency, strong, quickOf(group.`interface`))
                 }
             }
             delay(200)
@@ -329,6 +365,13 @@ class DirectNetwork(private val context: Context) {
             .flatMap { it.inetAddresses.toList() }.filter { it is Inet4Address && it.isSiteLocalAddress }.mapNotNull { it.hostAddress }.toSet()
     } catch (e: java.net.SocketException) {
         emptySet()
+    }
+
+    /** This phone's own address on a network, the kind that needs nobody to hand it out. */
+    private fun quickOf(name: String?): String = try {
+        name?.let { NetworkInterface.getByName(it) }?.inetAddresses?.toList()?.firstOrNull { it is Inet6Address && it.isLinkLocalAddress }?.hostAddress?.substringBefore('%').orEmpty()
+    } catch (e: java.net.SocketException) {
+        ""
     }
 
     private fun addressOf(name: String?): String? = try {

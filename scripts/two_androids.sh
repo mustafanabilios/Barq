@@ -94,6 +94,21 @@ if [ $CODE = 0 ]; then
   else CODE=1; shoot "$A" stuck-a-all; shoot "$B" stuck-b-all; fi
   echo "-- receiver"; logs "$A" 30; echo "-- sender"; logs "$B" 30
 fi
+REAL="$(ls android/app/build/outputs/apk/release/*.apk 2>/dev/null | head -1)"
+if [ $CODE = 0 ] && [ -n "$REAL" ]; then
+  say "== the version people get, touched with a finger"
+  ID=$($B shell content query --uri content://media/external/images/media --projection _id | head -1 | sed 's/.*_id=//' | tr -d '\r')
+  for d in "$A" "$B"; do
+    $d uninstall $APP > /dev/null; $d install -r "$REAL" > /dev/null; $d logcat -c
+    for p in NEARBY_WIFI_DEVICES BLUETOOTH_SCAN BLUETOOTH_ADVERTISE BLUETOOTH_CONNECT; do $d shell pm grant $APP android.permission.$p; done; done
+  $A shell rm -rf /sdcard/Pictures/Barq
+  $A shell am start -W -n $APP/.MainActivity > /dev/null; sleep 5; $A shell input tap 540 1500; sleep 2; shoot "$A" real-receive
+  $B shell am start -W -a android.intent.action.SEND -t image/png --eu android.intent.extra.STREAM "content://media/external/images/media/$ID" --grant-read-uri-permission -n $APP/.MainActivity > /dev/null
+  sleep 6; shoot "$B" real-who; $B shell input tap 288 830; sleep 4; shoot "$A" real-question; $A shell input tap 540 1964
+  for _ in $(seq 40); do [ "$($A shell ls /sdcard/Pictures/Barq 2>/dev/null | grep -c png)" -ge 1 ] && break; sleep 1; done; sleep 3; shoot "$A" real-a; shoot "$B" real-b
+  [ "$($A shell ls /sdcard/Pictures/Barq 2>/dev/null | grep -c png)" -ge 1 ] && echo "OK the real app sent it: $($A shell ls -l /sdcard/Pictures/Barq | tail -1)" || { CODE=1; logs "$A"; logs "$B"; }
+  $A install -r "$APK" > /dev/null 2>&1 || { $A uninstall $APP > /dev/null; $A install "$APK" > /dev/null; }
+fi
 if [ $CODE != 0 ]; then
   for d in "$A" "$B"; do echo "-- $d"; $d shell dumpsys wifip2p | grep -vE "^\s*rec\[" | head -40; $d logcat -d -v time | grep -iE "WifiP2p|p2p|supplicant|BtGatt|bt_btif|l2cap|advertis" | tail -60; done > "$OUT/radio.txt"
   tail -20 "$W/one.log"

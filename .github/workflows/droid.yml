@@ -32,7 +32,7 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          cd android && gradle --no-daemon assembleDebug 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -30
+          cd android && gradle --no-daemon assembleDebug assembleRelease 2>&1 | tee "$RUNNER_TEMP/build.log" | tail -30
       - name: Two emulators
         env:
           IMAGE: system-images;android-35;google_apis;x86_64

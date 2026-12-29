@@ -596,7 +596,7 @@ private fun MovePage(t: Transfer, move: Transfer.Move, model: BarqModel, actions
         t.done -> {
             Box(Modifier.size(170.dp).background(c.ink, CircleShape), Alignment.Center) { Icon(Icons.Check, null, Modifier.size(100.dp), tint = c.page) }
             Words(stringResource(if (t.sending) R.string.done else R.string.its_here), 42.sp, FontWeight.Black, lines = 1)
-            Words(stringResource(R.string.n_photos, number(t.count)) + " · " + Formatter.formatShortFileSize(LocalContext.current, t.total) + " · " + speed(t.average), 18.sp, FontWeight.SemiBold)
+            Words(stringResource(R.string.n_photos, number(t.count)) + " · " + Formatter.formatShortFileSize(LocalContext.current, t.total) + " · " + speed(t.average, t.band), 18.sp, FontWeight.SemiBold)
             if (move.left > 0) Hint(Icons.Alert, stringResource(if (t.sending) R.string.not_read else R.string.stayed, number(move.left)))
         }
         else -> {
@@ -697,7 +697,7 @@ private fun TransferPage(t: Transfer, model: BarqModel, actions: Actions) {
     if (t.error == null) {
         key(t.id) {
             MotionPage(t, model, { TransferWords(t, it) }) {
-                if (t.tip && !t.finished) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
+                if (t.tip && !t.finished && !t.reconnecting) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
                 TransferButtons(t, model, actions)
             }
         }
@@ -725,7 +725,7 @@ private fun TransferWords(t: Transfer, motion: Motion) {
             val count = if (t.count == 1) stringResource(R.string.one_file) else stringResource(R.string.n_files, t.count)
             Words(stringResource(if (t.sending) R.string.done else R.string.its_here), 42.sp, FontWeight.Black, lines = 1)
             Words(stringResource(if (t.sending) R.string.to_name else R.string.from_name, t.peer), 19.sp, FontWeight.SemiBold, c.muted, 1)
-            Words(count + " · " + Formatter.formatShortFileSize(context, t.total) + " · " + speed(t.average), 18.sp, FontWeight.SemiBold)
+            Words(count + " · " + Formatter.formatShortFileSize(context, t.total) + " · " + speed(t.average, t.band), 18.sp, FontWeight.SemiBold)
         }
         else -> {
             Words("${motion.percent}%", 64.sp, FontWeight.Black, lines = 1)
@@ -760,10 +760,10 @@ private fun TransferButtons(t: Transfer, model: BarqModel, actions: Actions) {
     }
 }
 
-private fun speed(bytesPerSecond: Double): String {
+private fun speed(bytesPerSecond: Double, band: String = ""): String {
     val mb = bytesPerSecond / 1e6
     // Kept left to right so the unit doesn't jump around in Arabic.
-    return "\u2066" + (if (mb >= 1) String.format(Locale.US, if (mb >= 100) "%.0f MB/s" else "%.1f MB/s", mb) else String.format(Locale.US, "%.0f KB/s", maxOf(0.0, bytesPerSecond / 1e3))) + "\u2069"
+    return "\u2066" + (if (mb >= 1) String.format(Locale.US, if (mb >= 100) "%.0f MB/s" else "%.1f MB/s", mb) else String.format(Locale.US, "%.0f KB/s", maxOf(0.0, bytesPerSecond / 1e3))) + (if (band.isEmpty()) "" else " · $band") + "\u2069"
 }
 
 @Composable

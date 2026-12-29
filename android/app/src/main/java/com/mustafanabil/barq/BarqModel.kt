@@ -65,6 +65,8 @@ data class Transfer(
     val photos: Int = 0,
     val files: Int = 0,
     val lastPhoto: Uri? = null,
+    /** "5 GHz": which radio band the files went over. Empty when we don't know. */
+    val band: String = "",
     /** Slow because this phone is also on a Wi-Fi network, so its radio is shared: say how to fix it. */
     val tip: Boolean = false,
     /** Set when a whole photo library moves. */
@@ -905,8 +907,10 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         stopProgress()
         val seconds = maxOf(0.001, (System.nanoTime() - began) / 1e9)
         if (auto != null) android.util.Log.i("BarqTest", "finished: %d photos, %d files, %d bytes, %.0f MB/s on %d MHz".format(photos, files, total, total / seconds / 1e6, network.frequency))
-        transfer = transfer?.copy(done = true, moved = total, average = total / seconds, photos = photos, files = files, lastPhoto = lastPhoto, reconnecting = false)
+        transfer = transfer?.copy(done = true, moved = total, average = total / seconds, band = bandOf(network.frequency), photos = photos, files = files, lastPhoto = lastPhoto, reconnecting = false)
     }
+
+    private fun bandOf(mhz: Int) = when { mhz >= 5925 -> "6 GHz"; mhz >= 4900 -> "5 GHz"; mhz > 0 -> "2.4 GHz"; else -> "" }
 
     private fun fail(e: BarqException) {
         stopProgress()

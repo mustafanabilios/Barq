@@ -44,6 +44,8 @@ $A shell settings put global device_name Sara; $B shell settings put global devi
 sleep 5
 for d in "$A" "$B"; do echo "wifi: $($d shell dumpsys wifi | grep -m1 'Wi-Fi is') bluetooth: $($d shell settings get global bluetooth_on)"; $d shell pm list features | grep -E "wifi.direct|bluetooth_le|wifi.aware"; done
 
+fetch() { # adb itself sometimes loses an emulator for a moment
+  for _ in 1 2 3 4; do timeout 60 $A wait-for-device; $A pull "/sdcard/$1/Barq/." "$W/in" > "$W/pull" 2>&1 && grep -q "files\? pulled" "$W/pull" && return; sleep 3; done; tail -1 "$W/pull"; }
 wait_for() { # adb, text, seconds
   for _ in $(seq "$3"); do $1 logcat -d -s BarqTest:V | grep -q "$2" && return 0; sleep 1; done; return 1; }
 clean() { for d in "$A" "$B"; do $d shell am force-stop $APP; $d shell rm -rf /sdcard/Pictures/Barq /sdcard/Movies/Barq /sdcard/Download/Barq; $d logcat -c; done; }
@@ -62,8 +64,7 @@ for round in 1 2; do
   fi
   if wait_for "$A" "finished:" 200 && wait_for "$B" "finished:" 20; then
     shoot "$A" "done-$round"
-    rm -rf "$W/in"; mkdir -p "$W/in"; sleep 1; $A shell ls -la /sdcard/Pictures/Barq /sdcard/Download/Barq | tail -5
-    $A pull /sdcard/Pictures/Barq/. "$W/in" 2>&1 | tail -1; $A pull /sdcard/Download/Barq/. "$W/in" 2>&1 | tail -1
+    rm -rf "$W/in"; mkdir -p "$W/in"; fetch Pictures; fetch Download
     diff -r "$W/out" "$W/in" > "$W/diff" && echo "OK every file is the same: $(ls "$W/in" | wc -l)" || { head -5 "$W/diff"; CODE=1; }
   else
     say "did not finish"; CODE=1; shoot "$A" "stuck-a-$round"; shoot "$B" "stuck-b-$round"

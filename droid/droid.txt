@@ -1,7 +1,11 @@
-commit: 68d7c448af35f8785810a22599fbeab57c79285e
-status: cancelled
+commit: 0fa5e0c704e14feb85084922ee0efa30831dc4f8
+status: failure
 ---- errors ----
 ---- warnings ----
+w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:148:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:150:51 'fun <T : Parcelable!> getParcelableArrayListExtra(p0: String!): ArrayList<T!>?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:148:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:150:51 'fun <T : Parcelable!> getParcelableArrayListExtra(p0: String!): ArrayList<T!>?' is deprecated. Deprecated in Java.
 ---- engine ----
   OK host walks away
 == Barq for a phone that doesn't have it
@@ -11,27 +15,27 @@ status: cancelled
   OK the rest after a break
   OK knows that it was taken
 == the link, and files both ways
-  [java] linked to Guest at /127.0.0.1:33065
   OK linked
+  [java] linked to Guest at /127.0.0.1:38245
   OK both know each other
   [java] accepted
-  guest to host 1901 MB/s
-  [java] received 41 files, 373800000 bytes, 2006 MB/s
+  guest to host 1714 MB/s
+  [java] received 41 files, 373800000 bytes, 1782 MB/s
   [proxy] cutting 6 connections for 600 ms
   [java] unlinked
   OK arrived whole
-  [java] linked to Guest at /127.0.0.1:33065
+  [java] linked to Guest at /127.0.0.1:38245
   [java] accepted
-  [java] received 41 files, 373800000 bytes, 1943 MB/s
-  guest to host 536 MB/s
+  [java] received 41 files, 373800000 bytes, 1949 MB/s
+  guest to host 535 MB/s
   OK arrived whole
   [java] accepted
-  [java] received 41 files, 373800000 bytes, 2972 MB/s
-  host to guest 2932 MB/s
+  host to guest 2994 MB/s
+  [java] received 41 files, 373800000 bytes, 3029 MB/s
   [proxy] cutting 6 connections for 600 ms
   [java] unlinked
   OK arrived whole
-  [java] linked to Guest at /127.0.0.1:33065
+  [java] linked to Guest at /127.0.0.1:38245
   link: [lost, linked, lost, linked]
   OK the link came back after it was cut
   OK the host noticed too
@@ -49,3 +53,51 @@ status: cancelled
   OK a stranger stays outside
 DROIDS PASSED
 ---- two emulators ----
+Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+22:36:26 both are up
+wifi: Wi-Fi is enabled bluetooth: 1
+feature:android.hardware.bluetooth_le
+feature:android.hardware.wifi.direct
+wifi: Wi-Fi is enabled bluetooth: 1
+feature:android.hardware.bluetooth_le
+feature:android.hardware.wifi.direct
+22:37:25 == Barq for a phone that doesn't have it
+network DIRECT-DY-Barq at http://192.168.49.1:8080
+22:37:53 Wifi is connected to "DIRECT-DY-Barq"
+Active default network: 101
+192.168.49.1 dev wlan0 table 1016 src 192.168.49.203 uid 2000 
+not on the screen: Get Barq
+22:38:21 without mobile data
+not on the screen: Get Barq
+not on the screen: download anyway|keep|^download$
+total 0
+with the shell instead
+/system/bin/sh: curl: inaccessible or not found
+adb: error: failed to stat remote object '/sdcard/Download/barq.apk': No such file or directory
+/data/app/~~ZSqQbdJRrosB4pNDVHY91Q==/com.mustafanabil.barq-7L5QuFgSvQftNaJTlYu5bQ==/base.apk: 1 file pulled, 0 skipped. 137.5 MB/s (25690011 bytes in 0.178s)
+cmp: /tmp/tmp.KCQ1uKHjQM/given.apk: No such file or directory
+cp: bad '/sdcard/Download/barq.apk': No such file or directory
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7fdc3ba01000 as it is in the protected range from 0x7fdb9ba00000 to 0x7fdc3bc00000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+INFO         | Boot completed in 61119 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.
+22:39:27 == screens
+TWO ANDROIDS FAILED

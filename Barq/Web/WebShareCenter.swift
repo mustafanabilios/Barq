@@ -167,7 +167,13 @@ final class WebShareCenter: ObservableObject {
     #endif
 
     func offer(_ files: [OutgoingFile]) {
-        offered.append(contentsOf: files)
+        // What the computer already has doesn't travel twice.
+        if delivery?.done == true {
+            offered = files
+            delivery = nil
+        } else {
+            offered.append(contentsOf: files)
+        }
         server?.setOffered(offered)
     }
 

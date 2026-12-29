@@ -8,7 +8,8 @@ struct SendWhatView: View {
     var body: some View {
         VStack(spacing: 20) {
             ScreenHeader(title: Text("What do you want to send?")) { flow.goHome() }
-            PickTiles(selection: selection) { flow.go(.sendWho) }
+            // A computer that is already connected gets the next files too.
+            PickTiles(selection: selection) { flow.go(WebShareCenter.shared.clients.isEmpty ? .sendWho : .computer) }
             if selection.preparing == nil { MovePill { flow.go(.move) } }
         }
         .padding(20)

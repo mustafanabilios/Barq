@@ -104,7 +104,7 @@
     <string name="give_2">والآن امسح هذا</string>
     <string name="give_2_hint">لا تُفتح الصفحة؟ أوقف بيانات الجوال على ذلك الهاتف.</string>
     <string name="give_3">وصل برق!</string>
-    <string name="give_3_text">على الهاتف الآخر، افتح barq.apk واضغط «تثبيت»، ثم افتح برق.</string>
+    <string name="give_3_text">على الهاتف الآخر، وافق على الاحتفاظ بملف barq.apk وافتحه واضغط «تثبيت»، ثم افتح برق.</string>
     <string name="other_way">طريقة أخرى</string>
     <string name="next">التالي</string>
     <string name="news_4">لا يوجد برق على الهاتف الآخر؟</string>

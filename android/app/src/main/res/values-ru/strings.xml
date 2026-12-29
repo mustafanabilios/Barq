@@ -104,7 +104,7 @@
     <string name="give_2">Теперь отсканируйте это</string>
     <string name="give_2_hint">Страница не открывается? Выключите на том телефоне мобильный интернет.</string>
     <string name="give_3">Barq на месте!</string>
-    <string name="give_3_text">На другом телефоне откройте barq.apk и нажмите «Установить». Затем откройте Barq.</string>
+    <string name="give_3_text">На другом телефоне согласитесь сохранить barq.apk, откройте его и нажмите «Установить». Затем откройте Barq.</string>
     <string name="other_way">Другой способ</string>
     <string name="next">Далее</string>
     <string name="news_4">На другом телефоне нет Barq?</string>

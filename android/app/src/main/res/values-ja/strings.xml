@@ -104,7 +104,7 @@
     <string name="give_2">次はこちらを読み取ります</string>
     <string name="give_2_hint">ページが開かないときは、相手のスマホのモバイルデータをオフにしてください。</string>
     <string name="give_3">Barqが届きました！</string>
-    <string name="give_3_text">相手のスマホでbarq.apkを開き、「インストール」をタップ。それからBarqを開きます。</string>
+    <string name="give_3_text">相手のスマホでbarq.apkの保存を許可し、開いて「インストール」をタップ。それからBarqを開きます。</string>
     <string name="other_way">別の方法</string>
     <string name="next">次へ</string>
     <string name="news_4">相手のスマホにBarqがない？</string>

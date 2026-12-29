@@ -104,7 +104,7 @@
     <string name="give_2">Jetzt das hier scannen</string>
     <string name="give_2_hint">Die Seite geht nicht auf? Schalte auf dem Handy die mobilen Daten aus.</string>
     <string name="give_3">Barq ist da!</string>
-    <string name="give_3_text">Öffne auf dem anderen Handy barq.apk und tippe auf Installieren. Dann öffne Barq.</string>
+    <string name="give_3_text">Behalte barq.apk auf dem anderen Handy, öffne es und tippe auf Installieren. Dann öffne Barq.</string>
     <string name="other_way">Anders senden</string>
     <string name="next">Weiter</string>
     <string name="news_4">Kein Barq auf dem anderen Handy?</string>

@@ -104,7 +104,7 @@
     <string name="give_2">अब इसे स्कैन करें</string>
     <string name="give_2_hint">पेज नहीं खुल रहा? उस फ़ोन पर मोबाइल डेटा बंद करें।</string>
     <string name="give_3">Barq पहुँच गया!</string>
-    <string name="give_3_text">दूसरे फ़ोन पर barq.apk खोलें और ‘इंस्टॉल करें’ पर टैप करें। फिर Barq खोलें।</string>
+    <string name="give_3_text">दूसरे फ़ोन पर barq.apk को रखने की हामी भरें, उसे खोलें और ‘इंस्टॉल करें’ पर टैप करें। फिर Barq खोलें।</string>
     <string name="other_way">दूसरा तरीका</string>
     <string name="next">आगे</string>
     <string name="news_4">दूसरे फ़ोन में Barq नहीं है?</string>

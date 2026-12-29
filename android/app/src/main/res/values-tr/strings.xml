@@ -104,7 +104,7 @@
     <string name="give_2">Şimdi bunu tara</string>
     <string name="give_2_hint">Sayfa açılmıyor mu? O telefonda mobil veriyi kapat.</string>
     <string name="give_3">Barq ulaştı!</string>
-    <string name="give_3_text">Diğer telefonda barq.apk dosyasını aç ve Yükle’ye dokun. Sonra Barq’ı aç.</string>
+    <string name="give_3_text">Diğer telefonda barq.apk dosyasını saklamayı kabul et, aç ve Yükle’ye dokun. Sonra Barq’ı aç.</string>
     <string name="other_way">Başka yolla</string>
     <string name="next">İleri</string>
     <string name="news_4">Diğer telefonda Barq yok mu?</string>

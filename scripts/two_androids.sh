@@ -118,7 +118,7 @@ if [ $CODE = 0 ] && { [ -z "${ONLY:-}" ] || [ "${ONLY:-}" = gift ]; }; then
   open_page() { $B shell am force-stop com.android.chrome; $B shell am start -W -a android.intent.action.VIEW -d "$URL" > /dev/null; sleep 12; tap "$B" "no thanks" > /dev/null && sleep 2; shoot "$B" "$1"; }
   $B shell dumpsys connectivity | grep -m1 "Active default network"; $B shell ip route get 192.168.49.1 2>&1 | head -1
   open_page gift-page-data; tap "$B" "Get Barq" || { say "without mobile data"; $B shell svc data disable; sleep 4; shoot "$B" gift-stay; open_page gift-page; tap "$B" "Get Barq" || CODE=1; }
-  sleep 4; shoot "$B" gift-chrome; tap "$B" "download anyway|keep|^download$"; for _ in $(seq 25); do $B shell ls /sdcard/Download/ 2>/dev/null | grep -q "barq.*apk$" && break; sleep 1; done; sleep 2; shoot "$A" gift-3; shoot "$B" gift-chrome-after
+  sleep 4; shoot "$B" gift-chrome; for _ in 1 2 3; do tap "$B" "download anyway|^keep|^download$" || break; sleep 3; done; for _ in $(seq 25); do $B shell ls /sdcard/Download/ 2>/dev/null | grep -q "barq.*apk$" && break; sleep 1; done; sleep 2; shoot "$A" gift-3; shoot "$B" gift-chrome-after
   $B shell ls -l /sdcard/Download/ | tail -2
   if $B shell ls /sdcard/Download/barq.apk > /dev/null 2>&1; then echo "OK downloaded in the browser"; else CODE=1; echo "WRONG: nothing in Downloads"; fi
   $B pull /sdcard/Download/barq.apk "$W/given.apk" > /dev/null; $A pull "$($A shell pm path $APP | sed 's/package://' | tr -d '\r')" "$W/mine.apk" > /dev/null

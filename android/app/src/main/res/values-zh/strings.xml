@@ -104,7 +104,7 @@
     <string name="give_2">现在扫描这个</string>
     <string name="give_2_hint">网页打不开？请关闭那部手机的移动数据。</string>
     <string name="give_3">Barq 已送达！</string>
-    <string name="give_3_text">在另一部手机上打开 barq.apk，点“安装”，然后打开 Barq。</string>
+    <string name="give_3_text">在另一部手机上同意保留 barq.apk，打开它并点“安装”，然后打开 Barq。</string>
     <string name="other_way">其他方式</string>
     <string name="next">下一步</string>
     <string name="news_4">另一部手机没有 Barq？</string>

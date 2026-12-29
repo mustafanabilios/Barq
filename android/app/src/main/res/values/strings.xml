@@ -104,7 +104,7 @@
     <string name="give_2">Now scan this one</string>
     <string name="give_2_hint">The page doesn’t open? Turn off mobile data on that phone.</string>
     <string name="give_3">Barq is there!</string>
-    <string name="give_3_text">On the other phone, open barq.apk and tap Install. Then open Barq.</string>
+    <string name="give_3_text">On the other phone, agree to keep barq.apk, open it and tap Install. Then open Barq.</string>
     <string name="other_way">Another way</string>
     <string name="next">Next</string>
     <string name="news_4">No Barq on the other phone?</string>

@@ -104,7 +104,7 @@
     <string name="give_2">Maintenant, scanne celui-ci</string>
     <string name="give_2_hint">La page ne s’ouvre pas ? Coupe les données mobiles sur ce téléphone.</string>
     <string name="give_3">Barq est arrivé !</string>
-    <string name="give_3_text">Sur l’autre téléphone, ouvre barq.apk et touche Installer. Puis ouvre Barq.</string>
+    <string name="give_3_text">Sur l’autre téléphone, accepte de garder barq.apk, ouvre-le et touche Installer. Puis ouvre Barq.</string>
     <string name="other_way">Autrement</string>
     <string name="next">Suivant</string>
     <string name="news_4">Pas de Barq sur l’autre téléphone ?</string>

@@ -104,7 +104,7 @@
     <string name="give_2">Ahora escanea este</string>
     <string name="give_2_hint">¿No se abre la página? Desactiva los datos móviles en ese móvil.</string>
     <string name="give_3">¡Barq ya está ahí!</string>
-    <string name="give_3_text">En el otro móvil, abre barq.apk y toca Instalar. Luego abre Barq.</string>
+    <string name="give_3_text">En el otro móvil, acepta conservar barq.apk, ábrelo y toca Instalar. Luego abre Barq.</string>
     <string name="other_way">Otra forma</string>
     <string name="next">Siguiente</string>
     <string name="news_4">¿El otro móvil no tiene Barq?</string>

@@ -104,7 +104,7 @@
     <string name="give_2">Agora escaneie este</string>
     <string name="give_2_hint">A página não abre? Desligue os dados móveis nesse celular.</string>
     <string name="give_3">O Barq chegou!</string>
-    <string name="give_3_text">No outro celular, abra o barq.apk e toque em Instalar. Depois abra o Barq.</string>
+    <string name="give_3_text">No outro celular, aceite manter o barq.apk, abra-o e toque em Instalar. Depois abra o Barq.</string>
     <string name="other_way">Outro jeito</string>
     <string name="next">Avançar</string>
     <string name="news_4">O outro celular não tem o Barq?</string>

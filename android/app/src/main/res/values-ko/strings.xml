@@ -104,7 +104,7 @@
     <string name="give_2">이제 이 코드를 스캔하세요</string>
     <string name="give_2_hint">페이지가 열리지 않나요? 그 휴대폰의 모바일 데이터를 끄세요.</string>
     <string name="give_3">Barq가 도착했어요!</string>
-    <string name="give_3_text">다른 휴대폰에서 barq.apk를 열고 설치를 누르세요. 그다음 Barq를 여세요.</string>
+    <string name="give_3_text">다른 휴대폰에서 barq.apk 보관에 동의하고, 열어서 설치를 누르세요. 그다음 Barq를 여세요.</string>
     <string name="other_way">다른 방법</string>
     <string name="next">다음</string>
     <string name="news_4">다른 휴대폰에 Barq가 없나요?</string>

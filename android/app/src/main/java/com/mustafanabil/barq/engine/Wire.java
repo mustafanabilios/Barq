@@ -2,11 +2,14 @@ package com.mustafanabil.barq.engine;
 
 import java.io.EOFException;
 import java.io.IOException;
+import java.net.Inet6Address;
 import java.net.InetSocketAddress;
+import java.net.NetworkInterface;
 import java.net.StandardSocketOptions;
 import java.nio.ByteBuffer;
 import java.nio.channels.SocketChannel;
 import java.nio.charset.StandardCharsets;
+import java.util.Collections;
 import java.util.Map;
 
 /**
@@ -63,13 +66,33 @@ public final class Wire {
     static SocketChannel connect(InetSocketAddress address, int timeoutMs) throws IOException {
         SocketChannel ch = SocketChannel.open();
         try {
-            ch.socket().connect(address, timeoutMs);
+            ch.socket().connect(here(address), timeoutMs);
             ch.setOption(StandardSocketOptions.TCP_NODELAY, true);
             return ch;
         } catch (IOException | RuntimeException e) {
             close(ch);
             if (e instanceof IOException) throw (IOException) e;
             throw new IOException(e);
+        }
+    }
+
+    /**
+     * An address of the kind fe80::1 only means something together with the network interface it is on. When a phone
+     * leaves a direct network and comes back, that interface is a new one with a new number, and the old address leads nowhere.
+     */
+    static InetSocketAddress here(InetSocketAddress address) {
+        if (!(address.getAddress() instanceof Inet6Address) || !address.getAddress().isLinkLocalAddress()) return address;
+        Inet6Address a = (Inet6Address) address.getAddress();
+        try {
+            NetworkInterface other = null;
+            for (NetworkInterface n : Collections.list(NetworkInterface.getNetworkInterfaces())) {
+                if (!n.isUp()) continue;
+                if (n.getIndex() == a.getScopeId()) return address;
+                if (n.getName().startsWith("p2p")) other = n;
+            }
+            return other == null ? address : new InetSocketAddress(Inet6Address.getByAddress(null, a.getAddress(), other.getIndex()), address.getPort());
+        } catch (IOException e) {
+            return address;
         }
     }
 

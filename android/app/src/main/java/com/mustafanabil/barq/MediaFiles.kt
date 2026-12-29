@@ -1,5 +1,6 @@
 package com.mustafanabil.barq
 
+import android.content.ContentProviderOperation
 import android.content.ContentResolver
 import android.content.ContentValues
 import android.content.Context
@@ -10,6 +11,7 @@ import android.provider.OpenableColumns
 import android.system.ErrnoException
 import android.system.Os
 import android.system.OsConstants
+import android.util.Log
 import android.webkit.MimeTypeMap
 import com.mustafanabil.barq.engine.ReceiveSession
 import com.mustafanabil.barq.engine.SendSession
@@ -19,7 +21,10 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.nio.channels.FileChannel
 import java.util.Collections
+import java.util.concurrent.CompletableFuture
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
+import kotlin.concurrent.thread
 
 /** Saves incoming files where people look for them: photos in the gallery, the rest in Downloads. */
 class MediaSink(context: Context, private val ledger: Ledger? = null) : ReceiveSession.Sink {
@@ -35,45 +40,123 @@ class MediaSink(context: Context, private val ledger: Ledger? = null) : ReceiveS
         try { return block() } finally { total.addAndGet(System.nanoTime() - start) }
     }
 
-    override fun create(index: Int, item: ReceiveSession.Item): ReceiveSession.Target {
-        val name = item.name
-        val ext = name.substringAfterLast('.', "").lowercase()
-        val mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "application/octet-stream"
-        val downloads = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
-        val (collection, folder) = when {
-            mime.startsWith("image/") -> MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) to "Pictures/Barq"
-            mime.startsWith("video/") -> MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY) to "Movies/Barq"
-            else -> downloads to "Download/Barq"
-        }
-        val isMedia = collection != downloads
-        return try {
-            timed(createTime) {
-                // A photo from another Android goes where it was over there, so that the camera's photos are the camera's photos here too.
-                if (isMedia && item.folder.isNotEmpty() && !(item.folder.startsWith("Movies/") && mime.startsWith("image/"))) {
-                    try { return@timed open(collection, item.folder, name, mime, true, item) } catch (_: Exception) { }
-                }
-                open(collection, folder, name, mime, isMedia, item)
-            }
-        } catch (e: Exception) {
-            // The gallery doesn't take every format. Downloads does.
-            if (!isMedia) throw IOException("$name: ${e.message}", e)
-            open(downloads, "Download/Barq", name, mime, false, item)
-        }
-    }
+    /** Where one file goes. */
+    private class Place(val collection: Uri, val folder: String, val name: String, val mime: String, val isMedia: Boolean, val item: ReceiveSession.Item) {
+        val key: String get() = "$folder/$name".lowercase()
 
-    private fun open(collection: Uri, folder: String, name: String, mime: String, isMedia: Boolean, item: ReceiveSession.Item): ReceiveSession.Target {
-        val date = item.date
-        val uri = resolver.insert(collection, ContentValues().apply {
+        fun values() = ContentValues().apply {
             put(MediaStore.MediaColumns.DISPLAY_NAME, name)
             put(MediaStore.MediaColumns.MIME_TYPE, mime)
             put(MediaStore.MediaColumns.RELATIVE_PATH, folder)
             put(MediaStore.MediaColumns.IS_PENDING, 1)
-            if (date > 0 && isMedia) put(MediaStore.MediaColumns.DATE_TAKEN, date)
-        }) ?: throw IOException("insert $name")
+            if (item.date > 0 && isMedia) put(MediaStore.MediaColumns.DATE_TAKEN, item.date)
+        }
+    }
+
+    private val downloads = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)
+
+    private fun place(item: ReceiveSession.Item): Place {
+        val ext = item.name.substringAfterLast('.', "").lowercase()
+        val mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext) ?: "application/octet-stream"
+        // A photo from another Android goes where it was over there, so that the camera's photos are the camera's photos here too.
+        val album = item.folder.takeIf { it.isNotEmpty() && !(it.startsWith("Movies/") && mime.startsWith("image/")) }
+        return when {
+            mime.startsWith("image/") -> claim(Place(MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), album ?: "Pictures/Barq", item.name, mime, true, item))
+            mime.startsWith("video/") -> claim(Place(MediaStore.Video.Media.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY), album ?: "Movies/Barq", item.name, mime, true, item))
+            else -> claim(Place(downloads, "Download/Barq", item.name, mime, false, item))
+        }
+    }
+
+    /** Two photos that are still arriving can have the same name. Android only sorts that out for files that are finished. */
+    private fun claim(p: Place): Place {
+        val base = p.name.substringBeforeLast('.')
+        val end = if (p.name.contains('.')) "." + p.name.substringAfterLast('.') else ""
+        var now = p
+        var n = 1
+        while (!busy.add(now.key)) now = Place(p.collection, p.folder, "$base (${n++})$end", p.mime, p.isMedia, p.item)
+        return now
+    }
+
+    // Android's media database takes long for each new file, and much less for many at once. So the files that come next
+    // are entered ahead of time, while the ones before them are still travelling.
+
+    private class Ready(val place: Place, val uri: Uri)
+
+    private var groups: List<CompletableFuture<Map<Int, Ready>>> = emptyList()
+    @Volatile private var furthest = 0
+    @Volatile private var over = false
+    private val unused = ConcurrentHashMap<Int, Ready>()
+
+    override fun begin(items: List<ReceiveSession.Item>) {
+        if (items.size < 4) return
+        groups = List((items.size + GROUP - 1) / GROUP) { CompletableFuture() }
+        thread(name = "barq-prepare", isDaemon = true) {
+            for ((g, group) in groups.withIndex()) {
+                while (!over && g * GROUP > furthest + 2 * GROUP) Thread.sleep(15)
+                if (over) { group.complete(emptyMap()); continue }
+                group.complete(try { timed(createTime) { enter(items, g * GROUP) } } catch (e: Exception) { Log.w("BarqSave", "group $g", e); emptyMap() })
+            }
+        }
+    }
+
+    private fun enter(items: List<ReceiveSession.Item>, first: Int): Map<Int, Ready> {
+        val places = (first until minOf(items.size, first + GROUP)).associateWith { place(items[it]) }
+        try {
+            val work = ArrayList(places.values.map { ContentProviderOperation.newInsert(it.collection).withValues(it.values()).build() })
+            val results = resolver.applyBatch(MediaStore.AUTHORITY, work)
+            val ready = places.entries.mapIndexedNotNull { i, (index, place) -> results[i].uri?.let { index to Ready(place, it) } }.toMap()
+            unused.putAll(ready)
+            return ready
+        } catch (e: Exception) {
+            // One of them is a kind the gallery doesn't take. Then each on its own.
+            places.values.forEach { busy.remove(it.key) }
+            throw e
+        }
+    }
+
+    override fun end() {
+        if (over) return
+        over = true
+        val left = unused.values.toList()
+        unused.clear()
+        if (left.isNotEmpty()) thread(isDaemon = true) {
+            for (r in left) { try { resolver.delete(r.uri, null, null) } catch (_: RuntimeException) { }; busy.remove(r.place.key) }
+        }
+    }
+
+    override fun create(index: Int, item: ReceiveSession.Item): ReceiveSession.Target {
+        furthest = maxOf(furthest, index)
+        val ready = groups.getOrNull(index / GROUP)?.get()?.get(index)
+        if (ready != null && unused.remove(index) != null) {
+            try { return open(ready.place, ready.uri) } catch (e: Exception) { Log.w("BarqSave", "open ${item.name}", e) }
+        }
+        val place = place(item)
+        return try {
+            timed(createTime) { open(place, insert(place)) }
+        } catch (e: Exception) {
+            busy.remove(place.key)
+            // The gallery doesn't take every format, nor every folder. Its own folder first, then Downloads.
+            if (!place.isMedia) throw IOException("${item.name}: ${e.message}", e)
+            val second = claim(Place(place.collection, if (place.mime.startsWith("image/")) "Pictures/Barq" else "Movies/Barq", item.name, place.mime, true, item))
+            try { open(second, insert(second)) } catch (_: Exception) {
+                busy.remove(second.key)
+                val last = claim(Place(downloads, "Download/Barq", item.name, place.mime, false, item))
+                open(last, insert(last))
+            }
+        }
+    }
+
+    private fun insert(p: Place): Uri = resolver.insert(p.collection, p.values()) ?: throw IOException("insert ${p.name}")
+
+    private fun open(place: Place, uri: Uri): ReceiveSession.Target {
+        val item = place.item
+        val isMedia = place.isMedia
+        val date = item.date
         val pfd = try {
-            resolver.openFileDescriptor(uri, "rw") ?: throw IOException("open $name")
+            resolver.openFileDescriptor(uri, "rw") ?: throw IOException("open ${item.name}")
         } catch (e: Exception) {
             resolver.delete(uri, null, null)
+            busy.remove(place.key)
             throw e
         }
         val channel = FileOutputStream(pfd.fileDescriptor).channel
@@ -90,6 +173,7 @@ class MediaSink(context: Context, private val ledger: Ledger? = null) : ReceiveS
                 pfd.close()
                 if (date > 0) keepDate(uri, date)
                 timed(commitTime) { resolver.update(uri, ContentValues().apply { put(MediaStore.MediaColumns.IS_PENDING, 0) }, null, null) }
+                busy.remove(place.key)
                 saved.add(uri)
                 if (item.id.isNotEmpty()) ledger?.add(listOf(item.id))
                 return isMedia
@@ -105,12 +189,17 @@ class MediaSink(context: Context, private val ledger: Ledger? = null) : ReceiveS
             }
 
             override fun abort() {
+                busy.remove(place.key)
                 try { channel.close(); pfd.close() } catch (_: IOException) { }
                 try { resolver.delete(uri, null, null) } catch (_: RuntimeException) { }
             }
         }
     }
 }
+
+private const val GROUP = 40
+/** Names of files that are still arriving, in all transfers. */
+private val busy: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
 /** Turns picked or shared items into files the engine can read from several places at once. */
 object Picked {

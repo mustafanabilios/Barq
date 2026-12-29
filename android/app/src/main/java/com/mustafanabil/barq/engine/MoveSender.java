@@ -41,7 +41,7 @@ public final class MoveSender {
     }
 
     private final String id = UUID.randomUUID().toString();
-    private final InetSocketAddress target;
+    private volatile InetSocketAddress target;
     private final Source source;
     private final String senderId, senderName, token;
     private final List<SendSession> open = Collections.synchronizedList(new ArrayList<>());
@@ -62,6 +62,12 @@ public final class MoveSender {
         this.senderId = senderId;
         this.senderName = senderName;
         this.token = token;
+    }
+
+    /** The other phone has come back under another address. */
+    public void moveTo(InetSocketAddress address) {
+        target = address;
+        synchronized (open) { for (SendSession s : open) s.moveTo(address); }
     }
 
     // How far it is. Never goes backwards.

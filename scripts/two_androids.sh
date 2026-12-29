@@ -32,6 +32,8 @@ def png(path, w, h):
 for i in range(20): png(f"{d}/photo_{i}.png", 400, 300 + i)
 open(d + "/ملف كبير.bin", "wb").write(os.urandom(60_000_000))
 open(d + "/notes.txt", "wb").write(b"hello")
+# Another photo with the same name.
+os.makedirs(d + "2/again"); png(d + "2/again/photo_3.png", 410, 333)
 PY
 for d in "$A" "$B"; do
   $d install -r "$APK" > /dev/null
@@ -52,6 +54,7 @@ clean() { for d in "$A" "$B"; do $d shell am force-stop $APP; $d shell rm -rf /s
 
 $B shell am start -W -n $APP/.MainActivity --es auto idle > /dev/null; sleep 4; shoot "$B" home
 $B shell mkdir -p /sdcard/Android/data/$APP/files/out; $B push "$W/out/." /sdcard/Android/data/$APP/files/out/ > /dev/null 2>&1 || CODE=1
+$B push "$W/out2/again" /sdcard/Android/data/$APP/files/out/ > /dev/null 2>&1 || CODE=1; cp "$W/out2/again/photo_3.png" "$W/again.png"
 
 # In round 2 the sender's Wi-Fi is switched off in the middle. It has to come back by itself.
 for round in 1 2; do
@@ -65,6 +68,9 @@ for round in 1 2; do
   if wait_for "$A" "finished:" 200 && wait_for "$B" "finished:" 20; then
     shoot "$A" "done-$round"
     rm -rf "$W/in"; mkdir -p "$W/in"; fetch Pictures; fetch Download
+    # Two photos called photo_3.png: both have to be there, one of them under another name.
+    [ "$(cat "$W/in"/photo_3*.png | wc -c)" = "$(cat "$W/out/photo_3.png" "$W/again.png" | wc -c)" ] && echo "OK both photos with the same name: $(ls "$W/in" | grep photo_3 | tr '\n' ' ')" || { ls "$W/in" | grep photo_3; CODE=1; }
+    cmp -s "$W/in/photo_3.png" "$W/out/photo_3.png" || mv "$W/in/photo_3 (1).png" "$W/in/photo_3.png"; rm -f "$W/in/photo_3 (1).png"
     diff -r "$W/out" "$W/in" > "$W/diff" && echo "OK every file is the same: $(ls "$W/in" | wc -l)" || { head -5 "$W/diff"; CODE=1; }
   else
     say "did not finish"; CODE=1; shoot "$A" "stuck-a-$round"; shoot "$B" "stuck-b-$round"

@@ -46,6 +46,10 @@ public final class ReceiveSession {
 
     public interface Sink {
         Target create(int index, Item item) throws IOException;
+        /** All of these are coming, in about this order. A chance to get ready before the first byte is here. */
+        default void begin(List<Item> items) { }
+        /** Nothing more is coming. */
+        default void end() { }
     }
 
     public interface Listener {
@@ -171,6 +175,7 @@ public final class ReceiveSession {
             this.listener = listener;
             state = State.ACCEPTED;
         }
+        sink.begin(items);
         for (int i = 0; i < slots.length; i++) {
             if (items.get(i).size == 0) completeFile(i);
         }
@@ -389,6 +394,7 @@ public final class ReceiveSession {
             c = control;
         }
         try { c.send(Wire.COMPLETE, Json.map("savedToPhotos", photos, "savedToFiles", saved)); } catch (IOException ignored) { }
+        sink.end();
         listener.onFinished(photos, saved);
         // Stay reachable for a while in case the last message got lost and the sender asks again.
         Thread t = new Thread(() -> {
@@ -421,6 +427,8 @@ public final class ReceiveSession {
                 s.committed = true;
             }
         }
+        Sink ending = sink;
+        if (ending != null) ending.end();
         onClosed.run();
         if (l != null) l.onFailed(error);
     }

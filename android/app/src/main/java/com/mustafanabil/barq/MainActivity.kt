@@ -117,7 +117,7 @@ class MainActivity : ComponentActivity() {
     /** Two emulators, nobody there to tap: see scripts/two_androids.sh. */
     private fun startTest(what: String) {
         if (what == "receive") return model.openReceive()
-        val files = getExternalFilesDir("out")?.listFiles().orEmpty().sorted()
+        val files = getExternalFilesDir("out")?.walkTopDown().orEmpty().filter { it.isFile }.sorted().toList()
         if (what == "send") model.share(files.map { Uri.fromFile(it) })
         if (what == "sendall") { model.readLibrary { model.shareAll(photos = true, videos = true, onlyNew = true) } }
     }

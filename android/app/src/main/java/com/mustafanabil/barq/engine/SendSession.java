@@ -101,7 +101,7 @@ public final class SendSession {
     }
 
     public final String sessionId = UUID.randomUUID().toString();
-    private final InetSocketAddress target;
+    private volatile InetSocketAddress target;
     private final List<Source> files;
     private final String senderId;
     private final String senderName;
@@ -142,6 +142,9 @@ public final class SendSession {
         total = sum;
         queue = new Queue(segments, Wire.STREAMS);
     }
+
+    /** The other phone has come back under another address. */
+    public void moveTo(InetSocketAddress address) { target = address; }
 
     public long total() { return total; }
 

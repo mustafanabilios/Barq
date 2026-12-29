@@ -510,6 +510,8 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         override fun onLinked(peer: Node.Peer) = main {
             if (screen == Screen.Home) return@main
             this@BarqModel.peer = peer
+            sending?.moveTo(peer.address)
+            mover?.moveTo(peer.address)
             screen = Screen.Linked(peer.name)
             val all = everything
             if (transfer != null) return@main

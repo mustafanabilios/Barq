@@ -2,7 +2,7 @@
 
 Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervises. This page is what every round follows, and the log at the end says what each round did.
 
-**Goal:** the fastest file transfer between iPhone and iPhone, and between iPhone and Android, so easy that a 10-year-old can use it alone. Black and white. Free, no account, no ads, no running costs.
+**Goal:** the fastest file transfer between iPhone and iPhone, and between iPhone and Android, and between Android and Android, so easy that a 10-year-old can use it alone. Black and white. Free, no account, no ads, no running costs.
 
 ## Branches
 
@@ -41,6 +41,7 @@ Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervi
 ## Next
 
 - **1.4 (round 2, 4 Jan 2027): Barq on a computer.** Mustafa asked for it on 26 Dec 2026, so it is the big feature of that round. Plan and measurements: `plans/1.4-computer.md`.
+- **1.4 for Android: Android to Android.** Mustafa asked for it on 29 Dec 2026. Plan: `plans/1.4-android.md`. Test it with `droid.yml` (two emulators, push to branch `droid`; `[real]` in the commit message tests only the release build by tapping on it). Still missing: the speed on two real Androids.
 
 ## Log
 

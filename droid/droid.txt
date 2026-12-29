@@ -1,5 +1,5 @@
-commit: 86d85e83adf204b5a2d4407178da96a21506b626
-status: failure
+commit: 1b0dd9c11e84df89fc62b14edae4d1937c9a8501
+status: success
 ---- errors ----
 ---- warnings ----
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:148:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
@@ -7,35 +7,35 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:148:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:150:51 'fun <T : Parcelable!> getParcelableArrayListExtra(p0: String!): ArrayList<T!>?' is deprecated. Deprecated in Java.
 ---- engine ----
+  OK host walks away
+== Barq for a phone that doesn't have it
+  OK the page, with the phone's name inside the script
+  OK another address leads to the page
+  OK the whole file
+  OK the rest after a break
   OK knows that it was taken
 == the link, and files both ways
+  [java] linked to Guest at /127.0.0.1:44395
   OK linked
-  [java] linked to Guest at /127.0.0.1:38531
   OK both know each other
   [java] accepted
+  guest to host 1707 MB/s
+  [java] received 41 files, 373800000 bytes, 1759 MB/s
   [proxy] cutting 6 connections for 600 ms
-  [java] reconnecting
-  [java] receiver reconnecting=true
   [java] unlinked
-  [java] receiver reconnecting=false
-  [java] received 41 files, 373800000 bytes, 362 MB/s
-  guest to host 356 MB/s
-  [java] linked to Guest at /127.0.0.1:38531
+  OK arrived whole
+  [java] linked to Guest at /127.0.0.1:44395
+  [java] accepted
+  [java] received 41 files, 373800000 bytes, 1566 MB/s
+  guest to host 503 MB/s
   OK arrived whole
   [java] accepted
-  [proxy] cutting 11 connections for 600 ms
-  [java] reconnecting
+  [proxy] cutting 6 connections for 600 ms
   [java] unlinked
-  [java] receiver reconnecting=true
-  [java] receiver reconnecting=false
-  [java] received 41 files, 373800000 bytes, 369 MB/s
-  guest to host 368 MB/s
-  [java] linked to Guest at /127.0.0.1:38531
+  [java] received 41 files, 373800000 bytes, 2443 MB/s
+  host to guest 2404 MB/s
   OK arrived whole
-  [java] accepted
-  [java] received 41 files, 373800000 bytes, 3005 MB/s
-  host to guest 2930 MB/s
-  OK arrived whole
+  [java] linked to Guest at /127.0.0.1:44395
   link: [lost, linked, lost, linked]
   OK the link came back after it was cut
   OK the host noticed too
@@ -56,47 +56,31 @@ DROIDS PASSED
 Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
-22:47:30 both are up
+22:58:56 both are up
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
-22:48:27 == Barq for a phone that doesn't have it
-network DIRECT-T6-Barq at http://192.168.49.1:8080
-22:48:50 Wifi is connected to "DIRECT-T6-Barq"
+22:59:55 == Barq for a phone that doesn't have it
+network DIRECT-ag-Barq at http://192.168.49.1:8080
+23:00:15 Wifi is connected to "DIRECT-ag-Barq"
 Active default network: 101
 192.168.49.1 via 10.0.2.2 dev eth0 table 1015 src 10.0.2.15 uid 2000 
 not on the screen: Get Barq
-22:49:24 without mobile data
+23:00:47 without mobile data
 tapped: Get Barq
-tapped: download anyway|keep|^download$
-total 0
-WRONG: nothing in Downloads
-adb: error: failed to stat remote object '/sdcard/Download/barq.apk': No such file or directory
-/data/app/~~Yca6e1rxnAPVSYh3NZ_HlQ==/com.mustafanabil.barq-2uKQJ1OPX-RsstGA5yu6xA==/base.apk: 1 file pulled, 0 skipped. 133.3 MB/s (25690011 bytes in 0.184s)
-cmp: /tmp/tmp.WuuBo0RmJB/given.apk: No such file or directory
-cp: bad '/sdcard/Download/barq.apk': No such file or directory
-INFO         |   androidboot.qemu.hwcodec.vpxdec=2
-INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
-INFO         |   androidboot.qemu.skin=1080x2400
-INFO         |   androidboot.qemu.virtiowifi=1
-INFO         |   androidboot.qemu.vsync=60
-INFO         |   androidboot.serialno=EMULATOR37X3X10X0
-INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
-INFO         |   androidboot.vbmeta.hash_alg=sha256
-INFO         |   androidboot.vbmeta.size=6720
-INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f19dea01000 as it is in the protected range from 0x7f193ea00000 to 0x7f19dec00000
-INFO         | Monitoring duration of emulator setup.
-INFO         | Activated packet streamer for bluetooth emulation
-INFO         | Successfully initialized netsim WiFi
-INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
-INFO         | setDisplayActiveConfig: id:0, 1080x2400
-INFO         | emulatorSetupEnvironment: Environment scene is not required
-USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
-INFO         | Boot completed in 61142 ms
-INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-22:50:39 == screens
-TWO ANDROIDS FAILED
+tapped: download anyway|^keep|^download$
+tapped: download anyway|^keep|^download$
+not on the screen: download anyway|^keep|^download$
+total 25096
+-rwxrwx--- 1 u0_a207 media_rw 25690447 2026-12-29 23:01 barq.apk
+OK downloaded in the browser
+/sdcard/Download/barq.apk: 1 file pulled, 0 skipped. 162.9 MB/s (25690447 bytes in 0.150s)
+/data/app/~~sxp-tpkeFQpruGbeGUdhyQ==/com.mustafanabil.barq-ZylsJx4yoLiDxL5fGRyQBA==/base.apk: 1 file pulled, 0 skipped. 189.8 MB/s (25690447 bytes in 0.129s)
+OK the same Barq
+Success
+Status: ok
+23:01:53 == screens
+TWO ANDROIDS PASSED

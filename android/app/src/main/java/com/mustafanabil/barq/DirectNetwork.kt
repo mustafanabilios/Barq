@@ -85,9 +85,18 @@ class DirectNetwork(private val context: Context) {
         else -> null
     }
 
-    suspend fun start(guest: Guest? = null): Info {
+    /** How many phones have joined the network made here. */
+    suspend fun guests(): Int = groupInfo()?.takeIf { it.isGroupOwner }?.clientList?.size ?: 0
+
+    /** `simple` is a network for a phone we know nothing about: 2.4 GHz, which every phone can see. */
+    suspend fun start(guest: Guest? = null, simple: Boolean = false): Info {
         trouble()?.let { throw ProblemException(it) }
         stop()
+        if (simple) {
+            createGroup(WifiP2pConfig.GROUP_OWNER_BAND_2GHZ)?.let { return it }
+            removeGroup()
+            delay(600)
+        }
         val router = routerFrequency
         val theirs = guest?.router ?: 0
         // The 6 GHz band and a 5 GHz router share one radio, so only when neither phone is with such a router.

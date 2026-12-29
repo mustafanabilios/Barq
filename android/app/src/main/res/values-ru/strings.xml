@@ -98,4 +98,15 @@
     <string name="turn_on_bluetooth">Включить Bluetooth</string>
     <string name="err_connect">Не удалось подключиться. Положите телефоны рядом, не выключая Wi‑Fi, и попробуйте ещё раз.</string>
     <string name="wants_to_move">хочет перенести все фото на этот телефон</string>
+    <string name="give_barq">Подарить Barq</string>
+    <string name="no_barq">На том телефоне нет Barq? Подарите</string>
+    <string name="give_1">Отсканируйте это камерой другого телефона и нажмите «Подключиться»</string>
+    <string name="give_2">Теперь отсканируйте это</string>
+    <string name="give_2_hint">Страница не открывается? Выключите на том телефоне мобильный интернет.</string>
+    <string name="give_3">Barq на месте!</string>
+    <string name="give_3_text">На другом телефоне откройте barq.apk и нажмите «Установить». Затем откройте Barq.</string>
+    <string name="other_way">Другой способ</string>
+    <string name="next">Далее</string>
+    <string name="news_4">На другом телефоне нет Barq?</string>
+    <string name="news_4_text">Передайте его с телефона на телефон, без интернета.</string>
 </resources>

@@ -73,6 +73,29 @@ public final class Droids {
         Object gone = greet(ask, door, "", new ByteArrayOutputStream());
         check("host walks away", gone instanceof IOException && !(gone instanceof BarqException));
 
+        System.out.println("== Barq for a phone that doesn't have it");
+        Path apk = scratch.resolve("some.apk");
+        byte[] bytes = new byte[2_000_003];
+        new Random(7).nextBytes(bytes);
+        Files.write(apk, bytes);
+        CountDownLatch taken = new CountDownLatch(2);
+        boolean[] visited = {false};
+        Gift gift = new Gift(apk.toFile(), "<script>var n = NAME_OF_THIS_PHONE;</script>", "Sara\"</script><b>", new Gift.Handler() {
+            public void onVisit() { visited[0] = true; }
+            public void onProgress(long sent, long total) { }
+            public void onTaken() { taken.countDown(); }
+        });
+        String at = "http://127.0.0.1:" + gift.start(0);
+        String page = new String(new URL(at + "/").openStream().readAllBytes(), "UTF-8");
+        check("the page, with the phone's name inside the script", visited[0] && page.equals("<script>var n = \"Sara\\\"\\u003c/script>\\u003cb>\";</script>"));
+        check("another address leads to the page", new String(new URL(at + "/generate_204").openStream().readAllBytes(), "UTF-8").equals(page));
+        check("the whole file", Arrays.equals(new URL(at + "/barq.apk").openStream().readAllBytes(), bytes));
+        HttpURLConnection part = (HttpURLConnection) new URL(at + "/barq.apk").openConnection();
+        part.setRequestProperty("Range", "bytes=1500000-");
+        check("the rest after a break", part.getResponseCode() == 206 && Arrays.equals(part.getInputStream().readAllBytes(), Arrays.copyOfRange(bytes, 1_500_000, bytes.length)));
+        check("knows that it was taken", taken.await(3, TimeUnit.SECONDS));
+        gift.stop();
+
         System.out.println("== the link, and files both ways");
         BlockingQueue<Object> hostEvents = new LinkedBlockingQueue<>(), guestEvents = new LinkedBlockingQueue<>();
         Path atHost = scratch.resolve("host"), atGuest = scratch.resolve("guest");

@@ -98,4 +98,15 @@
     <string name="turn_on_bluetooth">Ligar o Bluetooth</string>
     <string name="err_connect">Não foi possível conectar. Deixe os celulares lado a lado, com o Wi‑Fi ligado, e tente de novo.</string>
     <string name="wants_to_move">quer passar todas as fotos para este celular</string>
+    <string name="give_barq">Dar o Barq</string>
+    <string name="no_barq">Esse celular não tem o Barq? Dê para ele</string>
+    <string name="give_1">Com a câmera do outro celular, escaneie isto e toque em Conectar</string>
+    <string name="give_2">Agora escaneie este</string>
+    <string name="give_2_hint">A página não abre? Desligue os dados móveis nesse celular.</string>
+    <string name="give_3">O Barq chegou!</string>
+    <string name="give_3_text">No outro celular, abra o barq.apk e toque em Instalar. Depois abra o Barq.</string>
+    <string name="other_way">Outro jeito</string>
+    <string name="next">Avançar</string>
+    <string name="news_4">O outro celular não tem o Barq?</string>
+    <string name="news_4_text">Passe de celular para celular, sem internet.</string>
 </resources>

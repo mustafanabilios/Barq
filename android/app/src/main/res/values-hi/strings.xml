@@ -98,4 +98,15 @@
     <string name="turn_on_bluetooth">ब्लूटूथ चालू करें</string>
     <string name="err_connect">कनेक्ट नहीं हो सका। वाई‑फ़ाई चालू रखकर दोनों फ़ोन पास-पास रखें और फिर कोशिश करें।</string>
     <string name="wants_to_move">सभी फ़ोटो इस फ़ोन पर भेजना चाहता है</string>
+    <string name="give_barq">Barq दें</string>
+    <string name="no_barq">उस फ़ोन में Barq नहीं है? उसे दें</string>
+    <string name="give_1">दूसरे फ़ोन के कैमरे से इसे स्कैन करें और ‘कनेक्ट करें’ पर टैप करें</string>
+    <string name="give_2">अब इसे स्कैन करें</string>
+    <string name="give_2_hint">पेज नहीं खुल रहा? उस फ़ोन पर मोबाइल डेटा बंद करें।</string>
+    <string name="give_3">Barq पहुँच गया!</string>
+    <string name="give_3_text">दूसरे फ़ोन पर barq.apk खोलें और ‘इंस्टॉल करें’ पर टैप करें। फिर Barq खोलें।</string>
+    <string name="other_way">दूसरा तरीका</string>
+    <string name="next">आगे</string>
+    <string name="news_4">दूसरे फ़ोन में Barq नहीं है?</string>
+    <string name="news_4_text">बिना इंटरनेट, एक फ़ोन से दूसरे फ़ोन को दें।</string>
 </resources>

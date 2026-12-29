@@ -98,4 +98,15 @@
     <string name="turn_on_bluetooth">Bluetooth’u aç</string>
     <string name="err_connect">Bağlanılamadı. Wi‑Fi açıkken telefonları yan yana koy ve yeniden dene.</string>
     <string name="wants_to_move">tüm fotoğrafları bu telefona taşımak istiyor</string>
+    <string name="give_barq">Barq’ı hediye et</string>
+    <string name="no_barq">O telefonda Barq yok mu? Hediye et</string>
+    <string name="give_1">Diğer telefonun kamerasıyla bunu tara ve Bağlan’a dokun</string>
+    <string name="give_2">Şimdi bunu tara</string>
+    <string name="give_2_hint">Sayfa açılmıyor mu? O telefonda mobil veriyi kapat.</string>
+    <string name="give_3">Barq ulaştı!</string>
+    <string name="give_3_text">Diğer telefonda barq.apk dosyasını aç ve Yükle’ye dokun. Sonra Barq’ı aç.</string>
+    <string name="other_way">Başka yolla</string>
+    <string name="next">İleri</string>
+    <string name="news_4">Diğer telefonda Barq yok mu?</string>
+    <string name="news_4_text">İnternetsiz, telefondan telefona ver.</string>
 </resources>

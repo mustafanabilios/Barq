@@ -98,4 +98,15 @@
     <string name="turn_on_bluetooth">شغّل البلوتوث</string>
     <string name="err_connect">تعذّر الاتصال. ضع الهاتفين بجانب بعضهما والواي فاي مفعّل، وحاول مرة أخرى.</string>
     <string name="wants_to_move">يريد نقل كل الصور إلى هذا الهاتف</string>
+    <string name="give_barq">أهدِ برق</string>
+    <string name="no_barq">لا يوجد برق على ذلك الهاتف؟ أهدِه إليه</string>
+    <string name="give_1">بكاميرا الهاتف الآخر، امسح هذا الرمز واضغط «اتصال»</string>
+    <string name="give_2">والآن امسح هذا</string>
+    <string name="give_2_hint">لا تُفتح الصفحة؟ أوقف بيانات الجوال على ذلك الهاتف.</string>
+    <string name="give_3">وصل برق!</string>
+    <string name="give_3_text">على الهاتف الآخر، افتح barq.apk واضغط «تثبيت»، ثم افتح برق.</string>
+    <string name="other_way">طريقة أخرى</string>
+    <string name="next">التالي</string>
+    <string name="news_4">لا يوجد برق على الهاتف الآخر؟</string>
+    <string name="news_4_text">أهدِه إليه من هاتف إلى هاتف، بلا إنترنت.</string>
 </resources>

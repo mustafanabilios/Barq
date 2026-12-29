@@ -98,4 +98,15 @@
     <string name="turn_on_bluetooth">Bluetooth einschalten</string>
     <string name="err_connect">Keine Verbindung. Leg die Handys nebeneinander, mit WLAN an, und versuch es noch einmal.</string>
     <string name="wants_to_move">möchte alle Fotos auf dieses Handy übertragen</string>
+    <string name="give_barq">Barq schenken</string>
+    <string name="no_barq">Kein Barq auf dem Handy? Schenk es ihm</string>
+    <string name="give_1">Scanne das mit der Kamera des anderen Handys und tippe auf Verbinden</string>
+    <string name="give_2">Jetzt das hier scannen</string>
+    <string name="give_2_hint">Die Seite geht nicht auf? Schalte auf dem Handy die mobilen Daten aus.</string>
+    <string name="give_3">Barq ist da!</string>
+    <string name="give_3_text">Öffne auf dem anderen Handy barq.apk und tippe auf Installieren. Dann öffne Barq.</string>
+    <string name="other_way">Anders senden</string>
+    <string name="next">Weiter</string>
+    <string name="news_4">Kein Barq auf dem anderen Handy?</string>
+    <string name="news_4_text">Gib es von Handy zu Handy weiter, ohne Internet.</string>
 </resources>

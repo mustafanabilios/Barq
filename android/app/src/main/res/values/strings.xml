@@ -98,4 +98,15 @@
     <string name="turn_on_bluetooth">Turn on Bluetooth</string>
     <string name="err_connect">Couldn’t connect. Put the phones side by side, with Wi‑Fi on, and try again.</string>
     <string name="wants_to_move">wants to move all photos to this phone</string>
+    <string name="give_barq">Give Barq</string>
+    <string name="no_barq">No Barq on that phone? Give it</string>
+    <string name="give_1">With the other phone’s camera, scan this and tap Connect</string>
+    <string name="give_2">Now scan this one</string>
+    <string name="give_2_hint">The page doesn’t open? Turn off mobile data on that phone.</string>
+    <string name="give_3">Barq is there!</string>
+    <string name="give_3_text">On the other phone, open barq.apk and tap Install. Then open Barq.</string>
+    <string name="other_way">Another way</string>
+    <string name="next">Next</string>
+    <string name="news_4">No Barq on the other phone?</string>
+    <string name="news_4_text">Hand it over from phone to phone, without internet.</string>
 </resources>

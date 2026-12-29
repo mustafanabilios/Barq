@@ -98,4 +98,15 @@
     <string name="turn_on_bluetooth">Bluetoothをオンにする</string>
     <string name="err_connect">接続できませんでした。Wi‑Fiをオンにしたまま2台を並べて、もう一度お試しください。</string>
     <string name="wants_to_move">がすべての写真をこのスマホに移そうとしています</string>
+    <string name="give_barq">Barqを渡す</string>
+    <string name="no_barq">相手のスマホにBarqがない？渡しましょう</string>
+    <string name="give_1">相手のスマホのカメラでこれを読み取り、「接続」をタップ</string>
+    <string name="give_2">次はこちらを読み取ります</string>
+    <string name="give_2_hint">ページが開かないときは、相手のスマホのモバイルデータをオフにしてください。</string>
+    <string name="give_3">Barqが届きました！</string>
+    <string name="give_3_text">相手のスマホでbarq.apkを開き、「インストール」をタップ。それからBarqを開きます。</string>
+    <string name="other_way">別の方法</string>
+    <string name="next">次へ</string>
+    <string name="news_4">相手のスマホにBarqがない？</string>
+    <string name="news_4_text">インターネットなしで、スマホからスマホへ渡せます。</string>
 </resources>

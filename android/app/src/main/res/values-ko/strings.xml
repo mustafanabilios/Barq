@@ -98,4 +98,15 @@
     <string name="turn_on_bluetooth">블루투스 켜기</string>
     <string name="err_connect">연결하지 못했어요. Wi‑Fi를 켠 채 두 휴대폰을 나란히 두고 다시 시도하세요.</string>
     <string name="wants_to_move">모든 사진을 이 휴대폰으로 옮기려고 해요</string>
+    <string name="give_barq">Barq 선물하기</string>
+    <string name="no_barq">그 휴대폰에 Barq가 없나요? 선물하세요</string>
+    <string name="give_1">다른 휴대폰의 카메라로 이 코드를 스캔하고 연결을 누르세요</string>
+    <string name="give_2">이제 이 코드를 스캔하세요</string>
+    <string name="give_2_hint">페이지가 열리지 않나요? 그 휴대폰의 모바일 데이터를 끄세요.</string>
+    <string name="give_3">Barq가 도착했어요!</string>
+    <string name="give_3_text">다른 휴대폰에서 barq.apk를 열고 설치를 누르세요. 그다음 Barq를 여세요.</string>
+    <string name="other_way">다른 방법</string>
+    <string name="next">다음</string>
+    <string name="news_4">다른 휴대폰에 Barq가 없나요?</string>
+    <string name="news_4_text">인터넷 없이 휴대폰에서 휴대폰으로 건네주세요.</string>
 </resources>

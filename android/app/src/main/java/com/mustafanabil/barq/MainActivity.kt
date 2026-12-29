@@ -4,6 +4,8 @@ import android.Manifest
 import android.app.DownloadManager
 import android.bluetooth.BluetoothAdapter
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -29,7 +31,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.core.content.FileProvider
 import com.mustafanabil.barq.engine.Greeting
+import java.io.File
 
 class MainActivity : ComponentActivity() {
     private val model: BarqModel by viewModels()
@@ -73,6 +77,7 @@ class MainActivity : ComponentActivity() {
             },
             openWifi = { open(Intent(Settings.Panel.ACTION_WIFI)) },
             openBluetooth = { try { switchOnBluetooth.launch(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)) } catch (_: ActivityNotFoundException) { } catch (_: SecurityException) { } },
+            shareBarq = ::shareBarq,
             askOnce = { if (!asked && !demo) ask() },
             openLocation = { open(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) },
             pickPhotos = { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
@@ -117,6 +122,7 @@ class MainActivity : ComponentActivity() {
     /** Two emulators, nobody there to tap: see scripts/two_androids.sh. */
     private fun startTest(what: String) {
         if (what == "receive") return model.openReceive()
+        if (what == "give") { model.allowed = true; return model.give() }
         val files = getExternalFilesDir("out")?.walkTopDown().orEmpty().filter { it.isFile }.sorted().toList()
         if (what == "send") model.share(files.map { Uri.fromFile(it) })
         if (what == "sendall") { model.readLibrary { model.shareAll(photos = true, videos = true, onlyNew = true) } }
@@ -147,6 +153,18 @@ class MainActivity : ComponentActivity() {
         model.share(uris)
     }
 
+    /** Barq's own barq.apk for Android's share sheet: Quick Share, Bluetooth, whatever this phone has. */
+    private fun shareBarq() {
+        try {
+            val copy = File(cacheDir, "share").apply { mkdirs() }.resolve("barq.apk")
+            File(applicationInfo.sourceDir).copyTo(copy, overwrite = true)
+            val uri = FileProvider.getUriForFile(this, "$packageName.share", copy)
+            val send = Intent(Intent.ACTION_SEND).setType("application/vnd.android.package-archive").putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            send.clipData = ClipData.newRawUri(null, uri)
+            open(Intent.createChooser(send, null).putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(this, MainActivity::class.java))))
+        } catch (_: java.io.IOException) { }
+    }
+
     private fun openAppSettings() = open(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)))
 
     private fun open(intent: Intent) {
@@ -171,6 +189,10 @@ private object Demo {
             "receive" -> { model.demo(Screen.Receive, null); model.demoDoor() }
             "question" -> { model.demo(Screen.Receive, null); model.demoDoor(question = Greeting.Ask("", "Sara", 12, 340_800_000, false, false, 0)) }
             "questionall" -> { model.demo(Screen.Receive, null); model.demoDoor(question = Greeting.Ask("", "Sara", 9120, 62_300_000_000, true, false, 0)) }
+            "give1" -> model.demo(Screen.Gift(1, "WIFI:T:WPA;S:DIRECT-x7-Barq;P:Kq3mZ8tPw2Hd;;", "http://192.168.49.1:8080"), null)
+            "give2" -> model.demo(Screen.Gift(2, "", "http://192.168.49.1:8080"), null)
+            "give2b" -> model.demo(Screen.Gift(2, "", "http://192.168.49.1:8080", 0.4f), null)
+            "give3" -> model.demo(Screen.Gift(3, "", ""), null)
             "asking" -> model.demo(Screen.Joining("Sara", true), null)
             "joining" -> model.demo(Screen.Joining("Sara", false), null)
             "code" -> model.demo(code, null)

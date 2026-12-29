@@ -17,6 +17,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.mustafanabil.barq.engine.BarqException
 import com.mustafanabil.barq.engine.Dialer
+import com.mustafanabil.barq.engine.Gift
 import com.mustafanabil.barq.engine.Greeting
 import com.mustafanabil.barq.engine.MoveSender
 import com.mustafanabil.barq.engine.Node
@@ -33,6 +34,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.io.File
 import java.util.UUID
 
 sealed interface Screen {
@@ -45,6 +47,8 @@ sealed interface Screen {
     data class Joining(val name: String, val asking: Boolean) : Screen
     /** Getting the code for an iPhone ready. */
     data object Preparing : Screen
+    /** Barq for a phone that doesn't have it. Step 1: join (`wifi` is a code any camera knows). Step 2: open the page. Step 3: it is there. */
+    data class Gift(val step: Int, val wifi: String, val page: String, val part: Float = 0f) : Screen
     data class Trouble(val problem: DirectNetwork.Problem) : Screen
     data class Code(val text: String, val fast: Boolean) : Screen
     data class Linked(val name: String, val lost: Boolean = false) : Screen
@@ -140,6 +144,9 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     private var dialer: Dialer? = null
     /** Showing a code for an iPhone, as opposed to talking to another Android. */
     private var codeMode = false
+    /** Handing Barq over to a phone that doesn't have it. */
+    private var giving = false
+    private var gift: Gift? = null
     /** Networks are made and taken down one after the other, never at the same time. */
     private val oneAtATime = Mutex()
     private var node: Node? = null
@@ -190,6 +197,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     /** Ends everything with other phones, and shows `next`. */
     private fun leave(next: Screen) {
         codeMode = false
+        giving = false
         showLibrary = false
         nothingNew = false
         oldPhone = false
@@ -236,7 +244,86 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
             // Coming back from the Wi-Fi panel: a slow network may be able to become a fast one.
             begin(restart = (screen as? Screen.Code)?.fast == false)
         }
+        if (giving && allowed && gift == null && screen == Screen.Preparing) beginGift()
         if (screen == Screen.SendWho || screen == Screen.Receive) tend()
+    }
+
+    // Barq for a phone that doesn't have it
+
+    fun give() {
+        leave(Screen.Preparing)
+        giving = true
+        if (allowed) beginGift()
+    }
+
+    private fun beginGift() {
+        if (starting?.isActive == true) return
+        starting = viewModelScope.launch { oneAtATime.withLock {
+            teardown()
+            screen = Screen.Preparing
+            try {
+                val app = getApplication<Application>()
+                val page = withContext(Dispatchers.IO) { app.assets.open("give.html").use { it.readBytes().decodeToString() } }
+                val info = network.start(simple = true)
+                val fresh = Gift(File(app.applicationInfo.sourceDir), page, name, taking)
+                val port = withContext(Dispatchers.IO) { fresh.start(8080) }
+                gift = fresh
+                val wifi = "WIFI:T:WPA;S:${plain(info.ssid)};P:${plain(info.password)};;"
+                val address = "http://${info.address}:$port"
+                screen = Screen.Gift(1, wifi, address)
+                if (auto == "give") android.util.Log.i("BarqTest", "gift ${info.ssid} ${info.password} $address")
+                watchGift()
+            } catch (e: DirectNetwork.ProblemException) {
+                teardown()
+                screen = Screen.Trouble(e.problem)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                teardown()
+                screen = Screen.Trouble(DirectNetwork.Problem.FAILED)
+            }
+        } }
+    }
+
+    /** These have a meaning of their own in the code for a Wi-Fi network. */
+    private fun plain(text: String) = text.replace(Regex("([\\\\;,:\"])"), "\\\\$1")
+
+    /** Goes on to the next code by itself as soon as the other phone is in. */
+    private fun watchGift() {
+        watching?.cancel()
+        watching = viewModelScope.launch {
+            while (true) {
+                delay(700)
+                val now = screen as? Screen.Gift ?: return@launch
+                if (now.step == 1 && network.guests() > 0) screen = now.copy(step = 2)
+                if (now.step < 3 && !network.isUp()) {
+                    screen = Screen.Trouble(DirectNetwork.Problem.FAILED)
+                    return@launch
+                }
+            }
+        }
+    }
+
+    fun nextGiftStep() { (screen as? Screen.Gift)?.let { screen = it.copy(step = 2) } }
+
+    /** Back to where the files are still waiting for somebody, or to the two big buttons. */
+    fun endGift() {
+        if (waiting.isEmpty() && everything == null) return home()
+        val (files, all) = waiting to everything
+        leave(Screen.SendWho)
+        waiting = files
+        everything = all
+    }
+
+    private val taking = object : Gift.Handler {
+        private fun step(change: (Screen.Gift) -> Screen.Gift) = main { (screen as? Screen.Gift)?.let { screen = change(it) } }
+        override fun onVisit() = step { it.copy(step = maxOf(it.step, 2)) }
+        override fun onProgress(sent: Long, total: Long) {
+            val part = sent.toFloat() / total
+            if (part - lastPart > 0.02f || part < lastPart) { lastPart = part; step { it.copy(step = maxOf(it.step, 2), part = part) } }
+        }
+        @Volatile private var lastPart = 0f
+        override fun onTaken() = step { it.copy(step = 3, part = 1f) }
     }
 
     /** What the back gesture does on each screen. */
@@ -251,6 +338,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                 everything = null
             }
             screen is Screen.Joining -> stopJoining()
+            giving -> endGift()
             else -> home()
         }
     }
@@ -449,7 +537,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         } }
     }
 
-    fun tryAgain() = begin(restart = true)
+    fun tryAgain() = if (giving) beginGift() else begin(restart = true)
 
     /** Android may take the network down on its own. Notice, and make a new one. */
     private fun watch() {
@@ -489,6 +577,8 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         }
         node = null
         peer = null
+        gift?.stop()
+        gift = null
         if (!testMode) network.stop()
     }
 
@@ -497,6 +587,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         door.stopLooking()
         door.hangUp()
         dialer?.stop()
+        gift?.stop()
         node?.stop()
         sending?.cancel()
         receiving?.cancel()

@@ -142,8 +142,9 @@ if [ $CODE = 0 ] && [ -n "$REAL" ] && [ "${ONLY:-}" != gift ]; then
   [ "$($A shell ls /sdcard/Pictures/Barq 2>/dev/null | grep -c png)" -ge 1 ] && echo "OK the real app sent it: $($A shell ls -l /sdcard/Pictures/Barq | tail -1)" || { CODE=1; logs "$A"; logs "$B"; }
   # The same version gives itself away: the code, the page, the file, and Android's own share sheet.
   $A shell am force-stop $APP; $A shell am start -W -n $APP/.MainActivity > /dev/null; sleep 5; $A shell input tap 289 2212; sleep 9; shoot "$A" real-give
-  $A shell "curl -s -m 20 http://192.168.49.1:8080/ | wc -c; rm -f /data/local/tmp/given.apk; curl -s -m 60 -o /data/local/tmp/given.apk http://192.168.49.1:8080/barq.apk"
-  $A pull /data/local/tmp/given.apk "$W/given-real.apk" > /dev/null 2>&1
+  $A forward tcp:18080 tcp:8080 > /dev/null # the emulator has no curl, so ask from outside
+  echo "page: $(curl -s -m 20 -H "Host: 192.168.49.1:8080" http://127.0.0.1:18080/ | grep -c "barq.apk") lines name the file"
+  curl -s -m 60 -H "Host: 192.168.49.1:8080" -o "$W/given-real.apk" http://127.0.0.1:18080/barq.apk; $A forward --remove tcp:18080
   cmp "$W/given-real.apk" "$REAL" && echo "OK the real app gives itself: $(stat -c %s "$W/given-real.apk") bytes" || { CODE=1; logs "$A"; }
   sleep 3; shoot "$A" real-given
   $A shell am force-stop $APP; $A shell am start -W -n $APP/.MainActivity > /dev/null; sleep 5; $A shell input tap 289 2212; sleep 9; $A shell input tap 540 2212; sleep 4; shoot "$A" real-share

@@ -62,6 +62,35 @@ final class WebServer {
         }
     }
 
+    /// One answer to a download, and how far it got.
+    private final class Part {
+        let from: Int64
+        var to: Int64
+        init(from: Int64) { (self.from, to) = (from, from) }
+    }
+
+    private struct Delivery {
+        let files: Int
+        let bytes: Int64
+        let counterBefore: Int64
+        var done = false
+        // One download can come in several parts: the browser goes on after a break, and download managers ask for eight at once,
+        // the last one first. Only when no byte is missing is it done.
+        var tag: String?
+        var parts: [Part] = []
+
+        var covered: Int64 {
+            var sum: Int64 = 0, end: Int64 = 0
+            for part in parts.sorted(by: { $0.from < $1.from }) where part.to > end {
+                sum += part.to - max(end, part.from)
+                end = part.to
+            }
+            return sum
+        }
+
+        func sent(_ counter: Int64) -> Int64 { done ? bytes : min(bytes, parts.isEmpty ? counter - counterBefore : covered) }
+    }
+
     let token: String
     /// Typed by hand instead of the token. It only leads to the page: the iPhone still has to say yes.
     let code = String(Int.random(in: 1000...9999))
@@ -85,7 +114,7 @@ final class WebServer {
     private let deviceName: String
     private let page: Data
     private var zip: ZipStream?
-    private var delivery: (files: Int, bytes: Int64, from: Int64, done: Bool)?
+    private var delivery: Delivery?
     private var linkSpeed: Double = 0
     private var isDirectLink = false
     /// The iPhone joined the hotspot of the computer itself (Windows and Mac give themselves the .1), so there is no router either.
@@ -235,7 +264,7 @@ final class WebServer {
             uploadedBytes: uploadCounter.value,
             downloadedBytes: downloadCounter.value,
             completedDownloads: completedDownloads,
-            delivery: delivery.map { WebDelivery(files: $0.files, bytes: $0.bytes, sent: $0.done ? $0.bytes : min($0.bytes, downloadCounter.value - $0.from), done: $0.done) },
+            delivery: delivery.map { WebDelivery(files: $0.files, bytes: $0.bytes, sent: $0.sent(downloadCounter.value), done: $0.done) },
             linkSpeed: linkSpeed,
             isComputerTheRouter: isComputerTheRouter
         )
@@ -357,7 +386,7 @@ final class WebServer {
                 let body = lock.withLock { () -> [String: Any] in
                     var body: [String: Any] = ["status": "approved", "name": deviceName, "direct": isDirectLink || isComputerTheRouter]
                     body["files"] = offered.map { ["id": $0.id.uuidString, "name": $0.name, "size": $0.size] as [String: Any] }
-                    body["sent"] = delivery.map { $0.done ? $0.bytes : min($0.bytes, downloadCounter.value - $0.from) } ?? 0
+                    body["sent"] = delivery?.sent(downloadCounter.value) ?? 0
                     body["delivered"] = delivery?.done ?? false
                     body["saving"] = saving.count
                     body["failed"] = uploads.values.filter(\.failed).count
@@ -504,8 +533,8 @@ final class WebServer {
             try await http.respond(status: 404)
             return true
         }
-        return try await serve(name: file.name, type: "application/octet-stream", size: file.size, tag: "\"\(file.id.uuidString)\"", request, http) { range in
-            try await self.pump(file.url, offset: range.lowerBound, count: range.upperBound - range.lowerBound + 1, http)
+        return try await serve(name: file.name, type: "application/octet-stream", size: file.size, tag: "\"\(file.id.uuidString)\"", request, http) { range, sent in
+            try await self.pump(file.url, offset: range.lowerBound, count: range.upperBound - range.lowerBound + 1, http, sent)
         }
     }
 
@@ -514,11 +543,14 @@ final class WebServer {
             try await http.respond(status: 404)
             return true
         }
-        return try await serve(name: "Barq.zip", type: "application/zip", size: zip.size, tag: zip.tag, request, http) { range in
+        return try await serve(name: "Barq.zip", type: "application/zip", size: zip.size, tag: zip.tag, request, http) { range, sent in
             try await zip.pieces(range) { piece in
                 switch piece {
-                case .bytes(let data): try await http.connection.sendData(data)
-                case .file(let url, let offset, let count): try await self.pump(url, offset: offset, count: count, http)
+                case .bytes(let data):
+                    try await http.connection.sendData(data)
+                    sent(data.count)
+                case .file(let url, let offset, let count):
+                    try await self.pump(url, offset: offset, count: count, http, sent)
                 }
             }
         }
@@ -526,7 +558,7 @@ final class WebServer {
 
     /// The whole thing or a part of it: a browser asks for a part when it goes on after a lost connection.
     private func serve(name: String, type: String, size: Int64, tag: String, _ request: HTTPRequest, _ http: HTTPConnection,
-                       send: (ClosedRange<Int64>) async throws -> Void) async throws -> Bool {
+                       send: (ClosedRange<Int64>, @escaping (Int) -> Void) async throws -> Void) async throws -> Bool {
         // The person pressed Cancel in the page: the browser's own download tries to go on for a while.
         if request.headers["range"] != nil, request.headers["origin"] == nil, lock.withLock({ isCancelled }) {
             try await http.respond(status: 410)
@@ -553,23 +585,26 @@ final class WebServer {
         try await http.respond(status: part == nil ? 200 : 206, headers: headers, body: nil)
         guard request.method == "GET" else { return true }
         let line = ObjectIdentifier(http.connection)
-        lock.withLock { leaving[line] = http.connection }
+        // A page that saves by itself says when it is done. An ordinary download can't, so its bytes are counted.
+        let mine = Part(from: whole.lowerBound)
+        lock.withLock {
+            leaving[line] = http.connection
+            guard request.headers["origin"] == nil, let now = delivery, !now.done, now.tag == nil || now.tag == tag else { return }
+            delivery?.tag = tag
+            delivery?.parts.append(mine)
+        }
         defer { lock.withLock { leaving[line] = nil } }
-        if size > 0 { try await send(whole) }
-        // The last byte is out. A page that saves by itself says when it is done; an ordinary download can't.
-        if whole.upperBound >= size - 1, request.headers["origin"] == nil {
-            lock.withLock {
-                guard var now = delivery, !now.done else { return }
-                now.done = true
-                completedDownloads += now.files
-                delivery = now
-            }
+        if size > 0 { try await send(whole) { count in self.lock.withLock { mine.to += Int64(count) } } }
+        lock.withLock {
+            guard let now = delivery, !now.done, now.parts.contains(where: { $0 === mine }), now.covered >= size else { return }
+            delivery?.done = true
+            completedDownloads += now.files
         }
         return true
     }
 
     /// Streams part of a file. The next piece is read while the one before it is still leaving.
-    private func pump(_ url: URL, offset: Int64, count: Int64, _ http: HTTPConnection) async throws {
+    private func pump(_ url: URL, offset: Int64, count: Int64, _ http: HTTPConnection, _ report: (Int) -> Void) async throws {
         let handle = try FileHandle(forReadingFrom: url)
         defer { try? handle.close() }
         try handle.seek(toOffset: UInt64(offset))
@@ -587,6 +622,7 @@ final class WebServer {
                 throw error
             }
             downloadCounter.add(chunk.count)
+            report(chunk.count)
             sent += Int64(chunk.count)
         }
         // The file got shorter while it was being sent.
@@ -602,7 +638,8 @@ final class WebServer {
             switch path {
             case "/api/begin":
                 isCancelled = false
-                delivery = ((json["files"] as? NSNumber)?.intValue ?? 1, max(0, (json["bytes"] as? NSNumber)?.int64Value ?? 0), downloadCounter.value, false)
+                delivery = Delivery(files: (json["files"] as? NSNumber)?.intValue ?? 1, bytes: max(0, (json["bytes"] as? NSNumber)?.int64Value ?? 0),
+                                    counterBefore: downloadCounter.value)
             case "/api/finish":
                 guard var now = delivery, !now.done else { return }
                 if json["ok"] as? Bool == true {

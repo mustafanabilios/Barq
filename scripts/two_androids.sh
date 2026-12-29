@@ -10,6 +10,7 @@ shoot() { # adb, name
 from PIL import Image; im = Image.open('$W/s.png').convert('RGB'); im.thumbnail((900, 900)); im.save('$OUT/$2.jpg', quality=70)" 2>/dev/null; }
 logs() { $1 logcat -d -v time -s BarqTest:V BarqDoor:V BarqNet:V AndroidRuntime:E | tail -${2:-60}; }
 
+export ANDROID_AVD_HOME="$W/avd"; mkdir -p "$ANDROID_AVD_HOME"
 echo no | avdmanager create avd -f -n one -k "$IMAGE" -d pixel_6 > /dev/null
 echo no | avdmanager create avd -f -n two -k "$IMAGE" -d pixel_6 > /dev/null
 emulator -version | head -1

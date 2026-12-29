@@ -1,0 +1,38 @@
+
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: /private/var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.H4pXWhTBzS/py/bin/python3.15 -m pip install --upgrade pip
+== the ZIP itself, with the Mac's own tools
+  772676136 B/s
+No errors detected in compressed data of /var/folders/td/609dj45d7gl546wl1mn7dsbh0000gn/T/tmp.H4pXWhTBzS/a.zip.
+  OK every file is the same
+  OK goes on in the middle
+== chrome 159.0.8154.59
+  way between them: 1532 MB/s
+  OK the page noticed the end 
+  OK ZIP 63 files, 474 MB/s, named Barq.zip
+  OK offers the folder 
+  way between them, from the website: 1603 MB/s
+  OK folder 63 files, 238 MB/s
+  WRONG computer to iPhone 351 MB/s
+WEB TEST FAILED: computer to iPhone
+== chrome 159.0.8154.59
+  way between them: 1621 MB/s
+  OK the page noticed the end 
+  OK one file 424 MB/s, named film.mov
+  OK offers the folder 
+  way between them, from the website: 1391 MB/s
+  OK folder 1 files, 342 MB/s
+  WRONG computer to iPhone 303 MB/s
+WEB TEST FAILED: computer to iPhone
+== webkit 27.2
+  way between them: 1527 MB/s
+  OK the page noticed the end 
+  OK ZIP 63 files, 688 MB/s, named Barq.zip
+  WRONG computer to iPhone 625 MB/s
+WEB TEST FAILED: computer to iPhone
+== webkit 27.2
+  way between them: 1973 MB/s
+  OK the page noticed the end 
+  OK one file 665 MB/s, named film.mov
+  WRONG computer to iPhone 653 MB/s
+WEB TEST FAILED: computer to iPhone

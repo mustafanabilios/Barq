@@ -41,7 +41,7 @@
 "OK" = "OK";
 "On the other iPhone, open Barq and tap Receive" = "相手のiPhoneでBarqを開き、「受け取る」をタップ";
 "On the other iPhone, tap Send" = "相手のiPhoneで「送る」をタップ";
-"Open Barq on the Android. It shows a code." = "AndroidでBarqを開くとコードが表示されます。";
+"On the Android, open Barq and tap “With an iPhone”." = "AndroidでBarqを開き、「iPhoneと」をタップしてください。";
 "Open Settings" = "設定を開く";
 "Open received files" = "受け取ったファイルを開く";
 "Or type this in the browser" = "またはブラウザにこれを入力";

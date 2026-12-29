@@ -54,7 +54,7 @@ struct AndroidView: View {
             }
             .accessibilityLabel(Text("Camera"))
             Hint(symbol: "qrcode", text: wrongCode ? Text("That’s a different code. Open Barq on the Android to see the right one.")
-                                                   : Text("Open Barq on the Android. It shows a code."))
+                                                   : Text("On the Android, open Barq and tap “With an iPhone”."))
         }
         // A whole library needs the app on the other side: a browser can't remember where it stopped.
         if !MovePlan.shared.isChosen {

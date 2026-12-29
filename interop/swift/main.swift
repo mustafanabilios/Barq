@@ -194,7 +194,7 @@ func awkward() async throws {
 }
 
 func run() async throws {
-    FileStore.testRoot = URL(fileURLWithPath: args[args.count - 1])
+    FileStore.testRoot = URL(fileURLWithPath: args[1] == "web" ? args[3] : args[args.count - 1])
     FileStore.prepare()
     switch args[1] {
     case "full":

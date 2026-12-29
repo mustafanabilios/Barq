@@ -41,7 +41,7 @@
 "OK" = "好";
 "On the other iPhone, open Barq and tap Receive" = "在另一台 iPhone 上打开 Barq，轻点“接收”";
 "On the other iPhone, tap Send" = "在另一台 iPhone 上轻点“发送”";
-"Open Barq on the Android. It shows a code." = "在安卓手机上打开 Barq，会显示一个二维码。";
+"On the Android, open Barq and tap “With an iPhone”." = "在安卓手机上打开 Barq，轻点“与 iPhone 互传”。";
 "Open Settings" = "打开设置";
 "Open received files" = "打开收到的文件";
 "Or type this in the browser" = "或在浏览器中输入";

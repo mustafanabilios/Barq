@@ -1,39 +1,39 @@
-commit: 1bb3658da03d2c6ccb93801dbdd8883215f21c5f
+commit: 1ef6923bde8a5886cd74eef2bb8b10205fe6a88a
 status: failure
 ---- errors ----
 ---- warnings ----
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:141:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:143:51 'fun <T : Parcelable!> getParcelableArrayListExtra(p0: String!): ArrayList<T!>?' is deprecated. Deprecated in Java.
 ---- engine ----
-  OK no means no
-  OK host hears who it is
-  OK visitor knows it was heard
-  OK busy
   OK host hears who it is
   OK visitor knows it was heard
   OK host walks away
 == the link, and files both ways
-  [java] linked to Guest at /127.0.0.1:42815
+  [java] linked to Guest at /127.0.0.1:41849
   OK linked
   OK both know each other
   [java] accepted
-  guest to host 1903 MB/s
-  [java] received 41 files, 373800000 bytes, 2014 MB/s
   [proxy] cutting 6 connections for 600 ms
+  [java] receiver reconnecting=true
   [java] unlinked
-  OK arrived whole
-  [java] linked to Guest at /127.0.0.1:42815
-  [java] accepted
-  [java] received 41 files, 373800000 bytes, 2068 MB/s
-  guest to host 544 MB/s
+  [java] reconnecting
+  [java] received 41 files, 373800000 bytes, 1618 MB/s
+  guest to host 376 MB/s
+  [java] linked to Guest at /127.0.0.1:41849
   OK arrived whole
   [java] accepted
-  [java] received 41 files, 373800000 bytes, 3244 MB/s
-  host to guest 3135 MB/s
-  [proxy] cutting 6 connections for 600 ms
+  [proxy] cutting 7 connections for 600 ms
   [java] unlinked
+  [java] receiver reconnecting=true
+  [java] reconnecting
+  [java] received 41 files, 373800000 bytes, 1754 MB/s
+  [java] linked to Guest at /127.0.0.1:41849
+  guest to host 385 MB/s
   OK arrived whole
-  [java] linked to Guest at /127.0.0.1:42815
+  [java] accepted
+  [java] received 41 files, 373800000 bytes, 2836 MB/s
+  host to guest 2789 MB/s
+  OK arrived whole
   link: [lost, linked, lost, linked]
   OK the link came back after it was cut
   OK the host noticed too
@@ -46,24 +46,15 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
   [java] a move of 41 in 2 batches is over, 41 files, 0 left behind
   OK library arrived whole
 == leaving
-  [java] unlinked
   OK goodbye is heard
+  [java] unlinked
   OK a stranger stays outside
 DROIDS PASSED
 ---- two emulators ----
-/usr/local/lib/android/sdk/emulator/qemu/linux-x86_64/qemu-system-x86_64: error while loading shared libraries: libpulse.so.0: cannot open shared object file: No such file or directory
-* daemon not running; starting now at tcp:5037
-* daemon started successfully
-20:38:02 both are up
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5554' not found
-adb: device 'emulator-5554' not found
-- waiting for device -
+Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+the emulators did not start
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+ERROR        | Unknown AVD name [one], use -list-avds to see valid list.
+ERROR        | HOME is defined but there is no file one.ini in $HOME/.android/avd
+ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME/avd and $HOME/.android/avd)

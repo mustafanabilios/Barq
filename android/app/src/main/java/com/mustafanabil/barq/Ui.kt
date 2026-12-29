@@ -22,6 +22,7 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -227,6 +228,12 @@ fun QrCode(text: String, modifier: Modifier) {
     }
 }
 
+/** As big as there is room for, and never on top of what is around it. */
+@Composable
+private fun ColumnScope.CodeInTheMiddle(text: String) = BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
+    QrCode(text, Modifier.size(minOf(maxWidth * 0.88f, maxHeight, 330.dp)))
+}
+
 @Composable
 fun Page(back: (() -> Unit)? = null, @StringRes title: Int? = null, content: @Composable ColumnScope.() -> Unit) {
     val c = LocalColors.current
@@ -361,7 +368,7 @@ private fun GiftPage(gift: Screen.Gift, model: BarqModel, actions: Actions) = Pa
         Box(Modifier.size(52.dp).background(c.ink, CircleShape), Alignment.Center) { Words(number(gift.step), 26.sp, FontWeight.Black, c.page, 1) }
         Text(stringResource(if (gift.step == 1) R.string.give_1 else R.string.give_2), Modifier.weight(1f), color = c.ink, fontSize = 23.sp, fontWeight = FontWeight.Black, lineHeight = 29.sp)
     }
-    Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) { QrCode(if (gift.step == 1) gift.wifi else gift.page, Modifier.widthIn(max = 330.dp).fillMaxWidth(0.88f)) }
+    CodeInTheMiddle(if (gift.step == 1) gift.wifi else gift.page)
     if (gift.step == 1) {
         BigButton(R.string.next, filled = false) { model.nextGiftStep() }
         SmallPill(R.string.other_way, Icons.Share, onClick = actions.shareBarq)
@@ -404,10 +411,11 @@ private fun WhoPage(model: BarqModel, actions: Actions) {
             Load(model.waiting.size, 0, false)
         }
         if (model.nearby.isEmpty()) {
-            Spacer(Modifier.weight(1f))
-            Pulse(fit(250.dp)) { Icon(Icons.Phone, null, Modifier.size(fit(80.dp)), tint = LocalColors.current.ink) }
+            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
+                val size = minOf(250.dp, maxHeight)
+                Pulse(size) { Icon(Icons.Phone, null, Modifier.size(size * 0.32f), tint = LocalColors.current.ink) }
+            }
             Words(stringResource(R.string.open_receive), 22.sp)
-            Spacer(Modifier.weight(1f))
             if (model.notice == null) Hint(Icons.Gift, stringResource(R.string.no_barq)) { model.give() }
         } else {
             LazyVerticalGrid(GridCells.Adaptive(140.dp), Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
@@ -475,10 +483,8 @@ private fun QuestionPage(ask: Greeting.Ask, model: BarqModel) = Page {
 @Composable
 private fun CodePage(screen: Screen.Code, model: BarqModel, actions: Actions, showTips: () -> Unit) = Page(model::back) {
     Words(stringResource(R.string.show_code), 32.sp, FontWeight.Black)
-    Spacer(Modifier.weight(1f))
-    QrCode(screen.text, Modifier.widthIn(max = 330.dp).fillMaxWidth(0.88f))
+    CodeInTheMiddle(screen.text)
     if (model.waiting.isNotEmpty()) Words(stringResource(R.string.files_waiting, model.waiting.size), 20.sp)
-    Spacer(Modifier.weight(1f))
     if (!screen.fast || model.tornApart) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
     Hint(Icons.Phone, stringResource(R.string.show_code_hint))
     SmallPill(R.string.top_speed, Icons.Bolt, onClick = showTips)

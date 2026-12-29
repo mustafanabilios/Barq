@@ -115,12 +115,12 @@ if [ $CODE = 0 ] && { [ -z "${ONLY:-}" ] || [ "${ONLY:-}" = gift ]; }; then
   read -r SSID PASS URL < <($A logcat -d -s BarqTest:V | sed -n 's/.*gift //p' | tail -1 | tr -d '\r'); echo "network $SSID at $URL"
   $B shell svc data enable; $B shell cmd wifi connect-network "$SSID" wpa2 "$PASS"
   for _ in $(seq 40); do $B shell cmd wifi status | grep -q "connected to.*$SSID" && break; sleep 1; done; say "$($B shell cmd wifi status | grep -m1 'connected to')"; sleep 3; shoot "$A" gift-2
-  open_page() { $B shell am force-stop com.android.chrome; $B shell am start -W -a android.intent.action.VIEW -d "$URL" > /dev/null; sleep 12; shoot "$B" "$1"; }
+  open_page() { $B shell am force-stop com.android.chrome; $B shell am start -W -a android.intent.action.VIEW -d "$URL" > /dev/null; sleep 12; tap "$B" "no thanks" > /dev/null && sleep 2; shoot "$B" "$1"; }
   $B shell dumpsys connectivity | grep -m1 "Active default network"; $B shell ip route get 192.168.49.1 2>&1 | head -1
   open_page gift-page-data; tap "$B" "Get Barq" || { say "without mobile data"; $B shell svc data disable; sleep 4; shoot "$B" gift-stay; open_page gift-page; tap "$B" "Get Barq" || CODE=1; }
   sleep 4; shoot "$B" gift-chrome; tap "$B" "download anyway|keep|^download$"; for _ in $(seq 25); do $B shell ls /sdcard/Download/ 2>/dev/null | grep -q "barq.*apk$" && break; sleep 1; done; sleep 2; shoot "$A" gift-3; shoot "$B" gift-chrome-after
   $B shell ls -l /sdcard/Download/ | tail -2
-  if $B shell ls /sdcard/Download/barq.apk > /dev/null 2>&1; then echo "OK downloaded in the browser"; else CODE=1; echo "with the shell instead"; $B shell curl -sS -o /sdcard/Download/barq.apk "$URL/barq.apk"; fi
+  if $B shell ls /sdcard/Download/barq.apk > /dev/null 2>&1; then echo "OK downloaded in the browser"; else CODE=1; echo "WRONG: nothing in Downloads"; fi
   $B pull /sdcard/Download/barq.apk "$W/given.apk" > /dev/null; $A pull "$($A shell pm path $APP | sed 's/package://' | tr -d '\r')" "$W/mine.apk" > /dev/null
   cmp "$W/given.apk" "$W/mine.apk" && echo "OK the same Barq" || CODE=1
   $B shell cp /sdcard/Download/barq.apk /data/local/tmp/ && $B shell pm install /data/local/tmp/barq.apk && $B shell am start -W -n $APP/.MainActivity | grep Status; sleep 4; shoot "$B" gift-installed
@@ -158,7 +158,7 @@ for s in home give1 give2 give2b give3 looking news; do demo ar $s "ar-$s"; done
 for s in home who question give1; do demo en $s "en-$s"; done
 $D shell cmd uimode night yes > /dev/null; for s in home who receive; do demo ar $s "dark-$s"; done; $D shell cmd uimode night no > /dev/null
 $D shell wm size 720x1280; $D shell wm density 320
-for s in home give1 give2 give3 looking; do demo de $s "small-$s"; done
+for s in home give1 give2 give3 looking code; do demo de $s "small-$s"; done
 [ "${ONLY:-}" = gift ] || for s in what who sentno bluetooth receive question questionall news; do demo de $s "small-$s"; done
 for s in home give1 looking sentno questionall; do demo ru $s "small-ru-$s"; done
 [ $CODE = 0 ] && echo "TWO ANDROIDS PASSED" || echo "TWO ANDROIDS FAILED"

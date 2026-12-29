@@ -1,5 +1,5 @@
-commit: 1b0dd9c11e84df89fc62b14edae4d1937c9a8501
-status: success
+commit: 746a97ba3d2785eb504337a7d3ba1ee0bf82976d
+status: failure
 ---- errors ----
 ---- warnings ----
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:148:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
@@ -15,27 +15,27 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
   OK the rest after a break
   OK knows that it was taken
 == the link, and files both ways
-  [java] linked to Guest at /127.0.0.1:44395
+  [java] linked to Guest at /127.0.0.1:40173
   OK linked
   OK both know each other
   [java] accepted
-  guest to host 1707 MB/s
-  [java] received 41 files, 373800000 bytes, 1759 MB/s
+  guest to host 2368 MB/s
+  [java] received 41 files, 373800000 bytes, 2486 MB/s
   [proxy] cutting 6 connections for 600 ms
   [java] unlinked
   OK arrived whole
-  [java] linked to Guest at /127.0.0.1:44395
+  [java] linked to Guest at /127.0.0.1:40173
   [java] accepted
-  [java] received 41 files, 373800000 bytes, 1566 MB/s
-  guest to host 503 MB/s
+  [java] received 41 files, 373800000 bytes, 2533 MB/s
+  guest to host 413 MB/s
   OK arrived whole
   [java] accepted
   [proxy] cutting 6 connections for 600 ms
   [java] unlinked
-  [java] received 41 files, 373800000 bytes, 2443 MB/s
-  host to guest 2404 MB/s
+  [java] received 41 files, 373800000 bytes, 3905 MB/s
+  host to guest 3826 MB/s
   OK arrived whole
-  [java] linked to Guest at /127.0.0.1:44395
+  [java] linked to Guest at /127.0.0.1:40173
   link: [lost, linked, lost, linked]
   OK the link came back after it was cut
   OK the host noticed too
@@ -48,39 +48,51 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
   [java] a move of 41 in 2 batches is over, 41 files, 0 left behind
   OK library arrived whole
 == leaving
-  OK goodbye is heard
   [java] unlinked
+  OK goodbye is heard
   OK a stranger stays outside
 DROIDS PASSED
 ---- two emulators ----
 Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
-22:58:56 both are up
+23:10:04 both are up
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
-22:59:55 == Barq for a phone that doesn't have it
-network DIRECT-ag-Barq at http://192.168.49.1:8080
-23:00:15 Wifi is connected to "DIRECT-ag-Barq"
-Active default network: 101
-192.168.49.1 via 10.0.2.2 dev eth0 table 1015 src 10.0.2.15 uid 2000 
-not on the screen: Get Barq
-23:00:47 without mobile data
-tapped: Get Barq
-tapped: download anyway|^keep|^download$
-tapped: download anyway|^keep|^download$
-not on the screen: download anyway|^keep|^download$
-total 25096
--rwxrwx--- 1 u0_a207 media_rw 25690447 2026-12-29 23:01 barq.apk
-OK downloaded in the browser
-/sdcard/Download/barq.apk: 1 file pulled, 0 skipped. 162.9 MB/s (25690447 bytes in 0.150s)
-/data/app/~~sxp-tpkeFQpruGbeGUdhyQ==/com.mustafanabil.barq-ZylsJx4yoLiDxL5fGRyQBA==/base.apk: 1 file pulled, 0 skipped. 189.8 MB/s (25690447 bytes in 0.129s)
-OK the same Barq
-Success
-Status: ok
-23:01:53 == screens
-TWO ANDROIDS PASSED
+23:10:55 == the version people get, touched with a finger
+OK the real app sent it: -rwxrwx--- 1 u0_a208 media_rw 361674 2026-12-29 23:12 photo_1.png
+/system/bin/sh: curl: inaccessible or not found
+0
+/system/bin/sh: curl: inaccessible or not found
+cmp: /tmp/tmp.BSIdHv70TK/given-real.apk: No such file or directory
+--------- beginning of main
+12-29 23:12:09.998 W/BarqNet ( 4246): refused: 0
+12-29 23:12:10.606 W/BarqNet ( 4246): refused: 0
+12-29 23:12:11.568 I/BarqNet ( 4246): made a network on 2437 MHz
+12-29 23:12:11.568 I/BarqTest( 4246): network ready after 2.1 s
+12-29 23:12:36.697 I/BarqNet ( 4517): made a network on 2437 MHz
+OK the share sheet opens
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=1080x2400
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR37X3X10X0
+INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6720
+INFO         |   androidboot.veritymode=enforcing
+WARNING: cannnot unmap ptr 0x7f5d44001000 as it is in the protected range from 0x7f5ca4000000 to 0x7f5d44200000
+INFO         | Monitoring duration of emulator setup.
+INFO         | Successfully initialized netsim WiFi
+INFO         | Activated packet streamer for bluetooth emulation
+INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
+INFO         | setDisplayActiveConfig: id:0, 1080x2400
+INFO         | emulatorSetupEnvironment: Environment scene is not required
+USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
+INFO         | Boot completed in 50162 ms
+INFO         | Increasing screen off timeout, logcat buffer size to 2M.

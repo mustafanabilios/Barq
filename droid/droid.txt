@@ -1,5 +1,5 @@
-commit: e05f43d9f9ab08e74c8ec9727f9b7a853631108a
-status: failure
+commit: 1b8f69d3caca89816613e5023b7c5abbfd874196
+status: success
 ---- errors ----
 ---- warnings ----
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:141:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
@@ -13,27 +13,27 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
   OK visitor knows it was heard
   OK host walks away
 == the link, and files both ways
-  [java] linked to Guest at /127.0.0.1:38913
+  [java] linked to Guest at /127.0.0.1:44769
   OK linked
   OK both know each other
   [java] accepted
-  guest to host 2474 MB/s
-  [java] received 41 files, 373800000 bytes, 2596 MB/s
+  guest to host 2720 MB/s
+  [java] received 41 files, 373800000 bytes, 2882 MB/s
   [proxy] cutting 6 connections for 600 ms
   [java] unlinked
   OK arrived whole
-  [java] linked to Guest at /127.0.0.1:38913
+  [java] linked to Guest at /127.0.0.1:44769
   [java] accepted
-  [java] received 41 files, 373800000 bytes, 2215 MB/s
-  guest to host 404 MB/s
+  [java] received 41 files, 373800000 bytes, 3075 MB/s
+  guest to host 427 MB/s
   OK arrived whole
   [java] accepted
+  [java] received 41 files, 373800000 bytes, 4344 MB/s
+  host to guest 4257 MB/s
   [proxy] cutting 6 connections for 600 ms
   [java] unlinked
-  [java] received 41 files, 373800000 bytes, 4158 MB/s
-  host to guest 4094 MB/s
   OK arrived whole
-  [java] linked to Guest at /127.0.0.1:38913
+  [java] linked to Guest at /127.0.0.1:44769
   link: [lost, linked, lost, linked]
   OK the link came back after it was cut
   OK the host noticed too
@@ -54,49 +54,56 @@ DROIDS PASSED
 Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
-20:51:52 both are up
+21:02:14 both are up
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
-20:52:40 == round 1
-Only in /tmp/tmp.Ar4mpLygDL/out: notes.txt
-Only in /tmp/tmp.Ar4mpLygDL/out: 'ملف كبير.bin'
+21:03:02 == round 1
+-rwxrwx--- 1 u0_a194 media_rw 366483 2026-12-29 21:03 photo_5.png
+-rwxrwx--- 1 u0_a194 media_rw 367684 2026-12-29 21:03 photo_6.png
+-rwxrwx--- 1 u0_a194 media_rw 368885 2026-12-29 21:03 photo_7.png
+-rwxrwx--- 1 u0_a194 media_rw 370086 2026-12-29 21:03 photo_8.png
+-rwxrwx--- 1 u0_a194 media_rw 371287 2026-12-29 21:03 photo_9.png
+/sdcard/Pictures/Barq/./: 20 files pulled, 0 skipped. 27.1 MB/s (7437765 bytes in 0.262s)
+/sdcard/Download/Barq/./: 2 files pulled, 0 skipped. 44.5 MB/s (60000005 bytes in 1.286s)
+OK every file is the same: 22
 -- receiver
-- waiting for device -
 --------- beginning of main
-12-29 20:53:04.980 W/BarqNet ( 3774): refused: 0
-12-29 20:53:05.797 W/BarqNet ( 3774): refused: 0
-12-29 20:53:06.847 I/BarqNet ( 3774): made a network on 2437 MHz
-12-29 20:53:06.848 I/BarqTest( 3774): network ready after 2.7 s
-12-29 20:53:56.592 I/BarqTest( 3774): finished: 20 photos, 2 files, 67437770 bytes, 2 MB/s on 2437 MHz
+12-29 21:03:29.896 W/BarqNet ( 3887): refused: 0
+12-29 21:03:30.842 W/BarqNet ( 3887): refused: 0
+12-29 21:03:31.897 I/BarqNet ( 3887): made a network on 2437 MHz
+12-29 21:03:31.898 I/BarqTest( 3887): network ready after 3.6 s
+12-29 21:04:28.528 I/BarqTest( 3887): finished: 20 photos, 2 files, 67437770 bytes, 1 MB/s on 2437 MHz
 -- sender
 --------- beginning of main
-12-29 20:53:07.407 I/BarqTest( 3883): said yes after 5.6 s
-12-29 20:53:17.303 I/BarqNet ( 3883): joined on 2437 MHz, attempt 0
-12-29 20:53:17.391 I/BarqTest( 3883): joined after 10.0 s
-12-29 20:53:56.741 I/BarqTest( 3883): finished: 20 photos, 2 files, 67437770 bytes, 2 MB/s on 2437 MHz
-INFO         |   androidboot.qemu.skin=1080x2400
-INFO         |   androidboot.qemu.virtiowifi=1
-INFO         |   androidboot.qemu.vsync=60
-INFO         |   androidboot.serialno=EMULATOR37X3X10X0
-INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
-INFO         |   androidboot.vbmeta.hash_alg=sha256
-INFO         |   androidboot.vbmeta.size=6720
-INFO         |   androidboot.veritymode=enforcing
-INFO         | Activated packet streamer for bluetooth emulation
-WARNING: cannnot unmap ptr 0x7f1618201000 as it is in the protected range from 0x7f1578200000 to 0x7f1618400000
-INFO         | Monitoring duration of emulator setup.
-INFO         | Successfully initialized netsim WiFi
-INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
-INFO         | setDisplayActiveConfig: id:0, 1080x2400
-INFO         | emulatorSetupEnvironment: Environment scene is not required
-USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
-WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-WARNING      | Failed to process .ini file /home/runner/.android/emu-update-last-check.ini for reading.
-INFO         | Boot completed in 41716 ms
-INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-20:54:03 == screens
-TWO ANDROIDS FAILED
+12-29 21:03:32.127 I/BarqTest( 3894): said yes after 5.9 s
+12-29 21:03:37.121 I/BarqNet ( 3894): joined on 2437 MHz, attempt 0, the quick way
+12-29 21:03:37.961 I/BarqTest( 3894): joined after 5.8 s
+12-29 21:04:28.551 I/BarqTest( 3894): finished: 20 photos, 2 files, 67437770 bytes, 1 MB/s on 2437 MHz
+21:04:35 == round 2
+-rwxrwx--- 1 u0_a194 media_rw 366483 2026-12-29 21:05 photo_5.png
+-rwxrwx--- 1 u0_a194 media_rw 367684 2026-12-29 21:05 photo_6.png
+-rwxrwx--- 1 u0_a194 media_rw 368885 2026-12-29 21:05 photo_7.png
+-rwxrwx--- 1 u0_a194 media_rw 370086 2026-12-29 21:05 photo_8.png
+-rwxrwx--- 1 u0_a194 media_rw 371287 2026-12-29 21:05 photo_9.png
+/sdcard/Pictures/Barq/./: 20 files pulled, 0 skipped. 42.7 MB/s (7437765 bytes in 0.166s)
+/sdcard/Download/Barq/./: 2 files pulled, 0 skipped. 153.3 MB/s (60000005 bytes in 0.373s)
+OK every file is the same: 22
+-- receiver
+--------- beginning of main
+12-29 21:04:57.818 W/BarqNet ( 4660): refused: 0
+12-29 21:04:58.446 W/BarqNet ( 4660): refused: 0
+12-29 21:04:59.552 I/BarqNet ( 4660): made a network on 2437 MHz
+12-29 21:04:59.561 I/BarqTest( 4660): network ready after 1.8 s
+12-29 21:05:56.310 I/BarqTest( 4660): finished: 20 photos, 2 files, 67437770 bytes, 1 MB/s on 2437 MHz
+-- sender
+--------- beginning of main
+12-29 21:05:00.212 I/BarqTest( 4481): said yes after 3.5 s
+12-29 21:05:01.970 I/BarqNet ( 4481): joined on 2437 MHz, attempt 0, the quick way
+12-29 21:05:02.614 I/BarqTest( 4481): joined after 2.4 s
+12-29 21:05:56.376 I/BarqTest( 4481): finished: 20 photos, 2 files, 67437770 bytes, 1 MB/s on 2437 MHz
+21:06:02 == screens
+TWO ANDROIDS PASSED

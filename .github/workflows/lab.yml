@@ -1,6 +1,6 @@
 name: lab
 
-# One test at a time, quicker than the whole iphone workflow: push to branch `lab` with [move], [copy], [phones], [pick],
+# One test at a time, quicker than the whole iphone workflow: push to branch `lab` with [web], [move], [copy], [phones], [pick],
 # [new] (screens of the newest version), [store] (the changed App Store screens in 12 languages) or nothing (only builds) in the commit message.
 on:
   push:
@@ -40,7 +40,8 @@ jobs:
         timeout-minutes: 75
         run: |
           APP="$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator/Barq.app"; R="$RUNNER_TEMP/report"; mkdir -p "$R"
-          CODE=0
+          set -o pipefail; CODE=0
+          case "$SAID" in *"[web]"*) interop/web.sh "$R/web" 2>&1 | tee "$R/web.txt" || CODE=1;; esac
           case "$SAID" in *"[move]"*)
             # The Intel Mac is too slow for two phones with photos.
             [ "${{ matrix.mac }}" = macos-15-intel ] || scripts/move_test.sh "$APP" "$R/move" || CODE=1;; esac

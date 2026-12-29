@@ -4,7 +4,7 @@
 //   harness move <port> <sendDir> <root>       send a folder the way a whole photo library goes
 //   harness self <sendDir> <root>              iPhone engine to iPhone engine
 //   harness awkward <root>                   a sleeping receiver, a lost question, stopping while connecting
-//   harness web <root>                         the browser server; prints its URL
+//   harness web <folder> <root> [all]          the browser server with the biggest file, or all of them; prints its URL
 import Foundation
 import Network
 
@@ -233,11 +233,14 @@ func run() async throws {
         let server = WebServer(deviceName: "Test")
         let port = try await server.start()
         print("URL http://127.0.0.1:\(port)/ \(server.token)")
-        if let file = try files(in: args[2]).max(by: { $0.size < $1.size }) {
+        let offered = try files(in: args[2])
+        if args.count > 4, args[4] == "all" {
+            server.setOffered(offered)
+        } else if let file = offered.max(by: { $0.size < $1.size }) {
             server.setOffered([file])
             print("FILE \(file.id.uuidString)")
         }
-        for _ in 0..<600 {
+        for _ in 0..<(args.count > 4 ? 6000 : 600) {
             if server.snapshot().pending != nil { server.resolvePending(allow: true) }
             try await Task.sleep(nanoseconds: 100_000_000)
         }

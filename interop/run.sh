@@ -78,5 +78,7 @@ cmp "$W/dl" "$W/big/video 4K.mov" && echo "  OK identical"
 UP=$(curl -s -X POST "${URL}api/upload?$Q" -d "{\"files\":[{\"name\":\"up.mov\",\"size\":$(stat -f %z "$W/big/video 4K.mov")}]}" | sed 's/.*\["\([^"]*\)"\].*/\1/')
 curl -s -X PUT -H 'Expect:' -o /dev/null -w '  upload %{speed_upload} B/s\n' -T "$W/big/video 4K.mov" "${URL}api/upload/$UP?$Q&offset=0"
 curl -s -X POST "${URL}api/upload/$UP/done?$Q" > /dev/null
+# It is saved behind the browser's back.
+for _ in $(seq 100); do curl -s "${URL}api/state?$Q" | grep -q '"saving":0' && break; sleep 0.1; done
 cmp "$W/s6/Received/up.mov" "$W/big/video 4K.mov" && echo "  OK identical"
 echo "INTEROP PASSED"

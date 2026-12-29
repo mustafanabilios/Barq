@@ -36,6 +36,7 @@
   .link{appearance:none;border:0;background:none;color:var(--fg);font:inherit;font-weight:650;font-size:17px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px;border-radius:8px}
   .count{font-size:clamp(40px,6vw,60px);font-weight:800;letter-spacing:-.04em;line-height:1}
   .pct{font-size:clamp(64px,9vw,96px);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+  .pct.num{align-self:flex-start}
   .bar{height:18px;border-radius:18px;background:var(--line);overflow:hidden}
   .bar>i{display:block;height:100%;width:0;background:var(--fg);border-radius:18px;transition:width .3s linear}
   .stats{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums;font-weight:600}
@@ -179,7 +180,12 @@
     return (n >= 100 ? n.toFixed(0) : n.toFixed(1)) + " " + u[i];
   }
   function fmtSpeed(b) { return b > 0 ? fmtBytes(b) + "/s" : ""; }
-  function files(n) { return n === 1 ? t("fileOne") : t("fileCount", n.toLocaleString(LANG)); }
+  function files(n) {
+    if (n === 1) return t("fileOne");
+    if (L === T.ar && n === 2) return "ملفان";
+    if (L === T.ar && (n % 100 < 3 || n % 100 > 10)) return n.toLocaleString("en") + (n % 100 < 3 ? " ملف" : " ملفًا");
+    return t("fileCount", n.toLocaleString("en"));
+  }
   function ext(name) { var i = name.lastIndexOf("."); return i > 0 ? name.slice(i + 1, i + 5).toUpperCase() : "FILE"; }
 
   /** Speed as a person sees it: smooth, and zero soon after nothing moves. */
@@ -399,7 +405,7 @@
 
   async function upload(list) {
     upBusy = true; upStopped = false; upSide("upBusy"); $("upNote").textContent = files(list.length);
-    var CHUNK = (ONSITE ? 4 : 16) << 20, total = list.reduce(function (s, f) { return s + f.size; }, 0), done = 0, moving = new Map(), meter = new Meter(), lost = 0;
+    var CHUNK = (ONSITE ? 4 : 16) << 20, total = list.reduce(function (s, f) { return s + f.size; }, 0), done = 0, moving = new Map(), meter = new Meter(), lost = 0, started = performance.now();
     function sent() { var s = done; moving.forEach(function (v) { s += v; }); return s; }
     var painter = setInterval(function () { var b = sent(); paint("up", b, total, meter.see(b)); $("upNote").textContent = lost > 0 ? t("goesOn") : files(list.length); }, 250);
     /** One piece. XMLHttpRequest tells how far it is, but may not leave a secure page, so there it is fetch. */
@@ -439,6 +445,7 @@
         }
       }
       await Promise.all([worker(), worker(), worker(), worker()]);
+      window.barqUp = total / (performance.now() - started) * 1000;
       clearInterval(painter); paint("up", total, total, 0); $("upNote").textContent = t("savingPhone");
       do { await sleep(300); await poll(); } while (state && state.saving > 0);
       if (state && state.failed > 0) throw new Error("save");

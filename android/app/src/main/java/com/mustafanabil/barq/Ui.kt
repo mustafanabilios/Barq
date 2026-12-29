@@ -34,6 +34,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
@@ -42,6 +45,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -63,6 +67,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -71,11 +76,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.google.zxing.BarcodeFormat
+import com.mustafanabil.barq.engine.Greeting
 import com.google.zxing.EncodeHintType
 import com.google.zxing.qrcode.QRCodeWriter
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
@@ -93,6 +100,10 @@ object Icons {
     private fun icon(path: String) = ImageVector.Builder(defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
         .addPath(addPathNodes(path), fill = SolidColor(Color.Black)).build()
 
+    val Up = icon("M10.5,21h3V9.8l4.4,4.4 2.1,-2.1L12,4l-8,8.1 2.1,2.1 4.4,-4.4z")
+    val Back = icon("M15.6,3.6L17.7,5.7 11.4,12l6.3,6.3 -2.1,2.1L7.2,12z")
+    val Code = icon("M3,3h8v8H3zM5.4,5.4v3.2h3.2V5.4zM13,3h8v8h-8zM15.4,5.4v3.2h3.2V5.4zM3,13h8v8H3zM5.4,15.4v3.2h3.2v-3.2zM13,13h3v3h-3zM18,13h3v3h-3zM15.5,15.5h3v3h-3zM13,18h3v3h-3zM18,18h3v3h-3z")
+    val Bluetooth = icon("M17.7,7.7L12,2h-1v7.6L6.4,5 5,6.4l5.6,5.6L5,17.6 6.4,19l4.6,-4.6V22h1l5.7,-5.7 -4.3,-4.3zM13,5.8l1.9,1.9L13,9.6zM14.9,16.3L13,18.2v-3.8z")
     val Down = icon("M10.5,3h3v11.2l4.4,-4.4 2.1,2.1L12,20l-8,-8.1 2.1,-2.1 4.4,4.4z")
     val Photo = icon("M21,19V5c0,-1.1 -0.9,-2 -2,-2H5c-1.1,0 -2,0.9 -2,2v14c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2zM8.5,13.5l2.5,3.01L14.5,12l4.5,6H5l3.5,-4.5z")
     val Folder = icon("M10,4H4c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V8c0,-1.1 -0.9,-2 -2,-2h-8l-2,-2z")
@@ -210,10 +221,20 @@ fun QrCode(text: String, modifier: Modifier) {
 }
 
 @Composable
-fun Page(content: @Composable ColumnScope.() -> Unit) {
+fun Page(back: (() -> Unit)? = null, @StringRes title: Int? = null, content: @Composable ColumnScope.() -> Unit) {
     val c = LocalColors.current
     Box(Modifier.fillMaxSize().background(c.page).safeDrawingPadding(), Alignment.TopCenter) {
-        Column(Modifier.fillMaxSize().widthIn(max = 560.dp).padding(20.dp), Arrangement.spacedBy(18.dp), Alignment.CenterHorizontally, content)
+        Column(Modifier.fillMaxSize().widthIn(max = 560.dp).padding(20.dp), Arrangement.spacedBy(18.dp), Alignment.CenterHorizontally) {
+            if (back != null) Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp)) {
+                val label = stringResource(R.string.back)
+                Box(Modifier.size(50.dp).clip(CircleShape).background(c.card).clickable(role = Role.Button, onClick = back).semantics { contentDescription = label }, Alignment.Center) {
+                    val turned = LocalLayoutDirection.current == LayoutDirection.Rtl
+                    Icon(Icons.Back, null, Modifier.size(24.dp).scale(if (turned) -1f else 1f, 1f), tint = c.ink)
+                }
+                if (title != null) Text(stringResource(title), color = c.ink, fontSize = 34.sp, fontWeight = FontWeight.Black, lineHeight = 40.sp)
+            }
+            content()
+        }
     }
 }
 
@@ -227,25 +248,30 @@ fun BarqScreens(model: BarqModel, dark: Boolean, actions: Actions, startWithTips
         } else if (news) {
             BackHandler(onBack = newsSeen)
             NewsPage(newsSeen)
-        } else if (model.showLibrary && model.screen is Screen.Linked) {
-            BackHandler { model.showLibrary = false }
+        } else if (model.question != null) {
+            QuestionPage(model.question!!, model)
+        } else if (model.showLibrary && (model.screen is Screen.Linked || model.screen == Screen.SendWhat)) {
             LibraryPage(model, actions)
         } else if (tips) {
             BackHandler { tips = false }
             TipsPage(actions) { tips = false }
         } else when (val s = model.screen) {
-            Screen.NeedPermission -> AskPage(R.string.permission_text, R.string.allow, actions.askPermission)
-            Screen.Preparing -> Page {
+            Screen.Home -> HomePage(model) { tips = true }
+            Screen.SendWhat -> Page(model::back, R.string.what_to_send) {
+                BigTile(R.string.photos, Icons.Photo, true, true, Modifier.weight(1f), actions.pickPhotos)
+                BigTile(R.string.files, Icons.Folder, false, true, Modifier.weight(1f), actions.pickFiles)
+                SmallPill(R.string.all_photos, Icons.Stack) { model.showLibrary = true }
+            }
+            Screen.SendWho -> WhoPage(model, actions)
+            Screen.Receive -> ReceivePage(model, actions)
+            is Screen.Joining -> JoiningPage(s, model)
+            Screen.Preparing -> if (!model.allowed) PermissionPage(model::back, actions) else Page(model::back) {
                 Spacer(Modifier.weight(1f))
                 Pulse(260.dp) { Avatar(model.name, 110.dp) }
                 Words(stringResource(R.string.getting_ready), 26.sp, FontWeight.Black)
                 Spacer(Modifier.weight(1f))
             }
-            is Screen.Trouble -> when (s.problem) {
-                DirectNetwork.Problem.WIFI_OFF -> AskPage(R.string.wifi_off, R.string.turn_on_wifi, actions.openWifi)
-                DirectNetwork.Problem.LOCATION_OFF -> AskPage(R.string.location_off, R.string.turn_on_location, actions.openLocation)
-                DirectNetwork.Problem.FAILED -> AskPage(R.string.network_failed, R.string.try_again) { model.begin(restart = true) }
-            }
+            is Screen.Trouble -> Page(model::back) { TroubleWords(s.problem, actions, model::tryAgain) }
             is Screen.Code -> CodePage(s, model, actions) { tips = true }
             is Screen.Linked -> LinkedPage(s, model, actions)
         }
@@ -256,6 +282,9 @@ class Actions(
     val askPermission: () -> Unit,
     val openWifi: () -> Unit,
     val openLocation: () -> Unit,
+    val openBluetooth: () -> Unit,
+    /** Android's question, unless the person has already answered it. */
+    val askOnce: () -> Unit,
     val pickPhotos: () -> Unit,
     val pickFiles: () -> Unit,
     val askLibrary: () -> Unit,
@@ -263,18 +292,146 @@ class Actions(
     val seeFiles: () -> Unit,
 )
 
+/** One thing the person has to do first: a sign, one sentence, one button. */
 @Composable
-private fun AskPage(@StringRes text: Int, @StringRes button: Int, onClick: () -> Unit) = Page {
+private fun ColumnScope.Ask(@StringRes text: Int, @StringRes button: Int, icon: ImageVector = Icons.Bolt, onClick: () -> Unit) {
     val c = LocalColors.current
     Spacer(Modifier.weight(1f))
-    Box(Modifier.size(140.dp).background(c.ink, CircleShape), Alignment.Center) { Icon(Icons.Bolt, null, Modifier.size(76.dp), tint = c.page) }
+    Box(Modifier.size(140.dp).background(c.ink, CircleShape), Alignment.Center) { Icon(icon, null, Modifier.size(76.dp), tint = c.page) }
     Words(stringResource(text), 24.sp)
     Spacer(Modifier.weight(1f))
     BigButton(button, onClick = onClick)
 }
 
 @Composable
-private fun CodePage(screen: Screen.Code, model: BarqModel, actions: Actions, showTips: () -> Unit) = Page {
+private fun ColumnScope.TroubleWords(problem: DirectNetwork.Problem, actions: Actions, tryAgain: () -> Unit) = when (problem) {
+    DirectNetwork.Problem.WIFI_OFF -> Ask(R.string.wifi_off, R.string.turn_on_wifi, Icons.Wifi, actions.openWifi)
+    DirectNetwork.Problem.LOCATION_OFF -> Ask(R.string.location_off, R.string.turn_on_location, Icons.Place, actions.openLocation)
+    DirectNetwork.Problem.BLUETOOTH_OFF -> Ask(R.string.bluetooth_off, R.string.turn_on_bluetooth, Icons.Bluetooth, actions.openBluetooth)
+    DirectNetwork.Problem.FAILED -> Ask(R.string.network_failed, R.string.try_again, onClick = tryAgain)
+}
+
+@Composable
+private fun PermissionPage(back: () -> Unit, actions: Actions) = Page(back) {
+    LaunchedEffect(Unit) { actions.askOnce() }
+    Ask(R.string.permission_text, R.string.allow, onClick = actions.askPermission)
+}
+
+/** Two giant buttons, the same as on the iPhone. */
+@Composable
+private fun HomePage(model: BarqModel, showTips: () -> Unit) = Page {
+    val c = LocalColors.current
+    Row(Modifier.heightIn(min = 44.dp), Arrangement.spacedBy(6.dp), Alignment.CenterVertically) {
+        Icon(Icons.Bolt, null, Modifier.size(26.dp), tint = c.ink)
+        Words(stringResource(R.string.app_name), 24.sp, FontWeight.Black)
+    }
+    model.notice?.let { Hint(Icons.Alert, stringResource(it)) }
+    BigTile(R.string.send, Icons.Up, true, true, Modifier.weight(1f)) { model.chooseWhat() }
+    BigTile(R.string.receive, Icons.Down, false, true, Modifier.weight(1f)) { model.openReceive() }
+    BigButton(R.string.with_iphone, Icons.Code, false) { model.showCode() }
+    SmallPill(R.string.top_speed, Icons.Bolt, onClick = showTips)
+}
+
+/** What is about to be sent, in one short line. */
+@Composable
+private fun Load(files: Int, bytes: Long, everything: Boolean) {
+    val c = LocalColors.current
+    val size = if (bytes > 0) " · " + Formatter.formatShortFileSize(LocalContext.current, bytes) else ""
+    Row(Modifier.clip(CircleShape).background(c.card).padding(horizontal = 18.dp, vertical = 10.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+        Icon(if (everything) Icons.Stack else Icons.Folder, null, Modifier.size(20.dp), tint = c.ink)
+        Words(when {
+            everything -> stringResource(R.string.n_photos, number(files))
+            files == 1 -> stringResource(R.string.one_file)
+            else -> stringResource(R.string.n_files, files)
+        } + size, 17.sp, lines = 1)
+    }
+}
+
+/** The phones nearby that are ready. One tap, and it goes. */
+@Composable
+private fun WhoPage(model: BarqModel, actions: Actions) {
+    if (!model.allowed) return PermissionPage(model::back, actions)
+    Page(model::back, R.string.who_gets_it) {
+        val trouble = model.doorTrouble
+        if (trouble != null) return@Page TroubleWords(trouble, actions, model::look)
+        val all = model.everything
+        val library = model.library
+        if (all != null && library != null) {
+            val chosen = remember(library, all) { library.filter { if (it.video) all.second else all.first } }
+            Load(chosen.size, chosen.sumOf { it.size }, true)
+        } else {
+            Load(model.waiting.size, 0, false)
+        }
+        if (model.nearby.isEmpty()) {
+            Spacer(Modifier.weight(1f))
+            Pulse(250.dp) { Icon(Icons.Phone, null, Modifier.size(80.dp), tint = LocalColors.current.ink) }
+            Words(stringResource(R.string.open_receive), 22.sp)
+            Spacer(Modifier.weight(1f))
+        } else {
+            LazyVerticalGrid(GridCells.Adaptive(140.dp), Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalArrangement = Arrangement.spacedBy(24.dp)) {
+                items(model.nearby, key = { it.id }) { phone ->
+                    val source = remember { MutableInteractionSource() }
+                    val pressed by source.collectIsPressedAsState()
+                    Column(Modifier.scale(if (pressed) 0.94f else 1f).press(source) { model.choose(phone) }.padding(vertical = 8.dp),
+                        Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
+                        Avatar(phone.name, 120.dp)
+                        Words(phone.name, 21.sp, lines = 2)
+                    }
+                }
+            }
+            Words(stringResource(R.string.tap_person), 22.sp)
+        }
+        model.notice?.let { Hint(Icons.Alert, stringResource(it)) }
+        BigButton(R.string.with_iphone, Icons.Code, false) { model.showCode() }
+    }
+}
+
+/** This phone is ready. Nothing to do here but wait. */
+@Composable
+private fun ReceivePage(model: BarqModel, actions: Actions) {
+    if (!model.allowed) return PermissionPage(model::back, actions)
+    Page(model::back, R.string.ready) {
+        val trouble = model.doorTrouble
+        if (trouble != null) {
+            TroubleWords(trouble, actions, model::look)
+        } else {
+            Spacer(Modifier.weight(1f))
+            Pulse(280.dp) { Avatar(model.name, 116.dp) }
+            Words(model.name, 26.sp, FontWeight.Black, lines = 1)
+            Words(stringResource(R.string.open_send), 22.sp, color = LocalColors.current.muted)
+            Spacer(Modifier.weight(1f))
+        }
+        model.notice?.let { Hint(Icons.Alert, stringResource(it)) }
+        BigButton(R.string.with_iphone, Icons.Code, false) { model.showCode() }
+    }
+}
+
+@Composable
+private fun JoiningPage(screen: Screen.Joining, model: BarqModel) = Page {
+    Spacer(Modifier.weight(1f))
+    Pulse(280.dp) { Avatar(screen.name, 116.dp) }
+    Words(screen.name, 28.sp, FontWeight.Black, lines = 1)
+    Words(if (screen.asking) stringResource(R.string.waiting_yes, screen.name) else stringResource(R.string.connecting), 22.sp, color = LocalColors.current.muted)
+    Spacer(Modifier.weight(1f))
+    BigButton(R.string.stop, Icons.Close, false) { model.stopJoining() }
+}
+
+/** "Sara wants to send you 12 files." Yes or no. */
+@Composable
+private fun QuestionPage(ask: Greeting.Ask, model: BarqModel) = Page {
+    val c = LocalColors.current
+    Spacer(Modifier.weight(1f))
+    Avatar(ask.name, 150.dp)
+    Words(ask.name, 34.sp, FontWeight.Black, lines = 2)
+    Words(stringResource(if (ask.everything) R.string.wants_to_move else R.string.wants_to_send), 22.sp, FontWeight.SemiBold, c.muted)
+    Load(ask.files, ask.bytes, ask.everything)
+    Spacer(Modifier.weight(1f))
+    BigButton(R.string.yes_get_it, Icons.Check) { model.answer(true) }
+    BigButton(R.string.no, filled = false) { model.answer(false) }
+}
+
+@Composable
+private fun CodePage(screen: Screen.Code, model: BarqModel, actions: Actions, showTips: () -> Unit) = Page(model::back) {
     Words(stringResource(R.string.show_code), 32.sp, FontWeight.Black)
     Spacer(Modifier.weight(1f))
     QrCode(screen.text, Modifier.widthIn(max = 330.dp).fillMaxWidth(0.88f))
@@ -311,7 +468,7 @@ private fun Head(@StringRes title: Int, close: () -> Unit) {
 }
 
 /** The version [NewsPage] is about. Rewritten for each version; scripts/strings.py compares it with the app's. */
-const val NEWS_VERSION = "1.3"
+const val NEWS_VERSION = "1.4"
 
 /** What changed, once after every update. */
 @Composable
@@ -321,8 +478,8 @@ private fun NewsPage(close: () -> Unit) = Page {
         Box(Modifier.padding(top = 14.dp).size(96.dp).background(c.ink, CircleShape), Alignment.Center) { Icon(Icons.Bolt, null, Modifier.size(50.dp), tint = c.page) }
         Words(stringResource(R.string.whats_new), 40.sp, FontWeight.Black)
         Words("Barq $NEWS_VERSION", 18.sp, FontWeight.SemiBold, c.muted)
-        NewsRow(Icons.Stack, R.string.news_1, R.string.news_1_text)
-        NewsRow(Icons.Again, R.string.news_2, R.string.news_2_text)
+        NewsRow(Icons.Bolt, R.string.news_1, R.string.news_1_text)
+        NewsRow(Icons.Stack, R.string.news_2, R.string.news_2_text)
         NewsRow(Icons.Star, R.string.news_3, R.string.news_3_text)
     }
     BigButton(R.string.lets_go, onClick = close)
@@ -389,7 +546,7 @@ private fun LibraryPage(model: BarqModel, actions: Actions) = Page {
                 Icon(if (onlyNew) Icons.On else Icons.Off, null, Modifier.size(28.dp), tint = LocalColors.current.ink)
                 Text(stringResource(R.string.only_new), color = LocalColors.current.ink, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             }
-            if (units > 0) BigButton(R.string.send) { model.moveAll(photos, videos, onlyNew) }
+            if (units > 0) BigButton(R.string.send) { model.shareAll(photos, videos, onlyNew) }
         }
     }
 }

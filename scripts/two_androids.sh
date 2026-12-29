@@ -1,0 +1,83 @@
+#!/bin/bash
+# Two emulators, two real Barq apps, nobody touching anything: one receives, the other finds it by Bluetooth, asks,
+# joins its Wi-Fi Direct network and sends. Usage: two_androids.sh <app-debug.apk> <output folder>
+set -uo pipefail
+APK="$1"; OUT="$2"; mkdir -p "$OUT"; W="$(mktemp -d)"
+APP=com.mustafanabil.barq; A="adb -s emulator-5554"; B="adb -s emulator-5556"; CODE=0
+say() { echo "$(date +%T) $*"; }
+shoot() { # adb, name
+  $1 exec-out screencap -p > "$W/s.png"; python3 -c "
+from PIL import Image; im = Image.open('$W/s.png').convert('RGB'); im.thumbnail((900, 900)); im.save('$OUT/$2.jpg', quality=70)" 2>/dev/null; }
+logs() { $1 logcat -d -v time -s BarqTest:V BarqDoor:V BarqNet:V AndroidRuntime:E | tail -${2:-60}; }
+
+echo no | avdmanager create avd -f -n one -k "$IMAGE" -d pixel_6 > /dev/null
+echo no | avdmanager create avd -f -n two -k "$IMAGE" -d pixel_6 > /dev/null
+emulator -version | head -1
+for n in "one 5554" "two 5556"; do set -- $n
+  nohup emulator -avd $1 -port $2 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2560 -cores 2 > "$W/$1.log" 2>&1 &
+done
+for d in "$A" "$B"; do timeout 400 $d wait-for-device; for i in $(seq 150); do [ "$($d shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; done
+say "both are up"; sleep 15
+
+python3 - "$W/out" <<'PY'
+import os, sys, zlib, struct
+d = sys.argv[1]; os.makedirs(d)
+def png(path, w, h):
+    raw = b"".join(b"\0" + os.urandom(w * 3) for _ in range(h))
+    chunk = lambda t, b: struct.pack(">I", len(b)) + t + b + struct.pack(">I", zlib.crc32(t + b))
+    open(path, "wb").write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw, 1)) + chunk(b"IEND", b""))
+for i in range(20): png(f"{d}/photo_{i}.png", 400, 300 + i)
+open(d + "/ملف كبير.bin", "wb").write(os.urandom(60_000_000))
+open(d + "/notes.txt", "wb").write(b"hello")
+PY
+for d in "$A" "$B"; do
+  $d install -r "$APK" > /dev/null
+  for p in NEARBY_WIFI_DEVICES BLUETOOTH_SCAN BLUETOOTH_ADVERTISE BLUETOOTH_CONNECT READ_MEDIA_IMAGES READ_MEDIA_VIDEO ACCESS_MEDIA_LOCATION; do $d shell pm grant $APP android.permission.$p 2>&1 | head -1; done
+  $d shell settings put global hide_error_dialogs 1
+  $d shell svc wifi enable; $d shell cmd bluetooth_manager enable > /dev/null 2>&1 || $d shell svc bluetooth enable
+  $d logcat -G 8M; $d logcat -c
+done
+$A shell settings put global device_name Sara; $B shell settings put global device_name Omar
+sleep 5
+for d in "$A" "$B"; do echo "wifi: $($d shell dumpsys wifi | grep -m1 'Wi-Fi is') bluetooth: $($d shell settings get global bluetooth_on)"; $d shell pm list features | grep -E "wifi.direct|bluetooth_le|wifi.aware"; done
+
+wait_for() { # adb, text, seconds
+  for _ in $(seq "$3"); do $1 logcat -d -s BarqTest:V | grep -q "$2" && return 0; sleep 1; done; return 1; }
+clean() { for d in "$A" "$B"; do $d shell am force-stop $APP; $d shell rm -rf /sdcard/Pictures/Barq /sdcard/Movies/Barq /sdcard/Download/Barq; $d logcat -c; done; }
+
+$B shell am start -W -n $APP/.MainActivity --es auto idle > /dev/null; sleep 4; shoot "$B" home
+$B shell mkdir -p /sdcard/Android/data/$APP/files/out; $B push "$W/out/." /sdcard/Android/data/$APP/files/out/ > /dev/null 2>&1 || CODE=1
+
+for round in 1 2; do
+  say "== round $round"; clean
+  $A shell am start -W -n $APP/.MainActivity --es auto receive > /dev/null; sleep 3; shoot "$A" "receive-$round"
+  $B shell am start -W -n $APP/.MainActivity --es auto send > /dev/null
+  sleep 2; shoot "$B" "who-$round"; sleep 2; shoot "$B" "asking-$round"; shoot "$A" "question-$round"
+  if wait_for "$A" "finished:" 150 && wait_for "$B" "finished:" 20; then
+    shoot "$A" "done-$round"
+    rm -rf "$W/in"; mkdir -p "$W/in"; $A pull /sdcard/Pictures/Barq/. "$W/in" > /dev/null 2>&1; $A pull /sdcard/Download/Barq/. "$W/in" > /dev/null 2>&1
+    diff -r "$W/out" "$W/in" > "$W/diff" && echo "OK every file is the same: $(ls "$W/in" | wc -l)" || { head -5 "$W/diff"; CODE=1; }
+  else
+    say "did not finish"; CODE=1; shoot "$A" "stuck-a-$round"; shoot "$B" "stuck-b-$round"
+  fi
+  echo "-- receiver"; logs "$A"; echo "-- sender"; logs "$B"
+  [ $CODE = 0 ] || break
+done
+if [ $CODE != 0 ]; then
+  for d in "$A" "$B"; do echo "-- $d"; $d shell dumpsys wifip2p | grep -vE "^\s*rec\[" | head -40; $d logcat -d -v time | grep -iE "WifiP2p|p2p|supplicant|BtGatt|bt_btif|l2cap|advertis" | tail -60; done > "$OUT/radio.txt"
+  tail -20 "$W/one.log"
+fi
+
+# The new screens
+D="$A"; say "== screens"
+demo() { # language, screen, name
+  $D shell am force-stop $APP; $D shell cmd locale set-app-locales $APP --locales "$1" > /dev/null 2>&1
+  $D shell am start -W -n $APP/.MainActivity --es demo "$2" > /dev/null; sleep 1.6; shoot "$D" "$3"; }
+for s in home what who looking bluetooth receive question questionall asking joining sentno news permission; do demo ar $s "ar-$s"; done
+for s in home who question; do demo en $s "en-$s"; done
+$D shell cmd uimode night yes > /dev/null; for s in home who receive; do demo ar $s "dark-$s"; done; $D shell cmd uimode night no > /dev/null
+$D shell wm size 720x1280; $D shell wm density 320
+for s in home what who sentno bluetooth receive question questionall news; do demo de $s "small-$s"; done
+for s in home sentno questionall; do demo ru $s "small-ru-$s"; done
+[ $CODE = 0 ] && echo "TWO ANDROIDS PASSED" || echo "TWO ANDROIDS FAILED"
+exit $CODE

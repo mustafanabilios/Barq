@@ -22,14 +22,17 @@ public final class ReceiveSession {
         public final long size;
         /** Milliseconds since 1970 when the photo was taken, or 0. Only sent when a whole library moves. */
         public final long date;
-        /** The iPhone's own name for the photo, or "". Only sent when a whole library moves. */
+        /** The other phone's own name for the photo, or "". Only sent when a whole library moves. */
         public final String id;
+        /** Where it was in an Android gallery, like "DCIM/Camera", or "". Only sent when a whole library moves. */
+        public final String folder;
 
-        Item(String name, long size, long date, String id) {
+        Item(String name, long size, long date, String id, String folder) {
             this.name = name;
             this.size = size;
             this.date = date;
             this.id = id;
+            this.folder = folder;
         }
     }
 
@@ -108,7 +111,7 @@ public final class ReceiveSession {
             @SuppressWarnings("unchecked") Map<String, Object> m = (Map<String, Object>) o;
             long size = Json.number(m, "size", -1);
             if (size < 0) throw new BarqException(BarqException.Kind.PROTOCOL, "offer size");
-            list.add(new Item(cleanName(Json.string(m, "name", "File")), size, takenAt(m.get("info")), idIn(m.get("info"))));
+            list.add(new Item(cleanName(Json.string(m, "name", "File")), size, takenAt(m.get("info")), text(m.get("info"), "id"), cleanFolder(text(m.get("info"), "folder"))));
             sum += size;
         }
         items = Collections.unmodifiableList(list);
@@ -121,9 +124,21 @@ public final class ReceiveSession {
         filesLeft = slots.length;
     }
 
-    private static String idIn(Object info) {
-        Object id = info instanceof Map ? ((Map<?, ?>) info).get("id") : null;
-        return id instanceof String ? (String) id : "";
+    private static String text(Object info, String key) {
+        Object value = info instanceof Map ? ((Map<?, ?>) info).get(key) : null;
+        return value instanceof String ? (String) value : "";
+    }
+
+    /** Comes from another device, so only plain folders inside the places for photos and videos are taken. */
+    static String cleanFolder(String folder) {
+        StringBuilder out = new StringBuilder();
+        for (String part : folder.split("/")) {
+            if (part.trim().isEmpty()) continue;
+            if (out.length() > 0) out.append('/');
+            out.append(cleanName(part));
+        }
+        String f = out.toString();
+        return f.length() <= 200 && (f.startsWith("DCIM/") || f.startsWith("Pictures/") || f.startsWith("Movies/")) ? f : "";
     }
 
     private static long takenAt(Object info) {

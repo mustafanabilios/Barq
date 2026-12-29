@@ -16,21 +16,35 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.mustafanabil.barq.engine.BarqException
+import com.mustafanabil.barq.engine.Dialer
+import com.mustafanabil.barq.engine.Greeting
 import com.mustafanabil.barq.engine.MoveSender
 import com.mustafanabil.barq.engine.Node
 import com.mustafanabil.barq.engine.ReceiveSession
 import com.mustafanabil.barq.engine.SendSession
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import java.net.InetSocketAddress
 import java.util.UUID
 
 sealed interface Screen {
-    data object NeedPermission : Screen
+    data object Home : Screen
+    data object SendWhat : Screen
+    /** Phones nearby that are ready to receive. */
+    data object SendWho : Screen
+    data object Receive : Screen
+    /** On the way to the phone with this name. First its person is asked, then the two phones connect. */
+    data class Joining(val name: String, val asking: Boolean) : Screen
+    /** Getting the code for an iPhone ready. */
     data object Preparing : Screen
     data class Trouble(val problem: DirectNetwork.Problem) : Screen
     data class Code(val text: String, val fast: Boolean) : Screen
@@ -78,7 +92,7 @@ data class Transfer(
 
 /** Everything the screens show, and the only place that talks to the network and the engine. */
 class BarqModel(app: Application) : AndroidViewModel(app) {
-    var screen by mutableStateOf<Screen>(Screen.Preparing)
+    var screen by mutableStateOf<Screen>(Screen.Home)
         private set
     var transfer by mutableStateOf<Transfer?>(null)
         private set
@@ -88,8 +102,24 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     /** The radio is divided between our own network and a router's. Leaving the router's makes files much faster. */
     var tornApart by mutableStateOf(false)
         private set
-    /** Shared into Barq from another app, waiting for an iPhone. */
+    /** Picked here or shared into Barq from another app, waiting for somebody to get them. */
     var waiting by mutableStateOf<List<Uri>>(emptyList())
+        private set
+    /** The whole gallery is waiting for somebody: photos, videos, only what is new there. */
+    var everything by mutableStateOf<Triple<Boolean, Boolean, Boolean>?>(null)
+        private set
+    var nearby by mutableStateOf<List<Door.Nearby>>(emptyList())
+        private set
+    /** Somebody wants to send something. The question is on the screen. */
+    var question by mutableStateOf<Greeting.Ask?>(null)
+        private set
+    /** What has to be switched on before phones can find each other. */
+    var doorTrouble by mutableStateOf<DirectNetwork.Problem?>(null)
+        private set
+    /** Android's permissions for finding and connecting. The activity keeps this up to date. */
+    var allowed by mutableStateOf(false)
+    /** Why the last try to connect didn't work. */
+    var notice by mutableStateOf<Int?>(null)
         private set
 
     val name: String = (Settings.Global.getString(app.contentResolver, Settings.Global.DEVICE_NAME)?.takeIf { it.isNotBlank() } ?: Build.MODEL).take(30)
@@ -98,8 +128,21 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     }
 
     private val network = DirectNetwork(app)
+    private val door = Door(app)
+    private var tending: Job? = null
+    /** The network for a visitor, made while the person is still reading the question. */
+    private var hosting: Deferred<Greeting.Door>? = null
+    private var joining: Job? = null
+    /** Who asked the question that is on the screen. */
+    private var visitor: Door.Visit? = null
+        set(value) { field = value; question = value?.ask }
+    private var dialer: Dialer? = null
+    /** Showing a code for an iPhone, as opposed to talking to another Android. */
+    private var codeMode = false
+    /** Networks are made and taken down one after the other, never at the same time. */
+    private val oneAtATime = Mutex()
     private var node: Node? = null
-    /** Only a phone that scanned our code knows this. */
+    /** Only a phone that scanned our code, or was let in, knows this. */
     private var token = ""
     private var peer: Node.Peer? = null
     private var starting: Job? = null
@@ -127,18 +170,256 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     /** Debug only: a made-up transfer of 20 seconds that began at this moment. */
     var demoSince: Long? = null
 
-    /** Set by the emulator test: no real Wi-Fi there, so listen on the loopback address and send files back. */
+    /** Set by the emulator test with a pretend iPhone: no real Wi-Fi there, so listen on the loopback address and send files back. */
     var testMode = false
 
-    // Getting the network ready
+    /** Set by the test with two emulators: "receive" says yes to everybody, "send" sends to the first phone it finds. */
+    var auto: String? = null
 
-    fun needPermission() { if (node == null) screen = Screen.NeedPermission }
+    // Where the person is
+
+    /** Back to the two big buttons. Whatever was going on with another phone ends. */
+    fun home(why: Int? = null) {
+        leave(Screen.Home)
+        waiting = emptyList()
+        everything = null
+        notice = why
+    }
+
+    /** Ends everything with other phones, and shows `next`. */
+    private fun leave(next: Screen) {
+        codeMode = false
+        showLibrary = false
+        nothingNew = false
+        oldPhone = false
+        starting?.cancel()
+        joining?.cancel()
+        door.hangUp()
+        visitor?.let { v -> io { v.refuse("declined") } }
+        visitor = null
+        hosting?.cancel()
+        hosting = null
+        notice = null
+        screen = next
+        tend()
+        viewModelScope.launch { oneAtATime.withLock { teardown() } }
+    }
+
+    fun chooseWhat() {
+        notice = null
+        screen = Screen.SendWhat
+    }
+
+    fun openReceive() {
+        notice = null
+        screen = Screen.Receive
+        tend()
+    }
+
+    private fun chooseWho() {
+        notice = null
+        screen = Screen.SendWho
+        tend()
+    }
+
+    /** For an iPhone: a private network, and a code that lets it in. */
+    fun showCode() {
+        leave(Screen.Preparing)
+        codeMode = true
+        if (allowed) begin(restart = true)
+    }
+
+    /** The app is in front again, or permissions have changed. */
+    fun look() {
+        if (codeMode && allowed) {
+            // Coming back from the Wi-Fi panel: a slow network may be able to become a fast one.
+            begin(restart = (screen as? Screen.Code)?.fast == false)
+        }
+        if (screen == Screen.SendWho || screen == Screen.Receive) tend()
+    }
+
+    /** What the back gesture does on each screen. */
+    fun back() {
+        when {
+            transfer != null -> dismiss()
+            question != null -> answer(false)
+            showLibrary -> showLibrary = false
+            screen == Screen.SendWho -> {
+                leave(Screen.SendWhat)
+                waiting = emptyList()
+                everything = null
+            }
+            screen is Screen.Joining -> stopJoining()
+            else -> home()
+        }
+    }
+
+    // Finding each other
+
+    /** Keeps Bluetooth doing what the current screen needs, also after it was switched off and on again. */
+    private fun tend() {
+        tending?.cancel()
+        tending = viewModelScope.launch {
+            while (true) {
+                val now = screen
+                val sending = now == Screen.SendWho && allowed
+                val receiving = now == Screen.Receive && allowed && visitor == null
+                if (sending || receiving) {
+                    doorTrouble = network.trouble() ?: if (door.isOn) null else DirectNetwork.Problem.BLUETOOTH_OFF
+                    if (doorTrouble == null) {
+                        if (sending) door.look()
+                        if (receiving && !door.open(name, ::knocked)) doorTrouble = DirectNetwork.Problem.FAILED
+                    }
+                }
+                if (!sending || doorTrouble != null) door.stopLooking()
+                if (now != Screen.Receive || doorTrouble != null) door.close()
+                nearby = door.nearby()
+                if (auto == "send" && sending) nearby.firstOrNull()?.let { choose(it) }
+                if (now != Screen.SendWho && now != Screen.Receive) return@launch
+                delay(400)
+            }
+        }
+    }
+
+    // Sending to another Android
+
+    fun choose(to: Door.Nearby) {
+        if (screen != Screen.SendWho) return
+        notice = null
+        screen = Screen.Joining(to.name, asking = true)
+        tend() // looking around gets in the way of connecting
+        joining = viewModelScope.launch {
+            try {
+                val began = System.nanoTime()
+                val files = waiting
+                val all = everything
+                val way = withContext(Dispatchers.IO) {
+                    val bytes = if (all != null) library.orEmpty().sumOf { if (if (it.video) all.second else all.first) it.size else 0L } else Picked.bytes(getApplication(), files)
+                    val count = if (all != null) library.orEmpty().count { if (it.video) all.second else all.first } else files.size
+                    door.knock(to, Greeting.Ask(id, name, count, bytes, all != null, network.canSix, network.routerFrequency)) { }
+                }
+                screen = Screen.Joining(to.name, asking = false)
+                android.util.Log.i("BarqTest", "said yes after %.1f s".format((System.nanoTime() - began) / 1e9))
+                val yes = System.nanoTime()
+                oneAtATime.withLock {
+                    teardown()
+                    if (!network.join(DirectNetwork.Info(way.ssid, way.password, way.address, true, way.frequency, way.strong))) throw BarqException(BarqException.Kind.NO_ROUTE)
+                    token = way.token
+                    val fresh = Node(token, id, name, handler)
+                    val port = withContext(Dispatchers.IO) { fresh.start(47800) }
+                    node = fresh
+                    dialer = Dialer(InetSocketAddress(way.address, way.port), token, id, name, port, dialing).also { it.start() }
+                }
+                android.util.Log.i("BarqTest", "joined after %.1f s".format((System.nanoTime() - yes) / 1e9))
+                watch()
+            } catch (e: BarqException) {
+                giveUp(when (e.kind) {
+                    BarqException.Kind.DECLINED -> R.string.err_declined
+                    BarqException.Kind.BUSY -> R.string.err_busy
+                    BarqException.Kind.UPDATE -> R.string.err_update
+                    else -> R.string.err_connect
+                })
+            } catch (e: java.io.IOException) {
+                giveUp(R.string.err_connect)
+            }
+        }
+    }
+
+    /** Back to the phones nearby, with the files still in hand. */
+    private fun giveUp(why: Int) {
+        val (files, all) = waiting to everything
+        leave(Screen.SendWho)
+        waiting = files
+        everything = all
+        notice = why
+    }
+
+    /** The person doesn't want to wait for the other phone any more. */
+    fun stopJoining() {
+        val wasHost = hosting != null
+        if (wasHost) leave(Screen.Receive) else {
+            val (files, all) = waiting to everything
+            leave(Screen.SendWho)
+            waiting = files
+            everything = all
+        }
+    }
+
+    // Receiving from another Android
+
+    private fun knocked(visit: Door.Visit) = main {
+        if (screen != Screen.Receive || visitor != null || transfer?.finished == false) {
+            io { visit.refuse("busy") }
+            return@main
+        }
+        visitor = visit
+        visit.onGone = { main { if (visitor === visit) leave(Screen.Receive) } }
+        // Making the network takes a second or two. The person needs that long to read the question.
+        hosting = viewModelScope.async { oneAtATime.withLock { host(visit.ask) } }
+        if (auto == "receive") viewModelScope.launch {
+            delay(1500)
+            answer(true)
+        }
+    }
+
+    private suspend fun host(ask: Greeting.Ask): Greeting.Door {
+        teardown()
+        val began = System.nanoTime()
+        token = DirectNetwork.random(16)
+        val fresh = Node(token, id, name, handler)
+        val port = withContext(Dispatchers.IO) { fresh.start(47800) }
+        node = fresh
+        val info = network.start(DirectNetwork.Guest(ask.six, ask.router))
+        android.util.Log.i("BarqTest", "network ready after %.1f s".format((System.nanoTime() - began) / 1e9))
+        return Greeting.Door(info.ssid, info.password, info.address, port, token, info.frequency, info.strong)
+    }
+
+    fun answer(yes: Boolean) {
+        val visit = visitor ?: return
+        if (!yes) return leave(Screen.Receive)
+        visitor = null
+        screen = Screen.Joining(visit.ask.name, asking = false)
+        tend()
+        joining = viewModelScope.launch {
+            try {
+                val way = hosting?.await() ?: return@launch
+                withContext(Dispatchers.IO) { visit.welcome(way) }
+                watch()
+                delay(60_000)
+                if (screen is Screen.Joining) {
+                    leave(Screen.Receive)
+                    notice = R.string.err_connect
+                }
+            } catch (e: DirectNetwork.ProblemException) {
+                io { visit.refuse("trouble") }
+                leave(Screen.Receive)
+                notice = R.string.network_failed
+            } catch (e: java.io.IOException) {
+                leave(Screen.Receive)
+                notice = R.string.err_connect
+            }
+        }
+    }
+
+    private val dialing = object : Dialer.Handler {
+        override fun onLinked(peer: Node.Peer) = handler.onLinked(peer)
+        override fun onUnlinked(peer: Node.Peer, goodbye: Boolean) = handler.onUnlinked(peer, goodbye)
+        override fun onFailed(error: BarqException) = main {
+            if (dialer == null || transfer != null) return@main
+            if (screen is Screen.Joining) giveUp(if (error.kind == BarqException.Kind.UPDATE) R.string.err_update else R.string.err_connect)
+            else if (screen is Screen.Linked) home(R.string.err_lost)
+        }
+    }
+
+    // Getting the network ready for an iPhone
 
     /** Safe to call any time: does nothing if the network is already up. */
-    fun begin(restart: Boolean = false) {
-        if (starting?.isActive == true) return
+    private fun begin(restart: Boolean = false) {
+        if (!codeMode) return
+        if (starting?.isActive == true && !restart) return
         if (screen is Screen.Linked) return
-        starting = viewModelScope.launch {
+        starting?.cancel()
+        starting = viewModelScope.launch { oneAtATime.withLock {
             if (!restart && node != null && (testMode || network.isUp())) return@launch
             teardown()
             screen = Screen.Preparing
@@ -157,12 +438,16 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
             } catch (e: DirectNetwork.ProblemException) {
                 teardown()
                 screen = Screen.Trouble(e.problem)
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 teardown()
                 screen = Screen.Trouble(DirectNetwork.Problem.FAILED)
             }
-        }
+        } }
     }
+
+    fun tryAgain() = begin(restart = true)
 
     /** Android may take the network down on its own. Notice, and make a new one. */
     private fun watch() {
@@ -171,9 +456,17 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         watching = viewModelScope.launch {
             while (true) {
                 tornApart = network.isTornApart
-                delay(3000)
-                if (transfer == null && !network.isUp()) {
+                delay(if (network.isGuest) 1000 else 3000)
+                if (network.isUp()) continue
+                if (network.isGuest) {
+                    // The host's network is still there. The transfer waits a minute for us to come back.
+                    oneAtATime.withLock { network.joinAgain() }
+                } else if (transfer == null) {
                     peer = null
+                    if (!codeMode) {
+                        home(R.string.err_lost)
+                        return@launch
+                    }
                     screen = Screen.Preparing
                     begin(restart = true)
                     return@launch
@@ -184,13 +477,24 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
 
     private suspend fun teardown() {
         watching?.cancel()
-        node?.stop()
+        dialer?.stop()
+        dialer = null
+        node?.let {
+            it.unlink()
+            // The goodbye still has to go over the network that is taken down below.
+            if (peer != null) delay(400)
+            it.stop()
+        }
         node = null
         peer = null
         if (!testMode) network.stop()
     }
 
     override fun onCleared() {
+        door.close()
+        door.stopLooking()
+        door.hangUp()
+        dialer?.stop()
         node?.stop()
         sending?.cancel()
         receiving?.cancel()
@@ -200,13 +504,19 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         kotlinx.coroutines.CoroutineScope(Dispatchers.Main).launch { network.stop() }
     }
 
-    // The iPhone
+    // The other phone
 
     private val handler = object : Node.Handler {
         override fun onLinked(peer: Node.Peer) = main {
+            if (screen == Screen.Home) return@main
             this@BarqModel.peer = peer
             screen = Screen.Linked(peer.name)
-            if (waiting.isNotEmpty() && transfer == null) {
+            val all = everything
+            if (transfer != null) return@main
+            if (all != null) {
+                everything = null
+                moveAll(all.first, all.second, all.third)
+            } else if (waiting.isNotEmpty()) {
                 val uris = waiting
                 waiting = emptyList()
                 send(uris)
@@ -216,16 +526,18 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         override fun onUnlinked(peer: Node.Peer, goodbye: Boolean) = main {
             if (this@BarqModel.peer !== peer) return@main
             this@BarqModel.peer = null
+            if (goodbye && !codeMode) return@main home()
             if (goodbye) {
                 screen = Screen.Preparing
                 begin(restart = true)
                 return@main
             }
             screen = Screen.Linked(peer.name, lost = true)
-            // Give the iPhone time to come back by itself.
+            // Give it time to come back by itself.
             viewModelScope.launch {
                 delay(45_000)
                 if (this@BarqModel.peer == null && transfer == null && screen is Screen.Linked) {
+                    if (!codeMode) return@launch home(R.string.err_lost)
                     screen = Screen.Preparing
                     begin(restart = true)
                 }
@@ -237,26 +549,32 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
 
     private fun main(block: () -> Unit) { viewModelScope.launch(Dispatchers.Main) { block() } }
 
-    fun disconnect() {
-        node?.unlink()
-        peer = null
-        screen = Screen.Preparing
-        viewModelScope.launch {
-            delay(500)
-            begin(restart = true)
-        }
-    }
+    fun disconnect() = home()
 
     // Sending
 
     fun share(uris: List<Uri>) {
         if (uris.isEmpty()) return
-        if (peer != null && transfer == null) send(uris) else waiting = uris
+        if (peer != null && transfer == null) return send(uris)
+        waiting = uris
+        everything = null
+        // Somebody shared files into Barq while a code for an iPhone was on the screen: they go there.
+        if (!codeMode && transfer == null) chooseWho()
+    }
+
+    /** The whole gallery, for whoever is chosen next. */
+    fun shareAll(photos: Boolean, videos: Boolean, onlyNew: Boolean) {
+        if (peer != null) return moveAll(photos, videos, onlyNew)
+        everything = Triple(photos, videos, onlyNew)
+        waiting = emptyList()
+        showLibrary = false
+        chooseWho()
     }
 
     fun send(uris: List<Uri>) {
         val to = peer ?: return
         if (uris.isEmpty() || transfer?.finished == false) return
+        notice = null
         lastUris = uris
         movedLast = false
         mover = null
@@ -583,12 +901,14 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     private fun finish(total: Long, began: Long, photos: Int, files: Int, lastPhoto: Uri?) {
         stopProgress()
         val seconds = maxOf(0.001, (System.nanoTime() - began) / 1e9)
+        if (auto != null) android.util.Log.i("BarqTest", "finished: %d photos, %d files, %d bytes, %.0f MB/s on %d MHz".format(photos, files, total, total / seconds / 1e6, network.frequency))
         transfer = transfer?.copy(done = true, moved = total, average = total / seconds, photos = photos, files = files, lastPhoto = lastPhoto, reconnecting = false)
     }
 
     private fun fail(e: BarqException) {
         stopProgress()
         if (transfer == null) return
+        if (auto != null) android.util.Log.w("BarqTest", "failed: $e")
         val message = when (e.kind) {
             BarqException.Kind.CANCELLED -> { transfer = null; return }
             BarqException.Kind.REMOTE_CANCELLED -> R.string.err_stopped
@@ -631,6 +951,14 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         pretend = true
         library = shots
         showLibrary = true
+    }
+
+    fun demoDoor(nearby: List<Door.Nearby> = emptyList(), question: Greeting.Ask? = null, trouble: DirectNetwork.Problem? = null, notice: Int? = null) {
+        this.nearby = nearby
+        this.question = question
+        doorTrouble = trouble
+        this.notice = notice
+        allowed = true
     }
 
     fun demo(screen: Screen, transfer: Transfer?, waiting: List<Uri> = emptyList(), poster: Poster? = null, tornApart: Boolean = false) {

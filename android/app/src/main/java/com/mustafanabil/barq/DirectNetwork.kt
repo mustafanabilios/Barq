@@ -3,13 +3,19 @@ package com.mustafanabil.barq
 import android.annotation.SuppressLint
 import android.content.Context
 import android.location.LocationManager
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.net.wifi.WifiManager
+import android.net.wifi.WifiNetworkSpecifier
 import android.net.wifi.p2p.WifiP2pConfig
 import android.net.wifi.p2p.WifiP2pGroup
 import android.net.wifi.p2p.WifiP2pManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
@@ -19,43 +25,75 @@ import java.security.SecureRandom
 import kotlin.coroutines.resume
 
 /**
- * Creates a private Wi-Fi network on this phone that the iPhone joins like any other network.
+ * A private Wi-Fi network between two phones. One of them makes it. An iPhone joins it like any other network,
+ * another Android joins it without a question from the system.
  *
- * It is a Wi-Fi Direct group on the 5 GHz band: one hop, no router, no internet, WPA2 encrypted.
- * If the phone can't do that, a local hotspot is the fallback.
+ * It is a Wi-Fi Direct group: one hop, no router, no internet, encrypted. On the 6 GHz band when both phones can
+ * (twice as wide, and nobody else there), otherwise on 5 GHz. If the phone can't do that, a local hotspot is the fallback.
  */
 @SuppressLint("MissingPermission")
 class DirectNetwork(private val context: Context) {
-    class Info(val ssid: String, val password: String, val address: String, val fast: Boolean)
+    class Info(val ssid: String, val password: String, val address: String, val fast: Boolean, val frequency: Int = 0, val strong: Boolean = false)
 
-    enum class Problem { WIFI_OFF, LOCATION_OFF, FAILED }
+    /** What the phone that is going to join can do, and which router's channel it is on. */
+    class Guest(val six: Boolean, val router: Int)
+
+    enum class Problem { WIFI_OFF, LOCATION_OFF, BLUETOOTH_OFF, FAILED }
 
     class ProblemException(val problem: Problem) : Exception(problem.name)
 
     private val wifi = context.applicationContext.getSystemService(WifiManager::class.java)
     private val p2p = context.getSystemService(WifiP2pManager::class.java)
+    private val connectivity = context.getSystemService(ConnectivityManager::class.java)
     private var channel: WifiP2pManager.Channel? = null
     private var hotspot: WifiManager.LocalOnlyHotspotReservation? = null
     private var groupName: String? = null
     private var groupFrequency = 0
 
+    /** The way in of the network we joined, to come back after it was lost. */
+    private var joined: Info? = null
+    private var borrowed: ConnectivityManager.NetworkCallback? = null
+    private var borrowedLost = false
+
     /** On a router's network as well, on another channel. The radio then jumps back and forth, and files crawl. */
-    val isTornApart: Boolean get() { val other = routerFrequency; return groupFrequency > 0 && other > 0 && other != groupFrequency }
+    val isTornApart: Boolean get() {
+        val other = routerFrequency
+        if (groupFrequency <= 0 || other <= 0 || other == groupFrequency) return false
+        // Two radios: one can stay with the router on 2.4 GHz while the other works for us.
+        return !(Build.VERSION.SDK_INT >= 34 && (other < 3000) != (groupFrequency < 3000) && wifi.isDualBandSimultaneousSupported)
+    }
+
+    /** In MHz, for people who want to know. 0 when there is no network. */
+    val frequency: Int get() = groupFrequency
+
+    /** Wi-Fi Direct on 6 GHz needs Android 16, a radio for it, and the newer WPA3 way of joining. */
+    val canSix: Boolean get() = Build.VERSION.SDK_INT >= 36 && wifi.is6GHzBandSupported && p2p?.isWiFiDirectR2Supported == true
 
     @Suppress("DEPRECATION")
-    private val routerFrequency: Int get() = try { wifi.connectionInfo?.takeIf { it.networkId != -1 || it.linkSpeed > 0 }?.frequency ?: 0 } catch (_: SecurityException) { 0 }
+    val routerFrequency: Int get() = try { wifi.connectionInfo?.takeIf { it.networkId != -1 || it.linkSpeed > 0 }?.frequency ?: 0 } catch (_: SecurityException) { 0 }
 
-    suspend fun start(): Info {
-        if (!wifi.isWifiEnabled) throw ProblemException(Problem.WIFI_OFF)
-        if (Build.VERSION.SDK_INT < 33 && !context.getSystemService(LocationManager::class.java).isLocationEnabled) {
-            throw ProblemException(Problem.LOCATION_OFF)
-        }
+    /** What the person has to switch on first, or null. */
+    fun trouble(): Problem? = when {
+        !wifi.isWifiEnabled -> Problem.WIFI_OFF
+        Build.VERSION.SDK_INT < 33 && !context.getSystemService(LocationManager::class.java).isLocationEnabled -> Problem.LOCATION_OFF
+        else -> null
+    }
+
+    suspend fun start(guest: Guest? = null): Info {
+        trouble()?.let { throw ProblemException(it) }
         stop()
+        val router = routerFrequency
+        val theirs = guest?.router ?: 0
+        // The 6 GHz band and a 5 GHz router share one radio, so only when neither phone is with such a router.
+        if (guest?.six == true && canSix && router < 5000 && theirs < 5000) {
+            createGroup(WifiP2pConfig.GROUP_OWNER_BAND_6GHZ, strong = true)?.let { return it }
+            removeGroup()
+            delay(300)
+        }
         // Joined to a fast router: its channel is the one place where the radio doesn't have to jump.
         // (Only channels every phone may open a network on.)
-        val router = routerFrequency
-        if (router in 5180..5240 || router in 5745..5825) {
-            createGroup(0, router)?.let { return it }
+        (listOf(router, theirs).firstOrNull { it in 5180..5240 || it in 5745..5825 })?.let { channel ->
+            createGroup(0, channel)?.let { return it }
             removeGroup()
             delay(400)
         }
@@ -74,13 +112,109 @@ class DirectNetwork(private val context: Context) {
         removeGroup()
         hotspot?.close()
         hotspot = null
+        borrowed?.let { giveBack(it) }
+        borrowed = null
+        joined = null
         groupName = null
         groupFrequency = 0
     }
 
+    // Joining the network of another Android
+
+    /** Without any question on the screen. Returns false when it didn't work. */
+    suspend fun join(info: Info): Boolean {
+        stop()
+        if (joinGroup(info)) return true
+        Log.w(TAG, "joining the direct way failed, asking Android for the network instead")
+        return borrow(info)
+    }
+
+    /** The network we joined was lost: go back in. */
+    suspend fun joinAgain(): Boolean = joined?.let { joinGroup(it) } ?: false
+
+    val isGuest: Boolean get() = joined != null || borrowed != null
+
+    private suspend fun joinGroup(info: Info): Boolean {
+        val manager = p2p ?: return false
+        val ch = openChannel() ?: return false
+        for (attempt in 0..2) {
+            val config = try {
+                WifiP2pConfig.Builder().setNetworkName(info.ssid).setPassphrase(info.password).apply {
+                    // Looking on one channel only takes a moment. The last time everywhere, in case that was wrong.
+                    if (info.frequency > 0 && attempt < 2) setGroupOperatingFrequency(info.frequency)
+                    if (info.strong && Build.VERSION.SDK_INT >= 36) setPccModeConnectionType(WifiP2pConfig.PCC_MODE_CONNECTION_TYPE_R2_ONLY)
+                }.build()
+            } catch (e: RuntimeException) {
+                return false
+            }
+            val accepted = asked(6000) { manager.connect(ch, config, it) }
+            if (accepted) {
+                repeat(if (attempt == 2) 75 else 45) {
+                    val group = groupInfo()
+                    if (group != null && !group.isGroupOwner && group.networkName == info.ssid && addressOf(group.`interface`) != null) {
+                        joined = info
+                        groupName = info.ssid
+                        groupFrequency = if (group.frequency > 0) group.frequency else info.frequency
+                        Log.i(TAG, "joined on $groupFrequency MHz, attempt $attempt")
+                        return true
+                    }
+                    delay(200)
+                }
+            }
+            asked(2000) { manager.cancelConnect(ch, it) }
+            removeGroup()
+            delay(400)
+        }
+        return false
+    }
+
+    /** The way any phone joins any network. Android asks the person, and it takes longer, but it works nearly everywhere. */
+    private suspend fun borrow(info: Info): Boolean {
+        val specifier = WifiNetworkSpecifier.Builder().setSsid(info.ssid)
+            .apply { if (info.strong) setWpa3Passphrase(info.password) else setWpa2Passphrase(info.password) }.build()
+        val request = NetworkRequest.Builder().addTransportType(NetworkCapabilities.TRANSPORT_WIFI)
+            .removeCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET).setNetworkSpecifier(specifier).build()
+        borrowedLost = false
+        val got = withTimeoutOrNull(45_000) {
+            suspendCancellableCoroutine { cont ->
+                val callback = object : ConnectivityManager.NetworkCallback() {
+                    override fun onAvailable(network: Network) {
+                        connectivity.bindProcessToNetwork(network)
+                        borrowedLost = false
+                        if (cont.isActive) cont.resume(true)
+                    }
+                    override fun onUnavailable() { if (cont.isActive) cont.resume(false) }
+                    override fun onLost(network: Network) { borrowedLost = true }
+                }
+                borrowed = callback
+                try { connectivity.requestNetwork(request, callback, 40_000) } catch (_: RuntimeException) { cont.resume(false) }
+            }
+        } == true
+        if (!got) {
+            borrowed?.let { giveBack(it) }
+            borrowed = null
+        }
+        return got
+    }
+
+    private fun giveBack(callback: ConnectivityManager.NetworkCallback) {
+        connectivity.bindProcessToNetwork(null)
+        try { connectivity.unregisterNetworkCallback(callback) } catch (_: IllegalArgumentException) { }
+    }
+
+    private suspend fun asked(limit: Long, ask: (WifiP2pManager.ActionListener) -> Unit): Boolean = withTimeoutOrNull(limit) {
+        suspendCancellableCoroutine { cont ->
+            ask(object : WifiP2pManager.ActionListener {
+                override fun onSuccess() { if (cont.isActive) cont.resume(true) }
+                override fun onFailure(reason: Int) { Log.w(TAG, "refused: $reason"); if (cont.isActive) cont.resume(false) }
+            })
+        }
+    } == true
+
     /** False once Android has taken the network down, for example because Wi-Fi was switched off. */
     suspend fun isUp(): Boolean {
         if (hotspot != null) return true
+        if (borrowed != null) return !borrowedLost
         val name = groupName ?: return false
         return groupInfo()?.networkName == name
     }
@@ -90,26 +224,21 @@ class DirectNetwork(private val context: Context) {
     private fun openChannel(): WifiP2pManager.Channel? =
         channel ?: p2p?.initialize(context, Looper.getMainLooper()) { channel = null }.also { channel = it }
 
-    private suspend fun createGroup(band: Int, frequency: Int = 0): Info? {
+    private suspend fun createGroup(band: Int, frequency: Int = 0, strong: Boolean = false): Info? {
         val manager = p2p ?: return null
         val ch = openChannel() ?: return null
         val name = "DIRECT-" + random(2) + "-Barq"
         val password = random(12)
         val config = try {
             WifiP2pConfig.Builder().setNetworkName(name).setPassphrase(password)
-                .apply { if (frequency > 0) setGroupOperatingFrequency(frequency) else setGroupOperatingBand(band) }.build()
+                .apply {
+                    if (frequency > 0) setGroupOperatingFrequency(frequency) else setGroupOperatingBand(band)
+                    if (strong && Build.VERSION.SDK_INT >= 36) setPccModeConnectionType(WifiP2pConfig.PCC_MODE_CONNECTION_TYPE_R2_ONLY)
+                }.build()
         } catch (e: IllegalArgumentException) {
             return null
         }
-        val accepted = withTimeoutOrNull(6000) {
-            suspendCancellableCoroutine { cont ->
-                manager.createGroup(ch, config, object : WifiP2pManager.ActionListener {
-                    override fun onSuccess() { if (cont.isActive) cont.resume(true) }
-                    override fun onFailure(reason: Int) { if (cont.isActive) cont.resume(false) }
-                })
-            }
-        }
-        if (accepted != true) return null
+        if (!asked(6000) { manager.createGroup(ch, config, it) }) return null
         // "Success" only means the request was taken. Wait for the network itself.
         repeat(40) {
             val group = groupInfo()
@@ -118,7 +247,8 @@ class DirectNetwork(private val context: Context) {
                 if (address != null) {
                     groupName = name
                     groupFrequency = group.frequency
-                    return Info(name, group.passphrase ?: password, address, group.frequency >= 4900)
+                    Log.i(TAG, "made a network on $groupFrequency MHz")
+                    return Info(name, group.passphrase ?: password, address, group.frequency >= 4900, group.frequency, strong)
                 }
             }
             delay(200)
@@ -147,14 +277,8 @@ class DirectNetwork(private val context: Context) {
     private suspend fun removeGroup() {
         val manager = p2p ?: return
         val ch = openChannel() ?: return
-        withTimeoutOrNull(3000) {
-            suspendCancellableCoroutine { cont ->
-                manager.removeGroup(ch, object : WifiP2pManager.ActionListener {
-                    override fun onSuccess() { if (cont.isActive) cont.resume(Unit) }
-                    override fun onFailure(reason: Int) { if (cont.isActive) cont.resume(Unit) }
-                })
-            }
-        }
+        if (groupInfo() == null) return
+        asked(3000) { manager.removeGroup(ch, it) }
     }
 
     // Fallback: a hotspot that only this app's visitors use
@@ -215,7 +339,9 @@ class DirectNetwork(private val context: Context) {
 
     companion object {
         private const val LETTERS = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+        private const val TAG = "BarqNet"
         private val secure = SecureRandom()
+        fun number(): Int = secure.nextInt()
         fun random(length: Int): String = (1..length).map { LETTERS[secure.nextInt(LETTERS.length)] }.joinToString("")
     }
 }

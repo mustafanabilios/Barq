@@ -2,6 +2,7 @@ package com.mustafanabil.barq
 
 import android.Manifest
 import android.app.DownloadManager
+import android.bluetooth.BluetoothAdapter
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -28,17 +29,22 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.mustafanabil.barq.engine.Greeting
 
 class MainActivity : ComponentActivity() {
     private val model: BarqModel by viewModels()
     private var asked = false
     private var demo = false
 
-    private val permissions: Array<String> =
-        if (Build.VERSION.SDK_INT >= 33) arrayOf(Manifest.permission.NEARBY_WIFI_DEVICES)
-        else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+    /** One question on Android 13 and newer: "find and connect to nearby devices". */
+    private val permissions: Array<String> = buildList {
+        if (Build.VERSION.SDK_INT >= 33) add(Manifest.permission.NEARBY_WIFI_DEVICES)
+        else addAll(listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+        if (Build.VERSION.SDK_INT >= 31) addAll(listOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_ADVERTISE, Manifest.permission.BLUETOOTH_CONNECT))
+    }.toTypedArray()
 
     private val askPermission = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { proceed() }
+    private val switchOnBluetooth = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { model.look() }
     private var askedLibrary = false
     private val askLibrary = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { if (Library.allowed(this)) model.readLibrary() }
     private val pickPhotos = registerForActivityResult(ActivityResultContracts.PickMultipleVisualMedia()) { model.share(it) }
@@ -52,18 +58,22 @@ class MainActivity : ComponentActivity() {
             model.testMode = intent.getBooleanExtra("test", false)
             Motion.off = intent.getBooleanExtra("nodots", false)
             demo = Demo.show(model, intent.getStringExtra("demo"))
+            model.auto = intent.getStringExtra("auto")
         }
         val demoName = if (BuildConfig.DEBUG) intent.getStringExtra("demo") else null
         val splashStop = if (demoName == "splash") intent.getFloatExtra("at", 0.5f).toDouble() else null
         // Not when somebody shared a file: then straight to it.
         val splashAtStart = savedInstanceState == null && (demoName == "splash" || demoName == "splashlive" || (!demo && !model.testMode && intent.action == Intent.ACTION_MAIN))
         if (savedInstanceState == null) takeShared(intent)
+        if (savedInstanceState == null) model.auto?.let { startTest(it) }
         val actions = Actions(
             askPermission = {
                 // After two refusals Android stops showing the question, so go to its settings page.
                 if (asked && permissions.none { shouldShowRequestPermissionRationale(it) }) openAppSettings() else ask()
             },
             openWifi = { open(Intent(Settings.Panel.ACTION_WIFI)) },
+            openBluetooth = { try { switchOnBluetooth.launch(Intent(BluetoothAdapter.ACTION_REQUEST_ENABLE)) } catch (_: ActivityNotFoundException) { } catch (_: SecurityException) { } },
+            askOnce = { if (!asked && !demo) ask() },
             openLocation = { open(Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS)) },
             pickPhotos = { pickPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageAndVideo)) },
             pickFiles = { pickFiles.launch(arrayOf("*/*")) },
@@ -75,10 +85,7 @@ class MainActivity : ComponentActivity() {
             seeFiles = { open(Intent(DownloadManager.ACTION_VIEW_DOWNLOADS)) },
         )
         setContent {
-            BackHandler(enabled = model.transfer != null || (model.screen is Screen.Linked && !model.showLibrary)) {
-                val t = model.transfer
-                if (t != null) { if (t.finished) model.dismiss() } else model.disconnect()
-            }
+            BackHandler(enabled = model.transfer != null || model.screen != Screen.Home) { model.back() }
             var splash by remember { mutableStateOf(splashAtStart) }
             var news by remember { mutableStateOf(demoName == "news" || isUpdated()) }
             Box {
@@ -103,15 +110,15 @@ class MainActivity : ComponentActivity() {
 
     private fun proceed() {
         if (demo) return
-        when {
-            model.testMode || granted() -> {
-                // Coming back from the Wi-Fi panel: a slow network may be able to become a fast one.
-                val slow = (model.screen as? Screen.Code)?.fast == false
-                model.begin(restart = slow)
-            }
-            !asked -> ask()
-            else -> model.needPermission()
-        }
+        model.allowed = model.testMode || granted()
+        if (model.testMode && model.screen == Screen.Home) model.showCode() else model.look()
+    }
+
+    /** Two emulators, nobody there to tap: see scripts/two_androids.sh. */
+    private fun startTest(what: String) {
+        if (what == "receive") return model.openReceive()
+        val files = getExternalFilesDir("out")?.listFiles().orEmpty().sorted()
+        if (what == "send") model.share(files.map { Uri.fromFile(it) })
     }
 
     private fun ask() {
@@ -119,7 +126,7 @@ class MainActivity : ComponentActivity() {
         askPermission.launch(permissions)
     }
 
-    private fun granted() = checkSelfPermission(permissions[0]) == PackageManager.PERMISSION_GRANTED
+    private fun granted() = permissions.all { it == Manifest.permission.ACCESS_COARSE_LOCATION || checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED }
 
     /** The first start after an update, but never for somebody who just installed Barq. */
     private fun isUpdated(): Boolean {
@@ -152,8 +159,21 @@ private object Demo {
         val code = Screen.Code("barq://l?s=DIRECT-x7-Barq&p=Kq3mZ8tPw2Hd&a=192.168.49.1&o=47800&k=aB3dE5fG7h&n=Galaxy%20S24", true)
         val linked = Screen.Linked("Mustafa")
         val moving = Transfer(sending = false, peer = "Mustafa", count = 12, total = 340_800_000, moved = 218_000_000, speed = 41_300_000.0)
+        fun phones(vararg names: String) = names.mapIndexed { i, n -> Door.Nearby(i, n, null, 0, 0, 0) }
+        val files = List(12) { Uri.EMPTY }
         when (name) {
-            "code", "tips", "news", "splash", "splashlive" -> model.demo(code, null)
+            "home" -> model.demo(Screen.Home, null)
+            "what" -> model.demo(Screen.SendWhat, null)
+            "who", "sentno" -> { model.demo(Screen.SendWho, null, files); model.demoDoor(phones("Sara", "Galaxy S25", "أحمد"), notice = if (name == "who") null else R.string.err_declined) }
+            "looking" -> { model.demo(Screen.SendWho, null, files); model.demoDoor() }
+            "bluetooth" -> { model.demo(Screen.SendWho, null, files); model.demoDoor(trouble = DirectNetwork.Problem.BLUETOOTH_OFF) }
+            "receive" -> { model.demo(Screen.Receive, null); model.demoDoor() }
+            "question" -> { model.demo(Screen.Receive, null); model.demoDoor(question = Greeting.Ask("", "Sara", 12, 340_800_000, false, false, 0)) }
+            "questionall" -> { model.demo(Screen.Receive, null); model.demoDoor(question = Greeting.Ask("", "Sara", 9120, 62_300_000_000, true, false, 0)) }
+            "asking" -> model.demo(Screen.Joining("Sara", true), null)
+            "joining" -> model.demo(Screen.Joining("Sara", false), null)
+            "code" -> model.demo(code, null)
+            "tips", "news", "splash", "splashlive" -> model.demo(Screen.Home, null)
             "torn" -> model.demo(linked, null, tornApart = true)
             "library" -> {
                 model.demo(linked, null)
@@ -176,7 +196,7 @@ private object Demo {
             "done" -> model.demo(linked, moving.copy(done = true, average = 39_000_000.0, photos = 12), poster = art)
             "sent" -> model.demo(linked, moving.copy(sending = true, done = true, average = 39_000_000.0), poster = Poster.page("Report.pdf"))
             "failed" -> model.demo(linked, moving.copy(sending = true, error = R.string.err_lost))
-            "permission" -> model.demo(Screen.NeedPermission, null)
+            "permission" -> model.demo(Screen.Receive, null)
             else -> return false
         }
         return true

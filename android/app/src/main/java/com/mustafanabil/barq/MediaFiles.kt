@@ -47,7 +47,13 @@ class MediaSink(context: Context, private val ledger: Ledger? = null) : ReceiveS
         }
         val isMedia = collection != downloads
         return try {
-            timed(createTime) { open(collection, folder, name, mime, isMedia, item) }
+            timed(createTime) {
+                // A photo from another Android goes where it was over there, so that the camera's photos are the camera's photos here too.
+                if (isMedia && item.folder.isNotEmpty() && !(item.folder.startsWith("Movies/") && mime.startsWith("image/"))) {
+                    try { return@timed open(collection, item.folder, name, mime, true, item) } catch (_: Exception) { }
+                }
+                open(collection, folder, name, mime, isMedia, item)
+            }
         } catch (e: Exception) {
             // The gallery doesn't take every format. Downloads does.
             if (!isMedia) throw IOException("$name: ${e.message}", e)
@@ -75,7 +81,7 @@ class MediaSink(context: Context, private val ledger: Ledger? = null) : ReceiveS
             override fun channel(): FileChannel = channel
 
             override fun commit(): Boolean {
-                // Saved during a move that was broken off before the iPhone heard about it.
+                // Saved during a move that was broken off before the other phone heard about it.
                 if (ledger != null && item.id.isNotEmpty() && ledger.has(item.id)) {
                     abort()
                     return isMedia
@@ -113,6 +119,13 @@ object Picked {
         return uris.mapNotNull { uri ->
             try { source(context, uri, scratch) } catch (_: Exception) { null }
         }
+    }
+
+    /** About how much that is, without opening anything. */
+    fun bytes(context: Context, uris: List<Uri>): Long = uris.sumOf { uri ->
+        try {
+            context.contentResolver.query(uri, arrayOf(OpenableColumns.SIZE), null, null, null)?.use { c -> if (c.moveToFirst()) c.getLong(0) else 0L } ?: 0L
+        } catch (_: RuntimeException) { 0L }
     }
 
     private fun source(context: Context, uri: Uri, scratch: File): SendSession.Source? {

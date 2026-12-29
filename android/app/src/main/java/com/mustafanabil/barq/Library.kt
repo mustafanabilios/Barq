@@ -15,7 +15,7 @@ import java.io.IOException
 import java.nio.channels.FileChannel
 
 /** One photo or video in the gallery. */
-class Shot(val uri: Uri, val name: String, val size: Long, val date: Long, val favorite: Boolean, val video: Boolean) {
+class Shot(val uri: Uri, val name: String, val size: Long, val date: Long, val favorite: Boolean, val video: Boolean, val folder: String = "") {
     /** Stays the same as long as the photo does. */
     val id: String get() = "${uri.pathSegments.firstOrNull()}/${uri.lastPathSegment}/$size"
 }
@@ -45,7 +45,7 @@ object Library {
 
     private fun shots(context: Context, collection: Uri, video: Boolean): List<Shot> {
         val columns = mutableListOf(MediaStore.MediaColumns._ID, MediaStore.MediaColumns.DISPLAY_NAME, MediaStore.MediaColumns.SIZE,
-            MediaStore.MediaColumns.DATE_TAKEN, MediaStore.MediaColumns.DATE_MODIFIED)
+            MediaStore.MediaColumns.DATE_TAKEN, MediaStore.MediaColumns.DATE_MODIFIED, MediaStore.MediaColumns.RELATIVE_PATH)
         if (Build.VERSION.SDK_INT >= 30) columns += MediaStore.MediaColumns.IS_FAVORITE
         val list = ArrayList<Shot>()
         context.contentResolver.query(collection, columns.toTypedArray(), null, null, null)?.use { c ->
@@ -54,7 +54,7 @@ object Library {
                 if (size <= 0) continue
                 val taken = if (c.isNull(3)) 0L else c.getLong(3)
                 list += Shot(ContentUris.withAppendedId(collection, c.getLong(0)), c.getString(1) ?: continue, size,
-                    if (taken > 0) taken else c.getLong(4) * 1000, Build.VERSION.SDK_INT >= 30 && c.getInt(5) == 1, video)
+                    if (taken > 0) taken else c.getLong(4) * 1000, Build.VERSION.SDK_INT >= 30 && c.getInt(6) == 1, video, c.getString(5)?.trim('/').orEmpty())
             }
         }
         return list
@@ -101,6 +101,7 @@ class LibrarySource(private val context: Context, private val shots: List<Shot>,
         if (shot.date > 0) facts["date"] = shot.date / 1000.0
         if (shot.favorite) facts["fav"] = true
         facts["id"] = shot.id
+        if (shot.folder.isNotEmpty()) facts["folder"] = shot.folder
         facts["role"] = if (shot.video) "video" else "photo"
         return object : SendSession.Source {
             override fun name() = shot.name
@@ -117,8 +118,8 @@ class LibrarySource(private val context: Context, private val shots: List<Shot>,
 }
 
 /**
- * Which photos have already gone to which iPhone, and which ones have been saved here from which iPhone.
- * The second kind matters when a move is broken off: the last photos may be here without the iPhone knowing. Kept on this phone only.
+ * Which photos have already gone to which phone, and which ones have been saved here from which phone.
+ * The second kind matters when a move is broken off: the last photos may be here without that phone knowing. Kept on this phone only.
  */
 class Ledger(context: Context, phone: String, name: String = "moved") {
     private val file = File(context.filesDir, "$name-" + phone.filter { it.isLetterOrDigit() || it == '-' }.take(80) + ".txt")

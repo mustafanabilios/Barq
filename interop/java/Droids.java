@@ -1,0 +1,136 @@
+import com.mustafanabil.barq.engine.*;
+import java.io.*;
+import java.net.*;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.*;
+
+/** Two Android phones on one machine: the greeting, the link, files both ways, a link that breaks, a whole library. Droids <folder> <scratch> */
+public final class Droids {
+    static int bad;
+
+    static void check(String what, boolean ok) { System.out.println((ok ? "  OK " : "  WRONG ") + what); if (!ok) bad++; }
+
+    static boolean same(Path a, Path b) throws IOException {
+        for (SendSession.Source s : Peer.sources(a)) {
+            Path other = b.resolve(s.name());
+            if (!Files.exists(other) || Files.mismatch(a.resolve(s.name()), other) >= 0) { System.out.println("  differs: " + s.name()); return false; }
+        }
+        return true;
+    }
+
+    static int relinked;
+
+    static boolean arrived(BlockingQueue<Object> events) throws InterruptedException {
+        for (Object e; (e = events.poll(20, TimeUnit.SECONDS)) != null; ) {
+            if (e instanceof Node.Peer) relinked++; else return e.equals("received");
+        }
+        return false;
+    }
+
+    /** What travels over Bluetooth, here over a socket. `answer` is what the person at the host says. */
+    static Object greet(Greeting.Ask ask, Greeting.Door door, String answer, ByteArrayOutputStream overheard) throws Exception {
+        try (ServerSocket server = new ServerSocket(0, 1, InetAddress.getLoopbackAddress())) {
+            Thread host = new Thread(() -> {
+                try (Socket s = server.accept()) {
+                    OutputStream tap = new FilterOutputStream(s.getOutputStream()) {
+                        @Override public void write(byte[] b, int o, int n) throws IOException { overheard.write(b, o, n); out.write(b, o, n); }
+                    };
+                    Greeting g = Greeting.hear(s.getInputStream(), tap);
+                    check("host hears who it is", g.ask.name.equals(ask.name) && g.ask.files == ask.files && g.ask.bytes == ask.bytes && g.ask.six == ask.six && g.ask.router == ask.router && g.ask.everything == ask.everything);
+                    if (answer == null) g.welcome(door); else if (!answer.isEmpty()) g.refuse(answer);
+                    Thread.sleep(200);
+                } catch (Exception e) { System.out.println("  host: " + e); }
+            });
+            host.start();
+            boolean[] heard = {false};
+            Object result;
+            try (Socket s = new Socket(server.getInetAddress(), server.getLocalPort())) {
+                result = Greeting.knock(s.getInputStream(), s.getOutputStream(), ask, () -> heard[0] = true);
+            } catch (IOException e) { result = e; }
+            check("visitor knows it was heard", heard[0]);
+            host.join();
+            return result;
+        }
+    }
+
+    public static void main(String[] a) throws Exception {
+        Path from = Paths.get(a[0]), scratch = Paths.get(a[1]);
+        Files.createDirectories(scratch);
+        System.out.println("== the greeting");
+        Greeting.Ask ask = new Greeting.Ask("id-1", "هاتف سارة 📱", 212, 9_876_543_210L, false, true, 5180);
+        Greeting.Door door = new Greeting.Door("DIRECT-ab-Barq", "secret-pass-1", "192.168.49.1", 47800, "token-1", 5955, true);
+        ByteArrayOutputStream air = new ByteArrayOutputStream();
+        Object r = greet(ask, door, null, air);
+        check("the way in arrives", r instanceof Greeting.Door && ((Greeting.Door) r).password.equals(door.password) && ((Greeting.Door) r).token.equals(door.token)
+                && ((Greeting.Door) r).frequency == 5955 && ((Greeting.Door) r).strong && ((Greeting.Door) r).port == 47800 && ((Greeting.Door) r).address.equals(door.address) && ((Greeting.Door) r).ssid.equals(door.ssid));
+        String heard = new String(air.toByteArray(), "UTF-8");
+        check("nobody else can read it", !heard.contains("secret") && !heard.contains("token-1") && !heard.contains("DIRECT") && heard.contains("\"door\""));
+        Object no = greet(ask, door, "declined", new ByteArrayOutputStream());
+        check("no means no", no instanceof BarqException && ((BarqException) no).kind == BarqException.Kind.DECLINED);
+        Object busy = greet(ask, door, "busy", new ByteArrayOutputStream());
+        check("busy", busy instanceof BarqException && ((BarqException) busy).kind == BarqException.Kind.BUSY);
+        Object gone = greet(ask, door, "", new ByteArrayOutputStream());
+        check("host walks away", gone instanceof IOException && !(gone instanceof BarqException));
+
+        System.out.println("== the link, and files both ways");
+        BlockingQueue<Object> hostEvents = new LinkedBlockingQueue<>(), guestEvents = new LinkedBlockingQueue<>();
+        Path atHost = scratch.resolve("host"), atGuest = scratch.resolve("guest");
+        Node host = Peer.node(atHost, hostEvents), guest = Peer.node(atGuest, guestEvents);
+        int hostPort = host.start(0), guestPort = guest.start(0);
+        BlockingQueue<String> link = new LinkedBlockingQueue<>();
+        Node.Peer[] toHost = new Node.Peer[1];
+        // Through a proxy that cuts everything every now and then.
+        int proxy = 47931;
+        Thread p = new Thread(() -> { try { ChaosProxy.main(new String[]{"" + proxy, "127.0.0.1", "" + hostPort, "600", "550", "1700"}); } catch (Exception e) { System.out.println("  proxy: " + e); } });
+        p.setDaemon(true);
+        p.start();
+        Thread.sleep(300);
+        Dialer dialer = new Dialer(new InetSocketAddress("127.0.0.1", proxy), Peer.TOKEN, "guest-1", "Guest", guestPort, new Dialer.Handler() {
+            public void onLinked(Node.Peer q) { toHost[0] = q; link.add("linked"); }
+            public void onUnlinked(Node.Peer q, boolean bye) { link.add(bye ? "bye" : "lost"); }
+            public void onFailed(BarqException e) { link.add("failed " + e.kind); }
+        });
+        dialer.start();
+        check("linked", "linked".equals(link.poll(5, TimeUnit.SECONDS)));
+        Node.Peer toGuest = (Node.Peer) hostEvents.poll(5, TimeUnit.SECONDS);
+        check("both know each other", toGuest != null && toGuest.name.equals("Guest") && toHost[0].name.equals("Java Phone") && toHost[0].canMove && toGuest.canMove);
+        for (int i = 0; i < 2; i++) {
+            SendSession s = new SendSession(toHost[0].address, Peer.sources(from), "guest-1", "Guest", Peer.TOKEN);
+            long t = System.nanoTime();
+            s.run(Peer.quiet());
+            System.out.println("  guest to host " + Peer.mbps(s.total(), System.nanoTime() - t));
+            check("arrived whole", arrived(hostEvents) && same(from, atHost));
+        }
+        SendSession back = new SendSession(toGuest.address, Peer.sources(from), "java-peer", "Java Phone", Peer.TOKEN);
+        long t = System.nanoTime();
+        back.run(Peer.quiet());
+        System.out.println("  host to guest " + Peer.mbps(back.total(), System.nanoTime() - t));
+        check("arrived whole", arrived(guestEvents) && same(from, atGuest));
+        for (int i = 0; i < 80 && !(new ArrayList<>(link).lastIndexOf("linked") > new ArrayList<>(link).lastIndexOf("lost") && link.contains("lost")); i++) Thread.sleep(100);
+        Thread.sleep(300);
+        List<String> seen = new ArrayList<>(link);
+        System.out.println("  link: " + seen);
+        check("the link came back after it was cut", seen.contains("lost") && seen.lastIndexOf("linked") > seen.lastIndexOf("lost"));
+        check("the host noticed too", relinked > 0);
+
+        System.out.println("== the whole library, guest to host");
+        MoveSender m = new MoveSender(toHost[0].address, Peer.library(from), "guest-1", "Guest", Peer.TOKEN);
+        m.run(Peer.quiet());
+        check("library arrived whole", same(from, atHost));
+
+        System.out.println("== leaving");
+        link.clear();
+        host.unlink();
+        check("goodbye is heard", "bye".equals(link.poll(4, TimeUnit.SECONDS)));
+        BlockingQueue<String> second = new LinkedBlockingQueue<>();
+        new Dialer(new InetSocketAddress("127.0.0.1", hostPort), "wrong", "x", "Stranger", guestPort, new Dialer.Handler() {
+            public void onLinked(Node.Peer q) { second.add("linked"); }
+            public void onUnlinked(Node.Peer q, boolean bye) { }
+            public void onFailed(BarqException e) { second.add("" + e.kind); }
+        }).start();
+        check("a stranger stays outside", "DECLINED".equals(second.poll(5, TimeUnit.SECONDS)));
+        System.out.println(bad == 0 ? "DROIDS PASSED" : "DROIDS FAILED: " + bad);
+        System.exit(bad == 0 ? 0 : 1);
+    }
+}

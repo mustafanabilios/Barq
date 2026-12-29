@@ -68,6 +68,8 @@ final class HTTPConnection {
     /// Added to every answer to the current request.
     var common: [(String, String)] = []
     private var buffer = Data()
+    /// Bytes of the current request's body that nobody has read yet.
+    private var unread = 0
     private static let headTerminator = Data("\r\n\r\n".utf8)
 
     init(_ connection: NWConnection) {
@@ -81,6 +83,7 @@ final class HTTPConnection {
                 let head = buffer.subdata(in: buffer.startIndex..<range.lowerBound)
                 buffer = Data(buffer[range.upperBound...])
                 guard let request = HTTPRequest.parse(head) else { throw BarqError.protocolError("bad http head") }
+                unread = request.contentLength
                 return request
             }
             if buffer.count > 64 * 1024 { throw BarqError.protocolError("http head too large") }
@@ -100,15 +103,25 @@ final class HTTPConnection {
             try sink(buffer.subdata(in: buffer.startIndex..<(buffer.startIndex + take)))
             buffer = Data(buffer.dropFirst(take))
             remaining -= take
+            unread -= take
         }
         while remaining > 0 {
             guard let chunk = try await connection.receiveChunk(min: min(remaining, 131_072), max: min(remaining, NetConfig.ioChunk)) else {
                 throw BarqError.connectionClosed
             }
             if chunk.isEmpty { continue }
+            unread -= chunk.count
             try sink(chunk)
             remaining -= chunk.count
         }
+    }
+
+    /// A body nobody wanted would be taken for the beginning of the next request. Returns false when it is too big to wait for.
+    func skipRest() async throws -> Bool {
+        guard unread > 0 else { return true }
+        guard unread <= 64 * 1024 * 1024 else { return false }
+        try await readBody(length: unread) { _ in }
+        return true
     }
 
     func readBodyData(length: Int, limit: Int = 1024 * 1024) async throws -> Data {
@@ -148,6 +161,7 @@ final class HTTPConnection {
         case 403: return "Forbidden"
         case 404: return "Not Found"
         case 409: return "Conflict"
+        case 410: return "Gone"
         case 413: return "Payload Too Large"
         case 416: return "Range Not Satisfiable"
         default: return "Error"

@@ -224,7 +224,7 @@
   });
 
   // ---------- what the iPhone says ----------
-  var state = null, failures = 0, timer = null, busy = false, upBusy = false, offered = [], offeredKey = null, measured = false;
+  var state = null, failures = 0, timer = null, busy = false, upBusy = false, offered = [], offeredKey = null, measured = 0;
   function schedule(ms) { clearTimeout(timer); timer = setTimeout(poll, ms); }
   function poll() {
     clearTimeout(timer);
@@ -238,7 +238,7 @@
       render(s.files || []);
       $("linkWay").textContent = t(s.direct ? "direct" : "router");
       show("faster", !s.direct && !MOBILE);
-      if (!measured && !busy && !upBusy) { measured = true; measure(); }
+      if (measured < 3 && !busy && !upBusy) { measured++; measure(); }
       schedule(busy || upBusy ? 500 : 1500);
     }).catch(function () {
       failures++;
@@ -423,8 +423,8 @@
     }
     try {
       var ids = [];
-      for (var a = 0; a < list.length; a += 4000) {
-        var res = await post("/api/upload", { files: list.slice(a, a + 4000).map(function (f) { return { name: f.name, size: f.size }; }) });
+      for (var a = 0; a < list.length; a += 1500) {
+        var res = await post("/api/upload", { files: list.slice(a, a + 1500).map(function (f) { return { name: f.name, size: f.size }; }) });
         ids = ids.concat(res.ids);
       }
       var queue = [], left = list.map(function (f, i) { var n = 0; for (var o = 0; o < f.size; o += CHUNK) { queue.push({ i: i, from: o, to: Math.min(f.size, o + CHUNK) }); n++; } return n; });
@@ -460,15 +460,20 @@
 
   // ---------- how fast is the way between the two? ----------
   $("test").addEventListener("click", function () { if (!busy && !upBusy) measure(); });
+  var measuring = false;
   async function measure() {
+    if (measuring) return;
+    measuring = true;
     $("linkDown").textContent = "…";
     var c = new AbortController(), got = 0, go = performance.now();
     [0, 1, 2].forEach(async function () {
       try { var r = await ask("/api/speed", "&bytes=4000000000", { signal: c.signal }), rd = r.body.getReader(); for (;;) { var x = await rd.read(); if (x.done) break; got += x.value.length; } } catch (e) {}
     });
     await sleep(500); var from = got, t0 = performance.now();
-    await sleep(1300); var speed = (got - from) / (performance.now() - t0) * 1000; c.abort();
+    await sleep(1300); var speed = (got - from) / (performance.now() - t0) * 1000; c.abort(); measuring = false;
     $("linkDown").textContent = fmtSpeed(speed) || "–"; window.barqLink = speed;
+    if (!speed) return;
+    measured = 3;
     post("/api/link", { speed: speed }).catch(function () {});
   }
 

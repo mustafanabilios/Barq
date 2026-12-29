@@ -247,7 +247,7 @@ final class WebServer {
             do {
                 while let request = try await http.readRequest() {
                     let keepAlive = try await self.route(request, http: http)
-                    if !keepAlive || request.wantsClose { break }
+                    guard keepAlive, !request.wantsClose, try await http.skipRest() else { break }
                 }
             } catch {
                 // Client went away or sent garbage: just drop the connection.
@@ -361,12 +361,6 @@ final class WebServer {
         }
 
         guard state == .ok else {
-            // Drain any body so the connection stays usable.
-            if request.contentLength > 0 && request.contentLength <= 64 * 1024 * 1024 {
-                try await http.readBody(length: request.contentLength) { _ in }
-            } else if request.contentLength > 0 {
-                return false
-            }
             try await http.respondJSON(["status": state == .denied ? "denied" : "pending"], status: 403)
             return true
         }

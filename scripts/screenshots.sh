@@ -48,7 +48,7 @@ PY
   cat "$(xcrun simctl get_app_container "$DEV" $ID data)/Documents/motion.log" 2>/dev/null || echo none
 }
 
-NEW="news home what linked move movesome moveask moving moved movestopped" # what this version changed
+NEW="news who receive computer computerdirect computersaving computerdone" # what this version changed
 splash() { # moments of the splash
   for t in 0.2 0.3 0.5 0.66 0.8 1.0 1.3 1.42; do
     xcrun simctl terminate "$DEV" $ID 2>/dev/null || true
@@ -62,14 +62,14 @@ MOVING="waiting strike progress hint reconnecting strikeget getting reveal done 
 boot "$DEV"
 if [ "${SET:-all}" = new ]; then
   for s in $NEW; do WAIT=4.5 shoot "$DEV" ar $s "ar-$s"; done
-  for s in news move moving; do WAIT=4.5 shoot "$DEV" en $s "en-$s"; done
+  for s in news who computer; do WAIT=4.5 shoot "$DEV" en $s "en-$s"; done
   xcrun simctl ui "$DEV" appearance dark
-  for s in news move moving; do shoot "$DEV" ar $s "dark-$s"; done
+  for s in news computer computersaving; do shoot "$DEV" ar $s "dark-$s"; done
   if [ -n "$SMALL" ]; then
     boot "$SMALL"
     WAIT=6
-    for s in news what linked move moveask moving moved movestopped; do shoot "$SMALL" de $s "small-$s"; done
-    for s in news move; do shoot "$SMALL" ru $s "small-ru-$s"; done
+    for s in $NEW; do shoot "$SMALL" de $s "small-$s"; done
+    for s in news who computer; do shoot "$SMALL" ru $s "small-ru-$s"; done
   fi
   echo "$(ls "$OUT" | wc -l) files"
   exit 0

@@ -273,7 +273,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                 if (!sending || doorTrouble != null) door.stopLooking()
                 if (now != Screen.Receive || doorTrouble != null) door.close()
                 nearby = door.nearby()
-                if (auto == "send" && sending) nearby.firstOrNull()?.let { choose(it) }
+                if (auto?.startsWith("send") == true && sending) nearby.firstOrNull()?.let { choose(it) }
                 if (now != Screen.SendWho && now != Screen.Receive) return@launch
                 delay(400)
             }
@@ -626,11 +626,12 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
 
     private var pretend = false // a made-up gallery, for pictures of the screen
 
-    fun readLibrary() {
+    fun readLibrary(then: () -> Unit = { }) {
         if (pretend) return
         viewModelScope.launch {
             val all = withContext(Dispatchers.IO) { try { Library.read(getApplication()) } catch (_: RuntimeException) { emptyList() } }
             library = all
+            then()
         }
     }
 

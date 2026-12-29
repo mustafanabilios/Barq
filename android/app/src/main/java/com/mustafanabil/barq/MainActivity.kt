@@ -119,6 +119,7 @@ class MainActivity : ComponentActivity() {
         if (what == "receive") return model.openReceive()
         val files = getExternalFilesDir("out")?.listFiles().orEmpty().sorted()
         if (what == "send") model.share(files.map { Uri.fromFile(it) })
+        if (what == "sendall") { model.readLibrary { model.shareAll(photos = true, videos = true, onlyNew = true) } }
     }
 
     private fun ask() {

@@ -51,12 +51,16 @@ clean() { for d in "$A" "$B"; do $d shell am force-stop $APP; $d shell rm -rf /s
 $B shell am start -W -n $APP/.MainActivity --es auto idle > /dev/null; sleep 4; shoot "$B" home
 $B shell mkdir -p /sdcard/Android/data/$APP/files/out; $B push "$W/out/." /sdcard/Android/data/$APP/files/out/ > /dev/null 2>&1 || CODE=1
 
+# In round 2 the sender's Wi-Fi is switched off in the middle. It has to come back by itself.
 for round in 1 2; do
   say "== round $round"; clean
   $A shell am start -W -n $APP/.MainActivity --es auto receive > /dev/null; sleep 3; shoot "$A" "receive-$round"
   $B shell am start -W -n $APP/.MainActivity --es auto send > /dev/null
   sleep 2; shoot "$B" "who-$round"; sleep 2; shoot "$B" "asking-$round"; shoot "$A" "question-$round"
-  if wait_for "$A" "finished:" 150 && wait_for "$B" "finished:" 20; then
+  if [ $round = 2 ]; then
+    wait_for "$B" "joined after" 60; sleep 12; say "Wi-Fi off"; $B shell svc wifi disable; sleep 4; shoot "$B" lost-b; shoot "$A" lost-a; $B shell svc wifi enable; say "Wi-Fi on"
+  fi
+  if wait_for "$A" "finished:" 200 && wait_for "$B" "finished:" 20; then
     shoot "$A" "done-$round"
     rm -rf "$W/in"; mkdir -p "$W/in"; sleep 1; $A shell ls -la /sdcard/Pictures/Barq /sdcard/Download/Barq | tail -5
     $A pull /sdcard/Pictures/Barq/. "$W/in" 2>&1 | tail -1; $A pull /sdcard/Download/Barq/. "$W/in" 2>&1 | tail -1
@@ -67,6 +71,22 @@ for round in 1 2; do
   echo "-- receiver"; logs "$A"; echo "-- sender"; logs "$B"
   [ $CODE = 0 ] || break
 done
+if [ $CODE = 0 ]; then
+  say "== the whole gallery, with albums"; clean
+  $B shell mkdir -p /sdcard/DCIM/Camera /sdcard/Pictures/Holiday
+  for i in 1 2 3 4 5 6; do $B push "$W/out/photo_$i.png" /sdcard/DCIM/Camera/ > /dev/null 2>&1; done
+  for i in 7 8 9; do $B push "$W/out/photo_$i.png" /sdcard/Pictures/Holiday/ > /dev/null 2>&1; done
+  $B shell content call --method scan_volume --uri content://media --arg external_primary > /dev/null; sleep 3
+  echo "in the sender's gallery: $($B shell content query --uri content://media/external/images/media --projection relative_path | sort | uniq -c | tr '\n' ' ')"
+  $A shell am start -W -n $APP/.MainActivity --es auto receive > /dev/null; sleep 3
+  $B shell am start -W -n $APP/.MainActivity --es auto sendall > /dev/null; sleep 3; shoot "$A" questionall
+  if wait_for "$A" "finished:" 120; then
+    echo "camera: $($A shell ls /sdcard/DCIM/Camera | wc -l) of 6, holiday: $($A shell ls /sdcard/Pictures/Holiday | wc -l) of 3"
+    [ "$($A shell ls /sdcard/DCIM/Camera | grep -c photo)" = 6 ] && [ "$($A shell ls /sdcard/Pictures/Holiday | grep -c photo)" = 3 ] && echo "OK albums kept" || CODE=1
+    shoot "$A" moved-a; shoot "$B" moved-b
+  else CODE=1; shoot "$A" stuck-a-all; shoot "$B" stuck-b-all; fi
+  echo "-- receiver"; logs "$A" 30; echo "-- sender"; logs "$B" 30
+fi
 if [ $CODE != 0 ]; then
   for d in "$A" "$B"; do echo "-- $d"; $d shell dumpsys wifip2p | grep -vE "^\s*rec\[" | head -40; $d logcat -d -v time | grep -iE "WifiP2p|p2p|supplicant|BtGatt|bt_btif|l2cap|advertis" | tail -60; done > "$OUT/radio.txt"
   tail -20 "$W/one.log"

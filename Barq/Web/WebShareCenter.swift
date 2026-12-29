@@ -117,8 +117,9 @@ final class WebShareCenter: ObservableObject {
             let portPart = server.port == 80 ? "" : ":\(server.port)"
             url = URL(string: "http://\(best.address)\(portPart)/?k=\(server.token)")
             typedAddress = "\(best.address)\(portPart)/\(server.code)"
-            isDirectLink = best.interface.hasPrefix("bridge")
-            server.setDirectLink(isDirectLink)
+            let isHotspot = best.interface.hasPrefix("bridge")
+            server.setDirectLink(isHotspot)
+            isDirectLink = isHotspot || server.snapshot().isComputerTheRouter
             if nameFor != best.address {
                 nameFor = best.address
                 hasName = false
@@ -208,6 +209,7 @@ final class WebShareCenter: ObservableObject {
         if clients != snap.approved { clients = snap.approved }
         if uploads != snap.uploads { uploads = snap.uploads }
         if delivery != snap.delivery { delivery = snap.delivery }
+        if snap.isComputerTheRouter { isDirectLink = true }
         if linkSpeed != snap.linkSpeed {
             linkSpeed = snap.linkSpeed
             ConnectionLog.add("computer: the page measured \(Format.speed(linkSpeed)), \(isDirectLink ? "direct" : "through a router")")

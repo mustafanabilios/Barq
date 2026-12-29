@@ -7,7 +7,7 @@ public struct NWInterface { public let name = "eth0" }
 public struct NWPath { public var availableInterfaces: [NWInterface] = [] }
 public class NWProtocolTCP { public class Options { public init() {}; public var enableKeepalive = false; public var noDelay = false } }
 public class NWParameters { public init(tls: Int?, tcp: NWProtocolTCP.Options) {}; public var allowLocalEndpointReuse = false }
-public enum NWEndpoint { public struct Port { public let rawValue: UInt16; public init?(rawValue: UInt16) { self.rawValue = rawValue } } }
+public enum NWEndpoint { case hostPort(host: String, port: Port); public struct Port { public let rawValue: UInt16; public init?(rawValue: UInt16) { self.rawValue = rawValue } } }
 
 public final class NWListener {
     public enum State { case setup, ready, failed(NWError), cancelled }
@@ -43,6 +43,7 @@ public final class NWListener {
 public final class NWConnection {
     public enum SendCompletion { case contentProcessed((NWError?) -> Void) }
     private let fd: Int32
+    public let endpoint = NWEndpoint.hostPort(host: "192.168.137.1%en0", port: .init(rawValue: 1)!)
     private let reads = DispatchQueue(label: "r"), writes = DispatchQueue(label: "w")
     private let lock = NSLock()
     private var dead = false

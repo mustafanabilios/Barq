@@ -40,6 +40,7 @@ final class WebServer {
         var completedDownloads: Int
         var delivery: WebDelivery?
         var linkSpeed: Double
+        var isComputerTheRouter: Bool
     }
 
     private final class Upload {
@@ -87,6 +88,8 @@ final class WebServer {
     private var delivery: (files: Int, bytes: Int64, from: Int64, done: Bool)?
     private var linkSpeed: Double = 0
     private var isDirectLink = false
+    /// The iPhone joined the hotspot of the computer itself (Windows and Mac give themselves the .1), so there is no router either.
+    private var isComputerTheRouter = false
     private var leaving: [ObjectIdentifier: NWConnection] = [:]
     private var isCancelled = false
     private var saving: [Upload] = []
@@ -233,7 +236,8 @@ final class WebServer {
             downloadedBytes: downloadCounter.value,
             completedDownloads: completedDownloads,
             delivery: delivery.map { WebDelivery(files: $0.files, bytes: $0.bytes, sent: $0.done ? $0.bytes : min($0.bytes, downloadCounter.value - $0.from), done: $0.done) },
-            linkSpeed: linkSpeed
+            linkSpeed: linkSpeed,
+            isComputerTheRouter: isComputerTheRouter
         )
     }
 
@@ -338,6 +342,10 @@ final class WebServer {
         let state = access(request)
 
         if path == "/api/state" {
+            if state == .ok, case .hostPort(let host, _) = http.connection.endpoint {
+                let from = "\(host)".prefix { $0 != "%" }
+                lock.withLock { isComputerTheRouter = from.hasSuffix(".1") && from != "127.0.0.1" }
+            }
             switch state {
             case .badKey:
                 try await http.respondJSON(["status": "expired"], status: 403)
@@ -347,7 +355,7 @@ final class WebServer {
                 try await http.respondJSON(["status": "pending", "name": deviceName])
             case .ok:
                 let body = lock.withLock { () -> [String: Any] in
-                    var body: [String: Any] = ["status": "approved", "name": deviceName, "direct": isDirectLink]
+                    var body: [String: Any] = ["status": "approved", "name": deviceName, "direct": isDirectLink || isComputerTheRouter]
                     body["files"] = offered.map { ["id": $0.id.uuidString, "name": $0.name, "size": $0.size] as [String: Any] }
                     body["sent"] = delivery.map { $0.done ? $0.bytes : min($0.bytes, downloadCounter.value - $0.from) } ?? 0
                     body["delivered"] = delivery?.done ?? false

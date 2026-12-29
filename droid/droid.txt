@@ -1,41 +1,37 @@
-commit: 44d8e6f3bc1cecf22c5b0344c2bd7a86dadeb2c3
-status: success
+commit: 68d7c448af35f8785810a22599fbeab57c79285e
+status: cancelled
 ---- errors ----
 ---- warnings ----
-w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:142:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:144:51 'fun <T : Parcelable!> getParcelableArrayListExtra(p0: String!): ArrayList<T!>?' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:142:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:144:51 'fun <T : Parcelable!> getParcelableArrayListExtra(p0: String!): ArrayList<T!>?' is deprecated. Deprecated in Java.
 ---- engine ----
   OK host walks away
+== Barq for a phone that doesn't have it
+  OK the page, with the phone's name inside the script
+  OK another address leads to the page
+  OK the whole file
+  OK the rest after a break
+  OK knows that it was taken
 == the link, and files both ways
-  [java] linked to Guest at /127.0.0.1:44537
+  [java] linked to Guest at /127.0.0.1:33065
   OK linked
   OK both know each other
   [java] accepted
+  guest to host 1901 MB/s
+  [java] received 41 files, 373800000 bytes, 2006 MB/s
   [proxy] cutting 6 connections for 600 ms
-  [java] receiver reconnecting=true
-  [java] reconnecting
   [java] unlinked
-  [java] receiver reconnecting=false
-  guest to host 353 MB/s
-  [java] received 41 files, 373800000 bytes, 357 MB/s
-  [java] linked to Guest at /127.0.0.1:44537
+  OK arrived whole
+  [java] linked to Guest at /127.0.0.1:33065
+  [java] accepted
+  [java] received 41 files, 373800000 bytes, 1943 MB/s
+  guest to host 536 MB/s
   OK arrived whole
   [java] accepted
-  [proxy] cutting 11 connections for 600 ms
-  [java] reconnecting
+  [java] received 41 files, 373800000 bytes, 2972 MB/s
+  host to guest 2932 MB/s
+  [proxy] cutting 6 connections for 600 ms
   [java] unlinked
-  [java] receiver reconnecting=true
-  [java] linked to Guest at /127.0.0.1:44537
-  [java] receiver reconnecting=false
-  [java] received 41 files, 373800000 bytes, 377 MB/s
-  guest to host 375 MB/s
   OK arrived whole
-  [java] accepted
-  [java] received 41 files, 373800000 bytes, 3271 MB/s
-  host to guest 3223 MB/s
-  OK arrived whole
+  [java] linked to Guest at /127.0.0.1:33065
   link: [lost, linked, lost, linked]
   OK the link came back after it was cut
   OK the host noticed too
@@ -53,16 +49,3 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
   OK a stranger stays outside
 DROIDS PASSED
 ---- two emulators ----
-Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
-* daemon not running; starting now at tcp:5037
-* daemon started successfully
-22:11:10 both are up
-wifi: Wi-Fi is enabled bluetooth: 1
-feature:android.hardware.bluetooth_le
-feature:android.hardware.wifi.direct
-wifi: Wi-Fi is enabled bluetooth: 1
-feature:android.hardware.bluetooth_le
-feature:android.hardware.wifi.direct
-22:12:15 == the version people get, touched with a finger
-OK the real app sent it: -rwxrwx--- 1 u0_a204 media_rw 361674 2026-12-29 22:14 photo_1.png
-TWO ANDROIDS PASSED (only the real app)

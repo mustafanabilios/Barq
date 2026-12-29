@@ -57,7 +57,7 @@ $B shell mkdir -p /sdcard/Android/data/$APP/files/out; $B push "$W/out/." /sdcar
 $B push "$W/out2/again" /sdcard/Android/data/$APP/files/out/ > /dev/null 2>&1 || CODE=1; cp "$W/out2/again/photo_3.png" "$W/again.png"
 
 # In round 2 the sender's Wi-Fi is switched off in the middle. It has to come back by itself.
-for round in $([ "${ONLY:-}" = real ] || echo 1 2); do
+for round in $([ -n "${ONLY:-}" ] || echo 1 2); do
   say "== round $round"; clean
   $A shell am start -W -n $APP/.MainActivity --es auto receive > /dev/null; sleep 3; shoot "$A" "receive-$round"
   $B shell am start -W -n $APP/.MainActivity --es auto send > /dev/null
@@ -78,7 +78,7 @@ for round in $([ "${ONLY:-}" = real ] || echo 1 2); do
   echo "-- receiver"; logs "$A"; echo "-- sender"; logs "$B"
   [ $CODE = 0 ] || break
 done
-if [ $CODE = 0 ] && [ "${ONLY:-}" != real ]; then
+if [ $CODE = 0 ] && [ -z "${ONLY:-}" ]; then
   say "== the whole gallery, with albums"; clean
   $B shell mkdir -p /sdcard/DCIM/Camera /sdcard/Pictures/Holiday
   for i in 1 2 3 4 5 6; do $B push "$W/out/photo_$i.png" /sdcard/DCIM/Camera/ > /dev/null 2>&1; done
@@ -94,8 +94,40 @@ if [ $CODE = 0 ] && [ "${ONLY:-}" != real ]; then
   else CODE=1; shoot "$A" stuck-a-all; shoot "$B" stuck-b-all; fi
   echo "-- receiver"; logs "$A" 30; echo "-- sender"; logs "$B" 30
 fi
+tap() { # adb, words on the screen: finds them and taps on them
+  $1 shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1; $1 shell cat /sdcard/ui.xml > "$W/ui.xml" 2>/dev/null
+  XY=$(python3 - "$W/ui.xml" "$2" <<'PY'
+import re, sys
+for node in re.findall(r"<node [^>]*>", open(sys.argv[1], errors="ignore").read()):
+    text = " ".join(re.findall(r'(?:text|content-desc)="([^"]*)"', node))
+    if re.search(sys.argv[2], text, re.I):
+        a, b, c, d = map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node).groups())
+        if c > a and d > b: print((a + c) // 2, (b + d) // 2); break
+PY
+)
+  [ -n "$XY" ] && $1 shell input tap $XY && echo "tapped: $2" || { echo "not on the screen: $2"; return 1; }; }
+
+if [ $CODE = 0 ] && { [ -z "${ONLY:-}" ] || [ "${ONLY:-}" = gift ]; }; then
+  say "== Barq for a phone that doesn't have it"
+  $B uninstall $APP > /dev/null; $A shell am force-stop $APP; $A logcat -c
+  $B shell "echo '_ --disable-fre --no-first-run --no-default-browser-check' > /data/local/tmp/chrome-command-line"; $B shell am set-debug-app --persistent com.android.chrome
+  $A shell am start -W -n $APP/.MainActivity --es auto give > /dev/null; wait_for "$A" "gift DIRECT" 40; shoot "$A" gift-1
+  read -r SSID PASS URL < <($A logcat -d -s BarqTest:V | sed -n 's/.*gift //p' | tail -1 | tr -d '\r'); echo "network $SSID at $URL"
+  $B shell svc data enable; $B shell cmd wifi connect-network "$SSID" wpa2 "$PASS"
+  for _ in $(seq 40); do $B shell cmd wifi status | grep -q "connected to.*$SSID" && break; sleep 1; done; say "$($B shell cmd wifi status | grep -m1 'connected to')"; sleep 3; shoot "$A" gift-2
+  open_page() { $B shell am force-stop com.android.chrome; $B shell am start -W -a android.intent.action.VIEW -d "$URL" > /dev/null; sleep 12; shoot "$B" "$1"; }
+  $B shell dumpsys connectivity | grep -m1 "Active default network"; $B shell ip route get 192.168.49.1 2>&1 | head -1
+  open_page gift-page-data; tap "$B" "Get Barq" || { say "without mobile data"; $B shell svc data disable; sleep 4; shoot "$B" gift-stay; open_page gift-page; tap "$B" "Get Barq" || CODE=1; }
+  sleep 4; shoot "$B" gift-chrome; tap "$B" "download anyway|keep|^download$"; for _ in $(seq 25); do $B shell ls /sdcard/Download/ 2>/dev/null | grep -q "barq.*apk$" && break; sleep 1; done; sleep 2; shoot "$A" gift-3; shoot "$B" gift-chrome-after
+  $B shell ls -l /sdcard/Download/ | tail -2
+  if $B shell ls /sdcard/Download/barq.apk > /dev/null 2>&1; then echo "OK downloaded in the browser"; else CODE=1; echo "with the shell instead"; $B shell curl -sS -o /sdcard/Download/barq.apk "$URL/barq.apk"; fi
+  $B pull /sdcard/Download/barq.apk "$W/given.apk" > /dev/null; $A pull "$($A shell pm path $APP | sed 's/package://' | tr -d '\r')" "$W/mine.apk" > /dev/null
+  cmp "$W/given.apk" "$W/mine.apk" && echo "OK the same Barq" || CODE=1
+  $B shell cp /sdcard/Download/barq.apk /data/local/tmp/ && $B shell pm install /data/local/tmp/barq.apk && $B shell am start -W -n $APP/.MainActivity | grep Status; sleep 4; shoot "$B" gift-installed
+  $B shell svc data enable; $B shell cmd wifi forget-network "$($B shell cmd wifi list-networks | grep "$SSID" | awk '{print $1}' | head -1)" > /dev/null 2>&1
+fi
 REAL="$(ls android/app/build/outputs/apk/release/*.apk 2>/dev/null | head -1)"
-if [ $CODE = 0 ] && [ -n "$REAL" ]; then
+if [ $CODE = 0 ] && [ -n "$REAL" ] && [ "${ONLY:-}" != gift ]; then
   say "== the version people get, touched with a finger"
   $B shell mkdir -p /sdcard/DCIM/Camera; $B push "$W/out/photo_1.png" /sdcard/DCIM/Camera/ > /dev/null 2>&1; $B shell content call --method scan_volume --uri content://media --arg external_primary > /dev/null; sleep 3
   ID=$($B shell content query --uri content://media/external/images/media --projection _id | head -1 | sed 's/.*_id=//' | tr -d '\r')
@@ -121,11 +153,13 @@ D="$A"; say "== screens"
 demo() { # language, screen, name
   $D shell am force-stop $APP; $D shell cmd locale set-app-locales $APP --locales "$1" > /dev/null 2>&1
   $D shell am start -W -n $APP/.MainActivity --es demo "$2" > /dev/null; sleep 1.6; shoot "$D" "$3"; }
-for s in home what who looking bluetooth receive question questionall asking joining sentno news permission; do demo ar $s "ar-$s"; done
-for s in home who question; do demo en $s "en-$s"; done
+for s in home give1 give2 give2b give3 looking news; do demo ar $s "ar-$s"; done
+[ "${ONLY:-}" = gift ] || for s in home what who looking bluetooth receive question questionall asking joining sentno news permission; do demo ar $s "ar-$s"; done
+for s in home who question give1; do demo en $s "en-$s"; done
 $D shell cmd uimode night yes > /dev/null; for s in home who receive; do demo ar $s "dark-$s"; done; $D shell cmd uimode night no > /dev/null
 $D shell wm size 720x1280; $D shell wm density 320
-for s in home what who sentno bluetooth receive question questionall news; do demo de $s "small-$s"; done
-for s in home sentno questionall; do demo ru $s "small-ru-$s"; done
+for s in home give1 give2 give3 looking; do demo de $s "small-$s"; done
+[ "${ONLY:-}" = gift ] || for s in what who sentno bluetooth receive question questionall news; do demo de $s "small-$s"; done
+for s in home give1 looking sentno questionall; do demo ru $s "small-ru-$s"; done
 [ $CODE = 0 ] && echo "TWO ANDROIDS PASSED" || echo "TWO ANDROIDS FAILED"
 exit $CODE

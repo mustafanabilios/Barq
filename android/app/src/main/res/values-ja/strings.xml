@@ -93,7 +93,7 @@
     <string name="back">戻る</string>
     <string name="open_receive">もう一方のスマホでBarqを開き、「受け取る」をタップ</string>
     <string name="open_send">もう一方のスマホでBarqを開き、「送る」をタップ</string>
-    <string name="with_iphone">iPhoneと</string>
+    <string name="with_iphone">iPhoneとつなぐ</string>
     <string name="bluetooth_off">スマホどうしが見つけ合えるように、Bluetoothをオンにしてください。ファイルはBluetoothを通りません。</string>
     <string name="turn_on_bluetooth">Bluetoothをオンにする</string>
     <string name="err_connect">接続できませんでした。Wi‑Fiをオンにしたまま2台を並べて、もう一度お試しください。</string>

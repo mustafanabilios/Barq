@@ -35,6 +35,9 @@ ok       ar-SA: APP_IPHONE_67, 8 screenshots
 ok       tr: description, keywords, support link
 ok       tr: APP_IPHONE_61, 8 screenshots 
 ok       tr: APP_IPHONE_67, 8 screenshots 
+ok       en-US: description, keywords, support link
+ok       en-US: APP_IPHONE_67, 8 screenshots 
+ok       en-US: APP_IPHONE_61, 8 screenshots 
 ok       ko: description, keywords, support link
 ok       ko: APP_IPHONE_67, 8 screenshots 
 ok       ko: APP_IPHONE_61, 8 screenshots 
@@ -47,9 +50,6 @@ ok       de-DE: APP_IPHONE_61, 8 screenshots
 ok       fr-FR: description, keywords, support link
 ok       fr-FR: APP_IPHONE_61, 8 screenshots 
 ok       fr-FR: APP_IPHONE_67, 8 screenshots 
-ok       en-US: description, keywords, support link
-ok       en-US: APP_IPHONE_67, 8 screenshots 
-ok       en-US: APP_IPHONE_61, 8 screenshots 
 ok       review contact: first name
 ok       review contact: last name
 ok       review contact: phone
@@ -82,7 +82,7 @@ ok       pt-BR: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
 ok       pt-BR: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
 ok       de-DE: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
 ok       de-DE: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
-ok       fr-FR: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
-ok       fr-FR: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
 ok       en-US: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
 ok       en-US: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       fr-FR: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       fr-FR: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']

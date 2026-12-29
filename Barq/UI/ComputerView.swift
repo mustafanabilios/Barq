@@ -158,7 +158,7 @@ struct OtherDevices: View {
         VStack(spacing: 12) {
             if computer { Text("Other phone or computer").font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.muted) }
             HStack(spacing: 12) {
-                BigButton(title: "Android phone", symbol: "qrcode.viewfinder", filled: false) { flow.go(.android) }
+                BigButton(title: "Android", symbol: "qrcode.viewfinder", filled: false) { flow.go(.android) }
                 if computer { BigButton(title: "Computer", symbol: "laptopcomputer", filled: false) { flow.go(.computer) } }
             }
         }

@@ -140,6 +140,15 @@ if [ $CODE = 0 ] && [ -n "$REAL" ] && [ "${ONLY:-}" != gift ]; then
   sleep 6; shoot "$B" real-who; $B shell input tap 288 830; sleep 4; shoot "$A" real-question; $A shell input tap 540 1964
   for _ in $(seq 40); do [ "$($A shell ls /sdcard/Pictures/Barq 2>/dev/null | grep -c png)" -ge 1 ] && break; sleep 1; done; sleep 3; shoot "$A" real-a; shoot "$B" real-b
   [ "$($A shell ls /sdcard/Pictures/Barq 2>/dev/null | grep -c png)" -ge 1 ] && echo "OK the real app sent it: $($A shell ls -l /sdcard/Pictures/Barq | tail -1)" || { CODE=1; logs "$A"; logs "$B"; }
+  # The same version gives itself away: the code, the page, the file, and Android's own share sheet.
+  $A shell am force-stop $APP; $A shell am start -W -n $APP/.MainActivity > /dev/null; sleep 5; $A shell input tap 289 2212; sleep 9; shoot "$A" real-give
+  $A shell "curl -s -m 20 http://192.168.49.1:8080/ | wc -c; rm -f /data/local/tmp/given.apk; curl -s -m 60 -o /data/local/tmp/given.apk http://192.168.49.1:8080/barq.apk"
+  $A pull /data/local/tmp/given.apk "$W/given-real.apk" > /dev/null 2>&1
+  cmp "$W/given-real.apk" "$REAL" && echo "OK the real app gives itself: $(stat -c %s "$W/given-real.apk") bytes" || { CODE=1; logs "$A"; }
+  sleep 3; shoot "$A" real-given
+  $A shell am force-stop $APP; $A shell am start -W -n $APP/.MainActivity > /dev/null; sleep 5; $A shell input tap 289 2212; sleep 9; $A shell input tap 540 2212; sleep 4; shoot "$A" real-share
+  $A shell dumpsys activity activities | grep -qiE "chooser|resolver" && echo "OK the share sheet opens" || { echo "WRONG: no share sheet"; CODE=1; logs "$A"; }
+  $A shell input keyevent BACK
   $A install -r "$APK" > /dev/null 2>&1 || { $A uninstall $APP > /dev/null; $A install "$APK" > /dev/null; }
 fi
 if [ $CODE != 0 ]; then

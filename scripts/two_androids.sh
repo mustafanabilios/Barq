@@ -16,7 +16,9 @@ emulator -version | head -1
 for n in "one 5554" "two 5556"; do set -- $n
   nohup emulator -avd $1 -port $2 -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2560 -cores 2 > "$W/$1.log" 2>&1 &
 done
+sleep 12; pgrep -fc qemu-system > /dev/null || { echo "the emulators did not start"; tail -15 "$W/one.log"; exit 1; }
 for d in "$A" "$B"; do timeout 400 $d wait-for-device; for i in $(seq 150); do [ "$($d shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; done
+sleep 1; [ "$(pgrep -fc qemu-system)" -ge 2 ] || { echo "an emulator did not start"; tail -15 "$W/one.log" "$W/two.log"; exit 1; }
 say "both are up"; sleep 15
 
 python3 - "$W/out" <<'PY'

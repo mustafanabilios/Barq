@@ -41,6 +41,7 @@ jobs:
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
           export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH"
           yes | sdkmanager "emulator" "platform-tools" "$IMAGE" > /dev/null 2>&1 || true
+          sudo apt-get update -qq > /dev/null; sudo apt-get install -y -qq libpulse0 libxkbfile1 libnss3 libxcomposite1 libxcursor1 libxi6 libxtst6 > /dev/null 2>&1 || true
           pip install -q --break-system-packages pillow
           timeout 1800 scripts/two_androids.sh android/app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/shots" > "$RUNNER_TEMP/two.log" 2>&1
       - name: Report

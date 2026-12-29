@@ -57,7 +57,7 @@ $B shell mkdir -p /sdcard/Android/data/$APP/files/out; $B push "$W/out/." /sdcar
 $B push "$W/out2/again" /sdcard/Android/data/$APP/files/out/ > /dev/null 2>&1 || CODE=1; cp "$W/out2/again/photo_3.png" "$W/again.png"
 
 # In round 2 the sender's Wi-Fi is switched off in the middle. It has to come back by itself.
-for round in 1 2; do
+for round in $([ "${ONLY:-}" = real ] || echo 1 2); do
   say "== round $round"; clean
   $A shell am start -W -n $APP/.MainActivity --es auto receive > /dev/null; sleep 3; shoot "$A" "receive-$round"
   $B shell am start -W -n $APP/.MainActivity --es auto send > /dev/null
@@ -78,7 +78,7 @@ for round in 1 2; do
   echo "-- receiver"; logs "$A"; echo "-- sender"; logs "$B"
   [ $CODE = 0 ] || break
 done
-if [ $CODE = 0 ]; then
+if [ $CODE = 0 ] && [ "${ONLY:-}" != real ]; then
   say "== the whole gallery, with albums"; clean
   $B shell mkdir -p /sdcard/DCIM/Camera /sdcard/Pictures/Holiday
   for i in 1 2 3 4 5 6; do $B push "$W/out/photo_$i.png" /sdcard/DCIM/Camera/ > /dev/null 2>&1; done
@@ -97,10 +97,11 @@ fi
 REAL="$(ls android/app/build/outputs/apk/release/*.apk 2>/dev/null | head -1)"
 if [ $CODE = 0 ] && [ -n "$REAL" ]; then
   say "== the version people get, touched with a finger"
+  $B shell mkdir -p /sdcard/DCIM/Camera; $B push "$W/out/photo_1.png" /sdcard/DCIM/Camera/ > /dev/null 2>&1; $B shell content call --method scan_volume --uri content://media --arg external_primary > /dev/null; sleep 3
   ID=$($B shell content query --uri content://media/external/images/media --projection _id | head -1 | sed 's/.*_id=//' | tr -d '\r')
   for d in "$A" "$B"; do
     $d uninstall $APP > /dev/null; $d install -r "$REAL" > /dev/null; $d logcat -c
-    for p in NEARBY_WIFI_DEVICES BLUETOOTH_SCAN BLUETOOTH_ADVERTISE BLUETOOTH_CONNECT; do $d shell pm grant $APP android.permission.$p; done; done
+    for p in NEARBY_WIFI_DEVICES BLUETOOTH_SCAN BLUETOOTH_ADVERTISE BLUETOOTH_CONNECT READ_MEDIA_IMAGES; do $d shell pm grant $APP android.permission.$p; done; done
   $A shell rm -rf /sdcard/Pictures/Barq
   $A shell am start -W -n $APP/.MainActivity > /dev/null; sleep 5; $A shell input tap 540 1500; sleep 2; shoot "$A" real-receive
   $B shell am start -W -a android.intent.action.SEND -t image/png --eu android.intent.extra.STREAM "content://media/external/images/media/$ID" --grant-read-uri-permission -n $APP/.MainActivity > /dev/null
@@ -115,6 +116,7 @@ if [ $CODE != 0 ]; then
 fi
 
 # The new screens
+[ "${ONLY:-}" = real ] && { [ $CODE = 0 ] && echo "TWO ANDROIDS PASSED (only the real app)"; exit $CODE; }
 D="$A"; say "== screens"
 demo() { # language, screen, name
   $D shell am force-stop $APP; $D shell cmd locale set-app-locales $APP --locales "$1" > /dev/null 2>&1

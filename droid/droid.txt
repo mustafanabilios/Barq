@@ -1,5 +1,5 @@
-commit: ace61d0e6a7410596ed44a08205039b5abd6a96f
-status: failure
+commit: 44d8e6f3bc1cecf22c5b0344c2bd7a86dadeb2c3
+status: success
 ---- errors ----
 ---- warnings ----
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:142:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
@@ -7,35 +7,35 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:142:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:144:51 'fun <T : Parcelable!> getParcelableArrayListExtra(p0: String!): ArrayList<T!>?' is deprecated. Deprecated in Java.
 ---- engine ----
-  OK no means no
-  OK host hears who it is
-  OK visitor knows it was heard
-  OK busy
-  OK host hears who it is
-  OK visitor knows it was heard
   OK host walks away
 == the link, and files both ways
-  [java] linked to Guest at /127.0.0.1:33191
+  [java] linked to Guest at /127.0.0.1:44537
   OK linked
   OK both know each other
   [java] accepted
-  guest to host 2263 MB/s
-  [java] received 41 files, 373800000 bytes, 2357 MB/s
   [proxy] cutting 6 connections for 600 ms
+  [java] receiver reconnecting=true
+  [java] reconnecting
   [java] unlinked
+  [java] receiver reconnecting=false
+  guest to host 353 MB/s
+  [java] received 41 files, 373800000 bytes, 357 MB/s
+  [java] linked to Guest at /127.0.0.1:44537
   OK arrived whole
-  [java] linked to Guest at /127.0.0.1:33191
   [java] accepted
-  [java] received 41 files, 373800000 bytes, 2412 MB/s
-  guest to host 410 MB/s
-  OK arrived whole
-  [java] accepted
-  [proxy] cutting 6 connections for 600 ms
+  [proxy] cutting 11 connections for 600 ms
+  [java] reconnecting
   [java] unlinked
-  [java] received 41 files, 373800000 bytes, 3216 MB/s
-  host to guest 3167 MB/s
+  [java] receiver reconnecting=true
+  [java] linked to Guest at /127.0.0.1:44537
+  [java] receiver reconnecting=false
+  [java] received 41 files, 373800000 bytes, 377 MB/s
+  guest to host 375 MB/s
   OK arrived whole
-  [java] linked to Guest at /127.0.0.1:33191
+  [java] accepted
+  [java] received 41 files, 373800000 bytes, 3271 MB/s
+  host to guest 3223 MB/s
+  OK arrived whole
   link: [lost, linked, lost, linked]
   OK the link came back after it was cut
   OK the host noticed too
@@ -56,102 +56,13 @@ DROIDS PASSED
 Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
-21:56:26 both are up
+22:11:10 both are up
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
-21:57:13 == round 1
-OK both photos with the same name: photo_3 (1).png photo_3.png 
-OK every file is the same: 22
--- receiver
---------- beginning of main
-12-29 21:57:36.247 W/BarqNet ( 3342): refused: 0
-12-29 21:57:37.040 W/BarqNet ( 3342): refused: 0
-12-29 21:57:38.610 I/BarqNet ( 3342): made a network on 2437 MHz
-12-29 21:57:38.613 I/BarqTest( 3342): network ready after 3.2 s
-12-29 21:58:36.650 I/BarqTest( 3342): finished: 21 photos, 2 files, 67847881 bytes, 1 MB/s on 2437 MHz
--- sender
---------- beginning of main
-12-29 21:57:39.008 I/BarqTest( 3744): said yes after 6.3 s
-12-29 21:57:44.036 I/BarqNet ( 3744): joined on 2437 MHz, attempt 0, the quick way
-12-29 21:57:45.509 I/BarqTest( 3744): joined after 6.5 s
-12-29 21:58:37.066 I/BarqTest( 3744): finished: 21 photos, 2 files, 67847881 bytes, 1 MB/s on 2437 MHz
-21:58:43 == round 2
-21:59:29 Wi-Fi off
-21:59:41 Wi-Fi on
-OK both photos with the same name: photo_3 (1).png photo_3.png 
-OK every file is the same: 22
--- receiver
---------- beginning of main
-12-29 21:59:06.197 W/BarqNet ( 4105): refused: 0
-12-29 21:59:06.812 W/BarqNet ( 4105): refused: 0
-12-29 21:59:08.422 I/BarqNet ( 4105): made a network on 2437 MHz
-12-29 21:59:08.424 I/BarqTest( 4105): network ready after 2.4 s
-12-29 22:00:48.689 I/BarqTest( 4105): finished: 21 photos, 2 files, 67847881 bytes, 1 MB/s on 2437 MHz
--- sender
---------- beginning of main
-12-29 21:59:08.728 I/BarqTest( 4468): said yes after 4.4 s
-12-29 21:59:10.918 I/BarqNet ( 4468): joined on 2437 MHz, attempt 0, the quick way
-12-29 21:59:11.596 I/BarqTest( 4468): joined after 2.9 s
-12-29 21:59:33.494 W/BarqNet ( 4468): refused: 2
-12-29 21:59:33.511 W/BarqNet ( 4468): refused: 2
-12-29 21:59:35.548 W/BarqNet ( 4468): refused: 2
-12-29 21:59:35.870 W/BarqNet ( 4468): refused: 2
-12-29 21:59:37.479 W/BarqNet ( 4468): refused: 2
-12-29 21:59:37.480 W/BarqNet ( 4468): refused: 2
-12-29 21:59:39.370 W/BarqNet ( 4468): refused: 2
-12-29 21:59:39.395 W/BarqNet ( 4468): refused: 2
-12-29 21:59:43.972 I/BarqNet ( 4468): joined on 2437 MHz, attempt 0, the quick way
-12-29 22:00:48.963 I/BarqTest( 4468): finished: 21 photos, 2 files, 67847881 bytes, 1 MB/s on 2437 MHz
-22:00:55 == the whole gallery, with albums
-in the sender's gallery:       1 Row: 0 relative_path=DCIM/Camera/       1 Row: 1 relative_path=DCIM/Camera/       1 Row: 2 relative_path=DCIM/Camera/       1 Row: 3 relative_path=DCIM/Camera/       1 Row: 4 relative_path=DCIM/Camera/       1 Row: 5 relative_path=DCIM/Camera/       1 Row: 6 relative_path=Pictures/Holiday/       1 Row: 7 relative_path=Pictures/Holiday/       1 Row: 8 relative_path=Pictures/Holiday/ 
-camera: 6 of 6, holiday: 3 of 3
-OK albums kept
--- receiver
---------- beginning of main
-12-29 22:01:20.577 W/BarqNet ( 4869): refused: 0
-12-29 22:01:21.197 W/BarqNet ( 4869): refused: 0
-12-29 22:01:22.567 I/BarqNet ( 4869): made a network on 2437 MHz
-12-29 22:01:22.583 I/BarqTest( 4869): network ready after 2.1 s
-12-29 22:01:26.068 I/BarqTest( 4869): finished: 9 photos, 0 files, 3298342 bytes, 4 MB/s on 2437 MHz
--- sender
---------- beginning of main
-12-29 22:01:22.828 I/BarqTest( 5086): said yes after 3.9 s
-12-29 22:01:24.136 I/BarqNet ( 5086): joined on 2437 MHz, attempt 0, the quick way
-12-29 22:01:24.650 I/BarqTest( 5086): joined after 1.8 s
-12-29 22:01:26.089 I/BarqTest( 5086): finished: 9 photos, 0 files, 3298342 bytes, 4 MB/s on 2437 MHz
-22:01:28 == the version people get, touched with a finger
---------- beginning of main
-12-29 22:01:56.075 W/BarqNet ( 5152): refused: 0
-12-29 22:01:56.689 W/BarqNet ( 5152): refused: 0
-12-29 22:01:57.556 I/BarqNet ( 5152): made a network on 2437 MHz
-12-29 22:01:57.557 I/BarqTest( 5152): network ready after 1.6 s
---------- beginning of main
-12-29 22:02:00.404 I/BarqTest( 5360): said yes after 5.4 s
-12-29 22:02:01.458 I/BarqNet ( 5360): joined on 2437 MHz, attempt 0, the quick way
-12-29 22:02:02.088 I/BarqTest( 5360): joined after 1.6 s
-INFO         |   androidboot.qemu.hwcodec.vpxdec=2
-INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
-INFO         |   androidboot.qemu.skin=1080x2400
-INFO         |   androidboot.qemu.virtiowifi=1
-INFO         |   androidboot.qemu.vsync=60
-INFO         |   androidboot.serialno=EMULATOR37X3X10X0
-INFO         |   androidboot.vbmeta.digest=b3271ba499104f4631ae3723913d5c12574e01715fce5b82d60beed097ead264
-INFO         |   androidboot.vbmeta.hash_alg=sha256
-INFO         |   androidboot.vbmeta.size=6720
-INFO         |   androidboot.veritymode=enforcing
-WARNING: cannnot unmap ptr 0x7f0832401000 as it is in the protected range from 0x7f0792400000 to 0x7f0832600000
-INFO         | Monitoring duration of emulator setup.
-INFO         | Activated packet streamer for bluetooth emulation
-INFO         | Successfully initialized netsim WiFi
-INFO         | Setting display: 0 configuration to: 1080x2400, dpi: 420x420 
-INFO         | setDisplayActiveConfig: id:0, 1080x2400
-INFO         | emulatorSetupEnvironment: Environment scene is not required
-USER_INFO    | Emulator is performing a full startup. This may take upto two minutes, or more.
-INFO         | Boot completed in 47266 ms
-INFO         | Increasing screen off timeout, logcat buffer size to 2M.
-22:02:47 == screens
-TWO ANDROIDS FAILED
+22:12:15 == the version people get, touched with a finger
+OK the real app sent it: -rwxrwx--- 1 u0_a204 media_rw 361674 2026-12-29 22:14 photo_1.png
+TWO ANDROIDS PASSED (only the real app)

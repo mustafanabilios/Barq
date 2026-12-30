@@ -252,7 +252,7 @@ enum AutoTest {
             }
             let now = UIApplication.shared.applicationState
             if now != was { log("app is \(now == .active ? "on the screen" : now == .background ? "away" : "between")"); was = now }
-            let lines = ConnectionLog.text.split(separator: "\n").filter { $0.contains("background:") }
+            let lines = ConnectionLog.text.split(separator: "\n").filter { $0.contains("background:") || $0.contains("review:") }
             if lines.count > printed { lines[printed...].forEach { log(String($0)) }; printed = lines.count }
             await pause(0.1)
         }

@@ -51,7 +51,7 @@ xcrun simctl launch "$D" $ID > /dev/null; echo "   back"; sleep 4; shot back
 wait $COMPUTER; echo "   the computer's download ended with $?"
 if ! cmp -s "$W/film" "$FILM"; then echo "   $(size "$W/film") of $(size "$FILM") bytes, resuming"; curl -s -m 60 -C - -o "$W/film" "$B/api/file/$FILE?$Q"; fi
 cmp "$W/film" "$FILM" && echo "OK the film is whole" || { echo "WRONG"; CODE=1; }
-sleep 2; shot done
+sleep 6; shot done; grep -q "review: asked" "$DOCS/auto.log" && echo "OK Barq asks for a rating afterwards" || { echo "WRONG: no question about a rating"; CODE=1; }
 cat "$DOCS/auto.log"
 
 echo "== stopped by iOS, sockets gone, opened again after 60 seconds"

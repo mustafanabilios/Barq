@@ -109,7 +109,7 @@ enum Demo {
             }
         case "computerreview":
             WebShareCenter.shared.showDemo("computerdone"); flow.go(.computer)
-            ReviewMoment.shared.showDemo(1)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { ReviewMoment.shared.showDemo(1) }
         case "settings": break
         case "move", "movesome": MovePlan.shared.showDemo(access: name == "move" ? .all : .some); flow.go(.move)
         case "moveask":

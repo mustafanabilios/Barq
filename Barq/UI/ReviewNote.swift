@@ -80,19 +80,21 @@ struct ReviewNote: View {
             HStack(spacing: 14) {
                 Image(systemName: "bolt.fill")
                     .font(.system(size: 22, weight: .bold))
-                    .foregroundStyle(Theme.ink)
+                    .foregroundStyle(Theme.inverse)
                     .frame(width: 48, height: 48)
-                    .background(Theme.inverse, in: Circle())
+                    .background(Theme.ink, in: Circle())
                 VStack(alignment: .leading, spacing: 3) {
                     words.title.font(.system(size: 19, weight: .heavy))
-                    words.text.font(.system(size: 15, weight: .semibold)).opacity(0.75)
+                    words.text.font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.muted)
                 }
-                .foregroundStyle(Theme.inverse)
+                .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
             }
             .padding(14)
-            .background(Theme.ink, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            // Not black: that would look like one more button.
+            .background(Theme.card, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .padding(.top, 6)
             .accessibilityElement(children: .combine)
             .transition(.scale(scale: 0.85).combined(with: .opacity))
         }
@@ -101,7 +103,7 @@ struct ReviewNote: View {
     /// The same voice as Barq's ads: they are loud, we are fast.
     private static func words(_ step: Int) -> (title: Text, text: Text) {
         switch step {
-        case 0: return (Text("It arrived. No noise."), Text("They got big by being loud. We grow with you, and with your rating."))
+        case 0: return (Text("Lightning fast. No noise."), Text("They got big by being loud. We grow with you, and with your rating."))
         case 1: return (Text("Still no noise."), Text("They have ads everywhere. We have you. One word from you beats them all."))
         default: return (Text("With you, we keep growing."), Text("With your rating, we’ll pass them all. As fast as lightning."))
         }

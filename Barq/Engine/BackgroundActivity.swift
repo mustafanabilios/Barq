@@ -95,6 +95,19 @@ final class BackgroundActivity: ObservableObject {
         }
     }
 
+    /// Somebody left, and nothing began. iOS will stop Barq now, so the Lock Screen says how to go on.
+    func giveUp() {
+        guard running else { return }
+        running = false
+        asked = nil
+        if isAway, #available(iOS 26.0, *), let task = long as? BGContinuedProcessingTask {
+            task.updateTitle(Self.paused, subtitle: "")
+        }
+        close(success: true)
+    }
+
+    private static var paused: String { String(localized: "Barq is paused. Open it to go on.") }
+
     // MARK: The app says
 
     /// Barq left the screen. `holding`: somebody is connected, so stay reachable for a moment even if nothing moves yet.
@@ -201,7 +214,7 @@ final class BackgroundActivity: ObservableObject {
         canLeave = false
         ConnectionLog.add("background: iOS took it back at \(done * 100 / total)%, \(isAway ? "away" : "on the screen")")
         if isAway, running {
-            task.updateTitle(String(localized: "Barq is paused. Open it to go on."), subtitle: subtitle)
+            task.updateTitle(Self.paused, subtitle: subtitle)
             endBridge()
             startBridge()
         }

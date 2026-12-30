@@ -131,12 +131,18 @@ final class WebShareCenter: ObservableObject {
         // A download that was stopped at the computer never says so. On the screen nobody needs iOS's help for that.
         let isStuck = Date().timeIntervalSince(keptSeen.at) > 25 && UIApplication.shared.applicationState == .active
         let waits = keepUntil.map { Date() < $0 } ?? false
-        guard (sending || !arriving.isEmpty) && !isStuck || waits else { return letGo(success: !isStuck) }
+        guard (sending || !arriving.isEmpty) && !isStuck || waits else {
+            if isKept, moved == keptBase {
+                isKept = false
+                BackgroundActivity.shared.giveUp()
+            }
+            return letGo(success: !isStuck)
+        }
 
         let peer = snap.approved.last?.label ?? String(localized: "Browser")
         if !isKept {
             isKept = true
-            keptBase = snap.downloadedBytes
+            keptBase = moved
             let receives = !arriving.isEmpty || (!sending && offered.isEmpty)
             BackgroundActivity.shared.begin(title: String(format: receives ? String(localized: "Receiving from %@") : String(localized: "Sending to %@"), peer))
         }
@@ -144,7 +150,7 @@ final class WebShareCenter: ObservableObject {
         if let delivery = snap.delivery, !delivery.done {
             (done, total) = (delivery.sent, delivery.bytes)
         } else if snap.openDownloads > 0 {
-            done = snap.downloadedBytes - keptBase
+            done = moved - keptBase
             total = max(done, offered.reduce(0) { $0 + $1.size })
         }
         if !arriving.isEmpty {

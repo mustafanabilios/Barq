@@ -552,6 +552,7 @@ final class TransferCenter: ObservableObject {
 
     func dismissActive() {
         guard active?.isFinal ?? true else { return }
+        ReviewMoment.shared.leave()
         clean(sendSession)
         active = nil
         sendSession = nil
@@ -588,6 +589,7 @@ final class TransferCenter: ObservableObject {
     }
 
     private func keepRunning(_ transfer: ActiveTransfer) {
+        ReviewMoment.shared.leave()
         BackgroundActivity.shared.begin(title: transfer.direction == .sent
             ? String(format: String(localized: "Sending to %@"), transfer.peerName)
             : String(format: String(localized: "Receiving from %@"), transfer.peerName))
@@ -668,6 +670,7 @@ final class TransferCenter: ObservableObject {
         // The transfer screen adds the success tap, at the moment the picture is whole.
         if !current.withDots { UINotificationFeedbackGenerator().notificationOccurred(.success) }
         record(current, succeeded: true)
+        ReviewMoment.shared.transferDone(bytes: current.totalBytes, seconds: (current.finishedAt ?? Date()).timeIntervalSince(current.startedAt ?? Date()))
     }
 
     private func fail(_ error: Error) {

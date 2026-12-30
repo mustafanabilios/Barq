@@ -93,6 +93,24 @@ enum Demo {
             transfer.finishedAt = Date()
             transfer.savedToPhotos = 12
             show(transfer)
+        case "review1", "review2", "review3", "reviewcard":
+            // On a simulator Apple's card always comes, so it can be looked at too.
+            transfer.direction = name == "review2" ? .received : .sent
+            transfer.phase = .done
+            transfer.startedAt = Date().addingTimeInterval(-32.2)
+            transfer.finishedAt = Date()
+            transfer.savedToPhotos = name == "review2" ? 12 : 0
+            show(transfer)
+            if name == "reviewcard" {
+                UserDefaults.standard.removeObject(forKey: "review")
+                ReviewMoment.shared.transferDone(bytes: transfer.totalBytes, seconds: 32.2)
+            } else {
+                ReviewMoment.shared.showDemo((Int(name.suffix(1)) ?? 1) - 1)
+            }
+        case "computerreview":
+            WebShareCenter.shared.showDemo("computerdone"); flow.go(.computer)
+            ReviewMoment.shared.showDemo(1)
+        case "settings": break
         case "move", "movesome": MovePlan.shared.showDemo(access: name == "move" ? .all : .some); flow.go(.move)
         case "moveask":
             flow.go(.receive)

@@ -46,6 +46,10 @@ final class WebShareCenter: ObservableObject {
     private var tickCount = 0
     /// Barq has asked iOS to keep it running for what the computer is doing.
     private var isKept = false
+    /// To tell when something is finished: what was finished before, and since when something moves.
+    private var finished = 0
+    private var busy: (since: Date, bytes: Int64)?
+    private var idleTicks = 0
     private var keptBase: Int64 = 0
     private var keptSeen: (bytes: Int64, at: Date) = (0, Date())
     /// The person left before the computer began. It gets a moment to begin.
@@ -294,9 +298,32 @@ final class WebShareCenter: ObservableObject {
         sendSpeed = moving || sendSpeed > 0 ? downMeter.bytesPerSecond : 0
         if moving { activeSince = activeSince ?? Date() }
         keepRunning(snap)
+        noticeEnd(snap)
         // Wi-Fi may change while the sheet is open (e.g. the user turns on the hotspot).
         tickCount += 1
         if tickCount % 5 == 0 { refreshAddress() }
+    }
+
+    /// Counts one transfer when everything that moved has arrived.
+    private func noticeEnd(_ snap: WebServer.Snapshot) {
+        let moved = snap.uploadedBytes + snap.downloadedBytes
+        let isBusy = snap.delivery.map { !$0.done } ?? (snap.openDownloads > 0) || snap.uploads.contains { !$0.done }
+        let all = snap.completedDownloads + snap.uploads.filter { $0.done }.count + (snap.delivery?.done == true ? 1 : 0)
+        guard !isBusy else {
+            busy = busy ?? (Date(), moved)
+            idleTicks = 0
+            return
+        }
+        // Files that follow each other belong together.
+        idleTicks += 1
+        finished = min(finished, all)
+        guard idleTicks >= 3 else { return }
+        if all > finished {
+            finished = all
+            let since = busy ?? (Date(), 0)
+            ReviewMoment.shared.transferDone(bytes: moved - since.bytes, seconds: max(0.1, Date().timeIntervalSince(since.since) - 1))
+        }
+        busy = nil
     }
 
     private func recordHistory(_ snap: WebServer.Snapshot) {

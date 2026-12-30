@@ -25,6 +25,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 enum AppLinks {
     static let help = URL(string: "https://mustafanabilios.github.io/Barq/support.html")!
     static let privacy = URL(string: "https://mustafanabilios.github.io/Barq/privacy.html")!
+    static let review = URL(string: "https://apps.apple.com/app/id6846672956?action=write-review")!
 }
 
 /// Which screen is showing. One screen at a time, always one tap from home.
@@ -119,6 +120,7 @@ struct RootView: View {
         .onChange(of: center.active?.isFinal) { _, _ in updateRadio() }
         .onChange(of: center.active?.delivered) { _, _ in updateRadio() }
         .onChange(of: center.active?.reconnecting) { _, _ in updateRadio() }
+        .modifier(ReviewCard())
         .onChange(of: scenePhase) { before, phase in
             updateRadio()
             if phase == .inactive, before == .active {

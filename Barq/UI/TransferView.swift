@@ -99,7 +99,9 @@ struct TransferView: View {
             Text("Done!").font(.system(size: Theme.size(44), weight: .heavy))
             Pill(text: Format.summary(count: transfer.fileCount, bytes: transfer.totalBytes, allMedia: transfer.move != nil)
                  + " · " + Format.speed(transfer.averageSpeed))
+                .onAppear { ReviewMoment.shared.screenIsDone() }
             if let move = transfer.move { MoveWords(transfer: transfer, move: move) }
+            ReviewNote()
         case .failed(let message):
             Image(systemName: "exclamationmark")
                 .font(.system(size: 80, weight: .heavy))

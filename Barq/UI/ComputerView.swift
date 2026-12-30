@@ -6,6 +6,7 @@ struct ComputerView: View {
     @ObservedObject var selection: SendSelection
     @ObservedObject private var web = WebShareCenter.shared
     @ObservedObject private var background = BackgroundActivity.shared
+    @ObservedObject private var review = ReviewMoment.shared
 
     var body: some View {
         VStack(spacing: 16) {
@@ -20,7 +21,8 @@ struct ComputerView: View {
                         address
                     }
                     if fraction != nil { LeaveHint() }
-                    way
+                    ReviewNote()
+                    if review.step == nil { way }
                     uploads
                 }
                 .frame(maxWidth: .infinity)
@@ -36,6 +38,8 @@ struct ComputerView: View {
             Button("Yes") { web.resolvePending(allow: true) }
             Button("No", role: .cancel) { web.resolvePending(allow: false) }
         }
+        .onChange(of: review.isDue) { _, due in if due { review.screenIsDone() } }
+        .onDisappear { review.leave() }
         .onAppear {
             #if DEBUG
             if Demo.isOn { return }

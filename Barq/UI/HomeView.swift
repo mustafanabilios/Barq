@@ -42,7 +42,7 @@ struct HomeView: View {
         }
         .padding(20)
         #if DEBUG
-        .onAppear { if Demo.name?.hasPrefix("tips") == true { sheet = .tips } }
+        .onAppear { if Demo.name?.hasPrefix("tips") == true { sheet = .tips } else if Demo.name == "settings" { sheet = .settings } }
         #endif
         .sheet(item: $sheet) { sheet in
             switch sheet {
@@ -168,6 +168,11 @@ struct SettingsView: View {
                 Section {
                     Toggle("Save photos to Photos", isOn: $settings.saveMediaToPhotos)
                     Button("Open received files") { openReceivedFolder() }
+                }
+                Section {
+                    Link("Rate Barq", destination: AppLinks.review)
+                } footer: {
+                    Text("They got big by being loud. We grow with you, and with your rating.")
                 }
                 Section {
                     Button("What’s New") { news = true }

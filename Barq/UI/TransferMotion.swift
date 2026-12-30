@@ -48,6 +48,7 @@ struct TransferMotion<Buttons: View>: View {
                                 LeaveHint(otherIsAway: transfer.otherIsAway, isLong: transfer.isLong)
                             }
                         }
+                        if transfer.phase == .done { ReviewNote() }
                         buttons
                     }
                 }
@@ -61,7 +62,11 @@ struct TransferMotion<Buttons: View>: View {
         .onAppear { Haptics.getReady() }
         .onChange(of: running, initial: true) { _, now in if now { begin() } }
         .onChange(of: stage.percent >= 95) { _, near in if near { Haptics.getReady() } }
-        .onChange(of: stage.revealed) { _, now in if now, !late { MotionLog.time("success tap") { Haptics.success() } } }
+        .onChange(of: stage.revealed) { _, now in
+            guard now else { return }
+            if !late { MotionLog.time("success tap") { Haptics.success() } }
+            ReviewMoment.shared.screenIsDone()
+        }
     }
 
     private func scene(top: CGFloat) -> DotStage.Scene {

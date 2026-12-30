@@ -1,0 +1,6 @@
+== build
+Note: interop/java/Droids.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+== test files
+== iPhone -> Android, then Android -> iPhone (big files)
+  [swift] FAILED POSIXErrorCode(rawValue: 61): Connection refused

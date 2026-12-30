@@ -84,8 +84,8 @@ struct ReviewNote: View {
                     .frame(width: 48, height: 48)
                     .background(Theme.ink, in: Circle())
                 VStack(alignment: .leading, spacing: 3) {
-                    words.title.font(.system(size: 19, weight: .heavy))
-                    words.text.font(.system(size: 16, weight: .semibold)).foregroundStyle(Theme.muted)
+                    words.title.font(.system(size: Theme.isSmall ? 17 : 19, weight: .heavy))
+                    words.text.font(.system(size: Theme.isSmall ? 14 : 16, weight: .semibold)).foregroundStyle(Theme.muted)
                 }
                 .foregroundStyle(Theme.ink)
                 .fixedSize(horizontal: false, vertical: true)

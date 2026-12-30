@@ -108,8 +108,12 @@ struct TransferMotion<Buttons: View>: View {
 
     /// What the dots leave behind: the picture itself on the receiver, a check mark on the sender.
     private var result: some View {
+        // An overlay takes exactly the room it gets. A stack would never get smaller than the ring in it.
+        Color.clear.overlay { whatIsLeft }
+    }
+
+    private var whatIsLeft: some View {
         ZStack {
-            Color.clear
             if stage.revealed {
                 Burst(quiet: calm)
                 if sending { CheckMark(quiet: calm) }

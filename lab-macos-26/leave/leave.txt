@@ -1,0 +1,62 @@
+    iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE) (Shutdown) 
+== left in the middle, 90 seconds, at 8 MB/s
+     5 s away:   1.4 MB/s
+    10 s away:   0.0 MB/s
+    15 s away:   0.1 MB/s
+    20 s away:   0.1 MB/s
+    25 s away:   0.3 MB/s
+    30 s away:   0.4 MB/s
+    35 s away:  57.6 MB/s
+    40 s away:   0.0 MB/s
+    45 s away:   0.0 MB/s
+    50 s away:   0.0 MB/s
+    55 s away:   0.0 MB/s
+    60 s away:   0.0 MB/s
+    65 s away:   0.0 MB/s
+    70 s away:   0.0 MB/s
+    75 s away:   0.0 MB/s
+    80 s away:   0.0 MB/s
+    85 s away:   0.0 MB/s
+    90 s away:   0.0 MB/s
+   back
+   the computer's download ended with 0
+OK the film is whole
+  -0.00 ready 80 dgJdiM2ELBNOlmsB 9F6FB272-7708-4EFD-9229-01169FBBF20A /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/6CBAC866-F36C-4D6D-9A0E-E850F5B65DE4/Library/Caches/Outgoing/DE110664-3234-4CEB-B31A-0B5913A586FC/film.mov
+   1.03 said yes to the computer
+   2.09 12-30 02:19:50.294 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   5.25 12-30 02:19:53.498 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   8.50 12-30 02:19:56.698 background: iOS said no, BGTaskSchedulerErrorDomain 1
+  13.75 app is between
+  21.77 app is away
+  21.79 12-30 02:20:08.359 background: left, with a transfer, iOS keeps it running: no
+  54.77 12-30 02:20:43.021 background: the 30 seconds are over, 0.2 MB/s away, 8.4 before
+ 134.55 app is between
+ 134.98 app is on the screen
+ 134.98 12-30 02:22:03.164 background: back after 115 s, stopped for 103 s, 2.6 MB/s away, 8.4 before
+ 134.98 12-30 02:22:03.179 background: iOS said no, BGTaskSchedulerErrorDomain 1
+ 138.08 12-30 02:22:06.363 background: iOS said no, BGTaskSchedulerErrorDomain 1
+ 141.30 12-30 02:22:09.563 background: iOS said no, BGTaskSchedulerErrorDomain 1
+== stopped by iOS, sockets gone, opened again after 60 seconds
+sockets of 18709 taken away: yes
+scripts/leave_test.sh: line 46: kill: (18709) - No such process
+   78643200 bytes had arrived
+cmp: /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/6CBAC866-F36C-4D6D-9A0E-E850F5B65DE4/Library/Caches/Outgoing/3076856D-EB27-43C6-A2EC-07525699B438/film.mov: No such file or directory
+WRONG, 78643200 bytes
+  -0.00 ready 80 MEEdYuk5LcTlyTuD 61C6B109-9E7B-4E01-BC9E-9CDB9117BCE8 /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/6CBAC866-F36C-4D6D-9A0E-E850F5B65DE4/Library/Caches/Outgoing/3076856D-EB27-43C6-A2EC-07525699B438/film.mov
+   0.00 12-30 02:19:50.294 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   0.00 12-30 02:19:53.498 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   0.00 12-30 02:19:56.698 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   0.01 12-30 02:20:08.359 background: left, with a transfer, iOS keeps it running: no
+   0.01 12-30 02:20:43.021 background: the 30 seconds are over, 0.2 MB/s away, 8.4 before
+   0.01 12-30 02:22:03.164 background: back after 115 s, stopped for 103 s, 2.6 MB/s away, 8.4 before
+   0.01 12-30 02:22:03.179 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   0.01 12-30 02:22:06.363 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   0.01 12-30 02:22:09.563 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   1.32 said yes to the computer
+   2.05 12-30 02:23:52.214 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   5.21 12-30 02:23:55.415 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   8.37 12-30 02:23:58.617 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   9.00 app is between
+  10.29 app is away
+  10.29 12-30 02:24:00.169 background: left, with a transfer, iOS keeps it running: no
+LEAVE TEST FAILED

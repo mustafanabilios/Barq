@@ -1,10 +1,10 @@
 On the App Store page: 1.3, READY_FOR_DISTRIBUTION, build 8
 On the App Store page: 1.2, READY_FOR_DISTRIBUTION, build 6
 On the App Store page: 1.1, READY_FOR_DISTRIBUTION, build 3
+Uploaded: build 13, VALID, 2026-12-30T09:37:27-08:00
 Uploaded: build 12, VALID, 2026-12-29T20:01:40-08:00
 Uploaded: build 11, VALID, 2026-12-29T14:23:43-08:00
 Uploaded: build 10, VALID, 2026-12-29T12:53:50-08:00
-Uploaded: build 9, VALID, 2026-12-29T11:42:22-08:00
 Barq: Fast File Transfer 1.3: READY_FOR_DISTRIBUTION, release: AFTER_APPROVAL
 MISSING  version can be submitted
 ok       copyright
@@ -35,9 +35,6 @@ ok       ar-SA: APP_IPHONE_67, 8 screenshots
 ok       tr: description, keywords, support link
 ok       tr: APP_IPHONE_61, 8 screenshots 
 ok       tr: APP_IPHONE_67, 8 screenshots 
-ok       en-US: description, keywords, support link
-ok       en-US: APP_IPHONE_67, 8 screenshots 
-ok       en-US: APP_IPHONE_61, 8 screenshots 
 ok       ko: description, keywords, support link
 ok       ko: APP_IPHONE_67, 8 screenshots 
 ok       ko: APP_IPHONE_61, 8 screenshots 
@@ -50,6 +47,9 @@ ok       de-DE: APP_IPHONE_61, 8 screenshots
 ok       fr-FR: description, keywords, support link
 ok       fr-FR: APP_IPHONE_61, 8 screenshots 
 ok       fr-FR: APP_IPHONE_67, 8 screenshots 
+ok       en-US: description, keywords, support link
+ok       en-US: APP_IPHONE_67, 8 screenshots 
+ok       en-US: APP_IPHONE_61, 8 screenshots 
 ok       review contact: first name
 ok       review contact: last name
 ok       review contact: phone

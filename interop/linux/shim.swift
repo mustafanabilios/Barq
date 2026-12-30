@@ -5,7 +5,7 @@ extension String { init(localized: String) { self = localized } }
 enum BarqError: Error { case cancelled, connectionClosed, protocolError(String), noRoute }
 final class OnceFlag { private let lock = NSLock(); private var fired = false; func fire() -> Bool { lock.lock(); defer { lock.unlock() }; if fired { return false }; fired = true; return true } }
 final class ByteCounter { private let lock = NSLock(); private var v: Int64 = 0; func add(_ n: Int) { lock.lock(); v += Int64(n); lock.unlock() }; func set(_ n: Int64) { lock.lock(); v = n; lock.unlock() }; var value: Int64 { lock.lock(); defer { lock.unlock() }; return v } }
-enum NetConfig { static let ioChunk = 1024 * 1024 }
+enum NetConfig { static let ioChunk = 1024 * 1024; static let sendAhead = 4 }
 struct OutgoingFile { let id = UUID(); let url: URL; var name: String { url.lastPathComponent }; let size: Int64
     init(url: URL) { self.url = url; size = ((try? FileManager.default.attributesOfItem(atPath: url.path))?[.size] as? NSNumber)?.int64Value ?? 0 } }
 enum FileKind { case media, other; static func of(name: String) -> FileKind { name.hasSuffix(".heic") ? .media : .other }; var isMedia: Bool { self == .media } }

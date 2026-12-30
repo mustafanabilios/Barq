@@ -465,6 +465,7 @@ final class SendSession {
         var openIndex = -1
         var handle: FileHandle?
         defer { try? handle?.close() }
+        let outbox = Outbox(connection)
 
         do {
             while !isStopping, !broken.isSet {
@@ -477,7 +478,8 @@ final class SendSession {
                 }
                 guard let segment = queue.next(worker: worker) else {
                     if queue.isDone {
-                        try await connection.sendData(Data([DataRecord.end]))
+                        try await outbox.send(Data([DataRecord.end]))
+                        try await outbox.flush()
                         acks.cancel()
                         DispatchQueue.global().asyncAfter(deadline: .now() + 1) { connection.cancel() }
                         return true
@@ -494,14 +496,14 @@ final class SendSession {
                     failFile(segment.file)
                     return false
                 }
-                try await connection.sendData(Wire.segmentHeader(segment))
+                try await outbox.send(Wire.segmentHeader(segment))
                 var remaining = segment.length
                 while remaining > 0 {
                     guard let chunk = try? handle.read(upToCount: min(remaining, NetConfig.ioChunk)), !chunk.isEmpty else {
                         failFile(segment.file)
                         return false
                     }
-                    try await connection.sendData(chunk)
+                    try await outbox.send(chunk)
                     remaining -= chunk.count
                     progress.add(chunk.count)
                     unacked.add(chunk.count)

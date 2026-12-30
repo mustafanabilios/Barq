@@ -82,6 +82,8 @@ enum NetConfig {
     static let reconnectLimit: TimeInterval = 600
     /// Bytes per socket read/write.
     static let ioChunk = 1024 * 1024
+    /// Pieces of that size that may wait inside one connection.
+    static let sendAhead = 4
     /// Parallel data connections per transfer.
     static let dataStreams = 4
 
@@ -95,6 +97,9 @@ enum NetConfig {
         tcp.connectionTimeout = 15
         let params = NWParameters(tls: nil, tcp: tcp)
         params.includePeerToPeer = peerToPeer
+        // Somebody is waiting for these files. Without saying so, iOS gives everything an app does away from the screen the
+        // lowest place in the queue.
+        params.serviceClass = .responsiveData
         params.prohibitedInterfaceTypes = [.cellular]
         return params
     }

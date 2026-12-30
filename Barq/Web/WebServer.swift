@@ -177,6 +177,7 @@ final class WebServer {
         tcp.noDelay = true
         let params = NWParameters(tls: nil, tcp: tcp)
         params.allowLocalEndpointReuse = true
+        params.serviceClass = .responsiveData       // see NetConfig
         let listener: NWListener
         if let port, let nwPort = NWEndpoint.Port(rawValue: port) {
             listener = try NWListener(using: params, on: nwPort)
@@ -621,10 +622,11 @@ final class WebServer {
             left -= Int64(want)
             return Task.detached(priority: .userInitiated) { want == 0 ? nil : try handle.read(upToCount: want) }
         }
+        let outbox = Outbox(http.connection)
         var ahead = read()
         while let chunk = try await ahead.value {
             ahead = read()
-            do { try await http.connection.sendData(chunk) } catch {
+            do { try await outbox.send(chunk) } catch {
                 _ = try? await ahead.value
                 throw error
             }
@@ -632,6 +634,7 @@ final class WebServer {
             report(chunk.count)
             sent += Int64(chunk.count)
         }
+        try await outbox.flush()
         // The file got shorter while it was being sent.
         guard sent == count else { throw BarqError.connectionClosed }
     }
@@ -671,11 +674,13 @@ final class WebServer {
         if request.method == "GET" {
             var left = min(4_000_000_000, max(0, Int64(request.query["bytes"] ?? "") ?? 0))
             try await http.respond(status: 200, headers: [("Content-Type", "application/octet-stream"), ("Content-Length", String(left))])
+            let outbox = Outbox(http.connection)
             while left > 0 {
                 let count = Int(min(left, Int64(Self.nothing.count)))
-                try await http.connection.sendData(count == Self.nothing.count ? Self.nothing : Data(count: count))
+                try await outbox.send(count == Self.nothing.count ? Self.nothing : Data(count: count))
                 left -= Int64(count)
             }
+            try await outbox.flush()
         } else {
             try await http.readBody(length: request.contentLength) { _ in }
             try await http.respondJSON(["ok": true])

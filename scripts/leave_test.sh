@@ -29,12 +29,24 @@ process() { xcrun simctl spawn "$D" launchctl list 2>/dev/null | awk '/UIKitAppl
 policy() { echo "-- how the system treats Barq, $1"; sudo -n taskinfo "$(process)" 2>&1 | grep -iE "policy|role|bg|throttl|qos|latency|suspend|tier|boost" | sort | uniq -c | sort -rn | head -40; top -l 1 -n 8 -o cpu -stats pid,command,cpu,pri,state 2>/dev/null | tail -9; }
 memory() { echo "   straight from memory, $1: $(curl -s -m 4 -o /dev/null -w '%{speed_download}' "$B/api/speed?$Q&bytes=4000000000") B/s"; }
 
-echo "== left in the middle, 90 seconds, at 8 MB/s"
-open_app 1200
-curl -s --limit-rate 8M -m 330 -o "$W/film" "$B/api/file/$FILE?$Q" & COMPUTER=$!
-sleep 8; shot moving; policy "on the screen"; memory "on the screen"
+fast() { # how fast a computer gets the film, without a limit
+  local n; n=$(curl -s -m "$2" -o /dev/null -w '%{speed_download}' "$B/api/file/$FILE?$Q"); echo "   $1: $(echo "$n / 1000000" | bc) MB/s"; }
+xcrun simctl launch "$D" com.apple.Preferences > /dev/null; sleep 20      # opening it for the first time keeps this Mac busy
+
+echo "== how fast, on the screen and away"
+open_app 1500; sleep 4
+fast "on the screen" 6; memory "on the screen"; policy "on the screen"; fast "on the screen" 6
+xcrun simctl launch "$D" com.apple.Preferences > /dev/null; sleep 1.5
+fast away 5; memory away; fast away 5; policy away; fast away 5
+xcrun simctl launch "$D" $ID > /dev/null; sleep 3; fast "back on the screen" 5
+cat "$DOCS/auto.log"
+
+echo "== left for 100 seconds, at 6 MB/s"
+open_app 900
+curl -s --limit-rate 6M -m 330 -o "$W/film" "$B/api/file/$FILE?$Q" & COMPUTER=$!
+sleep 6; shot moving
 xcrun simctl launch "$D" com.apple.Preferences > /dev/null; sleep 2; shot left
-policy away; away "$W/film" 5; memory away; away "$W/film" 5; memory "away, again"; away "$W/film" 70
+away "$W/film" 100
 xcrun simctl launch "$D" $ID > /dev/null; echo "   back"; sleep 4; shot back
 wait $COMPUTER; echo "   the computer's download ended with $?"
 if ! cmp -s "$W/film" "$FILM"; then echo "   $(size "$W/film") of $(size "$FILM") bytes, resuming"; curl -s -m 60 -C - -o "$W/film" "$B/api/file/$FILE?$Q"; fi

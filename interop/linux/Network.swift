@@ -6,7 +6,7 @@ public enum NWError: Error { case posix(POSIXErrorCode) }
 public struct NWInterface { public let name = "eth0" }
 public struct NWPath { public var availableInterfaces: [NWInterface] = [] }
 public class NWProtocolTCP { public class Options { public init() {}; public var enableKeepalive = false; public var noDelay = false } }
-public class NWParameters { public init(tls: Int?, tcp: NWProtocolTCP.Options) {}; public var allowLocalEndpointReuse = false }
+public class NWParameters { public init(tls: Int?, tcp: NWProtocolTCP.Options) {}; public var allowLocalEndpointReuse = false; public enum ServiceClass { case bestEffort, responsiveData }; public var serviceClass = ServiceClass.bestEffort }
 public enum NWEndpoint { case hostPort(host: String, port: Port); public struct Port { public let rawValue: UInt16; public init?(rawValue: UInt16) { self.rawValue = rawValue } } }
 
 public final class NWListener {

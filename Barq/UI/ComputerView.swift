@@ -5,6 +5,7 @@ struct ComputerView: View {
     @EnvironmentObject private var flow: Flow
     @ObservedObject var selection: SendSelection
     @ObservedObject private var web = WebShareCenter.shared
+    @ObservedObject private var background = BackgroundActivity.shared
 
     var body: some View {
         VStack(spacing: 16) {
@@ -121,7 +122,9 @@ struct ComputerView: View {
     @ViewBuilder
     private var way: some View {
         if web.linkSpeed > 0 { Pill(text: Format.speed(web.linkSpeed), symbol: "bolt.fill") }
-        if web.isDirectLink {
+        if fraction != nil, background.canLeave {
+            // One piece of advice at a time, and the way can't be changed now.
+        } else if web.isDirectLink {
             Hint(symbol: "cable.connector", text: Text("Connected directly, without a router. The fastest way."))
         } else if web.status == .running {
             VStack(alignment: .leading, spacing: 8) {

@@ -273,7 +273,7 @@ private final class AwayClock {
     private var (began, last, stopped) = (Date(), Date(), 0.0)
 
     func start() {
-        let timer = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "barq.away", qos: .userInitiated))
+        let timer = DispatchSource.makeTimerSource(queue: DispatchQueue(label: "barq.away", qos: .userInteractive))
         timer.schedule(deadline: .now() + 1, repeating: 1)
         timer.setEventHandler { [weak self] in self?.tick() }
         let old = lock.withLock { () -> DispatchSourceTimer? in
@@ -288,7 +288,8 @@ private final class AwayClock {
     private func tick() {
         lock.withLock {
             let gap = Date().timeIntervalSince(last)
-            if gap > 2.5 { stopped += gap }
+            // Away from the screen the ticks come late too. Only a long silence means that everything stood still.
+            if gap > 5 { stopped += gap }
             last = Date()
         }
     }

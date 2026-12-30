@@ -48,7 +48,7 @@ PY
   cat "$(xcrun simctl get_app_container "$DEV" $ID data)/Documents/motion.log" 2>/dev/null || echo none
 }
 
-NEW="review1 review2 review3 computerreview settings" # what this version changed
+NEW="review1 review2 computerreview done sent reveal" # what this version changed
 splash() { # moments of the splash
   for t in 0.2 0.3 0.5 0.66 0.8 1.0 1.3 1.42; do
     xcrun simctl terminate "$DEV" $ID 2>/dev/null || true
@@ -65,7 +65,7 @@ if [ "${SET:-all}" = new ]; then
   for s in review1 review2 review3; do WAIT=4.5 shoot "$DEV" en $s "en-$s"; done
   WAIT=11 shoot "$DEV" ar reviewcard ar-reviewcard
   xcrun simctl ui "$DEV" appearance dark
-  for s in review1 computerreview; do WAIT=4.5 shoot "$DEV" ar $s "dark-$s"; done
+  for s in review1 done; do WAIT=4.5 shoot "$DEV" ar $s "dark-$s"; done
   if [ -n "$SMALL" ]; then
     boot "$SMALL"
     WAIT=6

@@ -140,9 +140,13 @@ final class ReceiveSession {
         closeData()
         if mark.1 == .accepted { onEvent?(.reconnecting(true)) }
         let grace = mark.1 == .pending ? 8 : NetConfig.reconnectLimit + 5
-        DispatchQueue.global().asyncAfter(deadline: .now() + grace) { [weak self] in
-            guard let self, self.lock.withLock({ self.lossMark }) == mark.0 else { return }
-            self.end(.connectionClosed)
+        Task.detached { [weak self] in
+            let waiting = Waiting()
+            while waiting.count() < grace {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                guard let self, self.lock.withLock({ self.lossMark }) == mark.0 else { return }
+            }
+            self?.end(.connectionClosed)
         }
     }
 
@@ -340,8 +344,8 @@ final class SessionRegistry {
 /// First stop for every incoming connection: reads the opening frame and routes it.
 enum IncomingRouter {
     static func handle(_ connection: NWConnection, onOffer: @escaping (ReceiveSession) async -> Void) {
-        let queue = DispatchQueue(label: "barq.in")
-        Task {
+        let queue = DispatchQueue(label: "barq.in", qos: .userInitiated)
+        Task(priority: .userInitiated) {
             do {
                 try await connection.startAndWait(queue: queue, timeout: 10)
                 let guardTimer = DispatchWorkItem { connection.cancel() }

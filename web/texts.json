@@ -40,14 +40,15 @@
   "faster": "Faster with the cable: turn on Personal Hotspot on the iPhone and plug it into this computer.",
   "test": "Test again",
   "goesOn": "The connection was lost. It goes on by itself.",
-  "quiet": "Nothing is moving. Look at your browser’s downloads, or cancel and save again.",
+  "quiet": "Press Resume in your browser’s downloads. It goes on where it stopped.",
   "savingPhone": "Saving on the iPhone…",
   "allowTitle": "Click Allow",
   "allowBody": "The browser asks whether this page may reach devices on your network. That is how it finds the iPhone.",
   "useZip": "Save as a ZIP instead",
   "typeTitle": "Type the address you see on the iPhone",
   "connect": "Connect",
-  "tryAgain": "Try again"
+  "tryAgain": "Try again",
+  "openBarq": "Open Barq on the iPhone. It goes on where it stopped."
  },
  "ar": {
   "waitTitle": "بانتظار الآيفون",
@@ -90,14 +91,15 @@
   "faster": "أسرع بالكابل: شغّل نقطة الاتصال الشخصية على الآيفون وصِله بهذا الكمبيوتر.",
   "test": "اختبر مرة أخرى",
   "goesOn": "انقطع الاتصال. سيكمل وحده.",
-  "quiet": "لا شيء ينتقل. انظر إلى تنزيلات المتصفح، أو ألغِ واحفظ من جديد.",
+  "quiet": "اضغط «استئناف» في تنزيلات المتصفح، وسيكمل من حيث توقف.",
   "savingPhone": "جارٍ الحفظ على الآيفون…",
   "allowTitle": "اضغط «سماح»",
   "allowBody": "يسأل المتصفح إن كان بإمكان هذه الصفحة الوصول إلى أجهزة شبكتك. هكذا تجد الآيفون.",
   "useZip": "احفظ كملف ZIP بدلًا من ذلك",
   "typeTitle": "اكتب العنوان الذي تراه على الآيفون",
   "connect": "اتصال",
-  "tryAgain": "حاول مرة أخرى"
+  "tryAgain": "حاول مرة أخرى",
+  "openBarq": "افتح برق على الآيفون، وسيكمل من حيث توقف."
  },
  "es": {
   "waitTitle": "Esperando al iPhone",
@@ -140,14 +142,15 @@
   "faster": "Más rápido con el cable: activa Compartir Internet en el iPhone y conéctalo a este ordenador.",
   "test": "Probar otra vez",
   "goesOn": "Se perdió la conexión. Continúa solo.",
-  "quiet": "No se mueve nada. Mira las descargas del navegador, o cancela y guarda otra vez.",
+  "quiet": "Pulsa Reanudar en las descargas del navegador. Sigue donde se quedó.",
   "savingPhone": "Guardando en el iPhone…",
   "allowTitle": "Haz clic en Permitir",
   "allowBody": "El navegador pregunta si esta página puede acceder a los dispositivos de tu red. Así encuentra el iPhone.",
   "useZip": "Guardar como ZIP",
   "typeTitle": "Escribe la dirección que ves en el iPhone",
   "connect": "Conectar",
-  "tryAgain": "Reintentar"
+  "tryAgain": "Reintentar",
+  "openBarq": "Abre Barq en el iPhone. Sigue donde se quedó."
  },
  "fr": {
   "waitTitle": "En attente de l’iPhone",
@@ -190,14 +193,15 @@
   "faster": "Plus rapide avec le câble : active le Partage de connexion sur l’iPhone et branche-le à cet ordinateur.",
   "test": "Tester à nouveau",
   "goesOn": "Connexion perdue. Ça reprend tout seul.",
-  "quiet": "Rien ne bouge. Regarde les téléchargements du navigateur, ou annule et enregistre à nouveau.",
+  "quiet": "Clique sur Reprendre dans les téléchargements du navigateur. Ça reprend là où ça s’est arrêté.",
   "savingPhone": "Enregistrement sur l’iPhone…",
   "allowTitle": "Clique sur Autoriser",
   "allowBody": "Le navigateur demande si cette page peut accéder aux appareils de ton réseau. C’est ainsi qu’elle trouve l’iPhone.",
   "useZip": "Enregistrer en ZIP",
   "typeTitle": "Tape l’adresse affichée sur l’iPhone",
   "connect": "Se connecter",
-  "tryAgain": "Réessayer"
+  "tryAgain": "Réessayer",
+  "openBarq": "Ouvre Barq sur l’iPhone. Ça reprend là où ça s’est arrêté."
  },
  "de": {
   "waitTitle": "Warten auf das iPhone",
@@ -240,14 +244,15 @@
   "faster": "Schneller mit dem Kabel: Schalte am iPhone den Persönlichen Hotspot ein und schließ es an diesen Computer an.",
   "test": "Noch einmal testen",
   "goesOn": "Verbindung verloren. Es geht von selbst weiter.",
-  "quiet": "Es bewegt sich nichts. Schau in die Downloads des Browsers oder brich ab und sichere noch einmal.",
+  "quiet": "Klicke in den Downloads deines Browsers auf Fortsetzen. Es geht da weiter, wo es aufgehört hat.",
   "savingPhone": "Wird auf dem iPhone gesichert…",
   "allowTitle": "Klicke auf Zulassen",
   "allowBody": "Der Browser fragt, ob diese Seite Geräte in deinem Netzwerk erreichen darf. So findet sie das iPhone.",
   "useZip": "Lieber als ZIP sichern",
   "typeTitle": "Tippe die Adresse ein, die auf dem iPhone steht",
   "connect": "Verbinden",
-  "tryAgain": "Erneut versuchen"
+  "tryAgain": "Erneut versuchen",
+  "openBarq": "Öffne Barq auf dem iPhone. Es geht da weiter, wo es aufgehört hat."
  },
  "pt": {
   "waitTitle": "Esperando o iPhone",
@@ -290,14 +295,15 @@
   "faster": "Mais rápido com o cabo: ative o Acesso Pessoal no iPhone e conecte-o a este computador.",
   "test": "Testar de novo",
   "goesOn": "A conexão caiu. Continua sozinho.",
-  "quiet": "Nada está se movendo. Veja os downloads do navegador, ou cancele e salve de novo.",
+  "quiet": "Clique em Retomar nos downloads do navegador. Ele continua de onde parou.",
   "savingPhone": "Salvando no iPhone…",
   "allowTitle": "Clique em Permitir",
   "allowBody": "O navegador pergunta se esta página pode acessar dispositivos da sua rede. É assim que ela encontra o iPhone.",
   "useZip": "Salvar como ZIP",
   "typeTitle": "Digite o endereço que aparece no iPhone",
   "connect": "Conectar",
-  "tryAgain": "Tentar de novo"
+  "tryAgain": "Tentar de novo",
+  "openBarq": "Abra o Barq no iPhone. Ele continua de onde parou."
  },
  "tr": {
   "waitTitle": "iPhone bekleniyor",
@@ -340,14 +346,15 @@
   "faster": "Kabloyla daha hızlı: iPhone’da Kişisel Erişim Noktası’nı aç ve onu bu bilgisayara bağla.",
   "test": "Yeniden test et",
   "goesOn": "Bağlantı koptu. Kendiliğinden devam eder.",
-  "quiet": "Hiçbir şey ilerlemiyor. Tarayıcının indirmelerine bak ya da vazgeçip yeniden kaydet.",
+  "quiet": "Tarayıcının indirilenlerinde Devam et’e bas. Kaldığı yerden devam eder.",
   "savingPhone": "iPhone’a kaydediliyor…",
   "allowTitle": "İzin ver’e tıkla",
   "allowBody": "Tarayıcı, bu sayfanın ağındaki aygıtlara erişip erişemeyeceğini soruyor. iPhone’u böyle bulur.",
   "useZip": "Bunun yerine ZIP olarak kaydet",
   "typeTitle": "iPhone’da gördüğün adresi yaz",
   "connect": "Bağlan",
-  "tryAgain": "Yeniden dene"
+  "tryAgain": "Yeniden dene",
+  "openBarq": "iPhone’da Barq’ı aç. Kaldığı yerden devam eder."
  },
  "ru": {
   "waitTitle": "Ждём iPhone",
@@ -390,14 +397,15 @@
   "faster": "Быстрее по кабелю: включите на iPhone Режим модема и подключите его к этому компьютеру.",
   "test": "Проверить ещё раз",
   "goesOn": "Связь потеряна. Всё продолжится само.",
-  "quiet": "Ничего не движется. Посмотрите загрузки браузера или отмените и сохраните ещё раз.",
+  "quiet": "Нажмите «Возобновить» в загрузках браузера. Передача продолжится с того же места.",
   "savingPhone": "Сохраняем на iPhone…",
   "allowTitle": "Нажмите «Разрешить»",
   "allowBody": "Браузер спрашивает, можно ли этой странице обращаться к устройствам в вашей сети. Так она находит iPhone.",
   "useZip": "Сохранить как ZIP",
   "typeTitle": "Введите адрес, который видите на iPhone",
   "connect": "Подключиться",
-  "tryAgain": "Повторить"
+  "tryAgain": "Повторить",
+  "openBarq": "Откройте Barq на iPhone. Передача продолжится с того же места."
  },
  "ja": {
   "waitTitle": "iPhoneを待っています",
@@ -440,14 +448,15 @@
   "faster": "ケーブルならもっと速い：iPhoneのインターネット共有をオンにして、このパソコンにつないでください。",
   "test": "もう一度測る",
   "goesOn": "接続が切れました。自動で続きます。",
-  "quiet": "何も動いていません。ブラウザのダウンロードを確認するか、キャンセルしてもう一度保存してください。",
+  "quiet": "ブラウザのダウンロードで「再開」を押してください。止まったところから続きます。",
   "savingPhone": "iPhoneに保存中…",
   "allowTitle": "「許可」をクリック",
   "allowBody": "このページがネットワーク上のデバイスにアクセスしてよいか、ブラウザが確認します。iPhoneを見つけるために必要です。",
   "useZip": "ZIPで保存する",
   "typeTitle": "iPhoneに表示されたアドレスを入力",
   "connect": "接続",
-  "tryAgain": "もう一度"
+  "tryAgain": "もう一度",
+  "openBarq": "iPhoneでBarqを開いてください。止まったところから続きます。"
  },
  "ko": {
   "waitTitle": "iPhone을 기다리는 중",
@@ -490,14 +499,15 @@
   "faster": "케이블이 더 빨라요: iPhone에서 개인용 핫스팟을 켜고 이 컴퓨터에 연결하세요.",
   "test": "다시 측정",
   "goesOn": "연결이 끊겼어요. 저절로 이어집니다.",
-  "quiet": "움직임이 없어요. 브라우저의 다운로드를 확인하거나, 취소하고 다시 저장하세요.",
+  "quiet": "브라우저의 다운로드에서 ‘다시 시작’을 누르세요. 멈춘 곳부터 이어집니다.",
   "savingPhone": "iPhone에 저장 중…",
   "allowTitle": "허용을 클릭하세요",
   "allowBody": "이 페이지가 네트워크의 기기에 접근해도 되는지 브라우저가 물어요. 그래야 iPhone을 찾을 수 있어요.",
   "useZip": "ZIP으로 저장",
   "typeTitle": "iPhone에 보이는 주소를 입력하세요",
   "connect": "연결",
-  "tryAgain": "다시 시도"
+  "tryAgain": "다시 시도",
+  "openBarq": "iPhone에서 Barq를 여세요. 멈춘 곳부터 이어집니다."
  },
  "zh": {
   "waitTitle": "正在等待 iPhone",
@@ -540,14 +550,15 @@
   "faster": "用数据线更快：在 iPhone 上打开个人热点，再把它连到这台电脑。",
   "test": "再测一次",
   "goesOn": "连接断开了，会自动继续。",
-  "quiet": "没有任何进展。请查看浏览器的下载，或取消后重新保存。",
+  "quiet": "请在浏览器的下载内容中点“继续”，会从停下的地方继续。",
   "savingPhone": "正在保存到 iPhone…",
   "allowTitle": "请点按“允许”",
   "allowBody": "浏览器会询问此网页能否访问你网络中的设备。这样它才能找到 iPhone。",
   "useZip": "改为保存成 ZIP",
   "typeTitle": "输入 iPhone 上显示的地址",
   "connect": "连接",
-  "tryAgain": "重试"
+  "tryAgain": "重试",
+  "openBarq": "请在 iPhone 上打开 Barq，会从停下的地方继续。"
  },
  "hi": {
   "waitTitle": "iPhone का इंतज़ार",
@@ -590,13 +601,14 @@
   "faster": "केबल से और तेज़: iPhone पर पर्सनल हॉटस्पॉट चालू करें और उसे इस कंप्यूटर से जोड़ें।",
   "test": "फिर से जाँचें",
   "goesOn": "कनेक्शन टूट गया। यह अपने आप आगे बढ़ेगा।",
-  "quiet": "कुछ नहीं चल रहा। ब्राउज़र के डाउनलोड देखें, या रद्द करके फिर से सेव करें।",
+  "quiet": "ब्राउज़र के डाउनलोड में ‘फिर से शुरू करें’ दबाएँ। यह वहीं से आगे बढ़ेगा जहाँ रुका था।",
   "savingPhone": "iPhone पर सेव हो रहा है…",
   "allowTitle": "‘अनुमति दें’ पर क्लिक करें",
   "allowBody": "ब्राउज़र पूछता है कि क्या यह पेज आपके नेटवर्क के डिवाइस तक पहुँच सकता है। iPhone इसी तरह मिलता है।",
   "useZip": "ZIP के रूप में सेव करें",
   "typeTitle": "iPhone पर दिख रहा पता लिखें",
   "connect": "कनेक्ट करें",
-  "tryAgain": "फिर कोशिश करें"
+  "tryAgain": "फिर कोशिश करें",
+  "openBarq": "iPhone पर Barq खोलें। यह वहीं से आगे बढ़ेगा जहाँ रुका था।"
  }
 }

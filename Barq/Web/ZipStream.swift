@@ -64,7 +64,7 @@ final class ZipStream {
         var previous: Task<UInt32, Error>?
         for entry in entries {
             let before = previous
-            let task = Task.detached(priority: .utility) { () throws -> UInt32 in
+            let task = Task.detached(priority: .userInitiated) { () throws -> UInt32 in
                 _ = try? await before?.value
                 return try CRC32.of(entry.url)
             }

@@ -168,6 +168,8 @@
     if (ONSITE) options.targetAddressSpace = "local";
     return fetch(api(path, extra), options);
   }
+  /** While Barq is closed over there, the iPhone may take a question and never answer it. */
+  function quick(ms) { var c = new AbortController(); setTimeout(function () { c.abort(); }, ms); return { signal: c.signal }; }
   function post(path, body) {
     return ask(path, "", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) { var e = new Error(j.error || "http"); e.code = j.error; throw e; } return j; }); });
@@ -228,7 +230,7 @@
   function schedule(ms) { clearTimeout(timer); timer = setTimeout(poll, ms); }
   function poll() {
     clearTimeout(timer);
-    return ask("/api/state").then(function (r) { return r.json(); }).then(function (s) {
+    return ask("/api/state", "", quick(4000)).then(function (r) { return r.json(); }).then(function (s) {
       failures = 0;
       if (s.name) $("peer").textContent = t("connectedTo", s.name);
       if (s.status === "expired") return ONSITE ? alone(t("expiredTitle"), t("typeTitle"), "type") : alone(t("expiredTitle"), t("expiredBody"), "none");
@@ -267,6 +269,9 @@
   }
   function side(id) { only(["none", "ready", "busy", "saved"], id); }
 
+  // How long to wait for an iPhone that is gone. Usually somebody left Barq there and opens it again. Cancel is always there.
+  var PATIENCE = 15 * 60000;
+
   // ---------- iPhone → computer ----------
   var stopped = false, ctls = new Set();
   function click(url, name) { var a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
@@ -295,6 +300,7 @@
         paint("", sent, total, meter.see(sent));
         if (state && state.delivered) break;
         if (sent !== last) { last = sent; since = performance.now(); $("note").textContent = ""; }
+        else if (failures >= 2) { since = performance.now(); $("note").textContent = t("openBarq"); }
         else if (performance.now() - since > 8000) $("note").textContent = t("quiet");
       }
     } catch (e) { stopped = true; }
@@ -326,7 +332,7 @@
     }
     async function open(o) { var h = await dir.getFileHandle(await free(o.file.name.replace(/[\\/:*?"<>|\u0000-\u001f]/g, "_")), { create: true }); o.stream = await h.createWritable(); }
     async function pull(o, p) {
-      var at = p.from, tries = 0;
+      var at = p.from, tries = 0, lostAt = 0;
       while (at < p.to) {
         if (stopped) throw new Error("stopped");
         var c = new AbortController(), heard = performance.now(), dog = setInterval(function () { if (performance.now() - heard > 10000) c.abort(); }, 1000);
@@ -347,8 +353,9 @@
         } catch (e) {
           if (n) { got -= n; n = 0; }
           if (stopped || (e.name !== "AbortError" && e.name !== "TypeError" && !/^status/.test(e.message))) throw e;
-          if (!tries) lost++;
-          if (++tries > 60) throw e;
+          if (!tries) { lost++; lostAt = performance.now(); }
+          tries++;
+          if (performance.now() - lostAt > PATIENCE) throw e;
           await sleep(Math.min(3000, 400 * tries));
         } finally { clearInterval(dog); ctls.delete(c); }
       }
@@ -361,7 +368,7 @@
         if (--o.left === 0) closing.push(o.stream.close());
       }
     }
-    var painter = setInterval(function () { paint("", got, total, meter.see(got)); $("note").textContent = lost > 0 ? t("goesOn") : ""; }, 250), ok = false;
+    var painter = setInterval(function () { paint("", got, total, meter.see(got)); $("note").textContent = lost > 0 ? t(failures >= 2 ? "openBarq" : "goesOn") : ""; }, 250), ok = false;
     try {
       await post("/api/begin", { files: list.length, bytes: total });
       await Promise.all([worker(), worker(), worker(), worker()]);
@@ -407,7 +414,7 @@
     upBusy = true; upStopped = false; upSide("upBusy"); $("upNote").textContent = files(list.length);
     var CHUNK = (ONSITE ? 4 : 16) << 20, total = list.reduce(function (s, f) { return s + f.size; }, 0), done = 0, moving = new Map(), meter = new Meter(), lost = 0, started = performance.now();
     function sent() { var s = done; moving.forEach(function (v) { s += v; }); return s; }
-    var painter = setInterval(function () { var b = sent(); paint("up", b, total, meter.see(b)); $("upNote").textContent = lost > 0 ? t("goesOn") : files(list.length); }, 250);
+    var painter = setInterval(function () { var b = sent(); paint("up", b, total, meter.see(b)); $("upNote").textContent = lost > 0 ? t(failures >= 2 ? "openBarq" : "goesOn") : files(list.length); }, 250);
     /** One piece. XMLHttpRequest tells how far it is, but may not leave a secure page, so there it is fetch. */
     function put(url, body, job) {
       if (ONSITE) return ask(url[0], url[1], { method: "PUT", body: body }).then(function (r) { if (!r.ok) throw new Error("status"); });
@@ -432,11 +439,12 @@
       async function worker() {
         while (queue.length) {
           var j = queue.shift();
-          for (var tries = 0; j.to > j.from;) {
+          for (var tries = 0, lostAt = 0; j.to > j.from;) {
             if (upStopped) throw new Error("stopped");
             try { await put(["/api/upload/" + ids[j.i], "&offset=" + j.from], list[j.i].slice(j.from, j.to), j); if (tries) lost--; break; } catch (e) {
-              moving.delete(j); if (upStopped || ++tries > 40) throw e;
-              if (tries === 1) lost++;
+              moving.delete(j); if (upStopped) throw e;
+              if (++tries === 1) { lost++; lostAt = performance.now(); }
+              if (performance.now() - lostAt > PATIENCE) throw e;
               await sleep(Math.min(3000, 500 * tries));
             }
           }

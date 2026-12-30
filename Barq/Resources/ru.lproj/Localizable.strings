@@ -169,3 +169,9 @@
 "Type a short address in its browser. Photos and videos go both ways, by cable or Wi‑Fi." = "Введите короткий адрес в его браузере. Фото и видео идут в обе стороны, по кабелю или Wi‑Fi.";
 "Also when the computer loses the connection for a moment." = "Даже если компьютер на миг потерял связь.";
 "Android" = "Android";
+"Barq is paused. Open it to go on." = "Barq на паузе. Откройте его, чтобы продолжить.";
+"Open Barq on the other phone. It goes on where it stopped." = "Откройте Barq на другом телефоне. Передача продолжится с того же места.";
+"You can leave Barq now. It goes on by itself." = "Можно выйти из Barq. Передача продолжится сама.";
+"Keep Barq open until it’s done." = "Не закрывайте Barq до конца.";
+"Leave Barq, it goes on" = "Выйдите из Barq — всё продолжится";
+"Use other apps while your files travel. On iOS 26 and later." = "Пользуйтесь другими приложениями, пока файлы в пути. На iOS 26 и новее.";

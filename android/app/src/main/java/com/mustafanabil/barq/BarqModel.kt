@@ -549,7 +549,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                 delay(if (network.isGuest) 1000 else 3000)
                 if (network.isUp()) continue
                 if (network.isGuest) {
-                    // The host's network is still there. The transfer waits a minute for us to come back.
+                    // The host's network is still there. The transfer waits for us to come back.
                     oneAtATime.withLock { network.joinAgain() }
                 } else if (transfer == null) {
                     peer = null

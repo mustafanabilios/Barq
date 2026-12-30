@@ -65,6 +65,13 @@ echo "== iPhone -> iPhone"
 "$W/harness" self "$W/big" "$W/s5"
 same "$W/big" "$W/s5/Received"
 
+echo "== iPhone -> iPhone, the sender is stopped for 75 seconds in the middle"
+"$W/harness" receive "$W/s10" > "$W/recv10.log" & sleep 1
+$JAVA ChaosProxy 47818 127.0.0.1 "$(awk '/PORT/{print $2}' "$W/recv10.log")" 900 > /dev/null & sleep 1
+"$W/harness" send 47818 "$W/big" "$W/s10b" & SENDER=$!; sleep 0.25; kill -STOP $SENDER; sleep 75; kill -CONT $SENDER; wait $SENDER; sleep 2
+grep -v PORT "$W/recv10.log"
+same "$W/big" "$W/s10/Received"
+
 echo "== sleeping receiver, lost question, stopping early"
 "$W/harness" awkward "$W/s7"
 

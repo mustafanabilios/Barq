@@ -44,6 +44,7 @@ enum AutoTest {
             case "send": await send(flow)
             case "move": await move(flow)
             case "copy": await copy()
+            case "web": await web(flow)
             default: await receive(flow)
             }
         }
@@ -184,6 +185,41 @@ enum AutoTest {
         let newest = PHAsset.fetchAssets(with: options)
         try? await PHPhotoLibrary.shared().performChanges {
             newest.enumerateObjects { asset, _, _ in PHAssetChangeRequest(for: asset).isFavorite = count > 0 || asset.isFavorite }
+        }
+    }
+
+    /// Offers a file to a computer and says yes to it. scripts/leave_test.sh is the computer, and leaves Barq in the middle.
+    private static func web(_ flow: Flow) async {
+        let web = WebShareCenter.shared
+        let url = FileStore.newFolder(in: FileStore.outgoingRoot).appendingPathComponent("film.mov")
+        FileManager.default.createFile(atPath: url.path, contents: nil)
+        if let handle = try? FileHandle(forWritingTo: url) {
+            for block in 0..<max(1, UserDefaults.standard.integer(forKey: "size")) {
+                var piece = Data(count: 1_000_000)
+                piece.withUnsafeMutableBytes { bytes in for i in stride(from: 0, to: bytes.count, by: 8) { bytes.storeBytes(of: UInt64(block * 1_000_003 + i), toByteOffset: i, as: UInt64.self) } }
+                try? handle.write(contentsOf: piece)
+            }
+            try? handle.close()
+        }
+        flow.selection.restore([OutgoingFile(url: url)])
+        flow.go(.computer)
+        guard await wait(20, until: { web.status == .running && web.offered.count == 1 }) else { return log("web FAILED, not running") }
+        log("ready \(web.testPort) \(web.testKey) \(web.offered[0].id.uuidString) \(url.path)")
+        var (could, was, printed) = (false, UIApplication.shared.applicationState, 0)
+        while true {
+            if web.pending != nil {
+                web.resolvePending(allow: true)
+                log("said yes to the computer")
+            }
+            if BackgroundActivity.shared.canLeave != could {
+                could.toggle()
+                log("iOS keeps Barq running: \(could)")
+            }
+            let now = UIApplication.shared.applicationState
+            if now != was { log("app is \(now == .active ? "on the screen" : now == .background ? "away" : "between")"); was = now }
+            let lines = ConnectionLog.text.split(separator: "\n").filter { $0.contains("background:") }
+            if lines.count > printed { lines[printed...].forEach { log(String($0)) }; printed = lines.count }
+            await pause(0.1)
         }
     }
 

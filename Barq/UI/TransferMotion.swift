@@ -40,14 +40,19 @@ struct TransferMotion<Buttons: View>: View {
                     result
                     words.frame(maxWidth: .infinity, minHeight: Theme.size(118))
                     VStack(spacing: Theme.isSmall ? 12 : 16) {
-                        if transfer.suggestLeavingWiFi, transfer.phase == .transferring {
-                            Hint(symbol: "wifi", text: Text("Want it faster? Swipe down from the top corner and tap the blue Wi‑Fi button."))
-                                .transition(.opacity)
+                        if transfer.phase == .transferring {
+                            if transfer.suggestLeavingWiFi, !transfer.otherIsAway {
+                                Hint(symbol: "wifi", text: Text("Want it faster? Swipe down from the top corner and tap the blue Wi‑Fi button."))
+                                    .transition(.opacity)
+                            } else {
+                                LeaveHint(otherIsAway: transfer.otherIsAway, left: transfer.eta)
+                            }
                         }
                         buttons
                     }
                 }
                 .animation(.snappy(duration: 0.3), value: transfer.suggestLeavingWiFi)
+                .animation(.snappy(duration: 0.3), value: transfer.otherIsAway)
                 .animation(.snappy(duration: 0.3), value: transfer.phase)
             }
         }

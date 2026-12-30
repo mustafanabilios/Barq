@@ -18,6 +18,7 @@ struct ComputerView: View {
                     } else {
                         address
                     }
+                    if fraction != nil { LeaveHint(left: 60) }
                     way
                     uploads
                 }

@@ -38,6 +38,10 @@ final class WebServer {
         var uploadedBytes: Int64
         var downloadedBytes: Int64
         var completedDownloads: Int
+        /// Files that are leaving at this moment.
+        var openDownloads: Int
+        /// Arrived, on their way into the photo library.
+        var saving: Int
         var delivery: WebDelivery?
         var linkSpeed: Double
         var isComputerTheRouter: Bool
@@ -197,7 +201,7 @@ final class WebServer {
                     break
                 }
             }
-            listener.start(queue: DispatchQueue(label: "barq.web.listener"))
+            listener.start(queue: DispatchQueue(label: "barq.web.listener", qos: .userInitiated))
         }
         lock.withLock {
             self.listener = listener
@@ -264,6 +268,8 @@ final class WebServer {
             uploadedBytes: uploadCounter.value,
             downloadedBytes: downloadCounter.value,
             completedDownloads: completedDownloads,
+            openDownloads: leaving.count,
+            saving: saving.count,
             delivery: delivery.map { WebDelivery(files: $0.files, bytes: $0.bytes, sent: $0.sent(downloadCounter.value), done: $0.done) },
             linkSpeed: linkSpeed,
             isComputerTheRouter: isComputerTheRouter
@@ -274,8 +280,9 @@ final class WebServer {
 
     private func accept(_ connection: NWConnection) {
         lock.lock(); connections[ObjectIdentifier(connection)] = connection; lock.unlock()
-        connection.start(queue: DispatchQueue(label: "barq.web.conn"))
-        Task {
+        // The same priority when Barq is not on the screen.
+        connection.start(queue: DispatchQueue(label: "barq.web.conn", qos: .userInitiated))
+        Task(priority: .userInitiated) {
             let http = HTTPConnection(connection)
             do {
                 while let request = try await http.readRequest() {
@@ -612,7 +619,7 @@ final class WebServer {
         func read() -> Task<Data?, Error> {
             let want = Int(min(Int64(NetConfig.ioChunk), left))
             left -= Int64(want)
-            return Task.detached { want == 0 ? nil : try handle.read(upToCount: want) }
+            return Task.detached(priority: .userInitiated) { want == 0 ? nil : try handle.read(upToCount: want) }
         }
         var ahead = read()
         while let chunk = try await ahead.value {

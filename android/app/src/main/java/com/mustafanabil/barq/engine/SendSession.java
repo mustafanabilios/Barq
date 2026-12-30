@@ -214,7 +214,7 @@ public final class SendSession {
                     closeData();
                     if (cancelled) throw new BarqException(BarqException.Kind.CANCELLED);
                     if (fileError != null) throw new BarqException(BarqException.Kind.FILE, String.valueOf(fileError.getMessage()));
-                    // One minute in total to get the link back, however many attempts that takes.
+                    // Ten minutes in total to get the link back, however many attempts that takes.
                     if (lostAt == 0) {
                         lostAt = System.nanoTime();
                         if (started) listener.onReconnecting(true);

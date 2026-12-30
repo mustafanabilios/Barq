@@ -61,13 +61,15 @@ enum Demo {
         case "scan": flow.go(.android)
         case "joining": flow.go(.android); AndroidLink.shared.showDemo(.joining, name: names[2])
         case "web": WebShareCenter.shared.showDemo(); flow.go(.web)
-        case "computer", "computerdirect", "computersaving", "computerdone": WebShareCenter.shared.showDemo(name); flow.go(.computer)
+        case "computer", "computerdirect", "computersaving", "computerdone":
+            if name == "computersaving" { BackgroundActivity.shared.showDemo() }
+            WebShareCenter.shared.showDemo(name); flow.go(.computer)
         case "linked": flow.go(.linked); AndroidLink.shared.showDemo(.linked, name: names[2])
         case "waiting":
             clock = 1
             transfer.delivered = true
             show(transfer)
-        case "progress", "hint", "reconnecting", "getting", "strike", "strikeget":
+        case "progress", "hint", "reconnecting", "getting", "leave", "away", "strike", "strikeget":
             clock = name.hasPrefix("strike") ? 0.12 : 3.62
             if name == "getting" || name == "strikeget" { transfer.direction = .received }
             transfer.phase = .transferring
@@ -75,7 +77,12 @@ enum Demo {
             transfer.transferred = 1_512_000_000
             transfer.speed = name == "hint" ? 4_200_000 : 74_600_000
             transfer.suggestLeavingWiFi = name == "hint"
-            transfer.reconnecting = name == "reconnecting"
+            transfer.reconnecting = name == "reconnecting" || name == "away"
+            transfer.otherIsAway = name == "away"
+            if name == "leave" {
+                (transfer.totalBytes, transfer.transferred) = (24_000_000_000, 15_120_000_000)
+                BackgroundActivity.shared.showDemo()
+            }
             show(transfer)
         case "reveal", "done", "sent":
             if name == "reveal" { clock = 6.35 }

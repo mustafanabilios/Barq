@@ -138,12 +138,12 @@ final class SendSession {
     /// Runs the whole transfer and returns once the other phone has saved everything.
     func run() async throws -> CompleteMessage {
         defer { shutdown() }
-        guard var link = await open(for: NetConfig.connectLimit) else { throw isCancelled ? BarqError.cancelled : BarqError.noRoute }
+        guard var link = await open(for: NetConfig.connectLimit, Waiting()) else { throw isCancelled ? BarqError.cancelled : BarqError.noRoute }
         for _ in 0..<20 where !lock.withLock({ pictureReady }) { try? await Task.sleep(nanoseconds: 20_000_000) }
         // Until the other phone has answered, it may never have seen the offer, so it is sent again.
         var delivered = false
         var started = false
-        var lostAt: Date?
+        var lost: Waiting?
 
         while true {
             do {
@@ -167,8 +167,8 @@ final class SendSession {
                     switch type {
                     case .accept:
                         lock.withLock { linkUp = true }
-                        if lostAt != nil { onStatus?(.reconnecting(false)) }
-                        lostAt = nil
+                        if lost != nil { onStatus?(.reconnecting(false)) }
+                        lost = nil
                         if !started {
                             started = true
                             onStatus?(.accepted)
@@ -198,15 +198,15 @@ final class SendSession {
                 closeData()
                 if let name = lock.withLock({ fileProblem }) { throw BarqError.fileProblem(name) }
                 if isCancelled { throw BarqError.cancelled }
-                if lostAt == nil {
-                    lostAt = Date()
+                let waiting = lost ?? Waiting()
+                if lost == nil {
+                    lost = waiting
                     if started { onStatus?(.reconnecting(true)) }
                 }
                 // The pinned interface may be the one that died.
                 lock.withLock { pinned = nil; routeGeneration += 1 }
                 try? await Task.sleep(nanoseconds: 250_000_000)
-                let left = (delivered ? NetConfig.reconnectLimit : NetConfig.connectLimit) - Date().timeIntervalSince(lostAt!)
-                guard let next = await open(for: left) else {
+                guard let next = await open(for: delivered ? NetConfig.reconnectLimit : NetConfig.connectLimit, waiting) else {
                     throw isCancelled ? BarqError.cancelled : delivered ? BarqError.connectionClosed : BarqError.noRoute
                 }
                 link = next
@@ -244,9 +244,8 @@ final class SendSession {
         }
     }
 
-    private func open(for seconds: TimeInterval) async -> ControlLink? {
-        let deadline = Date().addingTimeInterval(seconds)
-        while !isCancelled, Date() < deadline {
+    private func open(for seconds: TimeInterval, _ waiting: Waiting) async -> ControlLink? {
+        while !isCancelled, waiting.count() < seconds {
             if let connection = await connectOnce() {
                 let link = ControlLink(connection)
                 if isPeer, let path = connection.currentPath, let remote = path.remoteEndpoint {
@@ -344,7 +343,7 @@ final class SendSession {
         let connection = makeConnection(interface: interface, to: endpoint)
         guard race.join(connection) else { return nil }
         do {
-            try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.control"), timeout: 5)
+            try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.control", qos: .userInitiated), timeout: 5)
             return connection
         } catch {
             connection.cancel()
@@ -408,12 +407,12 @@ final class SendSession {
         }
         track(connection)
         do {
-            try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.\(index)"), timeout: 5)
+            try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.\(index)", qos: .userInitiated), timeout: 5)
         } catch {
             untrack(connection)
             connection = makeConnection(interface: nil)
             track(connection)
-            try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.\(index).b"), timeout: 5)
+            try await connection.startAndWait(queue: DispatchQueue(label: "barq.send.\(index).b", qos: .userInitiated), timeout: 5)
         }
         try await connection.sendData(Wire.frame(.dataHello, DataHelloMessage(sessionID: sessionID, stream: index)))
         if index == 0 { onStatus?(.route(direct: !isPeer || connection.isDirect)) }
@@ -425,7 +424,7 @@ final class SendSession {
     private func startWorkers() {
         let tasks = (0..<NetConfig.dataStreams).map { index in
             Task.detached(priority: .userInitiated) { await self.worker(index) }
-        } + [Task.detached { await self.supervise() }]
+        } + [Task.detached(priority: .userInitiated) { await self.supervise() }]
         lock.withLock { workers = tasks }
     }
 
@@ -453,7 +452,7 @@ final class SendSession {
     /// Returns true once there is nothing left to send, false if this connection should be replaced.
     private func pump(_ connection: NWConnection, worker: Int, unacked: ByteCounter) async -> Bool {
         let broken = Flag()
-        let acks = Task.detached {
+        let acks = Task.detached(priority: .userInitiated) {
             while let record = try? await connection.receiveExactly(1 + DataRecord.ackSize), record[record.startIndex] == DataRecord.ack {
                 let bytes = self.queue.ack(worker: worker, file: Int(record.readBE(UInt32.self, at: 1)), offset: Int64(record.readBE(UInt64.self, at: 5)))
                 unacked.add(-bytes)

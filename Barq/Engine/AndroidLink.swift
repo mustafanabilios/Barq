@@ -158,9 +158,9 @@ final class AndroidLink: ObservableObject {
             if let link = try await reach(code.hosts, code, port: port, seconds: 10) { return link }
             throw BarqError.noRoute
         }
-        // A one-time join is what Apple recommends. Some iPhones ignore it while they sit on
-        // another network, so if nothing answers, join again as a saved network.
-        for joinOnce in [true, false] {
+        // A one-time join ends 15 seconds after Barq leaves the screen, and everything that is moving ends with it. So the
+        // network is saved, and forgotten again as soon as the two phones are done. The one-time join is the second try.
+        for joinOnce in [false, true] {
             try await join(code, once: joinOnce)
             if let link = try await reach([code.hosts[0]], code, port: port, seconds: joinOnce ? 9 : 16) { return link }
             if localNetworkDenied { throw LocalNetworkDenied() }
@@ -174,6 +174,7 @@ final class AndroidLink: ObservableObject {
 
     private func reconnect(_ code: AndroidCode, port: Int) async -> ControlLink? {
         if let link = try? await reach(code.hosts, code, port: port, seconds: 8) { return link }
+        // Only an app on the screen may join a network. While Barq is away, the line above keeps trying.
         guard !Task.isCancelled, !code.ssid.isEmpty else { return nil }
         try? await join(code, once: false)
         return try? await reach(code.hosts, code, port: port, seconds: 25)
@@ -182,6 +183,7 @@ final class AndroidLink: ObservableObject {
     private func join(_ code: AndroidCode, once: Bool) async throws {
         let config = NEHotspotConfiguration(ssid: code.ssid, passphrase: code.password, isWEP: false)
         config.joinOnce = once
+        config.lifeTimeInDays = 1       // should Barq never get to forget it
         joinedNetwork = code.ssid
         do {
             try await NEHotspotConfigurationManager.shared.apply(config)
@@ -210,7 +212,7 @@ final class AndroidLink: ObservableObject {
                 connection.pathUpdateHandler = { if $0.unsatisfiedReason == .localNetworkDenied { denied.set() } }
                 defer { localNetworkDenied = denied.isSet }
                 do {
-                    try await connection.startAndWait(queue: DispatchQueue(label: "barq.link"), timeout: 2)
+                    try await connection.startAndWait(queue: DispatchQueue(label: "barq.link", qos: .userInitiated), timeout: 2)
                     let link = ControlLink(connection)
                     try await link.send(.hello, HelloMessage(version: NetConfig.protocolVersion, token: code.token, id: AppSettings.shared.deviceID,
                                                              name: AppSettings.shared.displayName, port: port, move: 1))

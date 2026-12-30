@@ -51,7 +51,8 @@ public final class Wire {
 
     static final long PING_EVERY_MS = 1500;
     static final long SILENCE_MS = 9000;
-    static final long RECONNECT_MS = 60_000;
+    /** Long, because the usual reason is that somebody left Barq over there and will open it again. */
+    static final long RECONNECT_MS = 600_000;
 
     public static final class Frame {
         public final int type;

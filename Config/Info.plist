@@ -110,7 +110,7 @@
 	</array>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>$(PRODUCT_BUNDLE_IDENTIFIER).transfer</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER).transfer.*</string>
 	</array>
 </dict>
 </plist>

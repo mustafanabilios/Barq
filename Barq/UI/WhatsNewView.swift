@@ -27,8 +27,9 @@ struct WhatsNewView: View {
                     }
                     .padding(.bottom, 6)
                     row(0, "laptopcomputer", "Barq for your computer", "Type a short address in its browser. Photos and videos go both ways, by cable or Wi‑Fi.")
-                    row(1, "arrow.clockwise", "It goes on where it stopped", "Also when the computer loses the connection for a moment.")
-                    row(2, "sparkles", "Polishing up the app to the perfect experience", "Lost connections come back faster, and many small fixes.")
+                    row(1, "arrow.up.forward.app", "Leave Barq, it goes on", "Use other apps while your files travel. On iOS 26 and later.")
+                    row(2, "arrow.clockwise", "It goes on where it stopped", "Also when the computer loses the connection for a moment.")
+                    row(3, "sparkles", "Polishing up the app to the perfect experience", "Lost connections come back faster, and many small fixes.")
                 }
                 .padding(.horizontal, 24)
                 .padding(.bottom, 20)

@@ -33,6 +33,8 @@ struct ActiveTransfer: Equatable {
     var withDots = false
     /// Slow because this iPhone sits on a Wi-Fi network: worth telling the person.
     var suggestLeavingWiFi = false
+    /// The other phone has been silent for a while. Most likely somebody left Barq over there.
+    var otherIsAway = false
     /// Set when a whole photo library moves.
     var move: Move?
     /// Nothing moves, because the receiving photo library is still busy. A new iPhone that is being set up can take minutes.
@@ -101,7 +103,8 @@ final class MoveIn {
     var photos = 0
     var files = 0
     var finishedBytes: Int64 = 0
-    var heardAt = Date()
+    /// Between two steps, and nothing heard.
+    var silence: Waiting?
 
     init(id: String, senderID: String) {
         self.id = id
@@ -145,6 +148,7 @@ final class TransferCenter: ObservableObject {
     private var ticker: Timer?
     private var meter = SpeedMeter()
     private var slowSince: Date?
+    private var lostSince: Date?
     private var movedAt = Date()
     private var movedBytes: Int64 = 0
 
@@ -304,7 +308,7 @@ final class TransferCenter: ObservableObject {
 
     /// The next step of a move that this phone has said yes to.
     private func takeStep(_ session: ReceiveSession, _ tag: MoveTag, of moving: MoveIn) {
-        moving.heardAt = Date()
+        moving.silence = nil
         if session.offer.totalBytes + 100 * 1024 * 1024 > FileStore.availableSpace() {
             session.decline(.space)
             endMove(moving)
@@ -323,7 +327,7 @@ final class TransferCenter: ObservableObject {
     }
 
     private func handle(_ event: ReceiveSession.Event, from session: ReceiveSession, of moving: MoveIn) {
-        moving.heardAt = Date()
+        moving.silence = nil
         switch event {
         case .reconnecting(let on): active?.reconnecting = on
         case .finished(let photos, let files):
@@ -431,7 +435,7 @@ final class TransferCenter: ObservableObject {
         }
         if let old = moveIn, old.senderID == senderID, let active, !active.isFinal {
             stopTicker()
-            BackgroundActivity.shared.end(success: false)
+            BackgroundActivity.shared.end(success: false, quietly: true)
             moveIn = nil
             old.sessions.forEach { $0.supersede() }
             self.active = nil
@@ -439,7 +443,7 @@ final class TransferCenter: ObservableObject {
         if let old = receiveSession, old.offer.senderID == senderID, let active, !active.isFinal {
             receiveSession = nil
             stopTicker()
-            BackgroundActivity.shared.end(success: false)
+            BackgroundActivity.shared.end(success: false, quietly: true)
             self.active = nil
             old.supersede()
         }
@@ -524,13 +528,23 @@ final class TransferCenter: ObservableObject {
         mover = nil
         moveIn = nil
         stopTicker()
-        BackgroundActivity.shared.end(success: false)
+        BackgroundActivity.shared.end(success: false, quietly: true)
         active = nil
         sending?.cancel()
         receiving?.cancel()
         moving?.cancel()
         arriving?.sessions.forEach { $0.cancel() }
         clean(sending)
+    }
+
+    /// The Android and its network are gone for good, so there is nothing left to wait for.
+    func androidIsGone() {
+        guard let active, active.isAndroid, !active.isFinal else { return }
+        fail(BarqError.connectionClosed)
+        sendSession?.cancel()
+        mover?.cancel()
+        receiveSession?.cancel()
+        moveIn.map { endMove($0) }
     }
 
     func dismissActive() {
@@ -567,17 +581,30 @@ final class TransferCenter: ObservableObject {
         ticker = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
             Task { @MainActor in self?.tick() }
         }
-        BackgroundActivity.shared.begin(title: current.direction == .sent
-            ? String(format: String(localized: "Sending to %@"), current.peerName)
-            : String(format: String(localized: "Receiving from %@"), current.peerName))
+        keepRunning(current)
+    }
+
+    private func keepRunning(_ transfer: ActiveTransfer) {
+        BackgroundActivity.shared.begin(title: transfer.direction == .sent
+            ? String(format: String(localized: "Sending to %@"), transfer.peerName)
+            : String(format: String(localized: "Receiving from %@"), transfer.peerName))
+    }
+
+    /// The person is about to leave Barq while the other one still has to say yes. That is the last moment to ask iOS.
+    func leaving() {
+        if let active, active.phase == .waiting { keepRunning(active) }
     }
 
     private func tick() {
         updateMove()
-        if let moveIn, moveIn.sessions.isEmpty, Date().timeIntervalSince(moveIn.heardAt) > 75 {
-            endMove(moveIn)
-            fail(BarqError.connectionClosed)
-            return
+        if let moveIn, moveIn.sessions.isEmpty {
+            let silence = moveIn.silence ?? Waiting()
+            moveIn.silence = silence
+            if silence.count() > NetConfig.reconnectLimit + 15 {
+                endMove(moveIn)
+                fail(BarqError.connectionClosed)
+                return
+            }
         }
         guard var current = active, current.phase == .transferring else { return }
         let raw = sendSession?.progress.value ?? receiveSession?.progress.value ?? 0
@@ -587,6 +614,8 @@ final class TransferCenter: ObservableObject {
         current.speed = max(0, meter.bytesPerSecond)
         if current.transferred != movedBytes { (movedAt, movedBytes) = (Date(), current.transferred) }
         let still = Date().timeIntervalSince(movedAt) > 4
+        lostSince = current.reconnecting ? lostSince ?? Date() : nil
+        current.otherIsAway = lostSince.map { Date().timeIntervalSince($0) > 6 } ?? false
         current.libraryIsBusy = current.move != nil && still && (mover?.isSaving ?? moveIn?.isSaving ?? false)
 
         // Between iPhones, a joined Wi-Fi network steals radio time. If it is actually slow and
@@ -602,9 +631,11 @@ final class TransferCenter: ObservableObject {
             if !WiFiMonitor.shared.isOnWiFi || current.isSaving { current.suggestLeavingWiFi = false }
         }
         active = current
-        BackgroundActivity.shared.update(fraction: current.fraction,
+        // A move is an estimate, so its bytes are not the measure of how far it is.
+        let all = max(1, current.totalBytes)
+        BackgroundActivity.shared.update(done: current.move == nil ? current.transferred : Int64(current.fraction * Double(all)), total: all,
                                          subtitle: (current.move.map { "\($0.done) / \($0.items)" } ?? "\(Format.bytes(current.transferred)) / \(Format.bytes(current.totalBytes))")
-                                             + " · \(Format.speed(current.speed))")
+                                             + " · \(Format.speed(current.speed))", isSaving: current.isSaving)
     }
 
     private func stopTicker() {

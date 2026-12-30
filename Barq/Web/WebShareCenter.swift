@@ -44,6 +44,12 @@ final class WebShareCenter: ObservableObject {
     private var lastDownloadBytes: Int64 = 0
     private var activeSince: Date?
     private var tickCount = 0
+    /// Barq has asked iOS to keep it running for what the computer is doing.
+    private var isKept = false
+    private var keptBase: Int64 = 0
+    private var keptSeen: (bytes: Int64, at: Date) = (0, Date())
+    /// The person left before the computer began. It gets a moment to begin.
+    private var keepUntil: Date?
 
     private init() {}
 
@@ -74,6 +80,8 @@ final class WebShareCenter: ObservableObject {
     func stop() {
         ticker?.invalidate()
         ticker = nil
+        letGo(success: false)
+        keepUntil = nil
         if let server {
             recordHistory(server.snapshot())
             server.stop()
@@ -101,7 +109,61 @@ final class WebShareCenter: ObservableObject {
         offered = []
     }
 
-    /// Back from the background: iOS may have closed the server's door without saying so. Open it again.
+    /// A computer is connected, so this iPhone should stay reachable for a moment after the person leaves.
+    var isInUse: Bool { server != nil && !clients.isEmpty }
+
+    /// The person is about to leave Barq, for example to walk to the computer. That is the last moment to ask iOS.
+    func leaving() {
+        guard isInUse, !isKept else { return }
+        keepUntil = Date().addingTimeInterval(28)
+        tick()
+    }
+
+    func returned() { keepUntil = nil }
+
+    /// Barq goes on in the background for as long as something travels between the computer and this iPhone.
+    private func keepRunning(_ snap: WebServer.Snapshot) {
+        let sending = snap.delivery.map { !$0.done } ?? (snap.openDownloads > 0)
+        let arriving = snap.uploads.filter { !$0.done }
+        let moved = snap.uploadedBytes + snap.downloadedBytes
+        let isSaving = snap.saving > 0
+        if moved != keptSeen.bytes || isSaving { keptSeen = (moved, Date()) }
+        // A download that was stopped at the computer never says so. On the screen nobody needs iOS's help for that.
+        let isStuck = Date().timeIntervalSince(keptSeen.at) > 25 && UIApplication.shared.applicationState == .active
+        let waits = keepUntil.map { Date() < $0 } ?? false
+        guard (sending || !arriving.isEmpty) && !isStuck || waits else { return letGo(success: !isStuck) }
+
+        let peer = snap.approved.last?.label ?? String(localized: "Browser")
+        if !isKept {
+            isKept = true
+            keptBase = snap.downloadedBytes
+            let receives = !arriving.isEmpty || (!sending && offered.isEmpty)
+            BackgroundActivity.shared.begin(title: String(format: receives ? String(localized: "Receiving from %@") : String(localized: "Sending to %@"), peer))
+        }
+        var (done, total): (Int64, Int64) = (0, 0)
+        if let delivery = snap.delivery, !delivery.done {
+            (done, total) = (delivery.sent, delivery.bytes)
+        } else if snap.openDownloads > 0 {
+            done = snap.downloadedBytes - keptBase
+            total = max(done, offered.reduce(0) { $0 + $1.size })
+        }
+        if !arriving.isEmpty {
+            done += snap.uploads.reduce(0) { $0 + min($1.received, $1.size) }
+            total += snap.uploads.reduce(0) { $0 + $1.size }
+        }
+        guard total > 0 else { return }
+        BackgroundActivity.shared.update(done: done, total: total,
+                                         subtitle: "\(Format.bytes(done)) / \(Format.bytes(total)) · \(Format.speed(max(receiveSpeed, sendSpeed)))",
+                                         isSaving: isSaving)
+    }
+
+    private func letGo(success: Bool) {
+        guard isKept else { return }
+        isKept = false
+        BackgroundActivity.shared.end(success: success, quietly: true)
+    }
+
+    /// Back after iOS had stopped Barq: it may have closed the server's door without saying so. Open it again.
     func refresh() {
         guard let server, status == .running else { return }
         Task {
@@ -150,6 +212,9 @@ final class WebShareCenter: ObservableObject {
     }
 
     #if DEBUG
+    var testPort: Int { Int(server?.port ?? 0) }
+    var testKey: String { server?.token ?? "" }
+
     func showDemo(_ name: String = "web") {
         status = .running
         address = "192.168.1.5"
@@ -222,6 +287,7 @@ final class WebShareCenter: ObservableObject {
         receiveSpeed = moving || receiveSpeed > 0 ? upMeter.bytesPerSecond : 0
         sendSpeed = moving || sendSpeed > 0 ? downMeter.bytesPerSecond : 0
         if moving { activeSince = activeSince ?? Date() }
+        keepRunning(snap)
         // Wi-Fi may change while the sheet is open (e.g. the user turns on the hotspot).
         tickCount += 1
         if tickCount % 5 == 0 { refreshAddress() }

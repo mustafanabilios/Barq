@@ -48,7 +48,7 @@ PY
   cat "$(xcrun simctl get_app_container "$DEV" $ID data)/Documents/motion.log" 2>/dev/null || echo none
 }
 
-NEW="news who receive computer computerdirect computersaving computerdone" # what this version changed
+NEW="news leave away computersaving" # what this version changed
 splash() { # moments of the splash
   for t in 0.2 0.3 0.5 0.66 0.8 1.0 1.3 1.42; do
     xcrun simctl terminate "$DEV" $ID 2>/dev/null || true

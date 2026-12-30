@@ -169,3 +169,9 @@
 "Type a short address in its browser. Photos and videos go both ways, by cable or Wi‑Fi." = "在电脑浏览器里输入一个短地址。照片和视频可以双向传输，用数据线或 Wi‑Fi 都行。";
 "Also when the computer loses the connection for a moment." = "电脑短暂断开连接也没关系。";
 "Android" = "安卓";
+"Barq is paused. Open it to go on." = "Barq 已暂停。打开即可继续。";
+"Open Barq on the other phone. It goes on where it stopped." = "请在另一部手机上打开 Barq，会从停下的地方继续。";
+"You can leave Barq now. It goes on by itself." = "现在可以离开 Barq，它会自己继续。";
+"Keep Barq open until it’s done." = "完成前请保持 Barq 打开。";
+"Leave Barq, it goes on" = "离开 Barq 也会继续";
+"Use other apps while your files travel. On iOS 26 and later." = "文件传输时可以使用其他 App。需要 iOS 26 或更高版本。";

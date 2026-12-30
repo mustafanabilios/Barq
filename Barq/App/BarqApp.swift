@@ -16,7 +16,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication,
                      didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         FileStore.cleanCaches()
-        BackgroundActivity.registerHandlers()
         AndroidLink.forgetOldNetworks()
         DotPipeline.prepare()
         return true
@@ -120,14 +119,25 @@ struct RootView: View {
         .onChange(of: center.active?.isFinal) { _, _ in updateRadio() }
         .onChange(of: center.active?.delivered) { _, _ in updateRadio() }
         .onChange(of: center.active?.reconnecting) { _, _ in updateRadio() }
-        .onChange(of: scenePhase) { _, phase in
+        .onChange(of: scenePhase) { before, phase in
             updateRadio()
-            if phase == .background { wasAway = true }
-            if phase == .active, wasAway {
+            if phase == .inactive, before == .active {
+                center.leaving()
+                WebShareCenter.shared.leaving()
+            }
+            if phase == .background {
+                wasAway = true
+                BackgroundActivity.shared.left(holding: center.isBusy || android.isActive || WebShareCenter.shared.isInUse)
+            }
+            if phase == .active {
+                WebShareCenter.shared.returned()
+                guard wasAway else { return }
                 wasAway = false
-                PeerService.shared.refresh()
-                if !center.isBusy { android.refresh() }
-                WebShareCenter.shared.refresh()
+                // Doors that never closed stay as they are: opening them again would only disturb what is moving.
+                let wasStopped = BackgroundActivity.shared.returned()
+                if wasStopped || !center.isBusy { PeerService.shared.refresh() }
+                if wasStopped, !center.isBusy { android.refresh() }
+                if wasStopped { WebShareCenter.shared.refresh() }
             }
         }
         .onChange(of: android.state) { _, state in androidChanged(state) }
@@ -204,6 +214,7 @@ struct RootView: View {
 
     private func androidChanged(_ state: AndroidLink.State) {
         updateRadio()
+        if case .failed = state { center.androidIsGone() }
         switch state {
         case .linked where flow.screen == .android:
             flow.go(.linked)

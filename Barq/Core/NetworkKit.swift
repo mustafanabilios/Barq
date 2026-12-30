@@ -77,8 +77,9 @@ enum NetConfig {
     static let pingInterval: TimeInterval = 1.5
     /// No word from the other phone for this long means the link is gone.
     static let silenceLimit: TimeInterval = 9
-    /// How long a transfer waits for the link to come back before giving up.
-    static let reconnectLimit: TimeInterval = 60
+    /// How long a transfer waits for the link to come back before giving up. Long, because the usual reason is that
+    /// somebody left Barq over there and will open it again. "Stop" is always on the screen.
+    static let reconnectLimit: TimeInterval = 600
     /// Bytes per socket read/write.
     static let ioChunk = 1024 * 1024
     /// Parallel data connections per transfer.
@@ -236,6 +237,21 @@ enum LocalAddress {
         if let hotspot = entries.first(where: { $0.interface.hasPrefix("bridge") }) { return hotspot }
         if let wifi = entries.first(where: { $0.interface == "en0" }) { return wifi }
         return entries.first(where: { $0.interface.hasPrefix("en") })
+    }
+}
+
+/// Counts how long somebody has really been waiting. While iOS has this app stopped, the clock on the wall goes on but
+/// nobody is waiting here, so of a long gap only a few seconds count.
+final class Waiting {
+    private var last = Date()
+    private var seconds: TimeInterval = 0
+
+    /// Call it at least every few seconds.
+    func count() -> TimeInterval {
+        let now = Date()
+        seconds += min(8, max(0, now.timeIntervalSince(last)))
+        last = now
+        return seconds
     }
 }
 

@@ -1,0 +1,27 @@
+receive, try 1: com.mustafanabil.barq: 63245
+send, try 1: com.mustafanabil.barq: 63561
+round 1: receiver process 63245 listens on 47810
+sockets of 63245 taken away: yes
+round 2: receiver process 63245 listens on 47810
+round 2: both apps closed and opened again
+receive, try 1: com.mustafanabil.barq: 65517
+send, try 1: com.mustafanabil.barq: 65836
+round 3: receiver process 65517 listens on 47810
+sockets of 65517 taken away: yes
+round 4: receiver process 65517 listens on 47810
+round 4: both apps closed and opened again
+receive, try 1: com.mustafanabil.barq: 79848
+send, try 1: com.mustafanabil.barq: 79936
+round 5: receiver process 79848 listens on 47810
+round 5: the receiver is closed
+receive, try 1: com.mustafanabil.barq: 80766
+round 5: open again after 18 s
+sockets of 79848 taken away: No such process
+round 6: receiver process 80766 listens on 47810
+round 7: receiver process 80766 listens on 47810
+round 8: receiver process 80766 listens on 47810
+round 9: receiver process 80766 listens on 47810
+round 10: receiver process 80766 listens on 47810
+round 11: receiver process 80766 listens on 47810
+round 12: receiver process 80766 listens on 47810
+round 13: receiver process 80766 listens on 47810

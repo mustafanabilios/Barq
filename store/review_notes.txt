@@ -26,6 +26,7 @@ Sending files between an iPhone and an Android phone is a working, interactive f
 NEW IN 1.4
 - "Computer": a page for the computer's browser that the iPhone serves itself on the local network. Many files arrive as one download, and photos, videos and folders can be sent back.
 - In Chrome and Edge the page offers "Save straight into a folder". That opens the same page from our website (https, static, no data collected), because browsers allow saving into a folder only there. The files still go straight from the iPhone to the computer.
+- Files go on after the person leaves Barq (iOS 26 and later). This uses BGContinuedProcessingTask: it is asked for when a transfer the person started is running, reports its real progress, and ends with the transfer. To see it: start sending a large video to a computer and go to the Home Screen.
 - A "What's New" page opens once after an update. It can be opened again in Settings.
 
 PERMISSIONS

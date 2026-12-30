@@ -149,6 +149,7 @@ final class TransferCenter: ObservableObject {
     private var meter = SpeedMeter()
     private var slowSince: Date?
     private var lostSince: Date?
+    private var ticks = 0
     private var movedAt = Date()
     private var movedBytes: Int64 = 0
 
@@ -596,6 +597,9 @@ final class TransferCenter: ObservableObject {
     }
 
     private func tick() {
+        // Nobody is looking, so once a second is enough. The power belongs to the files.
+        ticks += 1
+        if UIApplication.shared.applicationState == .background, ticks % 4 != 0 { return }
         updateMove()
         if let moveIn, moveIn.sessions.isEmpty {
             let silence = moveIn.silence ?? Waiting()

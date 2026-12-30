@@ -1,12 +1,66 @@
     iPhone 17 (2842ADE0-EA39-4B18-B79F-3874B9EB5ECE) (Shutdown) 
 == left in the middle, 90 seconds, at 8 MB/s
-     5 s away:   1.4 MB/s
+-- how the system treats Barq, on the screen
+   1 suspend count: 0
+   1 requested policy
+   1 QoS time (s): UI: 13.545486 IN: 6.654583 DF: 0.041327 UT: 0.465395 BG: 0.002774 MT: 0.000000 UN: 0.200168
+   1 pid suspended: NO
+   1 effective policy
+   1 default sched policy: POLICY_TIMESHARE
+   1 boosts: 6 (6 externalized)
+   1 adaptive daemon: NO (boosted: NO)
+   1 	req role: TASK_FOREGROUND_APPLICATION (PRIO_DARWIN_ROLE_UI_FOCAL)
+   1 	req qos clamp: THREAD_QOS_UNSPECIFIED
+   1 	req other: boosted 
+   1 	req internal/external iotier: THROTTLE_LEVEL_TIER0 (IMPORTANT) / THROTTLE_LEVEL_TIER0 (IMPORTANT)
+   1 	req darwin BG: NO  
+   1 	req darwin BG iotier: THROTTLE_LEVEL_TIER2 (UTILITY)
+   1 	req base/override thruput qos: THROUGHPUT_QOS_TIER_UNSPECIFIED / THROUGHPUT_QOS_TIER_UNSPECIFIED
+   1 	req base/override latency qos: LATENCY_QOS_TIER_UNSPECIFIED / LATENCY_QOS_TIER_UNSPECIFIED
+   1 	eff thruput qos: THROUGHPUT_QOS_TIER_UNSPECIFIED
+   1 	eff role: TASK_FOREGROUND_APPLICATION (PRIO_DARWIN_ROLE_UI_FOCAL)
+   1 	eff qos clamp: THREAD_QOS_UNSPECIFIED
+   1 	eff qos ceiling: THREAD_QOS_UNSPECIFIED
+   1 	eff latency qos: LATENCY_QOS_TIER_UNSPECIFIED
+   1 	eff iotier: THROTTLE_LEVEL_TIER0 (IMPORTANT)
+   1 	eff darwin BG: NO
+   straight from memory, on the screen: 1718599891 B/s
+-- how the system treats Barq, away
+   1 suspend count: 0
+   1 requested policy
+   1 QoS time (s): UI: 14.243268 IN: 12.803461 DF: 0.308405 UT: 0.490570 BG: 0.003845 MT: 0.000000 UN: 0.200168
+   1 pid suspended: NO
+   1 effective policy
+   1 default sched policy: POLICY_TIMESHARE
+   1 boosts: 10 (10 externalized)
+   1 adaptive daemon: NO (boosted: NO)
+   1 	req role: TASK_DARWINBG_APPLICATION (PRIO_DARWIN_ROLE_DARWIN_BG)
+   1 	req qos clamp: THREAD_QOS_UNSPECIFIED
+   1 	req other: boosted 
+   1 	req internal/external iotier: THROTTLE_LEVEL_TIER0 (IMPORTANT) / THROTTLE_LEVEL_TIER0 (IMPORTANT)
+   1 	req darwin BG: NO  
+   1 	req darwin BG iotier: THROTTLE_LEVEL_TIER2 (UTILITY)
+   1 	req base/override thruput qos: THROUGHPUT_QOS_TIER_UNSPECIFIED / THROUGHPUT_QOS_TIER_UNSPECIFIED
+   1 	req base/override latency qos: LATENCY_QOS_TIER_UNSPECIFIED / LATENCY_QOS_TIER_UNSPECIFIED
+   1 	eff thruput qos: THROUGHPUT_QOS_TIER_UNSPECIFIED
+   1 	eff role: TASK_DARWINBG_APPLICATION (PRIO_DARWIN_ROLE_DARWIN_BG)
+   1 	eff qos clamp: THREAD_QOS_UNSPECIFIED
+   1 	eff qos ceiling: THREAD_QOS_BACKGROUND
+   1 	eff other: low-priority-cpu (4) bg-allsockets bg-newsockets bg-watchers 
+   1 	eff latency qos: LATENCY_QOS_TIER_UNSPECIFIED
+   1 	eff iotier: THROTTLE_LEVEL_TIER2 (UTILITY)
+   1 	eff darwin BG: YES
+     5 s away:   0.1 MB/s
+   straight from memory, away: 0 B/s
+     5 s away:   0.2 MB/s
+   straight from memory, away, again: 0 B/s
+     5 s away:   0.0 MB/s
     10 s away:   0.0 MB/s
-    15 s away:   0.1 MB/s
-    20 s away:   0.1 MB/s
-    25 s away:   0.3 MB/s
-    30 s away:   0.4 MB/s
-    35 s away:  57.6 MB/s
+    15 s away:   0.0 MB/s
+    20 s away:   0.0 MB/s
+    25 s away:   0.0 MB/s
+    30 s away:   0.0 MB/s
+    35 s away:   0.0 MB/s
     40 s away:   0.0 MB/s
     45 s away:   0.0 MB/s
     50 s away:   0.0 MB/s
@@ -14,49 +68,50 @@
     60 s away:   0.0 MB/s
     65 s away:   0.0 MB/s
     70 s away:   0.0 MB/s
-    75 s away:   0.0 MB/s
-    80 s away:   0.0 MB/s
-    85 s away:   0.0 MB/s
-    90 s away:   0.0 MB/s
    back
-   the computer's download ended with 0
-OK the film is whole
-  -0.00 ready 80 dgJdiM2ELBNOlmsB 9F6FB272-7708-4EFD-9229-01169FBBF20A /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/6CBAC866-F36C-4D6D-9A0E-E850F5B65DE4/Library/Caches/Outgoing/DE110664-3234-4CEB-B31A-0B5913A586FC/film.mov
-   1.03 said yes to the computer
-   2.09 12-30 02:19:50.294 background: iOS said no, BGTaskSchedulerErrorDomain 1
-   5.25 12-30 02:19:53.498 background: iOS said no, BGTaskSchedulerErrorDomain 1
-   8.50 12-30 02:19:56.698 background: iOS said no, BGTaskSchedulerErrorDomain 1
-  13.75 app is between
-  21.77 app is away
-  21.79 12-30 02:20:08.359 background: left, with a transfer, iOS keeps it running: no
-  54.77 12-30 02:20:43.021 background: the 30 seconds are over, 0.2 MB/s away, 8.4 before
- 134.55 app is between
- 134.98 app is on the screen
- 134.98 12-30 02:22:03.164 background: back after 115 s, stopped for 103 s, 2.6 MB/s away, 8.4 before
- 134.98 12-30 02:22:03.179 background: iOS said no, BGTaskSchedulerErrorDomain 1
- 138.08 12-30 02:22:06.363 background: iOS said no, BGTaskSchedulerErrorDomain 1
- 141.30 12-30 02:22:09.563 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   the computer's download ended with 18
+   196083712 of 0 bytes, resuming
+cmp: /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/D02E34CE-9ECA-4DDB-B140-083AC744353F/Library/Caches/Outgoing/B34CFCF1-8DB5-4DA2-B742-4E771B45446C/film.mov: No such file or directory
+WRONG
+   0.00 ready 80 VcIIZCzgY2w5gpFr 955CCE83-12FA-4AE5-9F29-A33564B141DE /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/D02E34CE-9ECA-4DDB-B140-083AC744353F/Library/Caches/Outgoing/B34CFCF1-8DB5-4DA2-B742-4E771B45446C/film.mov
+   0.94 said yes to the computer
+   1.61 12-30 02:55:04.222 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   2.94 counting 2898 ms, reading 1590 MB/s, 10 ms of sleep take 15 ms
+   4.85 12-30 02:55:07.421 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   7.98 12-30 02:55:10.621 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   9.69 counting 2725 ms, reading 2916 MB/s, 10 ms of sleep take 15 ms
+  16.69 counting 2938 ms, reading 1177 MB/s, 10 ms of sleep take 15 ms
+  18.00 app is between
+  24.07 counting 3339 ms, reading 1515 MB/s, 10 ms of sleep take 15 ms
+  26.79 app is away
+  26.79 12-30 02:55:27.958 background: left, with a transfer, iOS keeps it running: no
 == stopped by iOS, sockets gone, opened again after 60 seconds
-sockets of 18709 taken away: yes
-scripts/leave_test.sh: line 46: kill: (18709) - No such process
-   78643200 bytes had arrived
-cmp: /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/6CBAC866-F36C-4D6D-9A0E-E850F5B65DE4/Library/Caches/Outgoing/3076856D-EB27-43C6-A2EC-07525699B438/film.mov: No such file or directory
-WRONG, 78643200 bytes
-  -0.00 ready 80 MEEdYuk5LcTlyTuD 61C6B109-9E7B-4E01-BC9E-9CDB9117BCE8 /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/6CBAC866-F36C-4D6D-9A0E-E850F5B65DE4/Library/Caches/Outgoing/3076856D-EB27-43C6-A2EC-07525699B438/film.mov
-   0.00 12-30 02:19:50.294 background: iOS said no, BGTaskSchedulerErrorDomain 1
-   0.00 12-30 02:19:53.498 background: iOS said no, BGTaskSchedulerErrorDomain 1
-   0.00 12-30 02:19:56.698 background: iOS said no, BGTaskSchedulerErrorDomain 1
-   0.01 12-30 02:20:08.359 background: left, with a transfer, iOS keeps it running: no
-   0.01 12-30 02:20:43.021 background: the 30 seconds are over, 0.2 MB/s away, 8.4 before
-   0.01 12-30 02:22:03.164 background: back after 115 s, stopped for 103 s, 2.6 MB/s away, 8.4 before
-   0.01 12-30 02:22:03.179 background: iOS said no, BGTaskSchedulerErrorDomain 1
-   0.01 12-30 02:22:06.363 background: iOS said no, BGTaskSchedulerErrorDomain 1
-   0.01 12-30 02:22:09.563 background: iOS said no, BGTaskSchedulerErrorDomain 1
-   1.32 said yes to the computer
-   2.05 12-30 02:23:52.214 background: iOS said no, BGTaskSchedulerErrorDomain 1
-   5.21 12-30 02:23:55.415 background: iOS said no, BGTaskSchedulerErrorDomain 1
-   8.37 12-30 02:23:58.617 background: iOS said no, BGTaskSchedulerErrorDomain 1
-   9.00 app is between
-  10.29 app is away
-  10.29 12-30 02:24:00.169 background: left, with a transfer, iOS keeps it running: no
+sockets of 19510 taken away: yes
+   170393028 bytes had arrived
+OK goes on where it stopped
+  -0.00 ready 80 8nKpLiy8POIvAbhX AE684A42-4C42-4E28-98F4-04904A26A096 /Users/runner/Library/Developer/CoreSimulator/Devices/2842ADE0-EA39-4B18-B79F-3874B9EB5ECE/data/Containers/Data/Application/D02E34CE-9ECA-4DDB-B140-083AC744353F/Library/Caches/Outgoing/D1012920-D951-4A4B-83AA-E862CE44AD80/film.mov
+   0.00 12-30 02:55:04.222 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   0.00 12-30 02:55:07.421 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   0.00 12-30 02:55:10.621 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   0.00 12-30 02:55:27.958 background: left, with a transfer, iOS keeps it running: no
+   1.30 said yes to the computer
+   2.47 12-30 02:57:46.423 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   2.62 counting 2593 ms, reading 1783 MB/s, 10 ms of sleep take 11 ms
+   5.60 12-30 02:57:49.623 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   8.84 12-30 02:57:52.823 background: iOS said no, BGTaskSchedulerErrorDomain 1
+   9.14 counting 2475 ms, reading 1631 MB/s, 10 ms of sleep take 13 ms
+  10.30 app is between
+  11.51 app is away
+  11.51 12-30 02:57:55.270 background: left, with a transfer, iOS keeps it running: no
+  38.25 12-30 02:58:22.237 background: the 30 seconds are over, 3.9 MB/s away, 3.9 before
+  41.54 counting 28299 ms, reading 1078 MB/s, 10 ms of sleep take 15 ms
+  76.33 app is between
+  76.80 app is on the screen
+  76.80 12-30 02:59:00.808 background: back after 66 s, stopped for 33 s, 2.1 MB/s away, 3.9 before
+  76.80 12-30 02:59:00.811 background: iOS said no, BGTaskSchedulerErrorDomain 1
+  80.19 counting 3842 ms, reading 1619 MB/s, 10 ms of sleep take 12 ms
+  82.79 12-30 02:59:06.824 background: iOS said no, BGTaskSchedulerErrorDomain 1
+  86.02 12-30 02:59:10.023 background: iOS said no, BGTaskSchedulerErrorDomain 1
+  87.65 counting 3407 ms, reading 942 MB/s, 10 ms of sleep take 15 ms
+  89.17 12-30 02:59:13.224 background: iOS said no, BGTaskSchedulerErrorDomain 1
 LEAVE TEST FAILED

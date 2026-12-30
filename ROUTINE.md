@@ -42,6 +42,7 @@ Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervi
 
 - **1.4 (round 2, 4 Jan 2027): Barq on a computer.** Mustafa asked for it on 26 Dec 2026, so it is the big feature of that round. Plan and measurements: `plans/1.4-computer.md`.
 - **1.4 for Android: Android to Android.** Mustafa asked for it on 29 Dec 2026. Plan: `plans/1.4-android.md`. Test it with `droid.yml` (two emulators, push to branch `droid`; `[real]` in the commit message tests only the release build by tapping on it, `[gift]` only giving Barq to a phone without it). `[android]` in the message of a push to `testflight` makes only the Android version. Still missing: the speed on two real Androids.
+- **1.4: files go on after you leave Barq.** Mustafa asked for it on 30 Dec 2026. Plan and causes: `plans/1.4-background.md`. Test it with `[leave]` on `lab`. Still missing: his log from a real iPhone.
 
 ## Log
 

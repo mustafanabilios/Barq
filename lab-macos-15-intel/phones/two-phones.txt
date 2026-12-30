@@ -1,139 +1,185 @@
 == script
-receive, try 1: com.mustafanabil.barq: 29413
-send, try 1: com.mustafanabil.barq: 29940
-round 1: receiver process 29413 listens on 47810
-sockets of 29413 taken away: yes
-round 2: receiver process 29413 listens on 47810
+receive, try 1: com.mustafanabil.barq: 36920
+send, try 1: com.mustafanabil.barq: 37168
+round 1: receiver process 36920 listens on 47810
+sockets of 36920 taken away: yes
+round 2: receiver process 36920 listens on 47810
 round 2: both apps closed and opened again
-receive, try 1: com.mustafanabil.barq: 32217
-send, try 1: com.mustafanabil.barq: 32399
-round 3: receiver process 32217 listens on 47810
-sockets of 32217 taken away: yes
-round 4: receiver process 32217 listens on 47810
+receive, try 1: com.mustafanabil.barq: 39588
+send, try 1: com.mustafanabil.barq: 39923
+round 3: receiver process 39588 listens on 47810
+sockets of 39588 taken away: yes
+round 4: receiver process 39588 listens on 47810
 round 4: both apps closed and opened again
-receive, try 1: com.mustafanabil.barq: 34300
-send, try 1: com.mustafanabil.barq: 34670
-round 5: receiver process 34300 listens on 47810
+receive, try 1: com.mustafanabil.barq: 41579
+send, try 1: com.mustafanabil.barq: 41945
+round 5: receiver process 41579 listens on 47810
 round 5: the receiver is closed
-receive, try 1: com.mustafanabil.barq: 35255
-round 5: open again after 22 s
-sockets of 34300 taken away: No such process
-round 6: receiver process 35255 listens on 47810
-round 7: receiver process 35255 listens on 47810
-round 8: receiver process 35255 listens on 47810
-round 9: receiver process 35255 listens on 47810
-round 10: receiver process 35255 listens on 47810
-round 11: receiver process 35255 listens on 47810
-round 12: receiver process 35255 listens on 47810
-round 13: receiver process 35255 listens on 47810
+receive, try 1: com.mustafanabil.barq: 42862
+round 5: open again after 50 s
+sockets of 41579 taken away: No such process
+round 6: receiver process 42862 listens on 47810
+round 7: receiver process 42862 listens on 47810
+round 8: receiver process 42862 listens on 47810
+round 9: receiver process 42862 listens on 47810
+round 10: receiver process 42862 listens on 47810
+round 11: receiver process 42862 listens on 47810
+round 12: receiver process 42862 listens on 47810
+round 13: receiver process 42862 listens on 47810
 == sender
   -0.00 ready
-  22.40 not discovered (denied: false), using the address
-  29.58 round 1 OK 7.2 s
- 156.11 not discovered (denied: false), using the address
- 161.09 round 2 OK 5.0 s
+  13.65 not discovered (denied: false), using the address
+  18.88 round 1 OK 5.2 s
+  78.63 not discovered (denied: false), using the address
+  79.81 round 2 OK 1.2 s
+   0.00 ready
+  15.66 not discovered (denied: false), using the address
+  16.86 round 3 OK 1.2 s
+  61.79 not discovered (denied: false), using the address
+  64.51 round 4 OK 2.7 s
   -0.00 ready
-  18.69 not discovered (denied: false), using the address
-  19.93 round 3 OK 1.2 s
-  65.52 not discovered (denied: false), using the address
-  67.78 round 4 OK 2.3 s
-  -0.00 ready
-  21.33 not discovered (denied: false), using the address
-  31.81 round 5 OK 10.5 s
-  80.97 not discovered (denied: false), using the address
- 113.79 round 6 OK 32.8 s, 600 MB without dots
- 150.80 not discovered (denied: false), using the address
- 208.46 round 7 OK 57.7 s, 600 MB with dots
- 236.33 not discovered (denied: false), using the address
- 244.72 round 8 OK 8.4 s, 600 MB without dots
- 260.77 not discovered (denied: false), using the address
- 270.92 round 9 OK 10.1 s, 600 MB with dots
- 327.55 not discovered (denied: false), using the address
- 402.62 connection log:
-end: connected after 0.2 s
-12-30 15:58:29.774 send: the other phone answered
-12-30 15:59:01.390 done: sent, 19.3 MB/s, through the router
-12-30 15:59:01.989 screen: home
-12-30 15:59:17.624 screen: sendWhat
-12-30 15:59:17.872 screen: sendWho
-12-30 15:59:38.614 send: 1 files, 600 MB to an iPhone
-12-30 15:59:40.797 send: connected after 2.1 s
-12-30 15:59:51.375 send: the other phone answered
-12-30 16:00:18.382 send: link lost, after the other phone answered, POSIXErrorCode(rawValue: 89): Operation canceled
-12-30 16:00:18.805 send: connected after 0.1 s
-12-30 16:00:36.223 done: sent, 14.5 MB/s, through the router
-12-30 16:00:36.584 screen: home
-12-30 16:00:55.946 screen: sendWhat
-12-30 16:00:56.176 screen: sendWho
-12-30 16:01:04.143 send: 1 files, 600 MB to an iPhone
-12-30 16:01:04.254 send: connected after 0.1 s
-12-30 16:01:04.677 send: the other phone answered
-12-30 16:01:12.501 done: sent, 81.7 MB/s, through the router
-12-30 16:01:12.628 screen: home
-12-30 16:01:20.343 screen: sendWhat
-12-30 16:01:20.583 screen: sendWho
-12-30 16:01:28.586 send: 1 files, 600 MB to an iPhone
-12-30 16:01:28.626 send: connected after 0.0 s
-12-30 16:01:29.051 send: the other phone answered
-12-30 16:01:38.709 done: sent, 65.4 MB/s, through the router
-12-30 16:01:38.866 screen: home
-12-30 16:02:27.165 screen: sendWhat
-12-30 16:02:27.416 screen: sendWho
-12-30 16:02:35.365 send: 1 files, 600 MB to an iPhone
-12-30 16:02:35.447 send: connected after 0.0 s
-12-30 16:02:35.876 send: the other phone answered
- 402.63 round 10 FAILED Optional(Barq.ActiveTransfer.Phase.waiting) 75.1 s, 600 MB without dots
- 626.08 not discovered (denied: false), using the address
- 644.71 round 11 OK 18.6 s, 600 MB with dots
-1039.98 not discovered (denied: false), using the address
-1061.66 round 12 OK 21.7 s, 600 MB without dots
-1164.61 not discovered (denied: false), using the address
-1184.64 round 13 OK 20.0 s, 600 MB with dots
+  33.16 not discovered (denied: false), using the address
+  54.40 connection log:
+.449 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:13.451 send: nobody answered after 0.0 s
+12-30 17:20:13.980 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:14.075 send: nobody answered after 0.1 s
+12-30 17:20:14.496 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:14.499 send: nobody answered after 0.0 s
+12-30 17:20:14.931 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:14.936 send: nobody answered after 0.0 s
+12-30 17:20:15.621 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:15.645 send: nobody answered after 0.3 s
+12-30 17:20:16.095 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:16.110 send: nobody answered after 0.0 s
+12-30 17:20:16.584 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:16.601 send: nobody answered after 0.0 s
+12-30 17:20:17.134 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:17.137 send: nobody answered after 0.0 s
+12-30 17:20:17.621 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:17.623 send: nobody answered after 0.0 s
+12-30 17:20:18.163 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:18.165 send: nobody answered after 0.1 s
+12-30 17:20:18.591 failed: noRoute
+  54.42 round 5 FAILED Optional(Barq.ActiveTransfer.Phase.failed("Couldn’t reach the other phone. Keep them close, with Wi‑Fi on.")) 21.2 s
+ 107.74 not discovered (denied: false), using the address
+ 144.49 round 6 OK 36.7 s, 600 MB without dots
+ 217.58 not discovered (denied: false), using the address
+ 407.16 connection log:
+er 0.0 s
+12-30 17:20:15.621 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:15.645 send: nobody answered after 0.3 s
+12-30 17:20:16.095 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:16.110 send: nobody answered after 0.0 s
+12-30 17:20:16.584 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:16.601 send: nobody answered after 0.0 s
+12-30 17:20:17.134 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:17.137 send: nobody answered after 0.0 s
+12-30 17:20:17.621 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:17.623 send: nobody answered after 0.0 s
+12-30 17:20:18.163 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:18.165 send: nobody answered after 0.1 s
+12-30 17:20:18.591 failed: noRoute
+12-30 17:20:19.356 screen: home
+12-30 17:21:04.342 screen: sendWhat
+12-30 17:21:04.582 screen: sendWho
+12-30 17:21:12.629 send: 1 files, 600 MB to an iPhone
+12-30 17:21:12.687 send: connected after 0.0 s
+12-30 17:21:13.216 send: the other phone answered
+12-30 17:21:49.183 done: sent, 16.9 MB/s, through the router
+12-30 17:21:49.647 screen: home
+12-30 17:22:54.249 screen: sendWhat
+12-30 17:22:54.614 screen: sendWho
+12-30 17:23:04.046 send: 1 files, 600 MB to an iPhone
+12-30 17:23:04.359 send: connected after 0.3 s
+12-30 17:23:04.789 send: the other phone answered
+ 407.17 round 7 FAILED Optional(Barq.ActiveTransfer.Phase.transferring) 188.0 s, 600 MB with dots
+ 599.30 not discovered (denied: false), using the address
+1283.83 connection log:
+-30 17:20:16.110 send: nobody answered after 0.0 s
+12-30 17:20:16.584 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:16.601 send: nobody answered after 0.0 s
+12-30 17:20:17.134 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:17.137 send: nobody answered after 0.0 s
+12-30 17:20:17.621 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:17.623 send: nobody answered after 0.0 s
+12-30 17:20:18.163 send: first choice failed, POSIXErrorCode(rawValue: 61): Connection refused
+12-30 17:20:18.165 send: nobody answered after 0.1 s
+12-30 17:20:18.591 failed: noRoute
+12-30 17:20:19.356 screen: home
+12-30 17:21:04.342 screen: sendWhat
+12-30 17:21:04.582 screen: sendWho
+12-30 17:21:12.629 send: 1 files, 600 MB to an iPhone
+12-30 17:21:12.687 send: connected after 0.0 s
+12-30 17:21:13.216 send: the other phone answered
+12-30 17:21:49.183 done: sent, 16.9 MB/s, through the router
+12-30 17:21:49.647 screen: home
+12-30 17:22:54.249 screen: sendWhat
+12-30 17:22:54.614 screen: sendWho
+12-30 17:23:04.046 send: 1 files, 600 MB to an iPhone
+12-30 17:23:04.359 send: connected after 0.3 s
+12-30 17:23:04.789 send: the other phone answered
+12-30 17:26:12.497 screen: home
+12-30 17:29:15.988 screen: sendWhat
+12-30 17:29:16.222 screen: sendWho
+12-30 17:29:24.182 send: 1 files, 600 MB to an iPhone
+12-30 17:29:24.221 send: connected after 0.0 s
+12-30 17:29:24.999 send: the other phone answered
+1283.83 round 8 FAILED Optional(Barq.ActiveTransfer.Phase.transferring) 684.5 s, 600 MB without dots
+1292.35 not discovered (denied: false), using the address
+1307.33 round 9 OK 15.0 s, 600 MB with dots
+1350.41 not discovered (denied: false), using the address
+1361.15 round 10 OK 10.7 s, 600 MB without dots
+1388.64 not discovered (denied: false), using the address
+1402.28 round 11 OK 13.6 s, 600 MB with dots
+1419.33 not discovered (denied: false), using the address
+1426.11 round 12 OK 6.8 s, 600 MB without dots
+1438.06 not discovered (denied: false), using the address
+1446.80 round 13 OK 8.7 s, 600 MB with dots
 == receiver
-   0.00 ready, visible: true, denied: false
-  54.46 asked 4 files
-  54.61 the question is on the screen
-  60.93 done 4
- 150.56 opened again
- 187.58 asked 4 files
- 187.58 the question is on the screen
- 192.13 done 4
   -0.00 ready, visible: true, denied: false
-  31.77 asked 4 files
-  31.77 the question is on the screen
-  32.55 done 4
-  61.99 opened again
-  78.28 asked 4 files
-  78.28 the question is on the screen
-  80.31 done 4
+  42.69 asked 4 files
+  42.69 the question is on the screen
+  47.66 done 4
+  83.81 opened again
+ 107.49 asked 4 files
+ 107.49 the question is on the screen
+ 108.77 done 4
   -0.00 ready, visible: true, denied: false
-   0.00 ready, visible: true, denied: false
-   0.12 asked 4 files
-   0.12 the question is on the screen
-   1.41 done 4
-  34.59 opened again
-  51.23 asked 1 files
-  51.23 the question is on the screen
-  82.89 done 1
- 135.47 asked 1 files
- 135.68 the question is on the screen
- 193.14 done 1
- 206.04 asked 1 files
- 206.05 the question is on the screen
- 213.88 done 1
- 230.44 asked 1 files
- 230.44 the question is on the screen
- 450.63 done 1
- 450.69 asked 1 files
- 450.69 the question is on the screen
- 595.74 asked 1 files
- 595.75 the question is on the screen
- 613.83 done 1
-1009.64 asked 1 files
-1009.64 the question is on the screen
-1054.77 done 1
-1134.32 asked 1 files
-1134.33 the question is on the screen
-1153.79 done 1
-13 questions seen, 0 not
-12 of 13 sends arrived
+  28.93 asked 4 files
+  28.93 the question is on the screen
+  29.84 done 4
+  58.48 opened again
+  74.97 asked 4 files
+  74.97 the question is on the screen
+  77.60 done 4
+  -0.00 ready, visible: true, denied: false
+  -0.00 ready, visible: true, denied: false
+  20.80 opened again
+  36.20 asked 1 files
+  36.20 the question is on the screen
+  72.26 done 1
+ 147.70 asked 1 files
+ 147.70 the question is on the screen
+ 335.00 done 1
+ 527.90 asked 1 files
+ 527.90 the question is on the screen
+1184.27 failed failed("The phones lost each other. Keep them close and try again.")
+1220.63 asked 1 files
+1220.63 the question is on the screen
+1235.06 done 1
+1278.65 asked 1 files
+1278.65 the question is on the screen
+1288.90 done 1
+1316.46 asked 1 files
+1316.46 the question is on the screen
+1329.98 done 1
+1347.22 asked 1 files
+1347.22 the question is on the screen
+1353.82 done 1
+1365.88 asked 1 files
+1365.88 the question is on the screen
+1374.74 done 1
+12 questions seen, 0 not
+10 of 13 sends arrived
+round 5 doesn't count: the receiver was away for 50 s

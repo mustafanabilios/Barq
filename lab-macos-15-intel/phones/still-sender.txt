@@ -1,0 +1,270 @@
+17:17:41 sender stands still for 27 s
+  PID NI PRI  %CPU STAT COMM
+19535  0  31  65.0 Rs   /usr/libexec/diagnosticd
+22770  0  31  50.0 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd
+19526  0  31  44.8 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd
+22775  0  37  37.4 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+19504  0  55  21.6 Rs   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/backboardd
+19532  0  37  17.1 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+29616  0  37  17.0 Rs   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd
+19461  0  47   9.7 Ss   /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimRenderServer.xpc/Contents/MacOS/SimRenderServer
+39588  0  47   9.1 Rs   /Users/runner/Library/Developer/CoreSimulator/Devices/F745E27E-1E61-4B8F-AD2F-9FCBF8AE6D18/data/Containers/Bundle/Application/AEB5852C-87B8-4D8C-A27A-77176DFBE2F1/Barq.app/Barq
+  976 -10  20   9.0 S<   /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/provjobd1185426625
+  938  0  20   7.6 R    /System/Library/CoreServices/ReportCrash
+39923  0  47   6.2 Rs   /Users/runner/Library/Developer/CoreSimulator/Devices/707D1699-9C03-4134-BE07-F6F8F9BCA031/data/Containers/Bundle/Application/582F85A9-2A08-4E12-BE7C-6C4D7A3F8DC8/Barq.app/Barq
+19465  0  47   6.2 Rs   /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/MacOS/SimMetalHost
+Call graph:
+    2204 Thread_110055   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 2204 start  (in dyld) + 3056  [0x10fb95530]
+    +   2204 start_sim  (in dyld_sim) + 10  [0x1071ec3de]
+    +     2204 __debug_main_executable_dylib_entry_point  (in Barq.debug.dylib) + 9  [0x10834cf19]  BarqApp.swift:0
+    +       2204 static BarqApp.$main()  (in Barq.debug.dylib) + 35  [0x108332de3]  /<compiler-generated>:0
+    +         2204 static App.main()  (in SwiftUI) + 137  [0x7ffa1ddaf5f9]
+    +           2204 runApp<A>(_:)  (in SwiftUI) + 166  [0x7ffa1e028fc6]
+    +             2204 closure #1 in KitRendererCommon(_:)  (in SwiftUI) + 183  [0x7ffa1e029297]
+    +               2204 UIApplicationMain  (in UIKitCore) + 123  [0x7ff807f99dd7]
+    +                 2204 -[UIApplication _run]  (in UIKitCore) + 875  [0x7ff807f94c50]
+    +                   2204 GSEventRunModal  (in GraphicsServices) + 137  [0x7ff814242c09]
+    +                     2204 CFRunLoopRunSpecific  (in CoreFoundation) + 536  [0x7ff801d7c8f1]
+    +                       2204 __CFRunLoopRun  (in CoreFoundation) + 1430  [0x7ff801d7d28f]
+    +                         2204 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff801d829d4]
+    +                           2204 mach_msg  (in libsystem_kernel.dylib) + 19  [0x107127e3b]
+    +                             2204 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10712ebc3]
+    +                               2204 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x1071366bc]
+    +                                 2204 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x107127b4a]
+    2 Thread_110055: Main Thread
+    + 2 partial apply for thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in Barq.debug.dylib) + 1  [0x1082d8e81]  /<compiler-generated>:0
+    +   2 thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in Barq.debug.dylib) + 1  [0x1082d8611]  /<compiler-generated>:0
+    +     2 partial apply for closure #2 in static AutoTest.run(_:)  (in Barq.debug.dylib) + 1  [0x1082f59f1]  /<compiler-generated>:0
+    +       2 closure #2 in static AutoTest.run(_:)  (in Barq.debug.dylib) + 1  [0x1082f5501]  AutoTest.swift:44
+    +         2 static AutoTest.send(_:)  (in Barq.debug.dylib) + 669  [0x1082f8f5d]  AutoTest.swift:327
+    +           2 @objc _NSFileManagerBridge.fileExists(atPath:)  (in Foundation) + 61  [0x7ff8024b951d]
+    +             2 _FileManagerImpl._fileExists(_:)  (in Foundation) + 290  [0x7ff8024c4e12]
+    +               2 stat$INODE64  (in libsystem_kernel.dylib) + 10  [0x1071290c2]
+    2206 Thread_110115
+    + 2205 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x1070b1843]
+    + ! 2205 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x1070b28ba]
+    + !   2205 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x107129286]
+    + 1 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x1070b1834]
+    2206 Thread_110116
+    + 2206 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x1070b1843]
+    +   2206 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x1070b28ba]
+    +     2206 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x107129286]
+    2206 Thread_110117
+    + 2206 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x1070b1834]
+    2206 Thread_110120: com.apple.uikit.eventfetch-thread
+    + 2206 thread_start  (in libsystem_pthread.dylib) + 15  [0x1070b1857]
+    +   2206 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x1070b5e05]
+    +     2206 __NSThread__start__  (in Foundation) + 1014  [0x7ff8029005d9]
+    +       2206 -[UIEventFetcher threadMain]  (in UIKitCore) + 518  [0x7ff80807be91]
+    +         2206 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8028d59d2]
+    +           2206 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8028d575f]
+    +             2206 CFRunLoopRunSpecific  (in CoreFoundation) + 536  [0x7ff801d7c8f1]
+    +               2206 __CFRunLoopRun  (in CoreFoundation) + 1430  [0x7ff801d7d28f]
+    +                 2206 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff801d829d4]
+    +                   2206 mach_msg  (in libsystem_kernel.dylib) + 19  [0x107127e3b]
+    +                     2206 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x10712ebc3]
+    +                       2206 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x1071366bc]
+    +                         2206 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x107127b4a]
+    2206 Thread_110843
+    + 2206 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x1070b1843]
+    +   2206 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x1070b28ba]
+    +     2206 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x107129286]
+    2205 Thread_110842
+    + 2205 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x1070b1843]
+    +   2205 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x1070b28ba]
+    +     2205 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x107129286]
+    1 Thread_110842   DispatchQueue_2: com.apple.libdispatch-manager  (serial)
+      1 _dispatch_timer_heap_resift  (in libdispatch.dylib) + 783  [0x7ff801ae7f36]
+
+Total number in stack (recursive counted multiple, when >=5):
+17:29:15 sender stands still for 15 s
+  PID NI PRI  %CPU STAT COMM
+19535  0  31  71.0 Rs   /usr/libexec/diagnosticd
+22770  0  31  55.8 Rs   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd
+19526  0  31  52.3 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd
+22775  0  37  21.8 Rs   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+19532  0  37  21.4 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+  976 -10  20  19.6 S<   /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/provjobd1185426625
+42862  0  47  12.3 Ss   /Users/runner/Library/Developer/CoreSimulator/Devices/F745E27E-1E61-4B8F-AD2F-9FCBF8AE6D18/data/Containers/Bundle/Application/AEB5852C-87B8-4D8C-A27A-77176DFBE2F1/Barq.app/Barq
+19504  0  55   7.2 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/backboardd
+13577  0  37   5.4 Rs   /usr/libexec/diskimagesiod
+54457 -10  18   4.2 S<   (lsof)
+  178  0  37   3.5 Ss   /usr/sbin/mDNSResponder
+19461  0  47   3.0 Ss   /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimRenderServer.xpc/Contents/MacOS/SimRenderServer
+54458 -10  19   2.2 S<   (awk)
+Call graph:
+    26 Thread_114915   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 26 start  (in dyld) + 3056  [0x111a29530]
+    +   26 start_sim  (in dyld_sim) + 10  [0x107cc33de]
+    +     26 __debug_main_executable_dylib_entry_point  (in Barq.debug.dylib) + 9  [0x108e23f19]  BarqApp.swift:0
+    +       26 static BarqApp.$main()  (in Barq.debug.dylib) + 35  [0x108e09de3]  /<compiler-generated>:0
+    +         26 static App.main()  (in SwiftUI) + 137  [0x7ffa1ddaf5f9]
+    +           26 runApp<A>(_:)  (in SwiftUI) + 166  [0x7ffa1e028fc6]
+    +             26 closure #1 in KitRendererCommon(_:)  (in SwiftUI) + 183  [0x7ffa1e029297]
+    +               26 UIApplicationMain  (in UIKitCore) + 123  [0x7ff807f99dd7]
+    +                 26 -[UIApplication _run]  (in UIKitCore) + 875  [0x7ff807f94c50]
+    +                   26 GSEventRunModal  (in GraphicsServices) + 137  [0x7ff814242c09]
+    +                     26 CFRunLoopRunSpecific  (in CoreFoundation) + 536  [0x7ff801d7c8f1]
+    +                       24 __CFRunLoopRun  (in CoreFoundation) + 1430  [0x7ff801d7d28f]
+    +                       ! 24 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff801d829d4]
+    +                       !   24 mach_msg  (in libsystem_kernel.dylib) + 19  [0x107bfee3b]
+    +                       !     24 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x107c05bc3]
+    +                       !       24 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x107c0d6bc]
+    +                       !         24 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x107bfeb4a]
+    +                       2 __CFRunLoopRun  (in CoreFoundation) + 973  [0x7ff801d7d0c6]
+    +                         2 __CFRunLoopDoSources0  (in CoreFoundation) + 203  [0x7ff801d8284f]
+    +                           2 __CFRunLoopDoSource0  (in CoreFoundation) + 157  [0x7ff801d83066]
+    +                             2 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__  (in CoreFoundation) + 17  [0x7ff801d83124]
+    +                               2 runloopSourceCallback  (in UIKitCore) + 68  [0x7ff807e78a2f]
+    +                                 2 schedulerStepScheduledMainSection  (in UIKitCore) + 184  [0x7ff807e798f5]
+    +                                   2 _UIUpdateSequenceRun  (in UIKitCore) + 55  [0x7ff80710b6d7]
+    +                                     1 CA::Display::DisplayLink::dispatch_deferred_display_links(unsigned int)  (in QuartzCore) + 368  [0x7ff80deeb28a]
+    +                                     : 1 CA::Display::DisplayLink::dispatch_items(unsigned long long, unsigned long long, unsigned long long)  (in QuartzCore) + 1029  [0x7ff80dee4027]
+    +                                     :   1 CA::Display::DisplayLinkItem::dispatch_(CA::SignPost::Interval<(CA::SignPost::CAEventCode)835322056>&)  (in QuartzCore) + 45  [0x7ff80dee84cd]
+    +                                     :     1 @objc DisplayLink.displayLinkTimer(_:)  (in SwiftUI) + 47  [0x7ffa1dfbff3f]
+    +                                     :       1 DisplayLink.displayLinkTimer(_:)  (in SwiftUI) + 720  [0x7ffa1dfbf8e0]
+    +                                     :         1 UIHostingViewBase.displayLinkTimer(timestamp:targetTimestamp:isAsyncThread:)  (in SwiftUI) + 572  [0x7ffa1dfbf10c]
+    +                                     :           1 ViewRendererHost.render(interval:updateDisplayList:targetTimestamp:)  (in SwiftUICore) + 460  [0x7ffa1f31e82c]
+    +                                     :             1 closure #1 in ViewRendererHost.render(interval:updateDisplayList:targetTimestamp:)  (in SwiftUICore) + 611  [0x7ffa1f320eb3]
+    +                                     :               1 closure #2 in closure #1 in ViewRendererHost.render(interval:updateDisplayList:targetTimestamp:)  (in SwiftUICore) + 238  [0x7ffa1
+    +                                     :                 1 ViewGraph.updateOutputs(async:)  (in SwiftUICore) + 501  [0x7ffa1f32b975]
+    +                                     :                   1 AG::Subgraph::update(unsigned int)  (in AttributeGraph) + 905  [0x7ffa08867c93]
+    +                                     :                     1 AG::Graph::update_attribute(AG::data::ptr<AG::Node>, unsigned int)  (in AttributeGraph) + 449  [0x7ffa0885aac9]
+    +                                     :                       1 AG::Graph::UpdateStack::update()  (in AttributeGraph) + 605  [0x7ffa0885a2dd]
+    +                                     :                         1 specialized implicit closure #1 in closure #1 in closure #1 in Attribute.init<A>(_:)  (in SwiftUICore) + 54  [0x7ffa1ee6
+    +                                     :                           1 RootGeometry.value.getter  (in SwiftUICore) + 409  [0x7ffa1f32ce79]
+    +                                     :                             1 LayoutEngineBox.sizeThatFits(_:)  (in SwiftUICore) + 72  [0x7ffa1f0e9d58]
+    +                                     :                               1 ViewLayoutEngine.sizeThatFits(_:)  (in SwiftUICore) + 760  [0x7ffa1ee98818]
+    +                                     :                                 1 closure #1 in ViewLayoutEngine.sizeThatFits(_:)  (in SwiftUICore) + 167  [0x7ffa1ee98ae7]
+    +                                     :                                   1 protocol witness for Layout.sizeThatFits(proposal:subviews:cache:) in conformance _ZStackLayout  (in SwiftUICo
+    +                                     :                                     1 _ZStackLayout.sizeThatFits(proposal:subviews:cache:)  (in SwiftUICore) + 622  [0x7ffa1ea0561e]
+    +                                     :                                       1 specialized Sequence.reduce<A>(_:_:)  (in SwiftUICore) + 441  [0x7ffa1ea03f29]
+    +                                     :                                         1 partial apply for closure #3 in _ZStackLayout.sizeThatFits(proposal:subviews:cache:)  (in SwiftUICore) +
+    +                                     :                                           1 LayoutProxy.dimensions(in:)  (in SwiftUICore) + 244  [0x7ffa1ecbe9f4]
+    +                                     :                                             1 LayoutEngineBox.sizeThatFits(_:)  (in SwiftUICore) + 72  [0x7ffa1f0e9d58]
+    +                                     :                                               1 protocol witness for LayoutEngine.sizeThatFits(_:) in conformance UnaryLayoutEngine<A>  (in SwiftU
+    +                                     :                                                 1 UnaryLayoutEngine.sizeThatFits(_:)  (in SwiftUICore) + 853  [0x7ffa1ee5f015]
+    +                                     :                                                   1 protocol witness for UnaryLayout.sizeThatFits(in:context:child:) in conformance _PaddingLayout
+    +                                     :                                                     1 _PaddingLayout.sizeThatFits(in:context:child:)  (in SwiftUICore) + 249  [0x7ffa1ec1e279]
+    +                                     :                                                       1 LayoutProxy.size(in:)  (in SwiftUICore) + 218  [0x7ffa1ecbdf9a]
+    +                                     :                                                         1 LayoutEngineBox.sizeThatFits(_:)  (in SwiftUICore) + 72  [0x7ffa1f0e9d58]
+    +                                     :                                                           1 ViewLayoutEngine.sizeThatFits(_:)  (in SwiftUICore) + 760  [0x7ffa1ee98818]
+    +                                     :                                                             1 closure #1 in ViewLayoutEngine.sizeThatFits(_:)  (in SwiftUICore) + 167  [0x7ffa1ee9
+    +                                     :                                                               1 <deduplicated_symbol>  (in SwiftUICore) + 29  [0x7ffa1ec8ad9d]
+    +                                     :                                                                 1 <deduplicated_symbol>  (in SwiftUICore) + 105  [0x7ffa1ec8a999]
+    +                                     :                                                                   1 closure #1 in StackLayout.sizeThatFits(_:)  (in SwiftUICore) + 225  [0x7ffa1f1
+    +                                     :                                                                     1 specialized StackLayout.UnmanagedImplementation.placeChildren1(in:minorPropo
+    +                                     :                                                                       1 specialized StackLayout.UnmanagedImplementation.sizeChildrenGenerallyWithC
+    +                                     :                                                                         1 LayoutEngineBox.explicitAlignment(_:at:)  (in SwiftUICore) + 57  [0x7ffa
+    +                                     :                                                                           1 protocol witness for LayoutEngine.explicitAlignment(_:at:) in conforma
+    +                                     :                                                                             1 UnaryLayoutEngine.explicitAlignment(_:at:)  (in SwiftUICore) + 63  [
+    +                                     :                                                                               1 UnaryLayoutEngine.childPlacement(at:)  (in SwiftUICore) + 1017  [0
+    +                                     :                                                                                 1 protocol witness for UnaryLayout.placement(of:in:) in conformanc
+    +                                     :                                                                                   1 specialized FrameLayoutCommon.commonPlacement(of:in:childPropo
+    +                                     :                                                                                     1 LayoutProxy.dimensions(in:)  (in SwiftUICore) + 244  [0x7ffa
+    +                                     :                                                                                       1 LayoutEngineBox.sizeThatFits(_:)  (in SwiftUICore) + 72  [
+    +                                     :                                                                                         1 ViewLayoutEngine.sizeThatFits(_:)  (in SwiftUICore) + 76
+    +                                     :                                                                                           1 closure #1 in ViewLayoutEngine.sizeThatFits(_:)  (in S
+    +                                     :                                                                                             1 protocol witness for Layout.sizeThatFits(proposal:su
+    +                                     :                                                                                               1 _ZStackLayout.sizeThatFits(proposal:subviews:cache
+    +                                     :                                                                                                 1 LayoutProxy.layoutPriority.getter  (in SwiftUICo
+    +                                     1 __setupUpdateSequence_block_invoke_2  (in UIKitCore) + 437  [0x7ff807e7a0a5]
+    +                                       1 _UIApplicationFlushCATransaction  (in UIKitCore) + 57  [0x7ff807f933a6]
+    +                                         1 CA::Transaction::flush_as_runloop_observer(bool)  (in QuartzCore) + 60  [0x7ff80e018866]
+    +                                           1 CA::Transaction::commit()  (in QuartzCore) + 719  [0x7ff80e0171f1]
+    +                                             1 CA::Context::commit_transaction(CA::Transaction*, double, double*)  (in QuartzCore) + 739  [0x7ff80dfdc5ed]
+    +                                               1 CA::Layer::layout_and_display_if_needed(CA::Transaction*)  (in QuartzCore) + 517  [0x7ff80e0cb2d5]
+    +                                                 1 -[CALayer _display]  (in QuartzCore) + 2259  [0x7ff80e0b6a45]
+    +                                                   1 invocation function for block in CA::Layer::display_()  (in QuartzCore) + 137  [0x7ff80e0c1015]
+    +                                                     1 CABackingStoreUpdate_  (in QuartzCore) + 782  [0x7ff80defad54]
+    +                                                       1 CGDisplayListDrawInContextDelegate  (in CoreGraphics) + 293  [0x7ff80e6e1294]
+    +                                                         1 CG::DisplayList::execute(CGContextDelegate*, CGRenderingState*, CGGStack*, CGRect const*, __CFDictionary const*)  (in CoreGrap
+    +                                                           1 CG::DisplayList::executeEntries(std::__wrap_iter<std::shared_ptr<CG::DisplayListEntry const>*>, std::__wrap_iter<std::shared
+    +                                                             1 ripc_DrawPath  (in CoreGraphics) + 500  [0x7ff80e64bed8]
+    +                                                               1 ripc_Render  (in CoreGraphics) + 107  [0x7ff80e64999b]
+    +                                                                 1 RIPRenderCoverage  (in CoreGraphics) + 2652  [0x7ff80e744a35]
+    +                                                                   1 aa_render  (in CoreGraphics) + 2538  [0x7ff80e6c57fe]
+    26 Thread_114970: com.apple.uikit.eventfetch-thread
+    + 26 thread_start  (in libsystem_pthread.dylib) + 15  [0x107b88857]
+    +   26 _pthread_start  (in libsystem_pthread.dylib) + 115  [0x107b8ce05]
+    +     26 __NSThread__start__  (in Foundation) + 1014  [0x7ff8029005d9]
+    +       26 -[UIEventFetcher threadMain]  (in UIKitCore) + 518  [0x7ff80807be91]
+    +         26 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 72  [0x7ff8028d59d2]
+    +           26 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 213  [0x7ff8028d575f]
+    +             26 CFRunLoopRunSpecific  (in CoreFoundation) + 536  [0x7ff801d7c8f1]
+    +               26 __CFRunLoopRun  (in CoreFoundation) + 1430  [0x7ff801d7d28f]
+    +                 26 __CFRunLoopServiceMachPort  (in CoreFoundation) + 145  [0x7ff801d829d4]
+    +                   26 mach_msg  (in libsystem_kernel.dylib) + 19  [0x107bfee3b]
+    +                     26 mach_msg_overwrite  (in libsystem_kernel.dylib) + 574  [0x107c05bc3]
+    +                       26 mach_msg2_internal  (in libsystem_kernel.dylib) + 83  [0x107c0d6bc]
+    +                         26 mach_msg2_trap  (in libsystem_kernel.dylib) + 10  [0x107bfeb4a]
+    26 Thread_138949
+    + 26 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x107b88843]
+    +   26 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x107b898ba]
+    +     26 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x107c00286]
+    26 Thread_144157
+    + 25 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x107b88843]
+    + ! 25 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x107b898ba]
+    + !   25 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x107c00286]
+    + 1 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x107b88834]
+    26 Thread_144598
+    + 25 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x107b88843]
+    + ! 25 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x107b898ba]
+    + !   25 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x107c00286]
+    + 1 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x107b88834]
+    26 Thread_146541
+    + 25 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x107b88843]
+    + ! 25 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x107b898ba]
+    + !   25 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x107c00286]
+    + 1 partial apply for thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in Barq.debug.dylib) + 1  [0x108ed9bc1]  /<compiler-generated>:0
+    +   1 thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in Barq.debug.dylib) + 1  [0x108daf611]  /<compiler-generated>:0
+    +     1 partial apply for closure #1 in closure #1 in SendSession.startWorkers()  (in Barq.debug.dylib) + 1  [0x108fba5e1]  /<compiler-generated>:0
+    +       1 closure #1 in closure #1 in SendSession.startWorkers()  (in Barq.debug.dylib) + 1  [0x108fa2a61]  SendSession.swift:426
+    +         1 SendSession.worker(_:)  (in Barq.debug.dylib) + 203  [0x108fa31fb]  SendSession.swift:444
+    +           1 swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlinedness)1>, unsigne
+    +             1 _swift_release_dealloc  (in libswiftCore.dylib) + 16  [0x7ff819d99d30]
+    +               1 ???  (in Network)  load address 0x7ff80a2e9000 + 0xc593d  [0x7ff80a3ae93d]
+    +                 1 swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlinedness)1>, u
+    +                   1 _swift_release_dealloc  (in libswiftCore.dylib) + 16  [0x7ff819d99d30]
+    +                     1 ???  (in Network)  load address 0x7ff80a2e9000 + 0xf3e3d  [0x7ff80a3dce3d]
+    +                       1 swift::RefCounts<swift::RefCountBitsT<(swift::RefCountInlinedness)1>>::doDecrementSlow<(swift::PerformDeinit)1>(swift::RefCountBitsT<(swift::RefCountInlinedness
+    +                         1 _swift_release_dealloc  (in libswiftCore.dylib) + 13  [0x7ff819d99d2d]
+    25 Thread_139761
+    + 25 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x107b88843]
+    +   25 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x107b898ba]
+    +     25 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x107c00286]
+    25 Thread_146542
+    + 25 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x107b88843]
+    +   25 _pthread_wqthread  (in libsystem_pthread.dylib) + 387  [0x107b898ba]
+    +     25 __workq_kernreturn  (in libsystem_kernel.dylib) + 10  [0x107c00286]
+    1 Thread_146542   DispatchQueue_6982: com.apple.network.connection-57  (serial)
+      1 start_wqthread  (in libsystem_pthread.dylib) + 15  [0x107b88843]
+        1 _pthread_wqthread  (in libsystem_pthread.dylib) + 298  [0x107b89861]
+          1 _dispatch_workloop_worker_thread  (in libdispatch.dylib) + 518  [0x7ff801ada375]
+            1 _dispatch_root_queue_drain_deferred_wlh  (in libdispatch.dylib) + 290  [0x7ff801adad32]
+              1 _dispatch_workloop_invoke  (in libdispatch.dylib) + 800  [0x7ff801ad06b4]
+                1 _dispatch_lane_invoke  (in libdispatch.dylib) + 413  [0x7ff801acf996]
+                  1 _dispatch_lane_serial_drain  (in libdispatch.dylib) + 1170  [0x7ff801aceea7]
+                    1 _dispatch_client_callout  (in libdispatch.dylib) + 6  [0x7ff801ae05b6]
+                      1 _dispatch_call_block_and_release  (in libdispatch.dylib) + 12  [0x7ff801ac6644]
+                        1 invocation function for block in nw_connection_cancel_inner(NWConcrete_nw_connection*, bool)  (in Network) + 2570  [0x7ff80a75d75a]
+                          1 nw_endpoint_handler_cancel  (in Network) + 1444  [0x7ff80a852524]
+                            1 -[NWConcrete_nw_endpoint_flow cancelWithHandler:forced:]  (in Network) + 324  [0x7ff80ae578d4]
+                              1 nw_endpoint_flow_cleanup_protocol  (in Network) + 1083  [0x7ff80a6642fb]
+                                1 nw_write_request_report_error_with_override  (in Network) + 141  [0x7ff80a899a2d]
+                                  1 objc_object::sidetable_release(bool, bool)  (in libobjc.A.dylib) + 204  [0x7ff8019d5e6c]
+                                    1 -[NWConcrete_nw_write_request dealloc]  (in Network) + 67  [0x7ff80a896023]
+                                      1 -[NSObject dealloc]  (in libobjc.A.dylib) + 20  [0x7ff8019d5477]
+                                        1 objc_destructInstance_nonnull_realized(objc_object*)  (in libobjc.A.dylib) + 68  [0x7ff8019ce141]
+                                          1 object_cxxDestructFromClass(objc_object*, objc_class*)  (in libobjc.A.dylib) + 83  [0x7ff8019b3ad0]
+                                            1 -[NWConcrete_nw_write_request .cxx_destruct]  (in Network) + 53  [0x7ff80a8960f5]
+                                              1 objc_object::sidetable_release(bool, bool)  (in libobjc.A.dylib) + 204  [0x7ff8019d5e6c]
+                                                1 -[OS_dispatch_data dealloc]  (in libdispatch.dylib) + 25  [0x7ff801af5c85]
+                                                  1 _szone_free  (in libsystem_malloc.dylib) + 579  [0x7ff801b10246]
+                                                    1 free_large  (in libsystem_malloc.dylib) + 302  [0x7ff801b0f7ba]
+                                                      1 mvm_deallocate_plat  (in libsystem_malloc.dylib) + 39  [0x7ff801b1796e]
+                                                        1 mach_vm_deallocate  (in libsystem_kernel.dylib) + 67  [0x107c0012b]
+                                                          1 _kernelrpc_mach_vm_deallocate_trap  (in libsystem_kernel.dylib) + 10  [0x107bfe9be]
+
+Total number in stack (recursive counted multiple, when >=5):

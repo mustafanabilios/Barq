@@ -81,14 +81,14 @@ struct TransferView: View {
             .font(.system(size: 26, weight: .heavy))
             .multilineTextAlignment(.center)
             if transfer.otherIsAway {
-                LeaveHint(otherIsAway: true, left: nil)
+                LeaveHint(otherIsAway: true)
             } else if transfer.suggestLeavingWiFi {
                 Hint(symbol: "wifi", text: Text("Want it faster? Swipe down from the top corner and tap the blue Wi‑Fi button."))
                     .transition(.opacity)
             } else if transfer.move != nil {
                 Hint(symbol: "powerplug", text: Text("Plug in both phones, and keep Barq open until it’s done."))
             } else {
-                LeaveHint(otherIsAway: false, left: transfer.eta)
+                LeaveHint(isLong: transfer.isLong)
             }
         case .done:
             Image(systemName: "checkmark")
@@ -228,22 +228,16 @@ private struct PhonePair: View {
 struct LeaveHint: View {
     @ObservedObject private var background = BackgroundActivity.shared
     var otherIsAway = false
-    /// Seconds to go. A short transfer needs no advice.
-    var left: Double?
-    @State private var isLong = false
+    /// A short transfer needs no advice.
+    var isLong = true
 
     var body: some View {
-        Group {
-            if otherIsAway {
-                Hint(symbol: "iphone.radiowaves.left.and.right", text: Text("Open Barq on the other phone. It goes on where it stopped."))
-            } else if isLong, background.canLeave {
-                Hint(symbol: "arrow.up.forward.app", text: Text("You can leave Barq now. It goes on by itself."))
-            } else if isLong, !BackgroundActivity.isSupported {
-                Hint(symbol: "hand.raised", text: Text("Keep Barq open until it’s done."))
-            }
+        if otherIsAway {
+            Hint(symbol: "iphone.radiowaves.left.and.right", text: Text("Open Barq on the other phone. It goes on where it stopped.")).transition(.opacity)
+        } else if isLong, background.canLeave {
+            Hint(symbol: "arrow.up.forward.app", text: Text("You can leave Barq now. It goes on by itself.")).transition(.opacity)
+        } else if isLong, !BackgroundActivity.isSupported {
+            Hint(symbol: "hand.raised", text: Text("Keep Barq open until it’s done.")).transition(.opacity)
         }
-        .transition(.opacity)
-        // Once it is there it stays, or it would come and go with the speed.
-        .onChange(of: (left ?? 0) > 12, initial: true) { _, long in if long { isLong = true } }
     }
 }

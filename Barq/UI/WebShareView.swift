@@ -65,7 +65,7 @@ struct WebShareView: View {
                     if web.receiveSpeed > 1000 || web.sendSpeed > 1000 {
                         Pill(text: Format.speed(max(web.receiveSpeed, web.sendSpeed)), symbol: "bolt.fill")
                     }
-                    if web.receiveSpeed > 1000 || web.sendSpeed > 1000 { LeaveHint(left: 60) }
+                    if web.receiveSpeed > 1000 || web.sendSpeed > 1000 { LeaveHint() }
                     rows
                 }
                 .frame(maxWidth: .infinity)

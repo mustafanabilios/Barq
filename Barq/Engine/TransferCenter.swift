@@ -35,6 +35,8 @@ struct ActiveTransfer: Equatable {
     var suggestLeavingWiFi = false
     /// The other phone has been silent for a while. Most likely somebody left Barq over there.
     var otherIsAway = false
+    /// Long enough that the person may want to do something else meanwhile. Once it is, it stays so.
+    var isLong = false
     /// Set when a whole photo library moves.
     var move: Move?
     /// Nothing moves, because the receiving photo library is still busy. A new iPhone that is being set up can take minutes.
@@ -620,6 +622,7 @@ final class TransferCenter: ObservableObject {
         let still = Date().timeIntervalSince(movedAt) > 4
         lostSince = current.reconnecting ? lostSince ?? Date() : nil
         current.otherIsAway = lostSince.map { Date().timeIntervalSince($0) > 6 } ?? false
+        if let eta = current.eta, eta > 12, Date().timeIntervalSince(current.startedAt ?? Date()) > 1.5 { current.isLong = true }
         current.libraryIsBusy = current.move != nil && still && (mover?.isSaving ?? moveIn?.isSaving ?? false)
 
         // Between iPhones, a joined Wi-Fi network steals radio time. If it is actually slow and

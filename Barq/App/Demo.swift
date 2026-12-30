@@ -80,6 +80,7 @@ enum Demo {
             transfer.reconnecting = name == "reconnecting" || name == "away"
             transfer.otherIsAway = name == "away"
             if name == "leave" {
+                transfer.isLong = true
                 (transfer.totalBytes, transfer.transferred) = (24_000_000_000, 15_120_000_000)
                 BackgroundActivity.shared.showDemo()
             }

@@ -45,7 +45,7 @@ struct TransferMotion<Buttons: View>: View {
                                 Hint(symbol: "wifi", text: Text("Want it faster? Swipe down from the top corner and tap the blue Wi‑Fi button."))
                                     .transition(.opacity)
                             } else {
-                                LeaveHint(otherIsAway: transfer.otherIsAway, left: transfer.eta)
+                                LeaveHint(otherIsAway: transfer.otherIsAway, isLong: transfer.isLong)
                             }
                         }
                         buttons

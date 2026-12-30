@@ -18,20 +18,23 @@ dd if=/dev/urandom of="$W/big/صورة.jpg" bs=1000 count=3457 2>/dev/null
 : > "$W/big/empty.txt"; printf x > "$W/big/one.bin"
 for i in $(seq 1 400); do dd if=/dev/urandom of="$W/many/IMG_$i.heic" bs=1024 count=$((40 + i * 3)) 2>/dev/null; done
 
+# A busy test machine needs a while to start Java.
+JAVA_UP() { for _ in $(seq 100); do nc -z 127.0.0.1 "$1" 2>/dev/null && return; sleep 0.2; done; }
+
 same() { diff -r "$1" "$2" > /dev/null && echo "  OK identical: $(ls "$1" | wc -l | tr -d ' ') files"; }
 
 echo "== iPhone -> Android, then Android -> iPhone (big files)"
-$JAVA Peer serve 47811 "$W/j1" "$W/big" & sleep 1
+$JAVA Peer serve 47811 "$W/j1" "$W/big" & JAVA_UP 47811
 "$W/harness" full 47811 "$W/big" "$W/s1"; wait || true
 same "$W/big" "$W/j1"; same "$W/big" "$W/s1/Received"
 
 echo "== iPhone -> Android, then Android -> iPhone (400 photos)"
-$JAVA Peer serve 47812 "$W/j2" "$W/many" & sleep 1
+$JAVA Peer serve 47812 "$W/j2" "$W/many" & JAVA_UP 47812
 "$W/harness" full 47812 "$W/many" "$W/s2"; wait || true
 same "$W/many" "$W/j2"; same "$W/many" "$W/s2/Received"
 
 echo "== iPhone -> Android while the link is cut twice"
-$JAVA Peer serve 47813 "$W/j3" & $JAVA ChaosProxy 47814 127.0.0.1 47813 900 1150 2600 > "$W/proxy.log" & sleep 1
+$JAVA Peer serve 47813 "$W/j3" & JAVA_UP 47813; $JAVA ChaosProxy 47814 127.0.0.1 47813 900 1150 2600 > "$W/proxy.log" & sleep 1
 "$W/harness" send 47814 "$W/big" "$W/s3"; cat "$W/proxy.log"
 same "$W/big" "$W/j3"
 
@@ -43,7 +46,7 @@ $JAVA Peer push 47815 "$W/big"; sleep 2; cat "$W/proxy2.log"; grep -v PORT "$W/r
 same "$W/big" "$W/s4/Received"
 
 echo "== a whole library, iPhone -> Android"
-$JAVA Peer serve 47816 "$W/j8" & sleep 1
+$JAVA Peer serve 47816 "$W/j8" & JAVA_UP 47816
 "$W/harness" move 47816 "$W/many" "$W/s8"
 same "$W/many" "$W/j8"
 [ "$(stat -f %m "$W/j8/IMG_7.heic")" = 1500000000 ] && echo "  OK dates kept"

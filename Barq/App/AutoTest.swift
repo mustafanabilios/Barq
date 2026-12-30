@@ -188,6 +188,40 @@ enum AutoTest {
         }
     }
 
+    /// How fast this app may count, read and be woken up, on the screen and away. Shows what iOS holds back.
+    nonisolated private static func measure(_ url: URL) {
+        func count() -> Double {
+            let from = DispatchTime.now().uptimeNanoseconds
+            var x: UInt64 = 88172645463325252
+            for _ in 0..<20_000_000 { x ^= x << 13; x ^= x >> 7; x ^= x << 17 }
+            return x == 0 ? 0 : Double(DispatchTime.now().uptimeNanoseconds - from) / 1e6
+        }
+        func read() -> Double {
+            let fd = open(url.path, O_RDONLY)
+            defer { close(fd) }
+            _ = fcntl(fd, F_NOCACHE, 1)
+            let buffer = UnsafeMutableRawPointer.allocate(byteCount: 4 << 20, alignment: 16384)
+            defer { buffer.deallocate() }
+            let from = DispatchTime.now().uptimeNanoseconds
+            var got = 0
+            for part in 0..<8 { got += max(0, pread(fd, buffer, 4 << 20, off_t(Int.random(in: 0..<60) * (4 << 20) + part * 4096))) }
+            return Double(got) / 1e6 / (Double(DispatchTime.now().uptimeNanoseconds - from) / 1e9)
+        }
+        let thread = Thread {
+            while true {
+                let (c, r) = (count(), read())
+                let from = DispatchTime.now().uptimeNanoseconds
+                usleep(10_000)
+                let nap = Double(DispatchTime.now().uptimeNanoseconds - from) / 1e6
+                let line = String(format: "counting %.0f ms, reading %.0f MB/s, 10 ms of sleep take %.0f ms", c, r, nap)
+                Task { @MainActor in log(line) }
+                Thread.sleep(forTimeInterval: 4)
+            }
+        }
+        thread.qualityOfService = .userInitiated
+        thread.start()
+    }
+
     /// Offers a file to a computer and says yes to it. scripts/leave_test.sh is the computer, and leaves Barq in the middle.
     private static func web(_ flow: Flow) async {
         let web = WebShareCenter.shared
@@ -205,6 +239,7 @@ enum AutoTest {
         flow.go(.computer)
         guard await wait(20, until: { web.status == .running && web.offered.count == 1 }) else { return log("web FAILED, not running") }
         log("ready \(web.testPort) \(web.testKey) \(web.offered[0].id.uuidString) \(url.path)")
+        measure(url)
         var (could, was, printed) = (false, UIApplication.shared.applicationState, 0)
         while true {
             if web.pending != nil {

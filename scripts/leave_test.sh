@@ -25,12 +25,16 @@ away() { # seconds: watches how much arrives
   for s in $(seq 5 5 "$2"); do sleep 5; now=$(size "$1"); printf '   %3d s away: %5.1f MB/s\n' "$s" "$(echo "($now - $before) / 5000000" | bc -l)"; before=$now; done
 }
 
+process() { xcrun simctl spawn "$D" launchctl list 2>/dev/null | awk '/UIKitApplication:com.mustafanabil.barq/{print $1; exit}'; }
+policy() { echo "-- how the system treats Barq, $1"; sudo -n taskinfo "$(process)" 2>&1 | grep -iE "policy|role|bg|throttl|qos|latency|suspend|tier|boost" | sort | uniq -c | sort -rn | head -40; top -l 1 -n 8 -o cpu -stats pid,command,cpu,pri,state 2>/dev/null | tail -9; }
+memory() { echo "   straight from memory, $1: $(curl -s -m 4 -o /dev/null -w '%{speed_download}' "$B/api/speed?$Q&bytes=4000000000") B/s"; }
+
 echo "== left in the middle, 90 seconds, at 8 MB/s"
 open_app 1200
-curl -s --limit-rate 8M -o "$W/film" "$B/api/file/$FILE?$Q" & COMPUTER=$!
-sleep 8; shot moving
+curl -s --limit-rate 8M -m 330 -o "$W/film" "$B/api/file/$FILE?$Q" & COMPUTER=$!
+sleep 8; shot moving; policy "on the screen"; memory "on the screen"
 xcrun simctl launch "$D" com.apple.Preferences > /dev/null; sleep 2; shot left
-away "$W/film" 90
+policy away; away "$W/film" 5; memory away; away "$W/film" 5; memory "away, again"; away "$W/film" 70
 xcrun simctl launch "$D" $ID > /dev/null; echo "   back"; sleep 4; shot back
 wait $COMPUTER; echo "   the computer's download ended with $?"
 if ! cmp -s "$W/film" "$FILM"; then echo "   $(size "$W/film") of $(size "$FILM") bytes, resuming"; curl -s -m 60 -C - -o "$W/film" "$B/api/file/$FILE?$Q"; fi
@@ -40,10 +44,9 @@ cat "$DOCS/auto.log"
 
 echo "== stopped by iOS, sockets gone, opened again after 60 seconds"
 open_app 400
-curl -s --limit-rate 8M -o "$W/film2" "$B/api/file/$FILE?$Q" & COMPUTER=$!
-sleep 6; P=$(xcrun simctl spawn "$D" launchctl list 2>/dev/null | awk '/UIKitApplication:com.mustafanabil.barq/{print $1; exit}')
-xcrun simctl launch "$D" com.apple.Preferences > /dev/null; sleep 1
-kill -STOP "$P"; sudo -n "$TOOL" "$P"; sleep 60; kill -CONT "$P"
+curl -s --limit-rate 4M -m 120 -o "$W/film2" "$B/api/file/$FILE?$Q" & COMPUTER=$!
+sleep 6; xcrun simctl launch "$D" com.apple.Preferences > /dev/null; sleep 45
+sudo -n "$TOOL" "$(process)"; sleep 15
 xcrun simctl launch "$D" $ID > /dev/null; sleep 5
 kill $COMPUTER 2>/dev/null; wait $COMPUTER 2>/dev/null; GOT=$(size "$W/film2"); echo "   $GOT bytes had arrived"
 curl -s -m 60 -C - -o "$W/film2" "$B/api/file/$FILE?$Q"

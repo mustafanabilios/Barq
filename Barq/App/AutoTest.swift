@@ -75,6 +75,7 @@ enum AutoTest {
 
     /// Says yes to everything. Stays on "Done!" until the app has been left and opened again, as a person would.
     private static func receive(_ flow: Flow) async {
+        beat()
         let center = TransferCenter.shared
         flow.go(.receive)
         _ = await wait(10, until: { PeerService.shared.isVisible })
@@ -303,7 +304,19 @@ enum AutoTest {
     }
 
     /// Sends a small batch each time the script drops a "go" file in Documents.
+    /// A sign of life from the main thread, once a second. If it stays away, the script looks at what the app is stuck in.
+    private static func beat() {
+        let url = FileStore.documents.appendingPathComponent("beat")
+        Task { @MainActor in
+            while true {
+                try? Data().write(to: url)
+                await pause(1)
+            }
+        }
+    }
+
     private static func send(_ flow: Flow) async {
+        beat()
         let center = TransferCenter.shared
         // The script closes the app now and then. Go on with the round after the last one.
         let before = (try? String(contentsOf: FileStore.documents.appendingPathComponent("auto.log"), encoding: .utf8)) ?? ""

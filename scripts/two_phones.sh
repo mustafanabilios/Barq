@@ -31,6 +31,23 @@ start() { # device, role, documents folder. A busy test machine sometimes needs 
 start "$R" receive "$RD"
 start "$S" send "$SD"
 
+watch() { # Which part of an app stands still? name, device, documents folder
+  local seen=0 age pid
+  while sleep 4; do
+    age=$(( $(date +%s) - $(stat -f %m "$3/beat" 2>/dev/null || date +%s) ))
+    [ "$age" -lt 14 ] && continue
+    pid=$(xcrun simctl spawn "$2" launchctl list 2>/dev/null | awk '/UIKitApplication:com.mustafanabil.barq/{print $1; exit}')
+    [ "${pid:--}" = - ] && continue
+    seen=$((seen + 1)); [ "$seen" -gt 6 ] && return
+    echo "$(date -u +%T) $1 stands still for $age s" >> "$OUT/still-$1.txt"
+    { ps -Ao pid,ni,pri,%cpu,state,comm -r | head -14; sample "$pid" 2 2>/dev/null | sed -n '/Call graph/,/Total number/p' | cut -c1-190 | head -230; } >> "$OUT/still-$1.txt"
+    sleep 12
+  done
+}
+watch receiver "$R" "$RD" & W1=$!
+watch sender "$S" "$SD" & W2=$!
+trap 'kill $W1 $W2 2>/dev/null' EXIT
+
 for round in $(seq "$ROUNDS"); do
   RP=$(xcrun simctl spawn "$R" launchctl list 2>/dev/null | awk '/UIKitApplication:com.mustafanabil.barq/{print $1; exit}')
   PORT=$(lsof -nP -a -p "${RP:-0}" -iTCP -sTCP:LISTEN 2>/dev/null | awk 'NR>1{n=split($9,a,":"); print a[n]; exit}')

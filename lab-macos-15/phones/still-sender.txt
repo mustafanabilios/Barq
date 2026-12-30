@@ -1,0 +1,85 @@
+17:17:26 sender stands still for 17 s
+  PID NI PRI  %CPU STAT COMM
+ 4357  0  31  30.2 Rs   /usr/libexec/diagnosticd
+ 6700  0  31  25.3 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd
+ 4350  0  31  17.1 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/diagnosticd
+45232  0   0  15.3 Rs   (xpcproxy_sim)
+ 6731  0  37  13.4 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+45114  0  47  13.1 Rs   /Users/runner/Library/Developer/CoreSimulator/Devices/AB3D0BD7-4F97-49BB-9179-48D677108F9A/data/Containers/Bundle/Application/481C8B03-0C6E-4110-9C3E-2CEC4B4953D8/Barq.app/Barq
+ 6682  0  63  10.1 Rs   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/backboardd
+ 4368  0  37   9.3 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/PrivateFrameworks/ApplePushService.framework/apsd
+45242  0  31   7.8 R    xpcproxy_sim
+ 4326  0  55   7.3 Ss   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/usr/libexec/backboardd
+44761  0  47   6.7 Rs   /Users/runner/Library/Developer/CoreSimulator/Devices/30C6870E-AA68-44A7-B12E-03E531DF4DD1/data/Containers/Bundle/Application/B1CAACE5-C298-4C67-AB50-AA1FD11A6B04/Barq.app/Barq
+ 6724  0  53   5.5 Rs   /Library/Developer/CoreSimulator/Volumes/iOS_22F77/Library/Developer/CoreSimulator/Profiles/Runtimes/iOS 18.5.simruntime/Contents/Resources/RuntimeRoot/System/Library/CoreServices/SpringBoard.app/SpringBoard
+ 6640  0  47   5.4 Ss   /Library/Developer/PrivateFrameworks/CoreSimulator.framework/Versions/A/Resources/SimRenderingServices.simdeviceio/Contents/XPCServices/SimMetalHost.xpc/Contents/MacOS/SimMetalHost
+Call graph:
+    760 Thread_122645   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 760 start  (in dyld) + 6076  [0x102fa2b98]
+    +   760 start_sim  (in dyld_sim) + 20  [0x102d093d4]
+    +     760 __debug_main_executable_dylib_entry_point  (in Barq.debug.dylib) + 12  [0x10415b508]  BarqApp.swift:0
+    +       760 static BarqApp.$main()  (in Barq.debug.dylib) + 40  [0x104144f74]  /<compiler-generated>:0
+    +         760 static App.main()  (in SwiftUI) + 148  [0x1d3937dc4]
+    +           760 runApp<A>(_:)  (in SwiftUI) + 180  [0x1d3bac3a0]
+    +             760 closure #1 in KitRendererCommon(_:)  (in SwiftUI) + 164  [0x1d3bac66c]
+    +               760 UIApplicationMain  (in UIKitCore) + 124  [0x185c5dba0]
+    +                 760 -[UIApplication _run]  (in UIKitCore) + 796  [0x185c597d4]
+    +                   760 GSEventRunModal  (in GraphicsServices) + 164  [0x191004d00]
+    +                     760 CFRunLoopRunSpecific  (in CoreFoundation) + 536  [0x180422cec]
+    +                       760 __CFRunLoopRun  (in CoreFoundation) + 1148  [0x1804235a4]
+    +                         760 __CFRunLoopServiceMachPort  (in CoreFoundation) + 156  [0x180428bc4]
+    +                           760 mach_msg  (in libsystem_kernel.dylib) + 20  [0x102c50ed8]
+    +                             760 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480  [0x102c58c28]
+    +                               760 mach_msg2_internal  (in libsystem_kernel.dylib) + 72  [0x102c61f44]
+    +                                 760 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x102c50b70]
+    1 Thread_122645: Main Thread
+    + 1 completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  (in libswift_Concurrency.dylib) + 1  [0x249df79c9]
+    +   1 partial apply for thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in Barq.debug.dylib) + 1  [0x1040f6f1d]  /<compiler-generated>:0
+    +     1 thunk for @escaping @isolated(any) @callee_guaranteed @async () -> (@out A)  (in Barq.debug.dylib) + 1  [0x1040f65c5]  /<compiler-generated>:0
+    +       1 partial apply for closure #2 in static AutoTest.run(_:)  (in Barq.debug.dylib) + 1  [0x1041119f5]  /<compiler-generated>:0
+    +         1 closure #2 in static AutoTest.run(_:)  (in Barq.debug.dylib) + 1  [0x104111525]  AutoTest.swift:44
+    +           1 static AutoTest.send(_:)  (in Barq.debug.dylib) + 172  [0x104113e90]  AutoTest.swift:327
+    +             1 +[NSFileManager defaultManager]  (in Foundation) + 0  [0x180e5da48]
+    761 Thread_122671
+    + 761 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x102bd198c]
+    +   761 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x102bd2bd4]
+    +     761 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x102c52680]
+    761 Thread_122674
+    + 761 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x102bd198c]
+    +   761 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x102bd2bd4]
+    +     761 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x102c52680]
+    761 Thread_122676: com.apple.uikit.eventfetch-thread
+    + 761 thread_start  (in libsystem_pthread.dylib) + 8  [0x102bd1998]
+    +   761 _pthread_start  (in libsystem_pthread.dylib) + 104  [0x102bd65ac]
+    +     761 __NSThread__start__  (in Foundation) + 716  [0x180f35148]
+    +       761 -[UIEventFetcher threadMain]  (in UIKitCore) + 408  [0x185d07390]
+    +         761 -[NSRunLoop(NSRunLoop) runUntilDate:]  (in Foundation) + 60  [0x180f0e5ac]
+    +           761 -[NSRunLoop(NSRunLoop) runMode:beforeDate:]  (in Foundation) + 208  [0x180f0e38c]
+    +             761 CFRunLoopRunSpecific  (in CoreFoundation) + 536  [0x180422cec]
+    +               761 __CFRunLoopRun  (in CoreFoundation) + 1148  [0x1804235a4]
+    +                 761 __CFRunLoopServiceMachPort  (in CoreFoundation) + 156  [0x180428bc4]
+    +                   761 mach_msg  (in libsystem_kernel.dylib) + 20  [0x102c50ed8]
+    +                     761 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480  [0x102c58c28]
+    +                       761 mach_msg2_internal  (in libsystem_kernel.dylib) + 72  [0x102c61f44]
+    +                         761 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x102c50b70]
+    761 Thread_122678
+    + 761 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x102bd198c]
+    +   761 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x102bd2bd4]
+    +     761 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x102c52680]
+    761 Thread_122679
+    + 761 start_wqthread  (in libsystem_pthread.dylib) + 0  [0x102bd1984]
+    761 Thread_122924
+    + 761 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x102bd198c]
+    +   761 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x102bd2bd4]
+    +     761 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x102c52680]
+    761 Thread_122931
+      760 start_wqthread  (in libsystem_pthread.dylib) + 8  [0x102bd198c]
+      ! 760 _pthread_wqthread  (in libsystem_pthread.dylib) + 364  [0x102bd2bd4]
+      !   760 __workq_kernreturn  (in libsystem_kernel.dylib) + 8  [0x102c52680]
+      1 completeTaskWithClosure(swift::AsyncContext*, swift::SwiftError*)  (in libswift_Concurrency.dylib) + 1  [0x249df79c9]
+        1 partial apply for closure #1 in closure #1 in closure #1 in static Task<>.sleep(nanoseconds:)  (in libswift_Concurrency.dylib) + 36  [0x249def2d8]
+          1 swift_task_alloc  (in libswift_Concurrency.dylib) + 76  [0x249df84ec]
+            1 swift::StackAllocator<984ul, &swift::TaskAllocatorSlabMetadata>::getSlabForAllocation(unsigned long)  (in libswift_Concurrency.dylib) + 208  [0x249df87a8]
+              1 malloc_type_malloc  (in libsystem_malloc.dylib) + 72  [0x1801cec14]
+
+Total number in stack (recursive counted multiple, when >=5):

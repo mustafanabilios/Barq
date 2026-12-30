@@ -1,27 +1,27 @@
-receive, try 1: com.mustafanabil.barq: 11648
-send, try 1: com.mustafanabil.barq: 11719
-round 1: receiver process 11648 listens on 47810
-sockets of 11648 taken away: yes
-round 2: receiver process 11648 listens on 47810
+receive, try 1: com.mustafanabil.barq: 10675
+send, try 1: com.mustafanabil.barq: 43343
+round 1: receiver process 10675 listens on 47810
+sockets of 10675 taken away: yes
+round 2: receiver process 10675 listens on 47810
 round 2: both apps closed and opened again
-receive, try 1: com.mustafanabil.barq: 15169
-send, try 1: com.mustafanabil.barq: 16176
-round 3: receiver process 15169 listens on 47810
-sockets of 15169 taken away: yes
-round 4: receiver process 15169 listens on 47810
+receive, try 1: com.mustafanabil.barq: 44761
+send, try 1: com.mustafanabil.barq: 45114
+round 3: receiver process 44761 listens on 47810
+sockets of 44761 taken away: yes
+round 4: receiver process 44761 listens on 47810
 round 4: both apps closed and opened again
-receive, try 1: com.mustafanabil.barq: 20053
-send, try 1: com.mustafanabil.barq: 20214
-round 5: receiver process 20053 listens on 47810
+receive, try 1: com.mustafanabil.barq: 46944
+send, try 1: com.mustafanabil.barq: 47448
+round 5: receiver process 46944 listens on 47810
 round 5: the receiver is closed
-receive, try 1: com.mustafanabil.barq: 24447
-round 5: open again after 9 s
-sockets of 20053 taken away: No such process
-round 6: receiver process 24447 listens on 47810
-round 7: receiver process 24447 listens on 47810
-round 8: receiver process 24447 listens on 47810
-round 9: receiver process 24447 listens on 47810
-round 10: receiver process 24447 listens on 47810
-round 11: receiver process 24447 listens on 47810
-round 12: receiver process 24447 listens on 47810
-round 13: receiver process 24447 listens on 47810
+receive, try 1: com.mustafanabil.barq: 47779
+round 5: open again after 13 s
+sockets of 46944 taken away: No such process
+round 6: receiver process 47779 listens on 47810
+round 7: receiver process 47779 listens on 47810
+round 8: receiver process 47779 listens on 47810
+round 9: receiver process 47779 listens on 47810
+round 10: receiver process 47779 listens on 47810
+round 11: receiver process 47779 listens on 47810
+round 12: receiver process 47779 listens on 47810
+round 13: receiver process 47779 listens on 47810

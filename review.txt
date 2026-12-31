@@ -1,17 +1,4 @@
-Event: Barq for the computer (1.4), DRAFT, MAJOR_UPDATE, barq://computer, 2027-01-03T15:00:00Z / 2027-01-03T15:00:00Z to 2027-02-03T14:00:00Z, 175 countries
-ok       event en-US: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-ok       event ar-SA: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-ok       event es-ES: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-ok       event fr-FR: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-ok       event de-DE: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-ok       event pt-BR: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-ok       event tr: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-ok       event ru: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-ok       event ja: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-ok       event ko: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-ok       event zh-Hans: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-ok       event hi: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
-Taken back. State: DEVELOPER_REJECTED
+Not waiting for review: PREPARE_FOR_SUBMISSION
 Listing is valid: 12 languages, version 1.4
 App: Barq: Fast File Transfer
 en-US
@@ -50,10 +37,115 @@ zh-Hans
 hi
   APP_IPHONE_67: already up to date
   APP_IPHONE_61: already up to date
-::warning::review notes: PATCH /v1/appStoreReviewDetails/c47dc88c-a6d1-4824-b244-b076b38b7267 (409): Review Notes cannot be longer than 4000 characters.
 Build: 15
 
 Update 1.4 is filled in. It has not been submitted.
+Barq: Fast File Transfer 1.4: PREPARE_FOR_SUBMISSION, release: AFTER_APPROVAL
+ok       version can be submitted
+ok       copyright
+ok       content rights (App Information > Content Rights)
+ok       build chosen
+         build 15, VALID, uses non-exempt encryption: False
+ok       build is processed
+ok       export compliance answered
+ok       app information
+ok       category
+ok       en-US: name, subtitle, privacy link https://mnapp.pages.dev/barq/privacy
+ok       ar-SA: name, subtitle, privacy link https://mnapp.pages.dev/ar/barq/privacy
+ok       es-ES: name, subtitle, privacy link https://mnapp.pages.dev/barq/privacy
+ok       fr-FR: name, subtitle, privacy link https://mnapp.pages.dev/barq/privacy
+ok       de-DE: name, subtitle, privacy link https://mnapp.pages.dev/barq/privacy
+ok       pt-BR: name, subtitle, privacy link https://mnapp.pages.dev/barq/privacy
+ok       tr: name, subtitle, privacy link https://mnapp.pages.dev/barq/privacy
+ok       ru: name, subtitle, privacy link https://mnapp.pages.dev/barq/privacy
+ok       ja: name, subtitle, privacy link https://mnapp.pages.dev/barq/privacy
+ok       ko: name, subtitle, privacy link https://mnapp.pages.dev/barq/privacy
+ok       zh-Hans: name, subtitle, privacy link https://mnapp.pages.dev/barq/privacy
+ok       hi: name, subtitle, privacy link https://mnapp.pages.dev/barq/privacy
+ok       age rating answered (App Information > Age Ratings), empty: []
+ok       pt-BR: description, keywords, links https://mnapp.pages.dev/barq/support https://mnapp.pages.dev/barq
+ok       pt-BR: APP_IPHONE_67, 9 screenshots 
+ok       pt-BR: APP_IPHONE_61, 9 screenshots 
+ok       ko: description, keywords, links https://mnapp.pages.dev/barq/support https://mnapp.pages.dev/barq
+ok       ko: APP_IPHONE_67, 9 screenshots 
+ok       ko: APP_IPHONE_61, 9 screenshots 
+ok       es-ES: description, keywords, links https://mnapp.pages.dev/barq/support https://mnapp.pages.dev/barq
+ok       es-ES: APP_IPHONE_61, 9 screenshots 
+ok       es-ES: APP_IPHONE_67, 9 screenshots 
+ok       de-DE: description, keywords, links https://mnapp.pages.dev/barq/support https://mnapp.pages.dev/barq
+ok       de-DE: APP_IPHONE_67, 9 screenshots 
+ok       de-DE: APP_IPHONE_61, 9 screenshots 
+ok       ar-SA: description, keywords, links https://mnapp.pages.dev/ar/barq/support https://mnapp.pages.dev/ar/barq
+ok       ar-SA: APP_IPHONE_67, 9 screenshots 
+ok       ar-SA: APP_IPHONE_61, 9 screenshots 
+ok       zh-Hans: description, keywords, links https://mnapp.pages.dev/barq/support https://mnapp.pages.dev/barq
+ok       zh-Hans: APP_IPHONE_67, 9 screenshots 
+ok       zh-Hans: APP_IPHONE_61, 9 screenshots 
+ok       hi: description, keywords, links https://mnapp.pages.dev/barq/support https://mnapp.pages.dev/barq
+ok       hi: APP_IPHONE_61, 9 screenshots 
+ok       hi: APP_IPHONE_67, 9 screenshots 
+ok       ru: description, keywords, links https://mnapp.pages.dev/barq/support https://mnapp.pages.dev/barq
+ok       ru: APP_IPHONE_67, 9 screenshots 
+ok       ru: APP_IPHONE_61, 9 screenshots 
+ok       en-US: description, keywords, links https://mnapp.pages.dev/barq/support https://mnapp.pages.dev/barq
+ok       en-US: APP_IPHONE_67, 9 screenshots 
+ok       en-US: APP_IPHONE_61, 9 screenshots 
+ok       ja: description, keywords, links https://mnapp.pages.dev/barq/support https://mnapp.pages.dev/barq
+ok       ja: APP_IPHONE_61, 9 screenshots 
+ok       ja: APP_IPHONE_67, 9 screenshots 
+ok       fr-FR: description, keywords, links https://mnapp.pages.dev/barq/support https://mnapp.pages.dev/barq
+ok       fr-FR: APP_IPHONE_61, 9 screenshots 
+ok       fr-FR: APP_IPHONE_67, 9 screenshots 
+ok       tr: description, keywords, links https://mnapp.pages.dev/barq/support https://mnapp.pages.dev/barq
+ok       tr: APP_IPHONE_61, 9 screenshots 
+ok       tr: APP_IPHONE_67, 9 screenshots 
+ok       review contact: first name
+ok       review contact: last name
+ok       review contact: phone
+ok       review contact: email
+ok       review notes
+ok       price: 0.0
+ok       availability (countries)
+         open submissions: []
 
-Not filled in:
-- review notes: PATCH /v1/appStoreReviewDetails/c47dc88c-a6d1-4824-b244-b076b38b7267 (409): Review Notes cannot be longer than 4000 characters.
+Nothing is missing that the API can see. App Privacy can't be read here; submitting checks it.
+ok       pt-BR: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       pt-BR: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ko: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ko: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       es-ES: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       es-ES: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       de-DE: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       de-DE: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ar-SA: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ar-SA: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       zh-Hans: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       zh-Hans: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       hi: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       hi: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ru: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ru: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       en-US: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       en-US: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       ja: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       ja: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       fr-FR: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       fr-FR: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+ok       tr: PRODUCT_PAGE_HEADER_ASSET ['ACTIVE']
+ok       tr: APP_STORE_SEARCH_RESULTS_ASSET ['ACTIVE']
+Event: Barq for the computer (1.4), DRAFT, MAJOR_UPDATE, barq://computer, 2027-01-03T15:00:00Z / 2027-01-03T15:00:00Z to 2027-02-03T14:00:00Z, 175 countries
+ok       event en-US: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event ar-SA: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event es-ES: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event fr-FR: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event de-DE: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event pt-BR: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event tr: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event ru: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event ja: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event ko: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event zh-Hans: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event hi: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+
+Sent to App Review. State: WAITING_FOR_REVIEW
+The event: WAITING_FOR_REVIEW

@@ -1,5 +1,6 @@
 package com.mustafanabil.barq
 
+import com.mustafanabil.barq.engine.Air
 import android.Manifest
 import android.app.DownloadManager
 import android.bluetooth.BluetoothAdapter
@@ -188,8 +189,8 @@ private object Demo {
             "looking" -> { model.demo(Screen.SendWho, null, files); model.demoDoor() }
             "bluetooth" -> { model.demo(Screen.SendWho, null, files); model.demoDoor(trouble = DirectNetwork.Problem.BLUETOOTH_OFF) }
             "receive" -> { model.demo(Screen.Receive, null); model.demoDoor() }
-            "question" -> { model.demo(Screen.Receive, null); model.demoDoor(question = Greeting.Ask("", "Sara", 12, 340_800_000, false, false, 0)) }
-            "questionall" -> { model.demo(Screen.Receive, null); model.demoDoor(question = Greeting.Ask("", "Sara", 9120, 62_300_000_000, true, false, 0)) }
+            "question" -> { model.demo(Screen.Receive, null); model.demoDoor(question = Greeting.Ask("", "Sara", 12, 340_800_000, false, Air.Radio(false, true, 0, 0))) }
+            "questionall" -> { model.demo(Screen.Receive, null); model.demoDoor(question = Greeting.Ask("", "Sara", 9120, 62_300_000_000, true, Air.Radio(false, true, 0, 0))) }
             "give1" -> model.demo(Screen.Gift(1, "WIFI:T:WPA;S:DIRECT-x7-Barq;P:Kq3mZ8tPw2Hd;;", "http://192.168.49.1:8080"), null)
             "give2" -> model.demo(Screen.Gift(2, "", "http://192.168.49.1:8080"), null)
             "give2b" -> model.demo(Screen.Gift(2, "", "http://192.168.49.1:8080", 0.4f), null)

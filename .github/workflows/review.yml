@@ -34,10 +34,15 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
           BUNDLE_ID: com.mustafanabil.barq
+          SAID: ${{ github.event.head_commit.message }}
         run: |
-          set -o pipefail
+          set -eo pipefail
           pip install --quiet "pyjwt[crypto]"
-          python3 -u scripts/review.py submit 2>&1 | tee "$RUNNER_TEMP/review.log"
+          # [swap] in the commit message: the version waits already and a newer build takes its place. It is taken back,
+          # its page and notes are written again, and it is sent once more.
+          case "$SAID" in *"[swap]"*)
+            { python3 -u scripts/review.py take_back && python3 -u scripts/appstore.py; } 2>&1 | tee "$RUNNER_TEMP/review.log";; esac
+          python3 -u scripts/review.py submit 2>&1 | tee -a "$RUNNER_TEMP/review.log"
       - name: Report
         if: always()
         env:

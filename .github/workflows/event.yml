@@ -1,0 +1,38 @@
+name: event
+
+# Creates or updates the App Store event from store/event. Sends nothing to App Review: that happens together with the
+# version, in review. Push to the branch called event.
+on:
+  workflow_dispatch:
+  push:
+    branches: [event]
+
+concurrency:
+  group: event
+
+permissions:
+  contents: write
+
+jobs:
+  fill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fill in the event
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_PRIVATE_KEY: ${{ secrets.ASC_PRIVATE_KEY }}
+          BUNDLE_ID: com.mustafanabil.barq
+        run: |
+          set -o pipefail
+          pip install --quiet "pyjwt[crypto]"
+          python3 -u scripts/event.py fill 2>&1 | tee "$RUNNER_TEMP/event.log"
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          R="$RUNNER_TEMP/report"; mkdir -p "$R"; cp "$RUNNER_TEMP/event.log" "$R/event.txt"
+          scripts/publish_log.sh "$R" "event ${GITHUB_SHA::7}"

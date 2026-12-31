@@ -1,0 +1,25 @@
+{
+  "referenceName": "Barq for the computer (1.4)",
+  "badge": "MAJOR_UPDATE",
+  "deepLink": "barq://computer",
+  "purpose": "APPROPRIATE_FOR_ALL_USERS",
+  "priority": "HIGH",
+  "primaryLocale": "en-US",
+  "publishStart": "2027-01-03T15:00:00Z",
+  "eventStart": "2027-01-03T15:00:00Z",
+  "eventEnd": "2027-02-03T14:00:00Z",
+  "texts": {
+    "en-US": ["Barq Comes to Your Computer", "Any computer, with nothing to install.", "Type one address in the browser. Photos, videos and whole folders move both ways, at the full speed of your Wi-Fi."],
+    "ar-SA": ["برق وصل إلى الكمبيوتر", "أي كمبيوتر، بلا تثبيت أي شيء.", "اكتب عنوانًا واحدًا في المتصفح، وانقل الصور والفيديو ومجلدات كاملة في الاتجاهين، بأقصى سرعة تتيحها شبكتك."],
+    "es-ES": ["Barq llega a tu ordenador", "En cualquier ordenador, sin instalar nada.", "Escribe una dirección en el navegador. Fotos, vídeos y carpetas enteras, ida y vuelta, a toda la velocidad de tu wifi."],
+    "fr-FR": ["Barq arrive sur ordinateur", "Tout ordinateur, sans rien installer.", "Tapez une adresse dans le navigateur. Photos, vidéos et dossiers entiers, aller et retour, à la vitesse de votre Wi-Fi."],
+    "de-DE": ["Barq kommt auf den Computer", "Jeder Computer, ohne Installation.", "Eine Adresse im Browser genügt. Fotos, Videos und ganze Ordner, hin und zurück, so schnell, wie dein WLAN es erlaubt."],
+    "pt-BR": ["Barq chega ao computador", "Em qualquer computador, sem instalar nada.", "Digite um endereço no navegador. Fotos, vídeos e pastas inteiras, ida e volta, em toda a velocidade do seu Wi-Fi."],
+    "tr": ["Barq Bilgisayarına Geliyor", "Her bilgisayarda, hiçbir şey kurmadan.", "Tarayıcıya tek bir adres yaz. Fotoğraflar, videolar ve klasörler iki yönde de Wi-Fi ağının tam hızında gitsin."],
+    "ru": ["Barq теперь и на компьютере", "На любом компьютере, без установки.", "Введите один адрес в браузере. Фото, видео и целые папки в обе стороны, на полной скорости вашего Wi-Fi."],
+    "ja": ["Barqがパソコンに対応", "どのパソコンでも、インストール不要。", "ブラウザにアドレスを入れるだけ。写真も動画もフォルダごと、Wi-Fiの最高速度で双方向に送れます。"],
+    "ko": ["Barq, 이제 컴퓨터에서도", "어떤 컴퓨터든 설치 없이.", "브라우저에 주소 하나만 입력하세요. 사진, 동영상, 폴더까지 Wi-Fi 최고 속도로 양방향 전송."],
+    "zh-Hans": ["Barq 来到你的电脑", "任何电脑，无需安装。", "在浏览器中输入一个地址，照片、视频和整个文件夹即可双向传输，跑满你的 Wi-Fi 速度。"],
+    "hi": ["Barq अब आपके कंप्यूटर पर", "किसी भी कंप्यूटर पर, बिना कुछ इंस्टॉल किए।", "ब्राउज़र में एक पता लिखें। फ़ोटो, वीडियो और पूरे फ़ोल्डर दोनों ओर, आपके Wi-Fi की पूरी रफ़्तार से।"]
+  }
+}

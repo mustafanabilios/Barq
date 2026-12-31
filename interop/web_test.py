@@ -69,7 +69,10 @@ with sync_playwright() as p:
         page.goto(f"{address}/?k={key}"); page.wait_for_selector("#main:not(.hidden)", timeout=30000)
         check("offers the folder", page.is_visible("#other"))
         # Only while the page itself loads: a watched request is a slow request.
-        c.route(SITE + "**", lambda r: r.fulfill(path=str(page_file), content_type="text/html"))
+        # SITE_DIR=<website>/public/barq: the split page that is really on the website.
+        real = os.environ.get("SITE_DIR")
+        c.route(SITE + "**", lambda r: r.fulfill(path=f"{real}/connect.js", content_type="text/javascript") if r.request.url.endswith(".js")
+                else r.fulfill(path=f"{real}/connect.html" if real else str(page_file), content_type="text/html"))
         page.click("#other"); page.wait_for_url(SITE + "*", timeout=20000)
         c.unroute_all()
         page.wait_for_selector("#main:not(.hidden)", timeout=30000); page.wait_for_function("window.barqLink > 0", timeout=20000)

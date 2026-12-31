@@ -3,7 +3,8 @@
 
 review.py status   reads what App Store Connect has and lists what is missing. Changes nothing.
 review.py images   uploads the product page header and search images from store/creative.
-review.py submit   checks everything, and sends the version to App Review only if nothing is missing.
+review.py submit   checks everything, and sends the version to App Review only if nothing is missing. An event in store/event goes with it.
+review.py take_back   takes a waiting version out of App Review, only if a newer build is ready to take its place.
 """
 import hashlib
 import os
@@ -213,7 +214,10 @@ def submit(app, version):
         print("Already with App Review:", state(version))
         return
     use_newest_build(app, version)
-    if status(app, version) + art_status(version):
+    import event as news
+    event = news.find(app)
+    waiting = event is not None and event["attributes"]["eventState"] in news.OPEN
+    if status(app, version) + art_status(version) + (news.status(app) if waiting else []):
         sys.exit("::error::Not submitted. The lines marked MISSING say what to fix")
     draft = next((s for s in api("GET", "/v1/reviewSubmissions", filter__app=app["id"], filter__platform="IOS")["data"]
                   if s["attributes"]["state"] == "READY_FOR_REVIEW"), None)
@@ -224,8 +228,37 @@ def submit(app, version):
         api("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
             "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": draft["id"]}},
             "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version["id"]}}}}})
+        if waiting:
+            api("POST", "/v1/reviewSubmissionItems", {"data": {"type": "reviewSubmissionItems", "relationships": {
+                "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": draft["id"]}},
+                "appEvent": {"data": {"type": "appEvents", "id": event["id"]}}}}})
     api("PATCH", f"/v1/reviewSubmissions/{draft['id']}", {"data": {"type": "reviewSubmissions", "id": draft["id"], "attributes": {"submitted": True}}})
     print("\nSent to App Review. State:", state(find()[1]))
+    if waiting:
+        print("The event:", news.find(app)["attributes"]["eventState"])
+
+
+def take_back(app, version):
+    """A version that waits keeps its place until everything that replaces it is really there."""
+    store.only_from_main()
+    if state(version) != "WAITING_FOR_REVIEW":
+        print("Not waiting for review:", state(version))
+        return
+    newest = api("GET", "/v1/builds", filter__app=app["id"], sort="-uploadedDate", limit=1, **{"filter__preReleaseVersion.version": store.VERSION})["data"][0]
+    current = related(f"/v1/appStoreVersions/{version['id']}/build")
+    if newest["id"] == current["id"] or newest["attributes"]["processingState"] != "VALID":
+        sys.exit(f"::error::Left where it is. The newest build is {newest['attributes']['version']}, {newest['attributes']['processingState']}")
+    import event as news
+    if news.status(app):
+        sys.exit("::error::Left where it is. The event isn't complete")
+    for s in api("GET", "/v1/reviewSubmissions", filter__app=app["id"], filter__platform="IOS")["data"]:
+        if s["attributes"]["state"] == "WAITING_FOR_REVIEW":
+            api("PATCH", f"/v1/reviewSubmissions/{s['id']}", {"data": {"type": "reviewSubmissions", "id": s["id"], "attributes": {"canceled": True}}})
+    for _ in range(60):
+        if state(find()[1]) in store.EDITABLE:
+            break
+        time.sleep(10)
+    print("Taken back. State:", state(find()[1]))
 
 
 if __name__ == "__main__":
@@ -235,6 +268,8 @@ if __name__ == "__main__":
         if mode == "status":
             status(app, version)
             art_status(version)
+        elif mode == "take_back":
+            take_back(app, version)
         elif mode == "images":
             images(app, version)
             if art_status(version):

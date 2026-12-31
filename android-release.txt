@@ -1,13 +1,13 @@
-commit: 1c8d329251d9fb7a7f137f6e5bfbb0a836a76015
+commit: 05ed1f1ba75a290d6d63c1ef1201c693a6618d9c
 status: success
-build number: 114
+build number: 118
 own key: yes
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
 
 > Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
-> Task :app:generateReleaseBuildConfig
-> Task :app:extractReleaseNativeSymbolTables
 > Task :app:checkReleaseDuplicateClasses
+> Task :app:extractReleaseNativeSymbolTables
+> Task :app:generateReleaseBuildConfig
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
 > Task :app:generateReleaseResValues
 > Task :app:checkReleaseAarMetadata
@@ -21,6 +21,7 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
 > Task :app:javaPreCompileRelease
+> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseArtProfile
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
@@ -31,23 +32,22 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:compressReleaseAssets
 > Task :app:extractReleaseVersionControlInfo
 > Task :app:collectReleaseDependencies
+> Task :app:processReleaseResources
 > Task :app:sdkReleaseDependencyData
 > Task :app:validateSigningRelease
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:processReleaseManifestForPackage
-> Task :app:processReleaseResources
 
 > Task :app:compileReleaseKotlin
-w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:148:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:150:51 'fun <T : Parcelable!> getParcelableArrayListExtra(p0: String!): ArrayList<T!>?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:150:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:152:51 'fun <T : Parcelable!> getParcelableArrayListExtra(p0: String!): ArrayList<T!>?' is deprecated. Deprecated in Java.
 
 > Task :app:compileReleaseJavaWithJavac
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:processReleaseJavaRes
 > Task :app:generateReleaseLintVitalReportModel
-> Task :app:expandReleaseArtProfileWildcards
 > Task :app:mergeReleaseJavaResource
+> Task :app:expandReleaseArtProfileWildcards
 > Task :app:lintVitalAnalyzeRelease
 > Task :app:minifyReleaseWithR8
 > Task :app:lintVitalReportRelease
@@ -58,7 +58,7 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798602569385.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798756180007.json
 
-BUILD SUCCESSFUL in 1m 30s
+BUILD SUCCESSFUL in 1m 42s
 49 actionable tasks: 49 executed

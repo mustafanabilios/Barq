@@ -21,12 +21,12 @@ TEST "ALL MY PHOTOS" WITH TWO IPHONES
 4. Every photo and video moves, with its date. If you stop half way and start again, only what is missing goes. A second time, Barq says that everything is already there.
 
 WHY THE APP MENTIONS ANDROID (guideline 2.3.10)
-Sending files between an iPhone and an Android phone is a working, interactive feature of the app. The iPhone scans a code on the Android's screen, both phones connect directly, and files can be sent both ways. The word is only used to explain this feature. The app does not offer or link to Android software inside its own screens, and it works without any other app: two iPhones need only Barq, and any other device can use its browser. When an Android phone opens the browser page, that page shows it a link to our website, where Barq for Android is available.
+Sending files between an iPhone and an Android phone is a working, interactive feature. The iPhone scans a code on the Android's screen, both phones connect directly, and files go both ways. The word only explains this feature. The app does not offer or link to Android software inside its own screens, and any other device can use its browser instead. Only an Android phone that opens the browser page sees a link to Barq for Android on our website.
 
 NEW IN 1.4
 - "Computer": a page for the computer's browser that the iPhone serves itself on the local network. Many files arrive as one download, and photos, videos and folders can be sent back.
-- In Chrome and Edge the page offers "Save straight into a folder". That opens the same page from our website (https, static, no data collected), because browsers allow saving into a folder only there. The files still go straight from the iPhone to the computer.
-- THE IN-APP EVENT "Barq Comes to Your Computer" in this submission is about this feature. Its link barq://computer opens the Computer screen directly, where the address for the computer's browser is shown.
+- In Chrome and Edge the page offers "Save straight into a folder". That opens the same page from our website (https, static, no data collected), because browsers allow this only there. The files still go straight from the iPhone to the computer.
+- THE IN-APP EVENT "Barq Comes to Your Computer" in this submission is about this feature. Its link barq://computer opens the Computer screen.
 - Files go on after the person leaves Barq (iOS 26 and later). This uses BGContinuedProcessingTask: it is asked for when a transfer the person started is running, reports its real progress, and ends with the transfer. To see it: start sending a large video to a computer and go to the Home Screen.
 - Barq asks for a rating only through Apple's own RequestReviewAction, at the end of a successful transfer (the first fast one, the 10th and the 20th). The grey note on that screen is a thank-you without a button. "Rate Barq" in Settings opens the App Store page.
 - A "What's New" page opens once after an update. It can be opened again in Settings.

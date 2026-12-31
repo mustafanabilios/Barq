@@ -194,6 +194,8 @@ def only_from_main():
 
 
 def main():
+    if len((STORE / "review_notes.txt").read_text().strip()) > 3950:
+        sys.exit("::error::store/review_notes.txt is too long, Apple takes 4000 characters")
     if not check():
         sys.exit("::error::Fix the listing first")
     if "--check" in sys.argv:

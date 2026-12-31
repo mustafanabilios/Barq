@@ -1,5 +1,5 @@
-commit: 8c088255c20a3ee5ecc55c7024c53610bf7f8f93
-status: cancelled
+commit: 6749e3afa2e1314c4b7444fcbebdf940d47fb2ae
+status: success
 -- warnings
 /Users/runner/work/Barq/Barq/Barq/Core/NetworkKit.swift:139:20: warning: capture of 'once' with non-Sendable type 'OnceFlag' in a '@Sendable' closure
 /Users/runner/work/Barq/Barq/Barq/Core/Outbox.swift:23:72: warning: capture of 'self' with non-Sendable type 'Outbox' in a '@Sendable' closure

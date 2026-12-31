@@ -50,7 +50,7 @@ jobs:
           case "$SAID" in *"[copy]"*) scripts/library_test.sh "$APP" "$R/copy" || CODE=1;; esac
           case "$SAID" in *"[phones]"*) scripts/two_phones.sh "$APP" "$R/phones" || CODE=1;; esac
           case "$SAID" in *"[pick]"*) scripts/pick_test.sh "$R/pick.txt" || CODE=1;; esac
-          case "$SAID" in *"[store]"*) SCREENS="move moving linked" scripts/store_shots.sh "$APP" "$R/store" || CODE=1;; esac
+          case "$SAID" in *"[store]"*) SCREENS="computerdone computersaving computer" scripts/store_shots.sh "$APP" "$R/store" || CODE=1;; esac
           case "$SAID" in *"[new]"*) SET=new scripts/screenshots.sh "$APP" "$R/shots" || CODE=1;; esac
           exit $CODE
       - name: Report

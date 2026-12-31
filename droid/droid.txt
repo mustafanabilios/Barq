@@ -1,4 +1,4 @@
-commit: 114cf2e902907e63f227e1b9dd6da4577eb13399
+commit: 2a3c6cfb0e1c3691fc65fb2dba1c46ed4d67e7a0
 status: success
 ---- errors ----
 ---- warnings ----
@@ -7,35 +7,35 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:150:56 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:152:51 'fun <T : Parcelable!> getParcelableArrayListExtra(p0: String!): ArrayList<T!>?' is deprecated. Deprecated in Java.
 ---- engine ----
+  OK nothing heard
+== Barq for a phone that doesn't have it
+  OK the page, with the phone's name inside the script
+  OK another address leads to the page
+  OK the whole file
+  OK the rest after a break
   OK knows that it was taken
 == the link, and files both ways
-  [java] linked to Guest at /127.0.0.1:46211
+  [java] linked to Guest at /127.0.0.1:41805
   OK linked
   OK both know each other
   [java] accepted
+  guest to host 2937 MB/s
+  [java] received 41 files, 373800000 bytes, 3061 MB/s
   [proxy] cutting 6 connections for 600 ms
-  [java] reconnecting
   [java] unlinked
-  [java] receiver reconnecting=true
-  [java] linked to Guest at /127.0.0.1:46211
-  [java] receiver reconnecting=false
-  guest to host 356 MB/s
-  [java] received 41 files, 373800000 bytes, 358 MB/s
+  OK arrived whole
+  [java] linked to Guest at /127.0.0.1:41805
+  [java] accepted
+  [java] received 41 files, 373800000 bytes, 2648 MB/s
+  guest to host 417 MB/s
   OK arrived whole
   [java] accepted
-  [proxy] cutting 11 connections for 600 ms
+  [java] received 41 files, 373800000 bytes, 4316 MB/s
+  host to guest 4223 MB/s
+  [proxy] cutting 6 connections for 600 ms
   [java] unlinked
-  [java] reconnecting
-  [java] receiver reconnecting=true
-  [java] receiver reconnecting=false
-  [java] received 41 files, 373800000 bytes, 349 MB/s
-  guest to host 348 MB/s
-  [java] linked to Guest at /127.0.0.1:46211
   OK arrived whole
-  [java] accepted
-  [java] received 41 files, 373800000 bytes, 2385 MB/s
-  host to guest 2354 MB/s
-  OK arrived whole
+  [java] linked to Guest at /127.0.0.1:41805
   link: [lost, linked, lost, linked]
   OK the link came back after it was cut
   OK the host noticed too
@@ -56,92 +56,98 @@ DROIDS PASSED
 Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
 * daemon not running; starting now at tcp:5037
 * daemon started successfully
-21:56:54 both are up
+22:17:23 both are up
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
 wifi: Wi-Fi is enabled bluetooth: 1
 feature:android.hardware.bluetooth_le
 feature:android.hardware.wifi.direct
-21:57:53 == round 1
+22:18:15 == round 1
 OK both photos with the same name: photo_3 (1).png photo_3.png 
 OK every file is the same: 22
 -- receiver
 --------- beginning of main
-12-31 21:58:28.549 I/BarqNet ( 3697): made a network on 2437 MHz
-12-31 21:58:28.550 I/BarqTest( 3697): network ready after 1.4 s
-12-31 21:59:48.194 I/BarqTest( 3697): finished: 21 photos, 2 files, 67847881 bytes, 1 MB/s on 2437 MHz
+12-31 22:18:40.022 I/BarqNet ( 3788): plan [band5, band5, band0]
+12-31 22:18:42.072 W/BarqNet ( 3788): refused: 0
+12-31 22:18:43.132 W/BarqNet ( 3788): refused: 0
+12-31 22:18:44.603 I/BarqNet ( 3788): made a network on 2437 MHz
+12-31 22:18:44.612 I/BarqTest( 3788): network ready after 5.0 s
+12-31 22:19:39.244 I/BarqTest( 3788): finished: 21 photos, 2 files, 67847881 bytes, 1 MB/s on 2437 MHz
 -- sender
 --------- beginning of main
-12-31 21:58:29.073 I/BarqTest( 3713): said yes after 6.0 s
-12-31 21:58:37.480 I/BarqNet ( 3713): joined on 2437 MHz, attempt 0, the quick way
-12-31 21:58:41.422 I/BarqTest( 3713): joined after 12.3 s
-12-31 21:59:48.793 I/BarqTest( 3713): finished: 21 photos, 2 files, 67847881 bytes, 1 MB/s on 2437 MHz
-21:59:56 == round 2
-22:00:52 Wi-Fi off
-22:01:08 Wi-Fi on
+12-31 22:18:45.957 I/BarqTest( 3873): said yes after 9.6 s
+12-31 22:18:51.273 I/BarqNet ( 3873): joined on 2437 MHz, attempt 0, the quick way
+12-31 22:18:52.891 I/BarqTest( 3873): joined after 6.9 s
+12-31 22:19:39.355 I/BarqTest( 3873): finished: 21 photos, 2 files, 67847881 bytes, 1 MB/s on 2437 MHz
+22:19:45 == round 2
+22:20:32 Wi-Fi off
+22:20:43 Wi-Fi on
 OK both photos with the same name: photo_3 (1).png photo_3.png 
 OK every file is the same: 22
 -- receiver
 --------- beginning of main
-12-31 22:00:30.505 I/BarqNet ( 4461): made a network on 2437 MHz
-12-31 22:00:30.507 I/BarqTest( 4461): network ready after 1.2 s
-12-31 22:03:00.711 I/BarqTest( 4461): finished: 21 photos, 2 files, 67847881 bytes, 0 MB/s on 2437 MHz
+12-31 22:20:13.331 I/BarqNet ( 4496): plan [band5, band5, band0]
+12-31 22:20:13.980 W/BarqNet ( 4496): refused: 0
+12-31 22:20:14.902 W/BarqNet ( 4496): refused: 0
+12-31 22:20:16.035 I/BarqNet ( 4496): made a network on 2437 MHz
+12-31 22:20:16.038 I/BarqTest( 4496): network ready after 3.7 s
+12-31 22:21:43.561 I/BarqTest( 4496): finished: 21 photos, 2 files, 67847881 bytes, 1 MB/s on 2437 MHz
 -- sender
 --------- beginning of main
-12-31 22:00:30.752 I/BarqTest( 4431): said yes after 4.6 s
-12-31 22:00:33.693 I/BarqNet ( 4431): joined on 2437 MHz, attempt 0, the quick way
-12-31 22:00:34.544 I/BarqTest( 4431): joined after 3.8 s
-12-31 22:00:59.679 W/BarqNet ( 4431): refused: 0
-12-31 22:00:59.763 W/BarqNet ( 4431): refused: 2
-12-31 22:01:01.687 W/BarqNet ( 4431): refused: 0
-12-31 22:01:02.142 W/BarqNet ( 4431): refused: 2
-12-31 22:01:03.976 W/BarqNet ( 4431): refused: 0
-12-31 22:01:04.569 W/BarqNet ( 4431): refused: 2
-12-31 22:01:32.175 W/BarqNet ( 4431): refused: 2
-12-31 22:01:50.780 W/BarqNet ( 4431): refused: 2
-12-31 22:02:07.922 W/BarqNet ( 4431): refused: 2
-12-31 22:02:11.271 I/BarqNet ( 4431): joined on 2437 MHz, attempt 0, the quick way
-12-31 22:03:00.514 I/BarqTest( 4431): finished: 21 photos, 2 files, 67847881 bytes, 0 MB/s on 2437 MHz
-22:03:10 == the whole gallery, with albums, from a phone that only has 2.4 GHz
+12-31 22:20:16.394 I/BarqTest( 4484): said yes after 7.0 s
+12-31 22:20:18.811 I/BarqNet ( 4484): joined on 2437 MHz, attempt 0, the quick way
+12-31 22:20:19.885 I/BarqTest( 4484): joined after 3.5 s
+12-31 22:20:37.738 W/BarqNet ( 4484): refused: 2
+12-31 22:20:37.741 W/BarqNet ( 4484): refused: 2
+12-31 22:20:39.215 W/BarqNet ( 4484): refused: 2
+12-31 22:20:39.224 W/BarqNet ( 4484): refused: 2
+12-31 22:20:40.846 W/BarqNet ( 4484): refused: 2
+12-31 22:20:40.867 W/BarqNet ( 4484): refused: 2
+12-31 22:20:42.637 W/BarqNet ( 4484): refused: 2
+12-31 22:20:42.643 W/BarqNet ( 4484): refused: 2
+12-31 22:20:45.684 I/BarqNet ( 4484): joined on 2437 MHz, attempt 0, the quick way
+12-31 22:21:43.541 I/BarqTest( 4484): finished: 21 photos, 2 files, 67847881 bytes, 1 MB/s on 2437 MHz
+22:21:48 == the whole gallery, with albums, from a phone that only has 2.4 GHz
 in the sender's gallery:       1 Row: 0 relative_path=DCIM/Camera/       1 Row: 1 relative_path=DCIM/Camera/       1 Row: 2 relative_path=DCIM/Camera/       1 Row: 3 relative_path=DCIM/Camera/       1 Row: 4 relative_path=DCIM/Camera/       1 Row: 5 relative_path=DCIM/Camera/       1 Row: 6 relative_path=Pictures/Holiday/       1 Row: 7 relative_path=Pictures/Holiday/       1 Row: 8 relative_path=Pictures/Holiday/ 
 camera: 6 of 6, holiday: 3 of 3
 OK albums kept
-OK a network the old phone can see: 2437 MHz
+OK a network the old phone can see: plan [2437, band2, band2, band0]
 -- receiver
 --------- beginning of main
-12-31 22:03:50.404 I/BarqNet ( 5535): made a network on 2437 MHz
-12-31 22:03:50.446 I/BarqTest( 5535): network ready after 1.5 s
-12-31 22:03:58.640 I/BarqTest( 5535): finished: 9 photos, 0 files, 3298342 bytes, 1 MB/s on 2437 MHz
+12-31 22:22:13.973 I/BarqNet ( 5173): plan [2437, band2, band2, band0]
+12-31 22:22:14.528 I/BarqNet ( 5173): made a network on 2437 MHz
+12-31 22:22:14.529 I/BarqTest( 5173): network ready after 0.8 s
+12-31 22:22:18.527 I/BarqTest( 5173): finished: 9 photos, 0 files, 3298342 bytes, 3 MB/s on 2437 MHz
 -- sender
 --------- beginning of main
-12-31 22:03:50.998 I/BarqTest( 5166): said yes after 3.9 s
-12-31 22:03:52.970 I/BarqNet ( 5166): joined on 2437 MHz, attempt 0, the quick way
-12-31 22:03:53.882 I/BarqTest( 5166): joined after 2.9 s
-12-31 22:03:58.672 I/BarqTest( 5166): finished: 9 photos, 0 files, 3298342 bytes, 1 MB/s on 2437 MHz
-22:04:01 == Barq for a phone that doesn't have it
-network DIRECT-2r-Barq at http://192.168.49.1:8080
-22:04:17 Wifi is connected to "DIRECT-2r-Barq"
+12-31 22:22:15.252 I/BarqTest( 4927): said yes after 3.3 s
+12-31 22:22:16.561 I/BarqNet ( 4927): joined on 2437 MHz, attempt 0, the quick way
+12-31 22:22:16.922 I/BarqTest( 4927): joined after 1.7 s
+12-31 22:22:18.529 I/BarqTest( 4927): finished: 9 photos, 0 files, 3298342 bytes, 3 MB/s on 2437 MHz
+22:22:20 == Barq for a phone that doesn't have it
+network DIRECT-u8-Barq at http://192.168.49.1:8080
+22:22:31 Wifi is connected to "DIRECT-u8-Barq"
 Active default network: 101
 192.168.49.1 via 10.0.2.2 dev eth0 table 1015 src 10.0.2.15 uid 2000 
 not on the screen: Get Barq
-22:04:43 without mobile data
+22:22:55 without mobile data
 tapped: Get Barq
 tapped: download anyway|^keep|^download$
 tapped: download anyway|^keep|^download$
 not on the screen: download anyway|^keep|^download$
 total 25096
--rwxrwx--- 1 u0_a186 media_rw 25692283 2026-12-31 22:05 barq.apk
+-rwxrwx--- 1 u0_a187 media_rw 25692283 2026-12-31 22:23 barq.apk
 OK downloaded in the browser
-/sdcard/Download/barq.apk: 1 file pulled, 0 skipped. 153.2 MB/s (25692283 bytes in 0.160s)
-/data/app/~~SDhUZcoFMcd3rsSyZaeLPg==/com.mustafanabil.barq-ZCDY09wL1xSzISIlt_7dLg==/base.apk: 1 file pulled, 0 skipped. 165.2 MB/s (25692283 bytes in 0.148s)
+/sdcard/Download/barq.apk: 1 file pulled, 0 skipped. 234.0 MB/s (25692283 bytes in 0.105s)
+/data/app/~~zLEeCx9U_VbeJ2MLuhg7Jg==/com.mustafanabil.barq-28z-qwqhGHQVEQZPuWAYlw==/base.apk: 1 file pulled, 0 skipped. 206.9 MB/s (25692283 bytes in 0.118s)
 OK the same Barq
 Success
 Status: ok
-22:05:40 == the version people get, touched with a finger
-OK the real app sent it: -rwxrwx--- 1 u0_a185 media_rw 361674 2026-12-31 22:06 photo_1.png
+22:23:45 == the version people get, touched with a finger
+OK the real app sent it: -rwxrwx--- 1 u0_a190 media_rw 361674 2026-12-31 22:24 photo_1.png
 page: 2 lines name the file
 OK the real app gives itself: 2058490 bytes
 OK the share sheet opens
-22:07:21 == screens
+22:25:12 == screens
 TWO ANDROIDS PASSED

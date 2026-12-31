@@ -63,6 +63,7 @@ class MainActivity : ComponentActivity() {
             Motion.off = intent.getBooleanExtra("nodots", false)
             demo = Demo.show(model, intent.getStringExtra("demo"))
             model.auto = intent.getStringExtra("auto")
+            if (intent.getBooleanExtra("old", false)) model.likeAnOldPhone()
         }
         val demoName = if (BuildConfig.DEBUG) intent.getStringExtra("demo") else null
         val splashStop = if (demoName == "splash") intent.getFloatExtra("at", 0.5f).toDouble() else null

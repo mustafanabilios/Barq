@@ -76,8 +76,11 @@ class DirectNetwork(private val context: Context) {
     @Suppress("DEPRECATION")
     val routerFrequency: Int get() = try { wifi.connectionInfo?.takeIf { it.networkId != -1 || it.linkSpeed > 0 }?.frequency ?: 0 } catch (_: SecurityException) { 0 }
 
+    /** Only for tests: emulators all have 5 GHz. */
+    var likeAnOldPhone = false
+
     /** What this phone's Wi-Fi can do. Its answer decides which network the two phones meet on. */
-    fun radio() = Air.Radio(canSix, wifi.is5GHzBandSupported, routerFrequency, quietChannel())
+    fun radio() = if (likeAnOldPhone) Air.Radio(false, false, 0, 0) else Air.Radio(canSix, wifi.is5GHzBandSupported, routerFrequency, quietChannel())
 
     /** From what the phone has heard lately, without a new search. From Android 13 on Barq has no permission for it, and older phones are the ones that need it. */
     private fun quietChannel(): Int = try {

@@ -79,18 +79,19 @@ for round in $([ -n "${ONLY:-}" ] || echo 1 2); do
   [ $CODE = 0 ] || break
 done
 if [ $CODE = 0 ] && [ -z "${ONLY:-}" ]; then
-  say "== the whole gallery, with albums"; clean
+  say "== the whole gallery, with albums, from a phone that only has 2.4 GHz"; clean
   $B shell mkdir -p /sdcard/DCIM/Camera /sdcard/Pictures/Holiday
   for i in 1 2 3 4 5 6; do $B push "$W/out/photo_$i.png" /sdcard/DCIM/Camera/ > /dev/null 2>&1; done
   for i in 7 8 9; do $B push "$W/out/photo_$i.png" /sdcard/Pictures/Holiday/ > /dev/null 2>&1; done
   $B shell content call --method scan_volume --uri content://media --arg external_primary > /dev/null; sleep 3
   echo "in the sender's gallery: $($B shell content query --uri content://media/external/images/media --projection relative_path | sort | uniq -c | tr '\n' ' ')"
   $A shell am start -W -n $APP/.MainActivity --es auto receive > /dev/null; sleep 3
-  $B shell am start -W -n $APP/.MainActivity --es auto sendall > /dev/null; sleep 3; shoot "$A" questionall
+  $B shell am start -W -n $APP/.MainActivity --es auto sendall --ez old true > /dev/null; sleep 3; shoot "$A" questionall
   if wait_for "$A" "finished:" 120; then
     echo "camera: $($A shell ls /sdcard/DCIM/Camera | wc -l) of 6, holiday: $($A shell ls /sdcard/Pictures/Holiday | wc -l) of 3"
     [ "$($A shell ls /sdcard/DCIM/Camera | grep -c photo)" = 6 ] && [ "$($A shell ls /sdcard/Pictures/Holiday | grep -c photo)" = 3 ] && echo "OK albums kept" || CODE=1
     shoot "$A" moved-a; shoot "$B" moved-b
+    MHZ=$($A logcat -d -s BarqNet:V | grep -o "made a network on [0-9]*" | tail -1 | grep -o "[0-9]*$"); [ "${MHZ:-0}" -gt 2400 ] && [ "$MHZ" -lt 2500 ] && echo "OK a network the old phone can see: $MHZ MHz" || { echo "WRONG network for the old phone: ${MHZ:-none}"; CODE=1; }
   else CODE=1; shoot "$A" stuck-a-all; shoot "$B" stuck-b-all; fi
   echo "-- receiver"; logs "$A" 30; echo "-- sender"; logs "$B" 30
 fi

@@ -1065,6 +1065,8 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
 
     fun demoOld() { oldRadio = true }
 
+    fun likeAnOldPhone() { network.likeAnOldPhone = true }
+
     fun demo(screen: Screen, transfer: Transfer?, waiting: List<Uri> = emptyList(), poster: Poster? = null, tornApart: Boolean = false, oldRadio: Boolean = false) {
         this.tornApart = tornApart
         this.oldRadio = oldRadio

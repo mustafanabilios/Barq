@@ -54,7 +54,8 @@ Repository secrets:
 ## App Store
 
 - `store/listing.json` has the texts in 12 languages, `store/screenshots` the pictures and `store/review_notes.txt` the notes for the reviewer.
-- `docs/` is the website (privacy policy, help, Android app). It needs GitHub Pages: Settings › Pages › Deploy from a branch › `main`, `/docs`.
+- Help and privacy for the app and the App Store page live on the website of all his apps: `https://mnapp.pages.dev/barq/support` and `/barq/privacy` (Arabic: `/ar/barq/…`), repository `website`.
+- `docs/` is Barq's older website. It still holds the Android download and the computer page, and answers versions up to 1.3. It needs GitHub Pages: Settings › Pages › Deploy from a branch › `main`, `/docs`.
 - **Actions › appstore › Run workflow** fills in the App Store page from those files. It replaces the texts and screenshots of these 12 languages and never submits the app. It also starts from a push: `git push -f origin main:appstore`.
 - `store/creative` has the header and search pictures; the `images` workflow puts them on the page.
 - **Actions › check** lists what is still missing. **Actions › review** checks everything and sends the version to App Review; `git push -f origin main:review` does the same.

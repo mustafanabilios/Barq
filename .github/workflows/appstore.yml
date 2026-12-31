@@ -32,10 +32,12 @@ jobs:
 
       - name: Privacy and help pages are online
         run: |
-          for page in privacy support android; do
-            code=$(curl -sL -o /dev/null -w '%{http_code}' "https://mustafanabilios.github.io/Barq/$page.html")
+          # The store page and the app point to the first ones, the computer page and Android phones to the last two.
+          for page in https://mnapp.pages.dev/{,ar/}barq{,/support,/privacy} https://mustafanabilios.github.io/Barq/{android.html,pc/}; do
+            code=$(curl -sL -o /dev/null -w '%{http_code}' "$page")
+            echo "$code $page"
             if [ "$code" != 200 ]; then
-              echo "::error::$page.html is not online ($code). Turn on GitHub Pages: Settings > Pages > Deploy from a branch > main, /docs"
+              echo "::error::$page is not online ($code)"
               exit 1
             fi
           done

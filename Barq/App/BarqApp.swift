@@ -23,8 +23,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 }
 
 enum AppLinks {
-    static let help = URL(string: "https://mustafanabilios.github.io/Barq/support.html")!
-    static let privacy = URL(string: "https://mustafanabilios.github.io/Barq/privacy.html")!
+    /// The website of all his apps. It speaks English and Arabic.
+    private static let site = Bundle.main.preferredLocalizations.first == "ar" ? "https://mnapp.pages.dev/ar/barq" : "https://mnapp.pages.dev/barq"
+    static let help = URL(string: site + "/support")!
+    static let privacy = URL(string: site + "/privacy")!
     static let review = URL(string: "https://apps.apple.com/app/id6846672956?action=write-review")!
 }
 

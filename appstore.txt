@@ -1,43 +1,43 @@
-commit: 6a3065be19d2c82fdbb2e1793c40c32042ad14d1
+commit: 614c6fb5cca72cae312382072669339b273c66fe
 status: success
 Listing is valid: 12 languages, version 1.4
 App: Barq: Fast File Transfer
 en-US
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 ar-SA
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 es-ES
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 fr-FR
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 de-DE
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 pt-BR
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 tr
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 ru
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 ja
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 ko
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 zh-Hans
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 hi
-  APP_IPHONE_67: already up to date
-  APP_IPHONE_61: already up to date
+  APP_IPHONE_67: 9 screenshots
+  APP_IPHONE_61: 9 screenshots
 Build: 13
 
 Update 1.4 is filled in. It has not been submitted.
@@ -123,41 +123,41 @@ ok       zh-Hans: name, subtitle, privacy link
 ok       hi: name, subtitle, privacy link
 ok       age rating answered (App Information > Age Ratings), empty: []
 ok       pt-BR: description, keywords, support link
-ok       pt-BR: APP_IPHONE_67, 8 screenshots 
-ok       pt-BR: APP_IPHONE_61, 8 screenshots 
+ok       pt-BR: APP_IPHONE_67, 9 screenshots 
+ok       pt-BR: APP_IPHONE_61, 9 screenshots 
 ok       ko: description, keywords, support link
-ok       ko: APP_IPHONE_67, 8 screenshots 
-ok       ko: APP_IPHONE_61, 8 screenshots 
+ok       ko: APP_IPHONE_67, 9 screenshots 
+ok       ko: APP_IPHONE_61, 9 screenshots 
 ok       es-ES: description, keywords, support link
-ok       es-ES: APP_IPHONE_61, 8 screenshots 
-ok       es-ES: APP_IPHONE_67, 8 screenshots 
+ok       es-ES: APP_IPHONE_61, 9 screenshots 
+ok       es-ES: APP_IPHONE_67, 9 screenshots 
 ok       de-DE: description, keywords, support link
-ok       de-DE: APP_IPHONE_67, 8 screenshots 
-ok       de-DE: APP_IPHONE_61, 8 screenshots 
+ok       de-DE: APP_IPHONE_67, 9 screenshots 
+ok       de-DE: APP_IPHONE_61, 9 screenshots 
 ok       ar-SA: description, keywords, support link
-ok       ar-SA: APP_IPHONE_67, 8 screenshots 
-ok       ar-SA: APP_IPHONE_61, 8 screenshots 
+ok       ar-SA: APP_IPHONE_67, 9 screenshots 
+ok       ar-SA: APP_IPHONE_61, 9 screenshots 
 ok       zh-Hans: description, keywords, support link
-ok       zh-Hans: APP_IPHONE_67, 8 screenshots 
-ok       zh-Hans: APP_IPHONE_61, 8 screenshots 
+ok       zh-Hans: APP_IPHONE_67, 9 screenshots 
+ok       zh-Hans: APP_IPHONE_61, 9 screenshots 
 ok       hi: description, keywords, support link
-ok       hi: APP_IPHONE_61, 8 screenshots 
-ok       hi: APP_IPHONE_67, 8 screenshots 
+ok       hi: APP_IPHONE_61, 9 screenshots 
+ok       hi: APP_IPHONE_67, 9 screenshots 
 ok       ru: description, keywords, support link
-ok       ru: APP_IPHONE_67, 8 screenshots 
-ok       ru: APP_IPHONE_61, 8 screenshots 
+ok       ru: APP_IPHONE_67, 9 screenshots 
+ok       ru: APP_IPHONE_61, 9 screenshots 
 ok       en-US: description, keywords, support link
-ok       en-US: APP_IPHONE_67, 8 screenshots 
-ok       en-US: APP_IPHONE_61, 8 screenshots 
+ok       en-US: APP_IPHONE_67, 9 screenshots 
+ok       en-US: APP_IPHONE_61, 9 screenshots 
 ok       ja: description, keywords, support link
-ok       ja: APP_IPHONE_61, 8 screenshots 
-ok       ja: APP_IPHONE_67, 8 screenshots 
+ok       ja: APP_IPHONE_61, 9 screenshots 
+ok       ja: APP_IPHONE_67, 9 screenshots 
 ok       fr-FR: description, keywords, support link
-ok       fr-FR: APP_IPHONE_61, 8 screenshots 
-ok       fr-FR: APP_IPHONE_67, 8 screenshots 
+ok       fr-FR: APP_IPHONE_61, 9 screenshots 
+ok       fr-FR: APP_IPHONE_67, 9 screenshots 
 ok       tr: description, keywords, support link
-ok       tr: APP_IPHONE_61, 8 screenshots 
-ok       tr: APP_IPHONE_67, 8 screenshots 
+ok       tr: APP_IPHONE_61, 9 screenshots 
+ok       tr: APP_IPHONE_67, 9 screenshots 
 ok       review contact: first name
 ok       review contact: last name
 ok       review contact: phone

@@ -1,38 +1,38 @@
 
 [notice] A new release of pip is available: 26.2.1 -> 26.3.1
-[notice] To update, run: /private/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.Phn3Usw6p2/py/bin/python3.14 -m pip install --upgrade pip
+[notice] To update, run: /private/var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.pRkw4NYFSH/py/bin/python3.14 -m pip install --upgrade pip
 == the ZIP itself, with the Mac's own tools
-  123069042 B/s
-No errors detected in compressed data of /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.Phn3Usw6p2/a.zip.
+  123859802 B/s
+No errors detected in compressed data of /var/folders/kl/lhh6k5f533nfshpqxfwsbm7r0000gn/T/tmp.pRkw4NYFSH/a.zip.
   OK every file is the same
   OK goes on in the middle
 == chrome 159.0.8154.59
-  way between them: 12 MB/s
+  way between them: 39 MB/s
   OK the page noticed the end 
-  OK ZIP 63 files, 49 MB/s, named Barq.zip
+  OK ZIP 63 files, 71 MB/s, named Barq.zip
   OK offers the folder 
-  way between them, from the website: 861 MB/s
-  OK folder 63 files, 56 MB/s
-  WRONG computer to iPhone 58 MB/s
-WEB TEST FAILED: computer to iPhone
+  way between them, from the website: 761 MB/s
+  OK folder 63 files, 93 MB/s
+  OK computer to iPhone 110 MB/s
+WEB TEST PASSED (chrome)
 == chrome 159.0.8154.59
-  way between them: 511 MB/s
+  way between them: 825 MB/s
   OK the page noticed the end 
-  OK one file 134 MB/s, named film.mov
+  OK one file 155 MB/s, named film.mov
   OK offers the folder 
-  way between them, from the website: 526 MB/s
-  OK folder 1 files, 85 MB/s
-  WRONG computer to iPhone 67 MB/s
-WEB TEST FAILED: computer to iPhone
+  way between them, from the website: 662 MB/s
+  OK folder 1 files, 96 MB/s
+  OK computer to iPhone 121 MB/s
+WEB TEST PASSED (chrome)
 == webkit 27.2
-  way between them: 637 MB/s
+  way between them: 611 MB/s
   OK the page noticed the end 
-  OK ZIP 63 files, 541 MB/s, named Barq.zip
-  WRONG computer to iPhone 252 MB/s
-WEB TEST FAILED: computer to iPhone
+  OK ZIP 63 files, 42 MB/s, named Barq.zip
+  OK computer to iPhone 118 MB/s
+WEB TEST PASSED (webkit)
 == webkit 27.2
-  way between them: 753 MB/s
+  way between them: 641 MB/s
   OK the page noticed the end 
-  OK one file 24 MB/s, named film.mov
-  WRONG computer to iPhone 33 MB/s
-WEB TEST FAILED: computer to iPhone
+  OK one file 194 MB/s, named film.mov
+  OK computer to iPhone 52 MB/s
+WEB TEST PASSED (webkit)

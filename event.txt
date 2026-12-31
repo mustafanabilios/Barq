@@ -1,0 +1,26 @@
+Event created
+en-US done
+ar-SA done
+es-ES done
+fr-FR done
+de-DE done
+pt-BR done
+tr done
+ru done
+ja done
+ko done
+zh-Hans done
+hi done
+Event: Barq for the computer (1.4), DRAFT, MAJOR_UPDATE, barq://computer, 2027-01-03T15:00:00Z / 2027-01-03T15:00:00Z to 2027-02-03T14:00:00Z, 175 countries
+ok       event en-US: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event ar-SA: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event es-ES: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event fr-FR: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event de-DE: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event pt-BR: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event tr: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event ru: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event ja: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event ko: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event zh-Hans: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}
+ok       event hi: {'EVENT_CARD_ASSET': 'ACTIVE', 'EVENT_DETAILS_PAGE_ASSET': 'ACTIVE'}

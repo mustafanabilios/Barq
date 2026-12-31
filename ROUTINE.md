@@ -40,10 +40,11 @@ Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervi
 
 ## Next
 
-- **1.4 (round 2, 4 Jan 2027): Barq on a computer.** Mustafa asked for it on 26 Dec 2026, so it is the big feature of that round. Plan and measurements: `plans/1.4-computer.md`.
-- **1.4 for Android: Android to Android.** Mustafa asked for it on 29 Dec 2026. Plan: `plans/1.4-android.md`. Test it with `droid.yml` (two emulators, push to branch `droid`; `[real]` in the commit message tests only the release build by tapping on it, `[gift]` only giving Barq to a phone without it). `[android]` in the message of a push to `testflight` makes only the Android version, `[iphone]` only the iPhone version. Still missing: the speed on two real Androids.
-- **1.4: files go on after you leave Barq.** Mustafa asked for it on 30 Dec 2026. Plan and causes: `plans/1.4-background.md`. Test it with `[leave]` on `lab`. Works on his iPhone; the speed in the background (30 instead of 44 MB/s to an Android) is for a later version.
-- **1.4: asking for a rating** in the voice of the ads, after the first fast, the 10th and the 20th transfer. `plans/1.4-review.md`.
+- **1.5 (round 2, 4 Jan 2027).** 1.4 was asked for between the rounds and is already with App Review, so this round makes branch `release/1.5` from `release/1.4` and does not send 1.4 again. If 1.4 isn't live yet, prepare 1.5 and send it once 1.4 is out.
+- **When 1.4 is live:** Mustafa makes android-114 the public download. Until then the public one is android-111 (1.3).
+- **Faster in the background.** From iPhone to Android it falls from 44 to 30 MB/s when Barq is left. Causes and measurements: `plans/1.4-background.md`. Needs his speed log.
+- **Numbers that are still missing:** two real Androids (`plans/1.4-android.md`), and a computer over Wi-Fi and over the cable (`plans/1.4-computer.md`). Promise no speed before that.
+- **How to test what 1.4 brought:** `droid.yml` for Android to Android (push to branch `droid`; `[real]` only the release build, `[gift]` only giving Barq to a phone without it), `[leave]` on `lab` for leaving Barq. `[android]` or `[iphone]` in the message of a push to `testflight` makes only that version.
 - **Before April 2027:** Apple takes only apps built with the iOS 27 SDK from then on. The workflows pick `Xcode_26*`, so they need Xcode 27 on GitHub's Macs before that.
 
 ## Log
@@ -53,3 +54,4 @@ Every 10 days Barq gets a new version. Claude leads the product, Mustafa supervi
 | 1.1 | Dec 2026 | First version on the App Store |
 | 1.2 | 25 Dec 2026 | Travelling dots, lightning splash, first pages, speed notes; second send and lost files fixed. Sent to review |
 | 1.3 | 25 Dec 2026 | Round 1. "All my photos": the whole library to a new phone, both ways with Android, resumes, nothing twice; What's New after an update; lost connections come back faster; an iPhone that starts over is no longer told "busy" by the Android; "Saving" instead of wrong Wi-Fi advice while the photo library is busy. TestFlight build 8, Android 109. Sent to review 27 Dec |
+| 1.4 | 31 Dec 2026 | Between the rounds, asked for by Mustafa. A page of its own for computers, in one download, with whole folders both ways; transfers go on after leaving Barq (iOS 26) and wait 10 minutes for a lost phone instead of 1; Android to Android with one tap; giving Barq to an Android without internet; a rating asked for in the voice of the ads. TestFlight build 13, Android 114. Sent to review 31 Dec |

@@ -6,7 +6,7 @@
     <string name="files_waiting">%1$d ملف جاهز للإرسال</string>
     <string name="getting_ready">لحظة، نجهّز…</string>
     <string name="faster_hint">تريده أسرع؟ اضغط هنا واقطع اتصال هذا الهاتف بشبكة الواي فاي، وأبقِ الواي فاي نفسه مفعّلًا.</string>
-    <string name="old_wifi">أحد الهاتفين ليس فيه إلا الواي فاي القديم (2.4 GHz). هذه أقصى سرعة يصل إليها.</string>
+    <string name="old_wifi">أحد الهاتفين ليس فيه إلا الواي فاي القديم (⁦2.4 GHz⁩). هذه أقصى سرعة يصل إليها.</string>
     <string name="connected">متصل</string>
     <string name="reconnecting">نعيد الاتصال…</string>
     <string name="photos">الصور</string>

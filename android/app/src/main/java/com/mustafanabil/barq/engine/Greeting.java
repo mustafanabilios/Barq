@@ -145,7 +145,7 @@ public final class Greeting {
         String name = Json.string(m, "name", "").trim();
         Ask ask = new Ask(Json.string(m, "id", ""), name.isEmpty() ? "Android" : name.substring(0, Math.min(name.length(), 40)),
                 (int) Math.max(0, Json.number(m, "files", 0)), Math.max(0, Json.number(m, "bytes", 0)), Boolean.TRUE.equals(m.get("everything")),
-                // Android versions of Barq before 115 don't say whether they have 5 GHz.
+                // Android versions of Barq before 118 don't say whether they have 5 GHz.
                 new Air.Radio(Boolean.TRUE.equals(m.get("six")), !Boolean.FALSE.equals(m.get("five")), (int) Json.number(m, "router", 0), (int) Json.number(m, "quiet", 0)));
         write(out, Json.map("key", text(mine)));
         return new Greeting(ask, out, secret);

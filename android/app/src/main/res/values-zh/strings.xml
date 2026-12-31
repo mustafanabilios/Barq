@@ -6,6 +6,7 @@
     <string name="files_waiting">%1$d 个文件待发送</string>
     <string name="getting_ready">正在准备…</string>
     <string name="faster_hint">想更快？点这里，断开此手机当前的 Wi‑Fi 网络，但保持 Wi‑Fi 开启。</string>
+    <string name="old_wifi">其中一部手机只有旧的 2.4 GHz Wi‑Fi，这已经是它的最快速度。</string>
     <string name="connected">已连接</string>
     <string name="reconnecting">正在重新连接…</string>
     <string name="photos">照片</string>

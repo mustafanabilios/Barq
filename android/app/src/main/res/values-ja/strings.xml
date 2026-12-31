@@ -6,6 +6,7 @@
     <string name="files_waiting">%1$d個のファイルを送信できます</string>
     <string name="getting_ready">準備中…</string>
     <string name="faster_hint">もっと速く？ここをタップして、Wi‑Fiネットワークとの接続を切ってください。Wi‑Fi自体はオンのままで。</string>
+    <string name="old_wifi">片方の端末は旧式のWi‑Fi（2.4 GHz）のみです。これが最高速度です。</string>
     <string name="connected">接続済み</string>
     <string name="reconnecting">再接続中…</string>
     <string name="photos">写真</string>

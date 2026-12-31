@@ -37,7 +37,7 @@ public final class Droids {
                         @Override public void write(byte[] b, int o, int n) throws IOException { overheard.write(b, o, n); out.write(b, o, n); }
                     };
                     Greeting g = Greeting.hear(s.getInputStream(), tap);
-                    check("host hears who it is", g.ask.name.equals(ask.name) && g.ask.files == ask.files && g.ask.bytes == ask.bytes && g.ask.six == ask.six && g.ask.router == ask.router && g.ask.everything == ask.everything);
+                    check("host hears who it is", g.ask.name.equals(ask.name) && g.ask.files == ask.files && g.ask.bytes == ask.bytes && g.ask.radio.six == ask.radio.six && g.ask.radio.five == ask.radio.five && g.ask.radio.router == ask.radio.router && g.ask.radio.quiet == ask.radio.quiet && g.ask.everything == ask.everything);
                     if (answer == null) g.welcome(door); else if (!answer.isEmpty()) g.refuse(answer);
                     Thread.sleep(200);
                 } catch (Exception e) { System.out.println("  host: " + e); }
@@ -54,11 +54,16 @@ public final class Droids {
         }
     }
 
+    private static void plan(String what, Air.Radio host, Air.Radio guest, String wanted) {
+        String got = Air.plan(host, guest).toString();
+        check(what + ": " + got, got.equals(wanted));
+    }
+
     public static void main(String[] a) throws Exception {
         Path from = Paths.get(a[0]), scratch = Paths.get(a[1]);
         Files.createDirectories(scratch);
         System.out.println("== the greeting");
-        Greeting.Ask ask = new Greeting.Ask("id-1", "هاتف سارة 📱", 212, 9_876_543_210L, false, true, 5180);
+        Greeting.Ask ask = new Greeting.Ask("id-1", "هاتف سارة 📱", 212, 9_876_543_210L, false, new Air.Radio(true, false, 5180, 2437));
         Greeting.Door door = new Greeting.Door("DIRECT-ab-Barq", "secret-pass-1", "192.168.49.1", "fe80::1", 47800, "token-1", 5955, true);
         ByteArrayOutputStream air = new ByteArrayOutputStream();
         Object r = greet(ask, door, null, air);
@@ -72,6 +77,24 @@ public final class Droids {
         check("busy", busy instanceof BarqException && ((BarqException) busy).kind == BarqException.Kind.BUSY);
         Object gone = greet(ask, door, "", new ByteArrayOutputStream());
         check("host walks away", gone instanceof IOException && !(gone instanceof BarqException));
+
+        System.out.println("== where two phones meet");
+        Air.Radio modern = new Air.Radio(true, true, 0, 0), plain = new Air.Radio(false, true, 0, 0), old = new Air.Radio(false, false, 0, 2462);
+        plan("two new phones", modern, modern, "[band6, band5, band5, band0]");
+        plan("a new phone and an iPhone", modern, null, "[band5, band5, band0]");
+        plan("on a fast router", new Air.Radio(true, true, 5200, 0), modern, "[5200, band5, band5, band0]");
+        plan("the sender is on a fast router", plain, new Air.Radio(false, true, 5745, 0), "[5745, band5, band5, band0]");
+        plan("a router channel nobody may use", new Air.Radio(false, true, 5500, 0), plain, "[band5, band5, band0]");
+        plan("an old phone sends to a new one", modern, old, "[2462, band2, band2, band0]");
+        plan("a new phone sends to an old one", old, modern, "[2462, band2, band2, band0]");
+        plan("the old phone is on a router", new Air.Radio(true, true, 2412, 0), new Air.Radio(false, false, 2437, 2462), "[2437, band2, band2, band0]");
+        plan("only the new phone is on a router", new Air.Radio(true, true, 2412, 0), old, "[2412, band2, band2, band0]");
+        plan("the new phone is on a fast router", new Air.Radio(true, true, 5200, 0), old, "[2462, band2, band2, band0]");
+        plan("an old phone and an iPhone", new Air.Radio(false, false, 0, 0), null, "[band2, band2, band0]");
+        plan("two old phones, channel 13", new Air.Radio(false, false, 2472, 2412), old, "[2412, band2, band2, band0]");
+        check("the emptiest channel", Air.quietest(new int[][] {{2412, -40}, {2437, -70}, {2462, -55}, {5180, -30}}) == 2437);
+        check("a weak neighbour in between", Air.quietest(new int[][] {{2412, -50}, {2417, -50}, {2447, -45}, {2437, -60}}) == 2462);
+        check("nothing heard", Air.quietest(new int[][] {{5180, -30}}) == 0 && Air.quietest(new int[0][]) == 0);
 
         System.out.println("== Barq for a phone that doesn't have it");
         Path apk = scratch.resolve("some.apk");

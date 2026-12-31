@@ -6,6 +6,7 @@
     <string name="files_waiting">Готово к отправке: %1$d</string>
     <string name="getting_ready">Готовимся…</string>
     <string name="faster_hint">Быстрее? Нажмите здесь и отключите телефон от сети Wi‑Fi. Сам Wi‑Fi не выключайте.</string>
+    <string name="old_wifi">У одного из телефонов только старый Wi‑Fi (2,4 ГГц). Быстрее он не может.</string>
     <string name="connected">Подключено</string>
     <string name="reconnecting">Подключаемся снова…</string>
     <string name="photos">Фото</string>

@@ -41,19 +41,16 @@ public final class Greeting {
         public final long bytes;
         /** The whole photo library. */
         public final boolean everything;
-        /** Can use a direct network on the 6 GHz band. */
-        public final boolean six;
-        /** Channel of the router it is joined to, in MHz, or 0. */
-        public final int router;
+        /** Its Wi-Fi: the host opens a network that this phone can join, on the best channel for both. */
+        public final Air.Radio radio;
 
-        public Ask(String id, String name, int files, long bytes, boolean everything, boolean six, int router) {
+        public Ask(String id, String name, int files, long bytes, boolean everything, Air.Radio radio) {
             this.id = id;
             this.name = name;
             this.files = files;
             this.bytes = bytes;
             this.everything = everything;
-            this.six = six;
-            this.router = router;
+            this.radio = radio;
         }
     }
 
@@ -98,7 +95,7 @@ public final class Greeting {
         DataInputStream in = new DataInputStream(rawIn);
         KeyPair mine = keys();
         write(new DataOutputStream(rawOut), Json.map("version", Wire.VERSION, "key", text(mine), "id", ask.id, "name", ask.name, "files", ask.files,
-                "bytes", ask.bytes, "everything", ask.everything, "six", ask.six, "router", ask.router));
+                "bytes", ask.bytes, "everything", ask.everything, "six", ask.radio.six, "five", ask.radio.five, "router", ask.radio.router, "quiet", ask.radio.quiet));
         Map<String, Object> hello = read(in);
         refuse(hello);
         byte[] secret = secret(mine, Json.string(hello, "key", ""), true);
@@ -145,7 +142,8 @@ public final class Greeting {
         String name = Json.string(m, "name", "").trim();
         Ask ask = new Ask(Json.string(m, "id", ""), name.isEmpty() ? "Android" : name.substring(0, Math.min(name.length(), 40)),
                 (int) Math.max(0, Json.number(m, "files", 0)), Math.max(0, Json.number(m, "bytes", 0)), Boolean.TRUE.equals(m.get("everything")),
-                Boolean.TRUE.equals(m.get("six")), (int) Json.number(m, "router", 0));
+                // Android versions of Barq before 115 don't say whether they have 5 GHz.
+                new Air.Radio(Boolean.TRUE.equals(m.get("six")), !Boolean.FALSE.equals(m.get("five")), (int) Json.number(m, "router", 0), (int) Json.number(m, "quiet", 0)));
         write(out, Json.map("key", text(mine)));
         return new Greeting(ask, out, secret);
     }

@@ -6,6 +6,7 @@
     <string name="files_waiting">%1$d Dateien bereit zum Senden</string>
     <string name="getting_ready">Wird vorbereitet …</string>
     <string name="faster_hint">Schneller? Tippe hier und trenne dieses Handy vom WLAN-Netz. Lass WLAN selbst an.</string>
+    <string name="old_wifi">Eines der Handys hat nur das ältere WLAN (2,4 GHz). Schneller geht es damit nicht.</string>
     <string name="connected">Verbunden</string>
     <string name="reconnecting">Neu verbinden …</string>
     <string name="photos">Fotos</string>

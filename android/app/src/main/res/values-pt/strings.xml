@@ -6,6 +6,7 @@
     <string name="files_waiting">%1$d arquivos prontos para enviar</string>
     <string name="getting_ready">Preparando…</string>
     <string name="faster_hint">Quer mais rápido? Toque aqui e desconecte este celular da rede Wi‑Fi. Deixe o Wi‑Fi ligado.</string>
+    <string name="old_wifi">Um dos celulares só tem o Wi‑Fi antigo (2,4 GHz). Ele não consegue ir mais rápido.</string>
     <string name="connected">Conectado</string>
     <string name="reconnecting">Reconectando…</string>
     <string name="photos">Fotos</string>

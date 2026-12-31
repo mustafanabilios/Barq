@@ -6,6 +6,7 @@
     <string name="files_waiting">파일 %1$d개를 보낼 준비 완료</string>
     <string name="getting_ready">준비 중…</string>
     <string name="faster_hint">더 빠르게 하려면 여기를 탭해 Wi‑Fi 네트워크 연결을 끊으세요. Wi‑Fi는 켜 두세요.</string>
+    <string name="old_wifi">한쪽 휴대폰이 구형 Wi‑Fi(2.4GHz)만 지원합니다. 이것이 최고 속도예요.</string>
     <string name="connected">연결됨</string>
     <string name="reconnecting">다시 연결 중…</string>
     <string name="photos">사진</string>

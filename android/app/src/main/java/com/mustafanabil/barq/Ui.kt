@@ -485,7 +485,8 @@ private fun CodePage(screen: Screen.Code, model: BarqModel, actions: Actions, sh
     Words(stringResource(R.string.show_code), 32.sp, FontWeight.Black)
     CodeInTheMiddle(screen.text)
     if (model.waiting.isNotEmpty()) Words(stringResource(R.string.files_waiting, model.waiting.size), 20.sp)
-    if (!screen.fast || model.tornApart) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
+    if (model.oldRadio) Hint(Icons.Bolt, stringResource(R.string.old_wifi))
+    else if (!screen.fast || model.tornApart) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
     Hint(Icons.Phone, stringResource(R.string.show_code_hint))
     SmallPill(R.string.top_speed, Icons.Bolt, onClick = showTips)
 }
@@ -662,7 +663,7 @@ private fun MovePage(t: Transfer, move: Transfer.Move, model: BarqModel, actions
                 eta == null -> stringResource(R.string.starting)
                 else -> timeLeft(eta)
             }, 26.sp, FontWeight.Black)
-            if (t.tip && !t.saving) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi) else Hint(Icons.Plug, stringResource(R.string.plug_in))
+            if (t.tip && !t.saving) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi) else if (model.oldRadio && !t.saving) Hint(Icons.Bolt, stringResource(R.string.old_wifi)) else Hint(Icons.Plug, stringResource(R.string.plug_in))
         }
     }
     Spacer(Modifier.weight(1f))
@@ -733,6 +734,7 @@ private fun LinkedPage(screen: Screen.Linked, model: BarqModel, actions: Actions
     BigTile(R.string.files, Icons.Folder, false, !screen.lost, Modifier.weight(1f), actions.pickFiles)
     SmallPill(R.string.all_photos, Icons.Stack, !screen.lost) { model.showLibrary = true }
     if (model.tornApart) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
+    else if (model.oldRadio) Hint(Icons.Bolt, stringResource(R.string.old_wifi))
     else Hint(Icons.Down, stringResource(R.string.receive_hint))
 }
 
@@ -742,6 +744,7 @@ private fun TransferPage(t: Transfer, model: BarqModel, actions: Actions) {
         key(t.id) {
             MotionPage(t, model, { TransferWords(t, it) }) {
                 if (t.tip && !t.finished && !t.reconnecting) Hint(Icons.Bolt, stringResource(R.string.faster_hint), actions.openWifi)
+                else if (model.oldRadio && !t.finished && !t.reconnecting) Hint(Icons.Bolt, stringResource(R.string.old_wifi))
                 TransferButtons(t, model, actions)
             }
         }

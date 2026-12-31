@@ -6,6 +6,7 @@
     <string name="files_waiting">%1$d dosya göndermeye hazır</string>
     <string name="getting_ready">Hazırlanıyor…</string>
     <string name="faster_hint">Daha hızlı olsun mu? Buraya dokun ve bu telefonun Wi‑Fi ağıyla bağlantısını kes. Wi‑Fi açık kalsın.</string>
+    <string name="old_wifi">Telefonlardan birinde yalnızca eski Wi‑Fi (2,4 GHz) var. Daha hızlı gidemez.</string>
     <string name="connected">Bağlandı</string>
     <string name="reconnecting">Yeniden bağlanıyor…</string>
     <string name="photos">Fotoğraflar</string>

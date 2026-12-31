@@ -1,5 +1,6 @@
 package com.mustafanabil.barq
 
+import com.mustafanabil.barq.engine.Air
 import android.annotation.SuppressLint
 import android.content.Context
 import android.location.LocationManager
@@ -41,9 +42,6 @@ import kotlin.coroutines.resume
 class DirectNetwork(private val context: Context) {
     class Info(val ssid: String, val password: String, val address: String, val fast: Boolean, val frequency: Int = 0, val strong: Boolean = false, val quick: String = "")
 
-    /** What the phone that is going to join can do, and which router's channel it is on. */
-    class Guest(val six: Boolean, val router: Int)
-
     enum class Problem { WIFI_OFF, LOCATION_OFF, BLUETOOTH_OFF, FAILED }
 
     class ProblemException(val problem: Problem) : Exception(problem.name)
@@ -78,6 +76,14 @@ class DirectNetwork(private val context: Context) {
     @Suppress("DEPRECATION")
     val routerFrequency: Int get() = try { wifi.connectionInfo?.takeIf { it.networkId != -1 || it.linkSpeed > 0 }?.frequency ?: 0 } catch (_: SecurityException) { 0 }
 
+    /** What this phone's Wi-Fi can do. Its answer decides which network the two phones meet on. */
+    fun radio() = Air.Radio(canSix, wifi.is5GHzBandSupported, routerFrequency, quietChannel())
+
+    /** From what the phone has heard lately, without a new search. From Android 13 on Barq has no permission for it, and older phones are the ones that need it. */
+    private fun quietChannel(): Int = try {
+        Air.quietest(wifi.scanResults.map { intArrayOf(it.frequency, it.level) }.toTypedArray())
+    } catch (_: SecurityException) { 0 }
+
     /** What the person has to switch on first, or null. */
     fun trouble(): Problem? = when {
         !wifi.isWifiEnabled -> Problem.WIFI_OFF
@@ -89,7 +95,7 @@ class DirectNetwork(private val context: Context) {
     suspend fun guests(): Int = groupInfo()?.takeIf { it.isGroupOwner }?.clientList?.size ?: 0
 
     /** `simple` is a network for a phone we know nothing about: 2.4 GHz, which every phone can see. */
-    suspend fun start(guest: Guest? = null, simple: Boolean = false): Info {
+    suspend fun start(guest: Air.Radio? = null, simple: Boolean = false): Info {
         trouble()?.let { throw ProblemException(it) }
         stop()
         if (simple) {
@@ -97,27 +103,17 @@ class DirectNetwork(private val context: Context) {
             removeGroup()
             delay(600)
         }
-        val router = routerFrequency
-        val theirs = guest?.router ?: 0
-        // The 6 GHz band and a 5 GHz router share one radio, so only when neither phone is with such a router.
-        if (guest?.six == true && canSix && router < 5000 && theirs < 5000) {
-            createGroup(WifiP2pConfig.GROUP_OWNER_BAND_6GHZ, strong = true)?.let { return it }
+        for (next in Air.plan(radio(), guest)) {
+            val info = when {
+                next.frequency > 0 -> createGroup(0, next.frequency)
+                next.band == Air.BAND_6 -> createGroup(WifiP2pConfig.GROUP_OWNER_BAND_6GHZ, strong = true)
+                next.band == Air.BAND_5 -> createGroup(WifiP2pConfig.GROUP_OWNER_BAND_5GHZ)
+                next.band == Air.BAND_2 -> createGroup(WifiP2pConfig.GROUP_OWNER_BAND_2GHZ)
+                else -> createGroup(WifiP2pConfig.GROUP_OWNER_BAND_AUTO)
+            }
+            info?.let { return it }
             removeGroup()
-            delay(300)
-        }
-        // Joined to a fast router: its channel is the one place where the radio doesn't have to jump.
-        // (Only channels every phone may open a network on.)
-        (listOf(router, theirs).firstOrNull { it in 5180..5240 || it in 5745..5825 })?.let { channel ->
-            createGroup(0, channel)?.let { return it }
-            removeGroup()
-            delay(400)
-        }
-        // 5 GHz first: several times faster than 2.4 GHz. Try it twice, since the first request
-        // after another app used Wi-Fi Direct often comes back "busy".
-        for (band in listOf(WifiP2pConfig.GROUP_OWNER_BAND_5GHZ, WifiP2pConfig.GROUP_OWNER_BAND_5GHZ, WifiP2pConfig.GROUP_OWNER_BAND_AUTO)) {
-            createGroup(band)?.let { return it }
-            removeGroup()
-            delay(600)
+            delay(if (next.frequency > 0 || next.band == Air.BAND_6) 400 else 600)
         }
         startHotspot()?.let { return it }
         throw ProblemException(Problem.FAILED)

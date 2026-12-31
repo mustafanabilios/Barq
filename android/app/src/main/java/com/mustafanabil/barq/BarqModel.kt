@@ -107,6 +107,9 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
     /** The radio is divided between our own network and a router's. Leaving the router's makes files much faster. */
     var tornApart by mutableStateOf(false)
         private set
+    /** On 2.4 GHz, because one of the phones has nothing better. That is slow, and nothing the person does changes it. */
+    var oldRadio by mutableStateOf(false)
+        private set
     /** Picked here or shared into Barq from another app, waiting for somebody to get them. */
     var waiting by mutableStateOf<List<Uri>>(emptyList())
         private set
@@ -385,7 +388,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                 val way = withContext(Dispatchers.IO) {
                     val bytes = if (all != null) library.orEmpty().sumOf { if (if (it.video) all.second else all.first) it.size else 0L } else Picked.bytes(getApplication(), files)
                     val count = if (all != null) library.orEmpty().count { if (it.video) all.second else all.first } else files.size
-                    door.knock(to, Greeting.Ask(id, name, count, bytes, all != null, network.canSix, network.routerFrequency)) { }
+                    door.knock(to, Greeting.Ask(id, name, count, bytes, all != null, network.radio())) { }
                 }
                 screen = Screen.Joining(to.name, asking = false)
                 android.util.Log.i("BarqTest", "said yes after %.1f s".format((System.nanoTime() - began) / 1e9))
@@ -459,7 +462,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         val fresh = Node(token, id, name, handler)
         val port = withContext(Dispatchers.IO) { fresh.start(47800) }
         node = fresh
-        val info = network.start(DirectNetwork.Guest(ask.six, ask.router))
+        val info = network.start(ask.radio)
         android.util.Log.i("BarqTest", "network ready after %.1f s".format((System.nanoTime() - began) / 1e9))
         return Greeting.Door(info.ssid, info.password, info.address, info.quick, port, token, info.frequency, info.strong)
     }
@@ -546,6 +549,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         watching = viewModelScope.launch {
             while (true) {
                 tornApart = network.isTornApart
+                oldRadio = network.frequency in 1..4899 && !tornApart
                 delay(if (network.isGuest) 1000 else 3000)
                 if (network.isUp()) continue
                 if (network.isGuest) {
@@ -1059,8 +1063,11 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         allowed = true
     }
 
-    fun demo(screen: Screen, transfer: Transfer?, waiting: List<Uri> = emptyList(), poster: Poster? = null, tornApart: Boolean = false) {
+    fun demoOld() { oldRadio = true }
+
+    fun demo(screen: Screen, transfer: Transfer?, waiting: List<Uri> = emptyList(), poster: Poster? = null, tornApart: Boolean = false, oldRadio: Boolean = false) {
         this.tornApart = tornApart
+        this.oldRadio = oldRadio
         this.screen = screen
         this.poster = poster
         this.transfer = transfer

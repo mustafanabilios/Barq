@@ -198,6 +198,9 @@ private object Demo {
             "code" -> model.demo(code, null)
             "tips", "news", "splash", "splashlive" -> model.demo(Screen.Home, null)
             "torn" -> model.demo(linked, null, tornApart = true)
+            "old" -> model.demo(linked, null, oldRadio = true)
+            "oldcode" -> model.demo(code.copy(fast = false), null, oldRadio = true)
+            "oldtip" -> moving(model, linked, moving.copy(speed = 4_200_000.0), 3.62).also { model.demoOld() }
             "library" -> {
                 model.demo(linked, null)
                 model.demoLibrary(List(9120) { Shot(Uri.EMPTY, "", if (it % 27 == 0) 96_000_000 else 3_400_000, 0, false, it % 27 == 0) })

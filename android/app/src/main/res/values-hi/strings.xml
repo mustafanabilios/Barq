@@ -6,6 +6,7 @@
     <string name="files_waiting">%1$d फ़ाइलें भेजने को तैयार</string>
     <string name="getting_ready">तैयार हो रहा है…</string>
     <string name="faster_hint">और तेज़ चाहिए? यहाँ दबाएँ और इस फ़ोन को Wi‑Fi नेटवर्क से हटाएँ। Wi‑Fi चालू रहने दें।</string>
+    <string name="old_wifi">एक फ़ोन में सिर्फ़ पुराना 2.4 GHz Wi‑Fi है। यह इससे तेज़ नहीं चल सकता।</string>
     <string name="connected">जुड़ गया</string>
     <string name="reconnecting">फिर से जुड़ रहा है…</string>
     <string name="photos">फ़ोटो</string>

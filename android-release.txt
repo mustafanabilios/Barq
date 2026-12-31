@@ -1,11 +1,11 @@
-commit: 05ed1f1ba75a290d6d63c1ef1201c693a6618d9c
+commit: c011108201705d0870165cffbbdfe0de41353196
 status: success
-build number: 118
+build number: 119
 own key: yes
 Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so. Run with --info option to learn more.
 
-> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:checkReleaseDuplicateClasses
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
 > Task :app:extractReleaseNativeSymbolTables
 > Task :app:generateReleaseBuildConfig
 > Task :app:mergeReleaseNativeDebugMetadata NO-SOURCE
@@ -21,8 +21,8 @@ Unable to strip the following libraries, packaging them as they are: libandroidx
 > Task :app:processReleaseMainManifest
 > Task :app:processReleaseManifest
 > Task :app:javaPreCompileRelease
-> Task :app:processReleaseManifestForPackage
 > Task :app:mergeReleaseArtProfile
+> Task :app:processReleaseManifestForPackage
 > Task :app:extractProguardFiles
 > Task :app:mergeReleaseStartupProfile
 > Task :app:mergeReleaseShaders
@@ -46,8 +46,8 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
 > Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:processReleaseJavaRes
 > Task :app:generateReleaseLintVitalReportModel
-> Task :app:mergeReleaseJavaResource
 > Task :app:expandReleaseArtProfileWildcards
+> Task :app:mergeReleaseJavaResource
 > Task :app:lintVitalAnalyzeRelease
 > Task :app:minifyReleaseWithR8
 > Task :app:lintVitalReportRelease
@@ -58,7 +58,7 @@ w: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil
 > Task :app:packageRelease
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798756180007.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798757177890.json
 
-BUILD SUCCESSFUL in 1m 42s
+BUILD SUCCESSFUL in 1m 31s
 49 actionable tasks: 49 executed

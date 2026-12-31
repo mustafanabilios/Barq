@@ -1,0 +1,243 @@
+PICK picker: 4 files, open button: true
+PICK Files 1: 2 chosen, arrived after 1.7 s
+PICK picker: 4 files, open button: true
+PICK Files 2: 3 chosen, arrived after 1.2 s
+PICK picker: 4 files, open button: true
+PICK Files 3: 1 chosen, arrived after 1.1 s
+PICK picker: 4 files, open button: true
+PICK Files 4: 2 chosen, arrived after 1.2 s
+PICK picker: 4 files, open button: true
+PICK Files 5: 3 chosen, arrived after 2.0 s
+PICK picker: 4 files, open button: true
+PICK Files 6: 1 chosen, arrived after 1.0 s
+PICK picker: 4 files, open button: true
+PICK Files 7: 2 chosen, arrived after 2.1 s
+PICK picker: 4 files, open button: true
+PICK Files 8: 3 chosen, arrived after 2.1 s
+PICK picker: 4 files, open button: true
+PICK Files 9: 1 chosen, arrived after 1.6 s
+PICK picker: 4 files, open button: true
+PICK Files 10: 2 chosen, arrived after 1.8 s
+PICK Files: 10 of 10 arrived
+Test Case '-[BarqUITests.PickTests testFilesArrive]' passed (198.053 seconds).
+PICK Photos 1: 2 chosen, arrived after 2.0 s
+PICK Photos 2: 3 chosen, arrived after 1.1 s
+PICK Photos 3: 1 chosen, arrived after 1.1 s
+PICK Photos 4: 2 chosen, arrived after 1.1 s
+PICK Photos 5: 3 chosen, arrived after 1.1 s
+PICK Photos 6: 1 chosen, arrived after 1.1 s
+PICK Photos: 6 of 6 arrived
+Test Case '-[BarqUITests.PickTests testPhotosArrive]' passed (125.260 seconds).
+exit 0
+-- what the app says
+12-31 14:35:26.276 screen: home
+12-31 14:35:26.533 screen: receive
+12-31 14:35:26.563 listen: ready on 47810
+12-31 14:35:43.220 receive: asked, a move of 69 photos, step 0
+12-31 14:35:43.284 receive: the question is on the screen
+12-31 14:35:44.055 photos: saving 1
+12-31 14:36:09.084 photos: library is listening after 25.0 s
+12-31 14:36:09.804 photos: saved 1 in 25.7 s
+12-31 14:36:09.811 photos: saving 1
+12-31 14:36:09.813 photos: library is listening after 0.0 s
+12-31 14:36:10.038 photos: saved 1 in 0.2 s
+12-31 14:36:10.081 photos: saving 11
+12-31 14:36:10.089 photos: library is listening after 0.0 s
+12-31 14:36:11.278 photos: saved 11 in 1.2 s
+12-31 14:36:11.292 photos: saving 11
+12-31 14:36:11.294 photos: library is listening after 0.0 s
+12-31 14:36:13.377 photos: saved 11 in 2.1 s
+12-31 14:36:13.385 photos: saving 1
+12-31 14:36:13.500 photos: library is listening after 0.1 s
+12-31 14:36:13.766 photos: saved 1 in 0.4 s
+12-31 14:36:13.768 photos: saving 1
+12-31 14:36:13.769 photos: library is listening after 0.0 s
+12-31 14:36:13.916 photos: saved 1 in 0.1 s
+12-31 14:36:13.933 photos: saving 11
+12-31 14:36:13.935 photos: library is listening after 0.0 s
+12-31 14:36:15.684 photos: saved 11 in 1.8 s
+12-31 14:36:15.688 photos: saving 11
+12-31 14:36:15.689 photos: library is listening after 0.0 s
+12-31 14:36:16.602 photos: saved 11 in 0.9 s
+12-31 14:36:16.606 photos: saving 1
+12-31 14:36:16.609 photos: library is listening after 0.0 s
+12-31 14:36:16.781 photos: saved 1 in 0.2 s
+12-31 14:36:16.783 photos: saving 1
+12-31 14:36:16.784 photos: library is listening after 0.0 s
+12-31 14:36:16.828 photos: saved 1 in 0.0 s
+12-31 14:36:16.831 photos: saving 11
+12-31 14:36:16.831 photos: library is listening after 0.0 s
+12-31 14:36:17.737 photos: saved 11 in 0.9 s
+12-31 14:36:17.751 photos: saving 8
+12-31 14:36:17.752 photos: library is listening after 0.0 s
+12-31 14:36:18.636 photos: saved 8 in 0.9 s
+12-31 14:36:18.654 done: received, 1.8 MB/s
+12-31 14:36:24.595 listen: failed, -65569: DefunctConnection
+12-31 14:36:32.344 listen: ready on 47810
+12-31 14:36:32.977 listen: ready on 47810
+12-31 14:37:06.599 receive: asked, a move of 40 photos, step 0
+12-31 14:37:06.629 receive: the question is on the screen
+12-31 14:37:07.219 photos: saving 1
+12-31 14:37:07.220 photos: library is listening after 0.0 s
+12-31 14:37:07.608 photos: saved 1 in 0.4 s
+12-31 14:37:07.620 photos: saving 1
+12-31 14:37:07.622 photos: library is listening after 0.0 s
+12-31 14:37:07.780 photos: saved 1 in 0.2 s
+12-31 14:37:07.787 photos: saving 1
+12-31 14:37:07.830 photos: library is listening after 0.0 s
+12-31 14:37:08.006 photos: saved 1 in 0.2 s
+12-31 14:37:08.099 photos: saving 1
+12-31 14:37:08.118 photos: library is listening after 0.0 s
+12-31 14:37:08.179 photos: saved 1 in 0.1 s
+12-31 14:37:08.188 photos: saving 1
+12-31 14:37:08.202 photos: library is listening after 0.0 s
+12-31 14:37:08.306 photos: saved 1 in 0.1 s
+12-31 14:37:08.319 photos: saving 1
+12-31 14:37:08.382 photos: library is listening after 0.1 s
+12-31 14:37:08.465 photos: saved 1 in 0.1 s
+12-31 14:37:08.515 photos: saving 1
+12-31 14:37:08.518 photos: library is listening after 0.0 s
+12-31 14:37:08.635 photos: saved 1 in 0.1 s
+12-31 14:37:08.637 photos: saving 1
+12-31 14:37:08.664 photos: library is listening after 0.0 s
+12-31 14:37:08.882 photos: saved 1 in 0.2 s
+12-31 14:37:08.883 photos: saving 1
+12-31 14:37:08.884 photos: library is listening after 0.0 s
+12-31 14:37:08.965 photos: saved 1 in 0.1 s
+12-31 14:37:15.321 receive: asked, a move of 33 photos, step 0
+12-31 14:37:15.331 receive: the question is on the screen
+12-31 14:37:15.955 photos: saving 9
+12-31 14:37:15.957 photos: library is listening after 0.0 s
+12-31 14:37:16.755 photos: saved 9 in 0.8 s
+12-31 14:37:16.760 photos: saving 1
+12-31 14:37:16.762 photos: library is listening after 0.0 s
+12-31 14:37:16.816 photos: saved 1 in 0.1 s
+12-31 14:37:16.818 photos: saving 1
+12-31 14:37:16.819 photos: library is listening after 0.0 s
+12-31 14:37:16.892 photos: saved 1 in 0.1 s
+12-31 14:37:16.897 photos: saving 11
+12-31 14:37:16.903 photos: library is listening after 0.0 s
+12-31 14:37:17.738 photos: saved 11 in 0.8 s
+12-31 14:37:17.746 photos: saving 1
+12-31 14:37:17.748 photos: library is listening after 0.0 s
+12-31 14:37:17.801 photos: saved 1 in 0.1 s
+12-31 14:37:17.815 photos: saving 8
+12-31 14:37:17.816 photos: library is listening after 0.0 s
+12-31 14:37:18.361 photos: saved 8 in 0.5 s
+12-31 14:37:18.381 done: received, 10.3 MB/s
+12-31 14:37:21.745 review: asked after 2 transfers
+12-31 14:40:25.818 screen: home
+12-31 14:40:27.647 screen: sendWhat
+12-31 14:40:29.035 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:40:49.432 pick: 2 files chosen
+12-31 14:40:49.652 pick: 2 of 2 ready
+12-31 14:40:50.105 screen: sendWho
+12-31 14:40:50.599 screen: sendWhat
+12-31 14:40:52.103 screen: home
+12-31 14:40:53.582 screen: sendWhat
+12-31 14:40:55.024 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:41:05.660 pick: 3 files chosen
+12-31 14:41:05.814 pick: 3 of 3 ready
+12-31 14:41:05.912 screen: sendWho
+12-31 14:41:06.314 screen: sendWhat
+12-31 14:41:07.804 screen: home
+12-31 14:41:09.296 screen: sendWhat
+12-31 14:41:10.825 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:41:20.641 pick: 1 files chosen
+12-31 14:41:20.692 pick: 1 of 1 ready
+12-31 14:41:20.787 screen: sendWho
+12-31 14:41:21.301 screen: sendWhat
+12-31 14:41:22.766 screen: home
+12-31 14:41:24.295 screen: sendWhat
+12-31 14:41:25.758 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:41:35.082 pick: 2 files chosen
+12-31 14:41:35.255 pick: 2 of 2 ready
+12-31 14:41:35.349 screen: sendWho
+12-31 14:41:36.065 screen: sendWhat
+12-31 14:41:37.530 screen: home
+12-31 14:41:39.083 screen: sendWhat
+12-31 14:41:40.590 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:41:54.784 pick: 3 files chosen
+12-31 14:41:54.902 pick: 3 of 3 ready
+12-31 14:41:55.000 screen: sendWho
+12-31 14:41:55.853 screen: sendWhat
+12-31 14:41:57.421 screen: home
+12-31 14:41:59.062 screen: sendWhat
+12-31 14:42:00.776 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:42:11.354 pick: 1 files chosen
+12-31 14:42:11.425 pick: 1 of 1 ready
+12-31 14:42:11.540 screen: sendWho
+12-31 14:42:12.323 screen: sendWhat did not appear, drawing again
+12-31 14:42:12.332 screen: sendWhat
+12-31 14:42:13.533 screen: home
+12-31 14:42:15.064 screen: sendWhat
+12-31 14:42:16.541 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:42:27.870 pick: 2 files chosen
+12-31 14:42:28.104 pick: 2 of 2 ready
+12-31 14:42:28.219 screen: sendWho
+12-31 14:42:28.979 screen: sendWhat
+12-31 14:42:30.521 screen: home
+12-31 14:42:32.133 screen: sendWhat
+12-31 14:42:33.574 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:42:43.726 pick: 3 files chosen
+12-31 14:42:43.935 pick: 3 of 3 ready
+12-31 14:42:44.089 screen: sendWho
+12-31 14:42:44.936 screen: sendWhat
+12-31 14:42:46.434 screen: home
+12-31 14:42:47.879 screen: sendWhat
+12-31 14:42:49.291 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:42:58.940 pick: 1 files chosen
+12-31 14:42:59.052 pick: 1 of 1 ready
+12-31 14:42:59.350 screen: sendWho
+12-31 14:42:59.976 screen: sendWhat
+12-31 14:43:01.751 screen: home
+12-31 14:43:03.246 screen: sendWhat
+12-31 14:43:04.707 pick: files shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:43:16.579 pick: 2 files chosen
+12-31 14:43:16.734 pick: 2 of 2 ready
+12-31 14:43:16.843 screen: sendWho
+12-31 14:43:17.834 screen: sendWhat
+12-31 14:43:19.330 screen: home
+12-31 14:43:29.743 screen: home
+12-31 14:43:32.121 screen: sendWhat
+12-31 14:43:33.553 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:43:49.244 pick: 2 photos chosen
+12-31 14:43:50.232 pick: 2 of 2 ready
+12-31 14:43:50.595 screen: sendWho
+12-31 14:43:51.448 screen: sendWhat
+12-31 14:43:52.897 screen: home
+12-31 14:43:54.316 screen: sendWhat
+12-31 14:43:55.830 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:44:09.179 pick: 3 photos chosen
+12-31 14:44:10.408 pick: 3 of 3 ready
+12-31 14:44:10.522 screen: sendWho
+12-31 14:44:11.550 screen: sendWhat
+12-31 14:44:13.019 screen: home
+12-31 14:44:14.522 screen: sendWhat
+12-31 14:44:15.953 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:44:25.516 pick: 1 photos chosen
+12-31 14:44:26.230 pick: 1 of 1 ready
+12-31 14:44:26.369 screen: sendWho
+12-31 14:44:27.753 screen: sendWhat
+12-31 14:44:29.232 screen: home
+12-31 14:44:30.762 screen: sendWhat
+12-31 14:44:32.268 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:44:43.622 pick: 2 photos chosen
+12-31 14:44:44.450 pick: 2 of 2 ready
+12-31 14:44:44.565 screen: sendWho
+12-31 14:44:45.732 screen: sendWhat
+12-31 14:44:47.165 screen: home
+12-31 14:44:48.662 screen: sendWhat
+12-31 14:44:50.215 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:45:04.555 pick: 3 photos chosen
+12-31 14:45:05.502 pick: 3 of 3 ready
+12-31 14:45:05.613 screen: sendWho
+12-31 14:45:06.916 screen: sendWhat
+12-31 14:45:08.514 screen: home
+12-31 14:45:10.062 screen: sendWhat
+12-31 14:45:11.622 pick: photos shown on UIHostingController<ModifiedContent<AnyV
+12-31 14:45:20.814 pick: 1 photos chosen
+12-31 14:45:21.503 pick: 1 of 1 ready
+12-31 14:45:21.606 screen: sendWho
+12-31 14:45:23.013 screen: sendWhat
+12-31 14:45:24.430 screen: home

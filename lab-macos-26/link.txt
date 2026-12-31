@@ -1,0 +1,10 @@
+  OK 1-was-closed
+  OK 3-was-open
+  OK 4-already-there
+  OK still running
+12-31 19:05:52.706 screen: home
+12-31 19:05:53.089 screen: computer
+12-31 19:05:54.189 computer: barq.local is ours
+12-31 19:06:14.274 screen: home
+12-31 19:06:23.476 screen: computer
+12-31 19:06:24.390 computer: barq.local is oursLINK PASSED

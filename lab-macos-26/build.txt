@@ -1,4 +1,4 @@
-commit: 8524f718278a1020a0eb38b4b1181c967fee44f1
+commit: 6b6ec5d55e075be75cf0ad3c2fa8d650b5d44f1f
 status: success
 -- warnings
 /Users/runner/work/Barq/Barq/Barq/Core/NetworkKit.swift:139:20: warning: capture of 'once' with non-Sendable type 'OnceFlag' in a '@Sendable' closure

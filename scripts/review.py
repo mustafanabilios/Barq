@@ -77,8 +77,8 @@ def status(app, version):
         texts = {t["attributes"]["locale"]: t["attributes"] for t in everything(f"/v1/appInfos/{info['id']}/appInfoLocalizations")}
         for l in LOCALES:
             t = texts.get(l, {})
-            same = t.get("name") == store.LISTING[l]["name"] and t.get("subtitle") == store.LISTING[l]["subtitle"] and t.get("privacyPolicyUrl")
-            need(bool(same), f"{l}: name, subtitle, privacy link")
+            same = t.get("name") == store.LISTING[l]["name"] and t.get("subtitle") == store.LISTING[l]["subtitle"] and t.get("privacyPolicyUrl") == store.site(l, "/privacy")
+            need(bool(same), f"{l}: name, subtitle, privacy link {t.get('privacyPolicyUrl')}")
         extra = set(texts) - set(LOCALES)
         if extra:
             print("         other languages on the page:", sorted(extra))
@@ -89,7 +89,8 @@ def status(app, version):
 
     for t in everything(f"/v1/appStoreVersions/{vid}/appStoreVersionLocalizations"):
         l, a = t["attributes"]["locale"], t["attributes"]
-        need(all(a.get(k) for k in ("description", "keywords", "supportUrl")), f"{l}: description, keywords, support link")
+        need(bool(a.get("description") and a.get("keywords")) and a.get("supportUrl") == store.site(l, "/support") and a.get("marketingUrl") == store.site(l),
+             f"{l}: description, keywords, links {a.get('supportUrl')} {a.get('marketingUrl')}")
         for group in everything(f"/v1/appStoreVersionLocalizations/{t['id']}/appScreenshotSets"):
             states = [(s["attributes"].get("assetDeliveryState") or {}).get("state") for s in everything(f"/v1/appScreenshotSets/{group['id']}/appScreenshots")]
             need(bool(states) and set(states) == {"COMPLETE"}, f"{l}: {group['attributes']['screenshotDisplayType']}, {len(states)} screenshots {'' if set(states) == {'COMPLETE'} else states}")

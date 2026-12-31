@@ -261,6 +261,15 @@ struct RootView: View {
             android.connect(code)
             return
         }
+        // barq://computer comes from the App Store event and from the website.
+        if url.scheme?.lowercased() == "barq", url.host()?.lowercased() == "computer" {
+            guard !center.isBusy, center.incoming == nil, flow.screen != .computer else { return }
+            news = false
+            center.dismissActive()
+            if flow.screen != .home { flow.goHome() }
+            flow.go(.computer)
+            return
+        }
         // A file shared into Barq from another app.
         guard url.isFileURL, !center.isBusy else { return }
         center.dismissActive()

@@ -127,9 +127,9 @@ final class WebServer {
     private var isCancelled = false
     private var saving: [Upload] = []
     private var isSaving = false
-    /// Barq's own website may ask this iPhone for files too: only a secure page is allowed to save straight into a folder.
+    /// Barq's own website (the second one is its older address) may ask this iPhone for files too: only a secure page is allowed to save straight into a folder.
     /// It needs the same key and the same yes as every other browser.
-    static var trustedOrigins: Set<String> = ["https://mustafanabilios.github.io"]
+    static var trustedOrigins: Set<String> = ["https://mnapp.pages.dev", "https://mustafanabilios.github.io"]
     private static let nothing = Data(count: 1024 * 1024)
 
     init(deviceName: String) {

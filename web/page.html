@@ -129,7 +129,7 @@
     <button class="link" id="test" data-t="test"></button>
   </div>
 </main>
-<footer><p data-t="keepOpen"></p><p class="hidden" id="getApp"><a data-t="getApp" href="https://mustafanabilios.github.io/Barq/android.html" target="_blank" rel="noopener"></a></p></footer>
+<footer><p data-t="keepOpen"></p><p class="hidden" id="getApp"><a data-t="getApp" href="https://mnapp.pages.dev/barq/android" target="_blank" rel="noopener"></a></p></footer>
 
 <script>
 (function () {
@@ -149,7 +149,7 @@
 
   // The same page lives in two places. Served by the iPhone itself (http) it works everywhere and saves the way every
   // browser saves. On Barq's website (https) Chrome and Edge may write straight into a folder, so it asks the iPhone from there.
-  var WEBSITE = "https://mustafanabilios.github.io/Barq/pc/";
+  var WEBSITE = "https://mnapp.pages.dev/barq/connect";
   var ONSITE = location.protocol === "https:";
   var MOBILE = /Android|iPhone|iPad|Mobile/.test(navigator.userAgent);
   var CHROME = +((/Chrome\/(\d+)/.exec(navigator.userAgent) || [])[1] || 0);
@@ -218,6 +218,8 @@
     e.preventDefault();
     var m = /^(?:https?:\/\/)?([^\/\s]+)\/(\d{4})\/?$/.exec($("typed").value.trim());
     if (!m) { $("typed").focus(); return; }
+    // Safari, Firefox and phones don't let a secure page talk to the iPhone. There the iPhone's own page does it all.
+    if (ONSITE && !CAN_FOLDER) { location.href = "http://" + m[1] + "/" + m[2]; return; }
     HOST = m[1]; alone(t("allowTitle"), t("allowBody"));
     ask("/api/key", "&code=" + m[2]).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.k) { alone(t("expiredTitle"), t("typeTitle"), "type"); return; }
@@ -486,7 +488,11 @@
   }
 
   show("getApp", /Android/.test(navigator.userAgent));
-  if (ONSITE && (!HOST || !KEY)) alone(t("typeTitle"), "", "type");
+  if (ONSITE && (!HOST || !KEY)) {
+    alone(t("typeTitle"), "", "type");
+    // The website's page about the computer has already asked for the address.
+    if (P.get("t")) { $("typed").value = P.get("t"); history.replaceState(null, "", location.pathname); $("typing").requestSubmit(); }
+  }
   else { alone(ONSITE ? t("allowTitle") : t("waitTitle"), ONSITE ? t("allowBody") : ""); poll(); }
 })();
 </script>

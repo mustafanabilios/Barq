@@ -10,7 +10,7 @@ source, pid, away, out = pathlib.Path(source), int(pid), float(away), pathlib.Pa
 tests = sys.argv[7:] or ["zip", "folder", "up"]
 out.mkdir(parents=True, exist_ok=True)
 want = {p.name: p for p in source.iterdir()}
-SITE = "https://mustafanabilios.github.io/Barq/pc/"
+SITE = "https://mnapp.pages.dev/barq/connect"
 site_file = pathlib.Path(__file__).resolve().parent.parent / "docs/pc/index.html"
 failed = []
 def check(name, ok, more=""):
@@ -27,7 +27,7 @@ with sync_playwright() as p:
         headless=True, accept_downloads=True, viewport={"width": 1280, "height": 860}, locale=os.environ.get("PAGE_LANG", "en-US"),
         args=["--no-sandbox", "--ip-address-space-overrides=" + address.split("//")[1] + "=local"])
     for n in ("local-network-access", "local-network"):
-        try: c.grant_permissions([n], origin="https://mustafanabilios.github.io")
+        try: c.grant_permissions([n], origin="https://mnapp.pages.dev")
         except Exception: pass
     page = c.new_page()
 

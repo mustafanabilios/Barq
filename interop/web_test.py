@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 address, key, source, out, browser = sys.argv[1:6]
 tests = sys.argv[6:] or ["zip", "folder", "up"]
 source, out = pathlib.Path(source), pathlib.Path(out); out.mkdir(parents=True, exist_ok=True)
-SITE = "https://mustafanabilios.github.io/Barq/pc/"
+SITE = "https://mnapp.pages.dev/barq/connect"
 page_file = pathlib.Path(__file__).resolve().parent.parent / "docs/pc/index.html"
 want = {p.name: p for p in source.iterdir() if not p.name.startswith(".")}
 total = sum(p.stat().st_size for p in want.values())
@@ -32,7 +32,7 @@ with sync_playwright() as p:
             # The server is on this machine, but the page should see it as a device in the same network.
             args=["--no-sandbox", "--ip-address-space-overrides=" + address.split("//")[1] + "=local"], **options)
         for n in ("local-network-access", "local-network"):
-            try: c.grant_permissions([n], origin="https://mustafanabilios.github.io")
+            try: c.grant_permissions([n], origin="https://mnapp.pages.dev")
             except Exception: pass
     else:
         c = getattr(p, browser).launch_persistent_context(str(profile), **options)

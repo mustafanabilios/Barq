@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Puts the texts into web/page.html and writes the page to both places it lives: inside the app, and on the website.
+page.py site <folder>: writes it into the repository of the website too.
 page.py check: only says whether both are up to date and every language is complete."""
-import json, pathlib, sys
+import json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parent.parent
 texts = json.loads((root / "web/texts.json").read_text())
 used = {k for k in texts["en"]}
@@ -26,3 +27,10 @@ for p in places:
     p.write_text(out)
 gift_place.parent.mkdir(parents=True, exist_ok=True)
 gift_place.write_text(gift)
+# page.py site <the website's repository>: the same page for mnapp.pages.dev/barq/connect, with the script in a file of its own.
+if sys.argv[1:2] == ["site"]:
+    site = pathlib.Path(sys.argv[2]) / "public/barq"
+    site.mkdir(parents=True, exist_ok=True)
+    before, script, after = re.split(r"<script>\n|</script>", out)
+    (site / "connect.js").write_text(script)
+    (site / "connect.html").write_text(before.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1) + '<script src="/barq/connect.js"></script>' + after)

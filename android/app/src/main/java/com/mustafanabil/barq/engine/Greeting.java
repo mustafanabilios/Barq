@@ -62,8 +62,10 @@ public final class Greeting {
         public final int port, frequency;
         /** The network only speaks WPA3. */
         public final boolean strong;
+        /** It is on 2.4 GHz because one of the two phones has nothing better. */
+        public final boolean old;
 
-        public Door(String ssid, String password, String address, String quick, int port, String token, int frequency, boolean strong) {
+        public Door(String ssid, String password, String address, String quick, int port, String token, int frequency, boolean strong, boolean old) {
             this.ssid = ssid;
             this.password = password;
             this.address = address;
@@ -72,6 +74,7 @@ public final class Greeting {
             this.token = token;
             this.frequency = frequency;
             this.strong = strong;
+            this.old = old;
         }
     }
 
@@ -112,7 +115,7 @@ public final class Greeting {
             throw new BarqException(BarqException.Kind.PROTOCOL, "door");
         }
         return new Door(Json.string(d, "s", ""), Json.string(d, "p", ""), Json.string(d, "a", ""), Json.string(d, "q", ""), (int) Json.number(d, "o", 0),
-                Json.string(d, "k", ""), (int) Json.number(d, "f", 0), Boolean.TRUE.equals(d.get("w")));
+                Json.string(d, "k", ""), (int) Json.number(d, "f", 0), Boolean.TRUE.equals(d.get("w")), Boolean.TRUE.equals(d.get("l")));
     }
 
     private static void refuse(Map<String, Object> m) throws BarqException {
@@ -149,7 +152,7 @@ public final class Greeting {
     }
 
     public void welcome(Door d) throws IOException {
-        byte[] plain = Json.write(Json.map("s", d.ssid, "p", d.password, "a", d.address, "q", d.quick, "o", d.port, "k", d.token, "f", d.frequency, "w", d.strong))
+        byte[] plain = Json.write(Json.map("s", d.ssid, "p", d.password, "a", d.address, "q", d.quick, "o", d.port, "k", d.token, "f", d.frequency, "w", d.strong, "l", d.old))
                 .getBytes(StandardCharsets.UTF_8);
         try {
             byte[] iv = new byte[12];

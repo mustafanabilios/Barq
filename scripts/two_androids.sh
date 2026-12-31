@@ -91,7 +91,8 @@ if [ $CODE = 0 ] && [ -z "${ONLY:-}" ]; then
     echo "camera: $($A shell ls /sdcard/DCIM/Camera | wc -l) of 6, holiday: $($A shell ls /sdcard/Pictures/Holiday | wc -l) of 3"
     [ "$($A shell ls /sdcard/DCIM/Camera | grep -c photo)" = 6 ] && [ "$($A shell ls /sdcard/Pictures/Holiday | grep -c photo)" = 3 ] && echo "OK albums kept" || CODE=1
     shoot "$A" moved-a; shoot "$B" moved-b
-    MHZ=$($A logcat -d -s BarqNet:V | grep -o "made a network on [0-9]*" | tail -1 | grep -o "[0-9]*$"); [ "${MHZ:-0}" -gt 2400 ] && [ "$MHZ" -lt 2500 ] && echo "OK a network the old phone can see: $MHZ MHz" || { echo "WRONG network for the old phone: ${MHZ:-none}"; CODE=1; }
+    # Emulators only have 2.4 GHz themselves, so what counts here is what the receiver wanted to do.
+    PLAN=$($A logcat -d -s BarqNet:V | grep -o "plan \[.*\]" | tail -1); case "$PLAN" in *"band5"*|"") echo "WRONG plan for the old phone: ${PLAN:-none}"; CODE=1;; *) echo "OK a network the old phone can see: $PLAN";; esac
   else CODE=1; shoot "$A" stuck-a-all; shoot "$B" stuck-b-all; fi
   echo "-- receiver"; logs "$A" 30; echo "-- sender"; logs "$B" 30
 fi

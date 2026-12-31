@@ -8,6 +8,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.NetworkRequest
+import android.net.wifi.ScanResult
 import android.net.wifi.WifiManager
 import android.net.wifi.WifiNetworkSpecifier
 import android.net.wifi.p2p.WifiP2pConfig
@@ -40,7 +41,7 @@ import kotlin.coroutines.resume
  */
 @SuppressLint("MissingPermission")
 class DirectNetwork(private val context: Context) {
-    class Info(val ssid: String, val password: String, val address: String, val fast: Boolean, val frequency: Int = 0, val strong: Boolean = false, val quick: String = "")
+    class Info(val ssid: String, val password: String, val address: String, val fast: Boolean, val frequency: Int = 0, val strong: Boolean = false, val quick: String = "", val old: Boolean = false)
 
     enum class Problem { WIFI_OFF, LOCATION_OFF, BLUETOOTH_OFF, FAILED }
 
@@ -67,6 +68,10 @@ class DirectNetwork(private val context: Context) {
         return !(Build.VERSION.SDK_INT >= 34 && (other < 3000) != (groupFrequency < 3000) && wifi.isDualBandSimultaneousSupported)
     }
 
+    /** One of the two phones has nothing better than 2.4 GHz. */
+    private var limited = false
+    val isOld: Boolean get() = limited && groupFrequency in 1..4899
+
     /** In MHz, for people who want to know. 0 when there is no network. */
     val frequency: Int get() = groupFrequency
 
@@ -80,7 +85,21 @@ class DirectNetwork(private val context: Context) {
     var likeAnOldPhone = false
 
     /** What this phone's Wi-Fi can do. Its answer decides which network the two phones meet on. */
-    fun radio() = if (likeAnOldPhone) Air.Radio(false, false, 0, 0) else Air.Radio(canSix, wifi.is5GHzBandSupported, routerFrequency, quietChannel())
+    fun radio() = if (likeAnOldPhone) Air.Radio(false, false, 0, 0) else Air.Radio(canSix, hasFive(), routerFrequency, quietChannel())
+
+    /**
+     * Some phones forget to tell Android about their 5 GHz. Calling a good phone old would cost it nine tenths of its speed,
+     * so any sign of 5 GHz counts, also one from an earlier day.
+     */
+    private fun hasFive(): Boolean {
+        val memory = context.getSharedPreferences("wifi", Context.MODE_PRIVATE)
+        if (memory.getBoolean("five", false)) return true
+        val five = wifi.is5GHzBandSupported || routerFrequency >= 4900 || groupFrequency >= 4900 ||
+            Build.VERSION.SDK_INT >= 30 && (wifi.is6GHzBandSupported || wifi.isWifiStandardSupported(ScanResult.WIFI_STANDARD_11AC)) ||
+            try { wifi.scanResults.any { it.frequency >= 4900 } } catch (_: SecurityException) { false }
+        if (five) memory.edit().putBoolean("five", true).apply()
+        return five
+    }
 
     /** From what the phone has heard lately, without a new search. From Android 13 on Barq has no permission for it, and older phones are the ones that need it. */
     private fun quietChannel(): Int = try {
@@ -106,7 +125,11 @@ class DirectNetwork(private val context: Context) {
             removeGroup()
             delay(600)
         }
-        for (next in Air.plan(radio(), guest)) {
+        val mine = radio()
+        limited = !mine.five || guest?.five == false
+        val plan = Air.plan(mine, guest)
+        Log.i(TAG, "plan $plan")
+        for (next in plan) {
             val info = when {
                 next.frequency > 0 -> createGroup(0, next.frequency)
                 next.band == Air.BAND_6 -> createGroup(WifiP2pConfig.GROUP_OWNER_BAND_6GHZ, strong = true)
@@ -138,6 +161,7 @@ class DirectNetwork(private val context: Context) {
     /** Without any question on the screen. Returns where the other phone is, or null when it didn't work. */
     suspend fun join(info: Info, port: Int): InetSocketAddress? {
         stop()
+        limited = info.old || !hasFive()
         if (Build.VERSION.SDK_INT >= 34 && info.quick.isNotEmpty() && joinGroup(info, quick = true)) {
             quickAddress(info)?.let { address -> if (answers(address, port)) return InetSocketAddress(address, port) }
             Log.w(TAG, "in, but the quick address doesn't answer")
@@ -291,6 +315,7 @@ class DirectNetwork(private val context: Context) {
                 if (address != null) {
                     groupName = name
                     groupFrequency = group.frequency
+                    if (groupFrequency >= 4900) hasFive()
                     Log.i(TAG, "made a network on $groupFrequency MHz")
                     return Info(name, group.passphrase ?: password, address, group.frequency >= 4900, group.frequency, strong, quickOf(group.`interface`))
                 }

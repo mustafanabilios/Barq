@@ -395,7 +395,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
                 val yes = System.nanoTime()
                 oneAtATime.withLock {
                     teardown()
-                    val host = network.join(DirectNetwork.Info(way.ssid, way.password, way.address, true, way.frequency, way.strong, way.quick), way.port)
+                    val host = network.join(DirectNetwork.Info(way.ssid, way.password, way.address, true, way.frequency, way.strong, way.quick, way.old), way.port)
                         ?: throw BarqException(BarqException.Kind.NO_ROUTE)
                     token = way.token
                     val fresh = Node(token, id, name, handler)
@@ -464,7 +464,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         node = fresh
         val info = network.start(ask.radio)
         android.util.Log.i("BarqTest", "network ready after %.1f s".format((System.nanoTime() - began) / 1e9))
-        return Greeting.Door(info.ssid, info.password, info.address, info.quick, port, token, info.frequency, info.strong)
+        return Greeting.Door(info.ssid, info.password, info.address, info.quick, port, token, info.frequency, info.strong, network.isOld)
     }
 
     fun answer(yes: Boolean) {
@@ -549,7 +549,7 @@ class BarqModel(app: Application) : AndroidViewModel(app) {
         watching = viewModelScope.launch {
             while (true) {
                 tornApart = network.isTornApart
-                oldRadio = network.frequency in 1..4899 && !tornApart
+                oldRadio = network.isOld && !tornApart
                 delay(if (network.isGuest) 1000 else 3000)
                 if (network.isUp()) continue
                 if (network.isGuest) {

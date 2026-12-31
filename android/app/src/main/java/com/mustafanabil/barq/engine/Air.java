@@ -53,6 +53,8 @@ public final class Air {
             out.add(new Try(BAND_ANY, 0));
             return out;
         }
+        // This phone thinks that it only has 2.4 GHz. If it is wrong about that, one try finds out. If it isn't, Android refuses at once.
+        if (!host.five && other.five) out.add(new Try(BAND_5, 0));
         // One of them only has 2.4 GHz: the other one must not open a network which that phone can't even see.
         // Its single radio has to stay on its router's channel. The newer phone comes second: it often has two radios.
         int[] wishes = {host.five ? 0 : host.router, other.five ? 0 : other.router, host.router, other.router, host.five ? other.quiet : host.quiet, host.quiet, other.quiet};

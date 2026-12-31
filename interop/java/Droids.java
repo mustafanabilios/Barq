@@ -64,11 +64,11 @@ public final class Droids {
         Files.createDirectories(scratch);
         System.out.println("== the greeting");
         Greeting.Ask ask = new Greeting.Ask("id-1", "هاتف سارة 📱", 212, 9_876_543_210L, false, new Air.Radio(true, false, 5180, 2437));
-        Greeting.Door door = new Greeting.Door("DIRECT-ab-Barq", "secret-pass-1", "192.168.49.1", "fe80::1", 47800, "token-1", 5955, true);
+        Greeting.Door door = new Greeting.Door("DIRECT-ab-Barq", "secret-pass-1", "192.168.49.1", "fe80::1", 47800, "token-1", 5955, true, true);
         ByteArrayOutputStream air = new ByteArrayOutputStream();
         Object r = greet(ask, door, null, air);
         check("the way in arrives", r instanceof Greeting.Door && ((Greeting.Door) r).password.equals(door.password) && ((Greeting.Door) r).token.equals(door.token)
-                && ((Greeting.Door) r).frequency == 5955 && ((Greeting.Door) r).strong && ((Greeting.Door) r).port == 47800 && ((Greeting.Door) r).address.equals(door.address) && ((Greeting.Door) r).quick.equals(door.quick) && ((Greeting.Door) r).ssid.equals(door.ssid));
+                && ((Greeting.Door) r).frequency == 5955 && ((Greeting.Door) r).strong && ((Greeting.Door) r).old && ((Greeting.Door) r).port == 47800 && ((Greeting.Door) r).address.equals(door.address) && ((Greeting.Door) r).quick.equals(door.quick) && ((Greeting.Door) r).ssid.equals(door.ssid));
         String heard = new String(air.toByteArray(), "UTF-8");
         check("nobody else can read it", !heard.contains("secret") && !heard.contains("token-1") && !heard.contains("DIRECT") && heard.contains("\"door\""));
         Object no = greet(ask, door, "declined", new ByteArrayOutputStream());
@@ -86,11 +86,11 @@ public final class Droids {
         plan("the sender is on a fast router", plain, new Air.Radio(false, true, 5745, 0), "[5745, band5, band5, band0]");
         plan("a router channel nobody may use", new Air.Radio(false, true, 5500, 0), plain, "[band5, band5, band0]");
         plan("an old phone sends to a new one", modern, old, "[2462, band2, band2, band0]");
-        plan("a new phone sends to an old one", old, modern, "[2462, band2, band2, band0]");
+        plan("a new phone sends to an old one", old, modern, "[band5, 2462, band2, band2, band0]");
         plan("the old phone is on a router", new Air.Radio(true, true, 2412, 0), new Air.Radio(false, false, 2437, 2462), "[2437, band2, band2, band0]");
         plan("only the new phone is on a router", new Air.Radio(true, true, 2412, 0), old, "[2412, band2, band2, band0]");
         plan("the new phone is on a fast router", new Air.Radio(true, true, 5200, 0), old, "[2462, band2, band2, band0]");
-        plan("an old phone and an iPhone", new Air.Radio(false, false, 0, 0), null, "[band2, band2, band0]");
+        plan("an old phone and an iPhone", new Air.Radio(false, false, 0, 0), null, "[band5, band2, band2, band0]");
         plan("two old phones, channel 13", new Air.Radio(false, false, 2472, 2412), old, "[2412, band2, band2, band0]");
         check("the emptiest channel", Air.quietest(new int[][] {{2412, -40}, {2437, -70}, {2462, -55}, {5180, -30}}) == 2437);
         check("a weak neighbour in between", Air.quietest(new int[][] {{2412, -50}, {2417, -50}, {2447, -45}, {2437, -60}}) == 2462);

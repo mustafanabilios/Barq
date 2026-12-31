@@ -1,6 +1,76 @@
-commit: 1cc573a31c4cbe27af5e47f162f37686573b061f
-status: cancelled
+commit: 72bd514df39f7e1ded20e665cbac8a6f30d9f8ff
+status: failure
 ---- errors ----
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:191:138 Argument type mismatch: actual type is 'Boolean', but 'Air.Radio!' was expected.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:191:145 Too many arguments for 'constructor(id: String!, name: String!, files: Int, bytes: Long, everything: Boolean, radio: Air.Radio!): Greeting.Ask'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:192:145 Argument type mismatch: actual type is 'Boolean', but 'Air.Radio!' was expected.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:192:152 Too many arguments for 'constructor(id: String!, name: String!, files: Int, bytes: Long, everything: Boolean, radio: Air.Radio!): Greeting.Ask'.
+
+> Task :app:compileReleaseKotlin FAILED
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:191:138 Argument type mismatch: actual type is 'Boolean', but 'Air.Radio!' was expected.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:191:145 Too many arguments for 'constructor(id: String!, name: String!, files: Int, bytes: Long, everything: Boolean, radio: Air.Radio!): Greeting.Ask'.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:192:145 Argument type mismatch: actual type is 'Boolean', but 'Air.Radio!' was expected.
+e: file:///home/runner/work/Barq/Barq/android/app/src/main/java/com/mustafanabil/barq/MainActivity.kt:192:152 Too many arguments for 'constructor(id: String!, name: String!, files: Int, bytes: Long, everything: Boolean, radio: Air.Radio!): Greeting.Ask'.
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798753837780.json
+
+FAILURE: Build completed with 2 failures.
+
+1: Task failed with an exception.
+-----------
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+--
+* What went wrong:
+Execution failed for task ':app:compileReleaseKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
 ---- warnings ----
 ---- engine ----
+  OK knows that it was taken
+== the link, and files both ways
+  [java] linked to Guest at /127.0.0.1:33275
+  OK linked
+  OK both know each other
+  [java] accepted
+  [proxy] cutting 6 connections for 600 ms
+  [java] reconnecting
+  [java] receiver reconnecting=true
+  [java] unlinked
+  [java] linked to Guest at /127.0.0.1:33275
+  [java] receiver reconnecting=false
+  guest to host 365 MB/s
+  [java] received 41 files, 373800000 bytes, 368 MB/s
+  OK arrived whole
+  [java] accepted
+  [proxy] cutting 11 connections for 600 ms
+  [java] unlinked
+  [java] reconnecting
+  [java] receiver reconnecting=true
+  [java] linked to Guest at /127.0.0.1:33275
+  [java] receiver reconnecting=false
+  [java] received 41 files, 373800000 bytes, 356 MB/s
+  guest to host 355 MB/s
+  OK arrived whole
+  [java] accepted
+  host to guest 2104 MB/s
+  [java] received 41 files, 373800000 bytes, 2127 MB/s
+  OK arrived whole
+  link: [lost, linked, lost, linked]
+  OK the link came back after it was cut
+  OK the host noticed too
+== the whole library, guest to host
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] all 41 confirmed
+  [java] accepted
+  [java] a move of 41 in 2 batches is over, 41 files, 0 left behind
+  OK library arrived whole
+== leaving
+  OK goodbye is heard
+  [java] unlinked
+  OK a stranger stays outside
+DROIDS PASSED
 ---- two emulators ----

@@ -1,8 +1,132 @@
 commit: b5399bb39947ab69eaedcf7fb71d193a04c9b6af
-status: cancelled
+status: success
 xcode: Xcode 26.3
 mac: macos-15-intel
 ---- errors ----
 ---- warnings ----
+/Users/runner/work/Barq/Barq/Barq/Core/NetworkKit.swift:139:20: warning: capture of 'once' with non-Sendable type 'OnceFlag' in a '@Sendable' closure
+/Users/runner/work/Barq/Barq/Barq/Core/Outbox.swift:23:72: warning: capture of 'self' with non-Sendable type 'Outbox' in a '@Sendable' closure
+/Users/runner/work/Barq/Barq/Barq/Engine/ReceiveSession.swift:301:43: warning: capture of 'self' with non-Sendable type 'ReceiveSession' in a '@Sendable' closure
+/Users/runner/work/Barq/Barq/Barq/UI/Pickers.swift:163:28: warning: capture of 'provider' with non-Sendable type 'NSItemProvider' in a '@Sendable' closure
 ---- interop ----
+  [swift] picture arrived
+  [java] accepted
+  [swift] received 4 files, 51 MB/s
+  [java] sent back 4 files, 51 MB/s
+  OK identical: 4 files
+  OK identical: 4 files
+== iPhone -> Android, then Android -> iPhone (400 photos)
+  [java] listening on 47812
+  [swift] paired with Java Phone
+  [java] linked to هاتف Swift at /127.0.0.1:49459
+  [java] picture arrived
+  [swift] sent 400 files, 123 MB/s
+  [java] received 400 files, 262758400 bytes, 127 MB/s
+  [swift] picture arrived
+  [java] accepted
+  [swift] received 400 files, 437 MB/s
+  [java] sent back 400 files, 406 MB/s
+  [java] unlinked
+  OK identical: 400 files
+  OK identical: 400 files
+== iPhone -> Android while the link is cut twice
+  [java] listening on 47813
+  [java] picture arrived
+  [java] receiver reconnecting=true
+  [swift] sender reconnecting=true
+  [java] receiver reconnecting=false
+  [swift] sender reconnecting=false
+  [java] receiver reconnecting=true
+  [swift] sender reconnecting=true
+  [java] receiver reconnecting=false
+  [swift] sender reconnecting=false
+  [swift] sent 4 files, 45 MB/s
+  [proxy] cutting 5 connections for 900 ms
+  [proxy] cutting 5 connections for 900 ms
+  [java] received 4 files, 947175401 bytes, 46 MB/s
+  OK identical: 4 files
+== Android -> iPhone while the link is cut twice
+  [java] accepted
+  [java] reconnecting
+  [java] sent 4 files, 62 MB/s
+  [proxy] cutting 5 connections for 900 ms
+  [proxy] cutting 0 connections for 900 ms
+  [swift] picture arrived
+  [swift] receiver reconnecting=true
+  [swift] receiver reconnecting=false
+  [swift] received 4 files, 62 MB/s
+  OK identical: 4 files
+== a whole library, iPhone -> Android
+  [java] listening on 47816
+  [java] a move of 400 in 10 batches is over, 400 files, 0 left behind
+  [swift] moved 400 files, 70 MB/s, all remembered
+  OK identical: 400 files
+  OK dates kept
+== a whole library, Android -> iPhone while the link is cut twice
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] all 400 confirmed
+  [java] accepted
+  [java] moved 400 files, 58 MB/s, 100%
+  [proxy] cutting 0 connections for 300 ms
+  [proxy] cutting 0 connections for 300 ms
+  [swift] PICTURE BROKEN
+  [swift] PICTURE BROKEN
+  [swift] PICTURE BROKEN
+  [swift] received 0 files, 0 MB/s
+  OK identical: 400 files
+  OK dates kept
+== the same library once more: nothing may be there twice
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] accepted
+  [java] all 400 confirmed
+  [java] accepted
+  [java] moved 400 files, 115 MB/s, 100%
+  [swift] PICTURE BROKEN
+  [swift] received 0 files, 0 MB/s
+  OK identical: 400 files
+== iPhone -> iPhone
+  [swift] picture arrived
+  [swift] received 4 files, 75 MB/s
+  [swift] sent 4 files, 75 MB/s
+  OK identical: 4 files
+== iPhone -> iPhone, the sender is stopped for 75 seconds in the middle
+  [swift] sender reconnecting=true
+  [swift] sender reconnecting=false
+  [swift] sent 4 files, 11 MB/s
+  [swift] picture arrived
+  [swift] receiver reconnecting=true
+  [swift] receiver reconnecting=false
+  [swift] received 4 files, 11 MB/s
+  OK identical: 4 files
+== sleeping receiver, lost question, stopping early
+  [swift] receiver was asleep: 4.4 s
+  [swift] ten in a row: 0.7 s
+  [swift] same port again, question got lost: 1.1 s
+  [swift] stopping while connecting: nobody was asked
+== browser server
+  download 200058763 B/s
+  OK identical
+  upload 143030090 B/s
+  OK identical
+INTEROP PASSED
+interop/run.sh: line 95: 27946 Terminated: 15          "$W/harness" web "$W/big" "$W/s6" > "$W/web.log"
 ---- screenshots ----
